@@ -87,9 +87,11 @@ func (Range) EnumDescriptor() ([]byte, []int) {
 	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{0}
 }
 
-// Sujetos: node_id y tenant aceptan NODE_*, FLOWS_* y CONNECT_LATENCY_*;
-// tenant combina por bucket los nodos activos del tenant. workload_id acepta
-// WORKLOAD_* y tambien FLOWS_* y CONNECT_LATENCY_*, con el mismo significado
+// Sujetos: node_id y tenant aceptan NODE_*, FLOWS_* y CONNECT_LATENCY_*
+// (incluidos FLOWS_TCP_*, FLOWS_UDP_*, FLOWS_ICMP_* y
+// NODE_N2X_{TCP,UDP,ICMP}_BYTES); tenant combina por bucket los nodos activos
+// del tenant. workload_id acepta WORKLOAD_* y tambien FLOWS_ALLOWED,
+// FLOWS_DENIED, FLOWS_DENY_RATE y CONNECT_LATENCY_*, con el mismo significado
 // pero medidos en el nodo de la carga sobre su puerto. Otra combinacion
 // devuelve InvalidArgument.
 type Metric int32
@@ -150,6 +152,33 @@ const (
 	// Unidad: UNIT_COUNT. Dials fallidos del tunel al backend local.
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_WORKLOAD_DIAL_ERRORS Metric = 18
+	// Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+	// buf:lint:ignore ENUM_VALUE_PREFIX
+	Metric_FLOWS_TCP_ALLOWED Metric = 19
+	// Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+	// buf:lint:ignore ENUM_VALUE_PREFIX
+	Metric_FLOWS_TCP_DENIED Metric = 20
+	// Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+	// buf:lint:ignore ENUM_VALUE_PREFIX
+	Metric_FLOWS_UDP_ALLOWED Metric = 21
+	// Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+	// buf:lint:ignore ENUM_VALUE_PREFIX
+	Metric_FLOWS_UDP_DENIED Metric = 22
+	// Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+	// buf:lint:ignore ENUM_VALUE_PREFIX
+	Metric_FLOWS_ICMP_ALLOWED Metric = 23
+	// Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+	// buf:lint:ignore ENUM_VALUE_PREFIX
+	Metric_FLOWS_ICMP_DENIED Metric = 24
+	// Unidad: UNIT_BYTES. Sujetos: node_id y tenant.
+	// buf:lint:ignore ENUM_VALUE_PREFIX
+	Metric_NODE_N2X_TCP_BYTES Metric = 25
+	// Unidad: UNIT_BYTES. Sujetos: node_id y tenant.
+	// buf:lint:ignore ENUM_VALUE_PREFIX
+	Metric_NODE_N2X_UDP_BYTES Metric = 26
+	// Unidad: UNIT_BYTES. Sujetos: node_id y tenant.
+	// buf:lint:ignore ENUM_VALUE_PREFIX
+	Metric_NODE_N2X_ICMP_BYTES Metric = 27
 )
 
 // Enum value maps for Metric.
@@ -174,6 +203,15 @@ var (
 		16: "WORKLOAD_BYTES_IN",
 		17: "WORKLOAD_BYTES_OUT",
 		18: "WORKLOAD_DIAL_ERRORS",
+		19: "FLOWS_TCP_ALLOWED",
+		20: "FLOWS_TCP_DENIED",
+		21: "FLOWS_UDP_ALLOWED",
+		22: "FLOWS_UDP_DENIED",
+		23: "FLOWS_ICMP_ALLOWED",
+		24: "FLOWS_ICMP_DENIED",
+		25: "NODE_N2X_TCP_BYTES",
+		26: "NODE_N2X_UDP_BYTES",
+		27: "NODE_N2X_ICMP_BYTES",
 	}
 	Metric_value = map[string]int32{
 		"METRIC_UNSPECIFIED":     0,
@@ -195,6 +233,15 @@ var (
 		"WORKLOAD_BYTES_IN":      16,
 		"WORKLOAD_BYTES_OUT":     17,
 		"WORKLOAD_DIAL_ERRORS":   18,
+		"FLOWS_TCP_ALLOWED":      19,
+		"FLOWS_TCP_DENIED":       20,
+		"FLOWS_UDP_ALLOWED":      21,
+		"FLOWS_UDP_DENIED":       22,
+		"FLOWS_ICMP_ALLOWED":     23,
+		"FLOWS_ICMP_DENIED":      24,
+		"NODE_N2X_TCP_BYTES":     25,
+		"NODE_N2X_UDP_BYTES":     26,
+		"NODE_N2X_ICMP_BYTES":    27,
 	}
 )
 
@@ -775,7 +822,7 @@ const file_n0x_metrics_v1_metrics_proto_rawDesc = "" +
 	"\bRANGE_6H\x10\x02\x12\r\n" +
 	"\tRANGE_24H\x10\x03\x12\f\n" +
 	"\bRANGE_7D\x10\x04\x12\r\n" +
-	"\tRANGE_30D\x10\x05*\xbf\x03\n" +
+	"\tRANGE_30D\x10\x05*\x91\x05\n" +
 	"\x06Metric\x12\x16\n" +
 	"\x12METRIC_UNSPECIFIED\x10\x00\x12\x14\n" +
 	"\x10NODE_CPU_PERCENT\x10\x01\x12\x17\n" +
@@ -796,7 +843,16 @@ const file_n0x_metrics_v1_metrics_proto_rawDesc = "" +
 	"\x11NODE_NET_TX_BYTES\x10\x0f\x12\x15\n" +
 	"\x11WORKLOAD_BYTES_IN\x10\x10\x12\x16\n" +
 	"\x12WORKLOAD_BYTES_OUT\x10\x11\x12\x18\n" +
-	"\x14WORKLOAD_DIAL_ERRORS\x10\x12*\xfe\x01\n" +
+	"\x14WORKLOAD_DIAL_ERRORS\x10\x12\x12\x15\n" +
+	"\x11FLOWS_TCP_ALLOWED\x10\x13\x12\x14\n" +
+	"\x10FLOWS_TCP_DENIED\x10\x14\x12\x15\n" +
+	"\x11FLOWS_UDP_ALLOWED\x10\x15\x12\x14\n" +
+	"\x10FLOWS_UDP_DENIED\x10\x16\x12\x16\n" +
+	"\x12FLOWS_ICMP_ALLOWED\x10\x17\x12\x15\n" +
+	"\x11FLOWS_ICMP_DENIED\x10\x18\x12\x16\n" +
+	"\x12NODE_N2X_TCP_BYTES\x10\x19\x12\x16\n" +
+	"\x12NODE_N2X_UDP_BYTES\x10\x1a\x12\x17\n" +
+	"\x13NODE_N2X_ICMP_BYTES\x10\x1b*\xfe\x01\n" +
 	"\fAvailability\x12\x1c\n" +
 	"\x18AVAILABILITY_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15AVAILABILITY_COMPLETE\x10\x01\x12\x18\n" +

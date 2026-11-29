@@ -148,6 +148,12 @@ const (
 	// ControlObservationsServiceQueryNodeFlowTapProcedure is the procedure name of the
 	// ControlObservationsService's QueryNodeFlowTap RPC.
 	ControlObservationsServiceQueryNodeFlowTapProcedure = "/n0x.control.v1.ControlObservationsService/QueryNodeFlowTap"
+	// ControlObservationsServiceQueryNodeDiagnosticsProcedure is the procedure name of the
+	// ControlObservationsService's QueryNodeDiagnostics RPC.
+	ControlObservationsServiceQueryNodeDiagnosticsProcedure = "/n0x.control.v1.ControlObservationsService/QueryNodeDiagnostics"
+	// ControlObservationsServiceQueryNodeLogsProcedure is the procedure name of the
+	// ControlObservationsService's QueryNodeLogs RPC.
+	ControlObservationsServiceQueryNodeLogsProcedure = "/n0x.control.v1.ControlObservationsService/QueryNodeLogs"
 	// OwnershipAutomaticServiceClaimOwnerProcedure is the procedure name of the
 	// OwnershipAutomaticService's ClaimOwner RPC.
 	OwnershipAutomaticServiceClaimOwnerProcedure = "/n0x.control.v1.OwnershipAutomaticService/ClaimOwner"
@@ -1298,6 +1304,20 @@ var (
 			Procedure:  ControlObservationsServiceQueryNodeFlowTapProcedure,
 		}
 	})
+	controlObservationsServiceQueryNodeDiagnosticsSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_control_v1_control_proto.Services().ByName("ControlObservationsService").Methods().ByName("QueryNodeDiagnostics"),
+			Procedure:  ControlObservationsServiceQueryNodeDiagnosticsProcedure,
+		}
+	})
+	controlObservationsServiceQueryNodeLogsSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_control_v1_control_proto.Services().ByName("ControlObservationsService").Methods().ByName("QueryNodeLogs"),
+			Procedure:  ControlObservationsServiceQueryNodeLogsProcedure,
+		}
+	})
 )
 
 // ControlObservationsServiceClient is a client for the n0x.control.v1.ControlObservationsService
@@ -1312,6 +1332,8 @@ type ControlObservationsServiceClient interface {
 	QueryNodeMetrics(context.Context, *v1.QueryNodeMetricsRequest) (*v1.QueryNodeMetricsResponse, error)
 	QueryNodeProbe(context.Context, *v1.QueryNodeProbeRequest) (*v1.QueryNodeProbeResponse, error)
 	QueryNodeFlowTap(context.Context, *v1.QueryNodeFlowTapRequest) (*v1.QueryNodeFlowTapResponse, error)
+	QueryNodeDiagnostics(context.Context, *v1.QueryNodeDiagnosticsRequest) (*v1.QueryNodeDiagnosticsResponse, error)
+	QueryNodeLogs(context.Context, *v1.QueryNodeLogsRequest) (*v1.QueryNodeLogsResponse, error)
 }
 
 // NewControlObservationsServiceClient constructs a client for the
@@ -1333,6 +1355,8 @@ type ControlObservationsServiceHandler interface {
 	QueryNodeMetrics(context.Context, *v1.QueryNodeMetricsRequest) (*v1.QueryNodeMetricsResponse, error)
 	QueryNodeProbe(context.Context, *v1.QueryNodeProbeRequest) (*v1.QueryNodeProbeResponse, error)
 	QueryNodeFlowTap(context.Context, *v1.QueryNodeFlowTapRequest) (*v1.QueryNodeFlowTapResponse, error)
+	QueryNodeDiagnostics(context.Context, *v1.QueryNodeDiagnosticsRequest) (*v1.QueryNodeDiagnosticsResponse, error)
+	QueryNodeLogs(context.Context, *v1.QueryNodeLogsRequest) (*v1.QueryNodeLogsResponse, error)
 }
 
 // RegisterControlObservationsServiceHandler registers svc as the
@@ -1345,6 +1369,8 @@ func RegisterControlObservationsServiceHandler(server *connect.Server, svc Contr
 		connect.Method{Spec: controlObservationsServiceQueryNodeMetricsSpec(), Handler: adapter.queryNodeMetrics},
 		connect.Method{Spec: controlObservationsServiceQueryNodeProbeSpec(), Handler: adapter.queryNodeProbe},
 		connect.Method{Spec: controlObservationsServiceQueryNodeFlowTapSpec(), Handler: adapter.queryNodeFlowTap},
+		connect.Method{Spec: controlObservationsServiceQueryNodeDiagnosticsSpec(), Handler: adapter.queryNodeDiagnostics},
+		connect.Method{Spec: controlObservationsServiceQueryNodeLogsSpec(), Handler: adapter.queryNodeLogs},
 	)
 }
 
@@ -1369,6 +1395,14 @@ func (UnimplementedControlObservationsServiceHandler) QueryNodeProbe(context.Con
 
 func (UnimplementedControlObservationsServiceHandler) QueryNodeFlowTap(context.Context, *v1.QueryNodeFlowTapRequest) (*v1.QueryNodeFlowTapResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.control.v1.ControlObservationsService.QueryNodeFlowTap is not implemented")
+}
+
+func (UnimplementedControlObservationsServiceHandler) QueryNodeDiagnostics(context.Context, *v1.QueryNodeDiagnosticsRequest) (*v1.QueryNodeDiagnosticsResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.control.v1.ControlObservationsService.QueryNodeDiagnostics is not implemented")
+}
+
+func (UnimplementedControlObservationsServiceHandler) QueryNodeLogs(context.Context, *v1.QueryNodeLogsRequest) (*v1.QueryNodeLogsResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.control.v1.ControlObservationsService.QueryNodeLogs is not implemented")
 }
 
 type controlObservationsServiceClient struct {
@@ -1410,6 +1444,22 @@ func (c *controlObservationsServiceClient) QueryNodeProbe(ctx context.Context, r
 func (c *controlObservationsServiceClient) QueryNodeFlowTap(ctx context.Context, req *v1.QueryNodeFlowTapRequest) (*v1.QueryNodeFlowTapResponse, error) {
 	var res v1.QueryNodeFlowTapResponse
 	if err := c.client.CallUnary(ctx, controlObservationsServiceQueryNodeFlowTapSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *controlObservationsServiceClient) QueryNodeDiagnostics(ctx context.Context, req *v1.QueryNodeDiagnosticsRequest) (*v1.QueryNodeDiagnosticsResponse, error) {
+	var res v1.QueryNodeDiagnosticsResponse
+	if err := c.client.CallUnary(ctx, controlObservationsServiceQueryNodeDiagnosticsSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *controlObservationsServiceClient) QueryNodeLogs(ctx context.Context, req *v1.QueryNodeLogsRequest) (*v1.QueryNodeLogsResponse, error) {
+	var res v1.QueryNodeLogsResponse
+	if err := c.client.CallUnary(ctx, controlObservationsServiceQueryNodeLogsSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -1473,6 +1523,30 @@ func (h controlObservationsServiceHandler) queryNodeFlowTap(ctx context.Context,
 		return err
 	}
 	res, err := h.svc.QueryNodeFlowTap(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h controlObservationsServiceHandler) queryNodeDiagnostics(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.QueryNodeDiagnosticsRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.QueryNodeDiagnostics(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h controlObservationsServiceHandler) queryNodeLogs(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.QueryNodeLogsRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.QueryNodeLogs(ctx, &req)
 	if err != nil {
 		return err
 	}
