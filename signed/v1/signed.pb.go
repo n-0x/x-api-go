@@ -1171,6 +1171,7 @@ type NodeQuery struct {
 	//	*NodeQuery_FlowTap
 	//	*NodeQuery_Diagnostics
 	//	*NodeQuery_Logs
+	//	*NodeQuery_Flows
 	Body          isNodeQuery_Body `protobuf_oneof:"body"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1335,6 +1336,15 @@ func (x *NodeQuery) GetLogs() *NodeLogsQuery {
 	return nil
 }
 
+func (x *NodeQuery) GetFlows() *NodeFlowsQuery {
+	if x != nil {
+		if x, ok := x.Body.(*NodeQuery_Flows); ok {
+			return x.Flows
+		}
+	}
+	return nil
+}
+
 type isNodeQuery_Body interface {
 	isNodeQuery_Body()
 }
@@ -1359,6 +1369,10 @@ type NodeQuery_Logs struct {
 	Logs *NodeLogsQuery `protobuf:"bytes,16,opt,name=logs,proto3,oneof"`
 }
 
+type NodeQuery_Flows struct {
+	Flows *NodeFlowsQuery `protobuf:"bytes,17,opt,name=flows,proto3,oneof"`
+}
+
 func (*NodeQuery_Metrics) isNodeQuery_Body() {}
 
 func (*NodeQuery_Probe) isNodeQuery_Body() {}
@@ -1368,6 +1382,8 @@ func (*NodeQuery_FlowTap) isNodeQuery_Body() {}
 func (*NodeQuery_Diagnostics) isNodeQuery_Body() {}
 
 func (*NodeQuery_Logs) isNodeQuery_Body() {}
+
+func (*NodeQuery_Flows) isNodeQuery_Body() {}
 
 // Lectura del almacen local de metricas del nodo; no admite otras lecturas.
 // Vive en signed/v1 porque este fichero no importa otros; control/v1 la usa
@@ -2024,6 +2040,146 @@ func (x *NodeLogsQuery) GetLimit() uint32 {
 	return 0
 }
 
+type NodeFlowsQuery struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Scope         string                 `protobuf:"bytes,1,opt,name=scope,proto3" json:"scope,omitempty"`
+	InterfaceName string                 `protobuf:"bytes,2,opt,name=interface_name,json=interfaceName,proto3" json:"interface_name,omitempty"`
+	L2Protos      []string               `protobuf:"bytes,3,rep,name=l2_protos,json=l2Protos,proto3" json:"l2_protos,omitempty"`
+	L4Protos      []string               `protobuf:"bytes,4,rep,name=l4_protos,json=l4Protos,proto3" json:"l4_protos,omitempty"`
+	AppProtos     []string               `protobuf:"bytes,5,rep,name=app_protos,json=appProtos,proto3" json:"app_protos,omitempty"`
+	SrcIp         string                 `protobuf:"bytes,6,opt,name=src_ip,json=srcIp,proto3" json:"src_ip,omitempty"`
+	DstIp         string                 `protobuf:"bytes,7,opt,name=dst_ip,json=dstIp,proto3" json:"dst_ip,omitempty"`
+	Port          uint32                 `protobuf:"varint,8,opt,name=port,proto3" json:"port,omitempty"`
+	Action        string                 `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
+	SinceUnixMs   int64                  `protobuf:"varint,10,opt,name=since_unix_ms,json=sinceUnixMs,proto3" json:"since_unix_ms,omitempty"`
+	UntilUnixMs   int64                  `protobuf:"varint,11,opt,name=until_unix_ms,json=untilUnixMs,proto3" json:"until_unix_ms,omitempty"`
+	Contains      string                 `protobuf:"bytes,12,opt,name=contains,proto3" json:"contains,omitempty"`
+	Limit         uint32                 `protobuf:"varint,13,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NodeFlowsQuery) Reset() {
+	*x = NodeFlowsQuery{}
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NodeFlowsQuery) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NodeFlowsQuery) ProtoMessage() {}
+
+func (x *NodeFlowsQuery) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NodeFlowsQuery.ProtoReflect.Descriptor instead.
+func (*NodeFlowsQuery) Descriptor() ([]byte, []int) {
+	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *NodeFlowsQuery) GetScope() string {
+	if x != nil {
+		return x.Scope
+	}
+	return ""
+}
+
+func (x *NodeFlowsQuery) GetInterfaceName() string {
+	if x != nil {
+		return x.InterfaceName
+	}
+	return ""
+}
+
+func (x *NodeFlowsQuery) GetL2Protos() []string {
+	if x != nil {
+		return x.L2Protos
+	}
+	return nil
+}
+
+func (x *NodeFlowsQuery) GetL4Protos() []string {
+	if x != nil {
+		return x.L4Protos
+	}
+	return nil
+}
+
+func (x *NodeFlowsQuery) GetAppProtos() []string {
+	if x != nil {
+		return x.AppProtos
+	}
+	return nil
+}
+
+func (x *NodeFlowsQuery) GetSrcIp() string {
+	if x != nil {
+		return x.SrcIp
+	}
+	return ""
+}
+
+func (x *NodeFlowsQuery) GetDstIp() string {
+	if x != nil {
+		return x.DstIp
+	}
+	return ""
+}
+
+func (x *NodeFlowsQuery) GetPort() uint32 {
+	if x != nil {
+		return x.Port
+	}
+	return 0
+}
+
+func (x *NodeFlowsQuery) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *NodeFlowsQuery) GetSinceUnixMs() int64 {
+	if x != nil {
+		return x.SinceUnixMs
+	}
+	return 0
+}
+
+func (x *NodeFlowsQuery) GetUntilUnixMs() int64 {
+	if x != nil {
+		return x.UntilUnixMs
+	}
+	return 0
+}
+
+func (x *NodeFlowsQuery) GetContains() string {
+	if x != nil {
+		return x.Contains
+	}
+	return ""
+}
+
+func (x *NodeFlowsQuery) GetLimit() uint32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
 var File_n0x_signed_v1_signed_proto protoreflect.FileDescriptor
 
 const file_n0x_signed_v1_signed_proto_rawDesc = "" +
@@ -2149,7 +2305,7 @@ const file_n0x_signed_v1_signed_proto_rawDesc = "" +
 	"\n" +
 	"not_before\x18\x10 \x01(\x03R\tnotBefore\x12\x1d\n" +
 	"\n" +
-	"expires_at\x18\x11 \x01(\x03R\texpiresAt\"\xc3\x05\n" +
+	"expires_at\x18\x11 \x01(\x03R\texpiresAt\"\xfa\x05\n" +
 	"\tNodeQuery\x12%\n" +
 	"\x0eschema_version\x18\x01 \x01(\x05R\rschemaVersion\x12*\n" +
 	"\x05scope\x18\x02 \x01(\v2\x14.n0x.signed.v1.ScopeR\x05scope\x12%\n" +
@@ -2170,7 +2326,8 @@ const file_n0x_signed_v1_signed_proto_rawDesc = "" +
 	"\x05probe\x18\r \x01(\v2\x1d.n0x.signed.v1.NodeProbeQueryH\x00R\x05probe\x12<\n" +
 	"\bflow_tap\x18\x0e \x01(\v2\x1f.n0x.signed.v1.NodeFlowTapQueryH\x00R\aflowTap\x12G\n" +
 	"\vdiagnostics\x18\x0f \x01(\v2#.n0x.signed.v1.NodeDiagnosticsQueryH\x00R\vdiagnostics\x122\n" +
-	"\x04logs\x18\x10 \x01(\v2\x1c.n0x.signed.v1.NodeLogsQueryH\x00R\x04logsB\x06\n" +
+	"\x04logs\x18\x10 \x01(\v2\x1c.n0x.signed.v1.NodeLogsQueryH\x00R\x04logs\x125\n" +
+	"\x05flows\x18\x11 \x01(\v2\x1d.n0x.signed.v1.NodeFlowsQueryH\x00R\x05flowsB\x06\n" +
 	"\x04body\"~\n" +
 	"\x10NodeMetricsQuery\x12\x1f\n" +
 	"\vworkload_id\x18\x01 \x01(\tR\n" +
@@ -2240,7 +2397,23 @@ const file_n0x_signed_v1_signed_proto_rawDesc = "" +
 	"\bcontains\x18\x04 \x01(\tR\bcontains\x12\x1f\n" +
 	"\vworkload_id\x18\x05 \x01(\tR\n" +
 	"workloadId\x12\x14\n" +
-	"\x05limit\x18\x06 \x01(\rR\x05limitB-Z+github.com/n-0x/x-api-go/signed/v1;signedv1b\x06proto3"
+	"\x05limit\x18\x06 \x01(\rR\x05limit\"\xfa\x02\n" +
+	"\x0eNodeFlowsQuery\x12\x14\n" +
+	"\x05scope\x18\x01 \x01(\tR\x05scope\x12%\n" +
+	"\x0einterface_name\x18\x02 \x01(\tR\rinterfaceName\x12\x1b\n" +
+	"\tl2_protos\x18\x03 \x03(\tR\bl2Protos\x12\x1b\n" +
+	"\tl4_protos\x18\x04 \x03(\tR\bl4Protos\x12\x1d\n" +
+	"\n" +
+	"app_protos\x18\x05 \x03(\tR\tappProtos\x12\x15\n" +
+	"\x06src_ip\x18\x06 \x01(\tR\x05srcIp\x12\x15\n" +
+	"\x06dst_ip\x18\a \x01(\tR\x05dstIp\x12\x12\n" +
+	"\x04port\x18\b \x01(\rR\x04port\x12\x16\n" +
+	"\x06action\x18\t \x01(\tR\x06action\x12\"\n" +
+	"\rsince_unix_ms\x18\n" +
+	" \x01(\x03R\vsinceUnixMs\x12\"\n" +
+	"\runtil_unix_ms\x18\v \x01(\x03R\vuntilUnixMs\x12\x1a\n" +
+	"\bcontains\x18\f \x01(\tR\bcontains\x12\x14\n" +
+	"\x05limit\x18\r \x01(\rR\x05limitB-Z+github.com/n-0x/x-api-go/signed/v1;signedv1b\x06proto3"
 
 var (
 	file_n0x_signed_v1_signed_proto_rawDescOnce sync.Once
@@ -2254,7 +2427,7 @@ func file_n0x_signed_v1_signed_proto_rawDescGZIP() []byte {
 	return file_n0x_signed_v1_signed_proto_rawDescData
 }
 
-var file_n0x_signed_v1_signed_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
+var file_n0x_signed_v1_signed_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
 var file_n0x_signed_v1_signed_proto_goTypes = []any{
 	(*Scope)(nil),                // 0: n0x.signed.v1.Scope
 	(*Member)(nil),               // 1: n0x.signed.v1.Member
@@ -2275,7 +2448,8 @@ var file_n0x_signed_v1_signed_proto_goTypes = []any{
 	(*NodeFlowTapQuery)(nil),     // 16: n0x.signed.v1.NodeFlowTapQuery
 	(*NodeDiagnosticsQuery)(nil), // 17: n0x.signed.v1.NodeDiagnosticsQuery
 	(*NodeLogsQuery)(nil),        // 18: n0x.signed.v1.NodeLogsQuery
-	nil,                          // 19: n0x.signed.v1.FingerprintValue.FieldsEntry
+	(*NodeFlowsQuery)(nil),       // 19: n0x.signed.v1.NodeFlowsQuery
+	nil,                          // 20: n0x.signed.v1.FingerprintValue.FieldsEntry
 }
 var file_n0x_signed_v1_signed_proto_depIdxs = []int32{
 	0,  // 0: n0x.signed.v1.ConfigDocument.scope:type_name -> n0x.signed.v1.Scope
@@ -2296,15 +2470,16 @@ var file_n0x_signed_v1_signed_proto_depIdxs = []int32{
 	16, // 15: n0x.signed.v1.NodeQuery.flow_tap:type_name -> n0x.signed.v1.NodeFlowTapQuery
 	17, // 16: n0x.signed.v1.NodeQuery.diagnostics:type_name -> n0x.signed.v1.NodeDiagnosticsQuery
 	18, // 17: n0x.signed.v1.NodeQuery.logs:type_name -> n0x.signed.v1.NodeLogsQuery
-	0,  // 18: n0x.signed.v1.NodeReport.scope:type_name -> n0x.signed.v1.Scope
-	19, // 19: n0x.signed.v1.FingerprintValue.fields:type_name -> n0x.signed.v1.FingerprintValue.FieldsEntry
-	14, // 20: n0x.signed.v1.FingerprintValue.items:type_name -> n0x.signed.v1.FingerprintValue
-	14, // 21: n0x.signed.v1.FingerprintValue.FieldsEntry.value:type_name -> n0x.signed.v1.FingerprintValue
-	22, // [22:22] is the sub-list for method output_type
-	22, // [22:22] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	19, // 18: n0x.signed.v1.NodeQuery.flows:type_name -> n0x.signed.v1.NodeFlowsQuery
+	0,  // 19: n0x.signed.v1.NodeReport.scope:type_name -> n0x.signed.v1.Scope
+	20, // 20: n0x.signed.v1.FingerprintValue.fields:type_name -> n0x.signed.v1.FingerprintValue.FieldsEntry
+	14, // 21: n0x.signed.v1.FingerprintValue.items:type_name -> n0x.signed.v1.FingerprintValue
+	14, // 22: n0x.signed.v1.FingerprintValue.FieldsEntry.value:type_name -> n0x.signed.v1.FingerprintValue
+	23, // [23:23] is the sub-list for method output_type
+	23, // [23:23] is the sub-list for method input_type
+	23, // [23:23] is the sub-list for extension type_name
+	23, // [23:23] is the sub-list for extension extendee
+	0,  // [0:23] is the sub-list for field type_name
 }
 
 func init() { file_n0x_signed_v1_signed_proto_init() }
@@ -2318,6 +2493,7 @@ func file_n0x_signed_v1_signed_proto_init() {
 		(*NodeQuery_FlowTap)(nil),
 		(*NodeQuery_Diagnostics)(nil),
 		(*NodeQuery_Logs)(nil),
+		(*NodeQuery_Flows)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -2325,7 +2501,7 @@ func file_n0x_signed_v1_signed_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_signed_v1_signed_proto_rawDesc), len(file_n0x_signed_v1_signed_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   20,
+			NumMessages:   21,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

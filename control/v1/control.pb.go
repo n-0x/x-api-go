@@ -2494,7 +2494,9 @@ type FlowTelemetry struct {
 	// node-query-metrics-v1 cuando atiende NodeQuery, aunque su almacen no este
 	// abierto (entonces responde STORE_UNAVAILABLE).
 	// Lista vacia: agente anterior o sin funciones opcionales.
-	Capabilities  []string `protobuf:"bytes,10,rep,name=capabilities,proto3" json:"capabilities,omitempty"`
+	Capabilities []string `protobuf:"bytes,10,rep,name=capabilities,proto3" json:"capabilities,omitempty"`
+	// L2-L7 classified flows observed during the interval on overlay or physical NICs.
+	TrafficFlows  []*TrafficFlowRecord `protobuf:"bytes,11,rep,name=traffic_flows,json=trafficFlows,proto3" json:"traffic_flows,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2595,6 +2597,13 @@ func (x *FlowTelemetry) GetCounters() *FlowCounters {
 func (x *FlowTelemetry) GetCapabilities() []string {
 	if x != nil {
 		return x.Capabilities
+	}
+	return nil
+}
+
+func (x *FlowTelemetry) GetTrafficFlows() []*TrafficFlowRecord {
+	if x != nil {
+		return x.TrafficFlows
 	}
 	return nil
 }
@@ -3089,6 +3098,7 @@ type AnswerNodeQueryRequest struct {
 	//	*AnswerNodeQueryRequest_FlowTap
 	//	*AnswerNodeQueryRequest_Diagnostics
 	//	*AnswerNodeQueryRequest_Logs
+	//	*AnswerNodeQueryRequest_Flows
 	Result        isAnswerNodeQueryRequest_Result `protobuf_oneof:"result"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -3199,6 +3209,15 @@ func (x *AnswerNodeQueryRequest) GetLogs() *NodeLogsAnswer {
 	return nil
 }
 
+func (x *AnswerNodeQueryRequest) GetFlows() *NodeFlowsAnswer {
+	if x != nil {
+		if x, ok := x.Result.(*AnswerNodeQueryRequest_Flows); ok {
+			return x.Flows
+		}
+	}
+	return nil
+}
+
 type isAnswerNodeQueryRequest_Result interface {
 	isAnswerNodeQueryRequest_Result()
 }
@@ -3227,6 +3246,10 @@ type AnswerNodeQueryRequest_Logs struct {
 	Logs *NodeLogsAnswer `protobuf:"bytes,8,opt,name=logs,proto3,oneof"`
 }
 
+type AnswerNodeQueryRequest_Flows struct {
+	Flows *NodeFlowsAnswer `protobuf:"bytes,9,opt,name=flows,proto3,oneof"`
+}
+
 func (*AnswerNodeQueryRequest_Metrics) isAnswerNodeQueryRequest_Result() {}
 
 func (*AnswerNodeQueryRequest_Error) isAnswerNodeQueryRequest_Result() {}
@@ -3238,6 +3261,8 @@ func (*AnswerNodeQueryRequest_FlowTap) isAnswerNodeQueryRequest_Result() {}
 func (*AnswerNodeQueryRequest_Diagnostics) isAnswerNodeQueryRequest_Result() {}
 
 func (*AnswerNodeQueryRequest_Logs) isAnswerNodeQueryRequest_Result() {}
+
+func (*AnswerNodeQueryRequest_Flows) isAnswerNodeQueryRequest_Result() {}
 
 type AnswerNodeQueryResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -8669,6 +8694,446 @@ func (x *QueryNodeLogsResponse) GetError() NodeQueryErrorCode {
 	return NodeQueryErrorCode_NODE_QUERY_ERROR_CODE_UNSPECIFIED
 }
 
+type TrafficFlowRecord struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	ObservedAtUnixMs   int64                  `protobuf:"varint,1,opt,name=observed_at_unix_ms,json=observedAtUnixMs,proto3" json:"observed_at_unix_ms,omitempty"`
+	Scope              string                 `protobuf:"bytes,2,opt,name=scope,proto3" json:"scope,omitempty"`
+	InterfaceName      string                 `protobuf:"bytes,3,opt,name=interface_name,json=interfaceName,proto3" json:"interface_name,omitempty"`
+	L2Proto            string                 `protobuf:"bytes,4,opt,name=l2_proto,json=l2Proto,proto3" json:"l2_proto,omitempty"`
+	L4Proto            string                 `protobuf:"bytes,5,opt,name=l4_proto,json=l4Proto,proto3" json:"l4_proto,omitempty"`
+	AppProto           string                 `protobuf:"bytes,6,opt,name=app_proto,json=appProto,proto3" json:"app_proto,omitempty"`
+	AppProtoConfidence string                 `protobuf:"bytes,7,opt,name=app_proto_confidence,json=appProtoConfidence,proto3" json:"app_proto_confidence,omitempty"`
+	SrcIp              string                 `protobuf:"bytes,8,opt,name=src_ip,json=srcIp,proto3" json:"src_ip,omitempty"`
+	DstIp              string                 `protobuf:"bytes,9,opt,name=dst_ip,json=dstIp,proto3" json:"dst_ip,omitempty"`
+	SrcPort            uint32                 `protobuf:"varint,10,opt,name=src_port,json=srcPort,proto3" json:"src_port,omitempty"`
+	DstPort            uint32                 `protobuf:"varint,11,opt,name=dst_port,json=dstPort,proto3" json:"dst_port,omitempty"`
+	SrcMac             string                 `protobuf:"bytes,12,opt,name=src_mac,json=srcMac,proto3" json:"src_mac,omitempty"`
+	DstMac             string                 `protobuf:"bytes,13,opt,name=dst_mac,json=dstMac,proto3" json:"dst_mac,omitempty"`
+	Direction          string                 `protobuf:"bytes,14,opt,name=direction,proto3" json:"direction,omitempty"`
+	Action             string                 `protobuf:"bytes,15,opt,name=action,proto3" json:"action,omitempty"`
+	BytesIn            uint64                 `protobuf:"varint,16,opt,name=bytes_in,json=bytesIn,proto3" json:"bytes_in,omitempty"`
+	BytesOut           uint64                 `protobuf:"varint,17,opt,name=bytes_out,json=bytesOut,proto3" json:"bytes_out,omitempty"`
+	PacketsIn          uint64                 `protobuf:"varint,18,opt,name=packets_in,json=packetsIn,proto3" json:"packets_in,omitempty"`
+	PacketsOut         uint64                 `protobuf:"varint,19,opt,name=packets_out,json=packetsOut,proto3" json:"packets_out,omitempty"`
+	TlsSni             string                 `protobuf:"bytes,20,opt,name=tls_sni,json=tlsSni,proto3" json:"tls_sni,omitempty"`
+	HttpMethod         string                 `protobuf:"bytes,21,opt,name=http_method,json=httpMethod,proto3" json:"http_method,omitempty"`
+	HttpHost           string                 `protobuf:"bytes,22,opt,name=http_host,json=httpHost,proto3" json:"http_host,omitempty"`
+	DnsQname           string                 `protobuf:"bytes,23,opt,name=dns_qname,json=dnsQname,proto3" json:"dns_qname,omitempty"`
+	ArpOp              string                 `protobuf:"bytes,24,opt,name=arp_op,json=arpOp,proto3" json:"arp_op,omitempty"`
+	NodeId             string                 `protobuf:"bytes,25,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *TrafficFlowRecord) Reset() {
+	*x = TrafficFlowRecord{}
+	mi := &file_n0x_control_v1_control_proto_msgTypes[128]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrafficFlowRecord) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrafficFlowRecord) ProtoMessage() {}
+
+func (x *TrafficFlowRecord) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_control_v1_control_proto_msgTypes[128]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrafficFlowRecord.ProtoReflect.Descriptor instead.
+func (*TrafficFlowRecord) Descriptor() ([]byte, []int) {
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{128}
+}
+
+func (x *TrafficFlowRecord) GetObservedAtUnixMs() int64 {
+	if x != nil {
+		return x.ObservedAtUnixMs
+	}
+	return 0
+}
+
+func (x *TrafficFlowRecord) GetScope() string {
+	if x != nil {
+		return x.Scope
+	}
+	return ""
+}
+
+func (x *TrafficFlowRecord) GetInterfaceName() string {
+	if x != nil {
+		return x.InterfaceName
+	}
+	return ""
+}
+
+func (x *TrafficFlowRecord) GetL2Proto() string {
+	if x != nil {
+		return x.L2Proto
+	}
+	return ""
+}
+
+func (x *TrafficFlowRecord) GetL4Proto() string {
+	if x != nil {
+		return x.L4Proto
+	}
+	return ""
+}
+
+func (x *TrafficFlowRecord) GetAppProto() string {
+	if x != nil {
+		return x.AppProto
+	}
+	return ""
+}
+
+func (x *TrafficFlowRecord) GetAppProtoConfidence() string {
+	if x != nil {
+		return x.AppProtoConfidence
+	}
+	return ""
+}
+
+func (x *TrafficFlowRecord) GetSrcIp() string {
+	if x != nil {
+		return x.SrcIp
+	}
+	return ""
+}
+
+func (x *TrafficFlowRecord) GetDstIp() string {
+	if x != nil {
+		return x.DstIp
+	}
+	return ""
+}
+
+func (x *TrafficFlowRecord) GetSrcPort() uint32 {
+	if x != nil {
+		return x.SrcPort
+	}
+	return 0
+}
+
+func (x *TrafficFlowRecord) GetDstPort() uint32 {
+	if x != nil {
+		return x.DstPort
+	}
+	return 0
+}
+
+func (x *TrafficFlowRecord) GetSrcMac() string {
+	if x != nil {
+		return x.SrcMac
+	}
+	return ""
+}
+
+func (x *TrafficFlowRecord) GetDstMac() string {
+	if x != nil {
+		return x.DstMac
+	}
+	return ""
+}
+
+func (x *TrafficFlowRecord) GetDirection() string {
+	if x != nil {
+		return x.Direction
+	}
+	return ""
+}
+
+func (x *TrafficFlowRecord) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *TrafficFlowRecord) GetBytesIn() uint64 {
+	if x != nil {
+		return x.BytesIn
+	}
+	return 0
+}
+
+func (x *TrafficFlowRecord) GetBytesOut() uint64 {
+	if x != nil {
+		return x.BytesOut
+	}
+	return 0
+}
+
+func (x *TrafficFlowRecord) GetPacketsIn() uint64 {
+	if x != nil {
+		return x.PacketsIn
+	}
+	return 0
+}
+
+func (x *TrafficFlowRecord) GetPacketsOut() uint64 {
+	if x != nil {
+		return x.PacketsOut
+	}
+	return 0
+}
+
+func (x *TrafficFlowRecord) GetTlsSni() string {
+	if x != nil {
+		return x.TlsSni
+	}
+	return ""
+}
+
+func (x *TrafficFlowRecord) GetHttpMethod() string {
+	if x != nil {
+		return x.HttpMethod
+	}
+	return ""
+}
+
+func (x *TrafficFlowRecord) GetHttpHost() string {
+	if x != nil {
+		return x.HttpHost
+	}
+	return ""
+}
+
+func (x *TrafficFlowRecord) GetDnsQname() string {
+	if x != nil {
+		return x.DnsQname
+	}
+	return ""
+}
+
+func (x *TrafficFlowRecord) GetArpOp() string {
+	if x != nil {
+		return x.ArpOp
+	}
+	return ""
+}
+
+func (x *TrafficFlowRecord) GetNodeId() string {
+	if x != nil {
+		return x.NodeId
+	}
+	return ""
+}
+
+type NodeFlowsAnswer struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Flows            []*TrafficFlowRecord   `protobuf:"bytes,1,rep,name=flows,proto3" json:"flows,omitempty"`
+	Truncated        bool                   `protobuf:"varint,2,opt,name=truncated,proto3" json:"truncated,omitempty"`
+	TotalMatched     uint32                 `protobuf:"varint,3,opt,name=total_matched,json=totalMatched,proto3" json:"total_matched,omitempty"`
+	BytesByAppProto  map[string]uint64      `protobuf:"bytes,4,rep,name=bytes_by_app_proto,json=bytesByAppProto,proto3" json:"bytes_by_app_proto,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	CountsByAppProto map[string]uint64      `protobuf:"bytes,5,rep,name=counts_by_app_proto,json=countsByAppProto,proto3" json:"counts_by_app_proto,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	BytesByPort      map[uint32]uint64      `protobuf:"bytes,6,rep,name=bytes_by_port,json=bytesByPort,proto3" json:"bytes_by_port,omitempty" protobuf_key:"varint,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *NodeFlowsAnswer) Reset() {
+	*x = NodeFlowsAnswer{}
+	mi := &file_n0x_control_v1_control_proto_msgTypes[129]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NodeFlowsAnswer) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NodeFlowsAnswer) ProtoMessage() {}
+
+func (x *NodeFlowsAnswer) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_control_v1_control_proto_msgTypes[129]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NodeFlowsAnswer.ProtoReflect.Descriptor instead.
+func (*NodeFlowsAnswer) Descriptor() ([]byte, []int) {
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{129}
+}
+
+func (x *NodeFlowsAnswer) GetFlows() []*TrafficFlowRecord {
+	if x != nil {
+		return x.Flows
+	}
+	return nil
+}
+
+func (x *NodeFlowsAnswer) GetTruncated() bool {
+	if x != nil {
+		return x.Truncated
+	}
+	return false
+}
+
+func (x *NodeFlowsAnswer) GetTotalMatched() uint32 {
+	if x != nil {
+		return x.TotalMatched
+	}
+	return 0
+}
+
+func (x *NodeFlowsAnswer) GetBytesByAppProto() map[string]uint64 {
+	if x != nil {
+		return x.BytesByAppProto
+	}
+	return nil
+}
+
+func (x *NodeFlowsAnswer) GetCountsByAppProto() map[string]uint64 {
+	if x != nil {
+		return x.CountsByAppProto
+	}
+	return nil
+}
+
+func (x *NodeFlowsAnswer) GetBytesByPort() map[uint32]uint64 {
+	if x != nil {
+		return x.BytesByPort
+	}
+	return nil
+}
+
+type QueryNodeFlowsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Scope         *Scope                 `protobuf:"bytes,1,opt,name=scope,proto3" json:"scope,omitempty"`
+	IncarnationId string                 `protobuf:"bytes,2,opt,name=incarnation_id,json=incarnationId,proto3" json:"incarnation_id,omitempty"`
+	Query         *v1.NodeFlowsQuery     `protobuf:"bytes,3,opt,name=query,proto3" json:"query,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryNodeFlowsRequest) Reset() {
+	*x = QueryNodeFlowsRequest{}
+	mi := &file_n0x_control_v1_control_proto_msgTypes[130]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryNodeFlowsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryNodeFlowsRequest) ProtoMessage() {}
+
+func (x *QueryNodeFlowsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_control_v1_control_proto_msgTypes[130]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryNodeFlowsRequest.ProtoReflect.Descriptor instead.
+func (*QueryNodeFlowsRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{130}
+}
+
+func (x *QueryNodeFlowsRequest) GetScope() *Scope {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *QueryNodeFlowsRequest) GetIncarnationId() string {
+	if x != nil {
+		return x.IncarnationId
+	}
+	return ""
+}
+
+func (x *QueryNodeFlowsRequest) GetQuery() *v1.NodeFlowsQuery {
+	if x != nil {
+		return x.Query
+	}
+	return nil
+}
+
+type QueryNodeFlowsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        NodeQueryStatus        `protobuf:"varint,1,opt,name=status,proto3,enum=n0x.control.v1.NodeQueryStatus" json:"status,omitempty"`
+	Answer        *NodeFlowsAnswer       `protobuf:"bytes,2,opt,name=answer,proto3" json:"answer,omitempty"`
+	Error         NodeQueryErrorCode     `protobuf:"varint,3,opt,name=error,proto3,enum=n0x.control.v1.NodeQueryErrorCode" json:"error,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryNodeFlowsResponse) Reset() {
+	*x = QueryNodeFlowsResponse{}
+	mi := &file_n0x_control_v1_control_proto_msgTypes[131]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryNodeFlowsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryNodeFlowsResponse) ProtoMessage() {}
+
+func (x *QueryNodeFlowsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_control_v1_control_proto_msgTypes[131]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryNodeFlowsResponse.ProtoReflect.Descriptor instead.
+func (*QueryNodeFlowsResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{131}
+}
+
+func (x *QueryNodeFlowsResponse) GetStatus() NodeQueryStatus {
+	if x != nil {
+		return x.Status
+	}
+	return NodeQueryStatus_NODE_QUERY_STATUS_UNSPECIFIED
+}
+
+func (x *QueryNodeFlowsResponse) GetAnswer() *NodeFlowsAnswer {
+	if x != nil {
+		return x.Answer
+	}
+	return nil
+}
+
+func (x *QueryNodeFlowsResponse) GetError() NodeQueryErrorCode {
+	if x != nil {
+		return x.Error
+	}
+	return NodeQueryErrorCode_NODE_QUERY_ERROR_CODE_UNSPECIFIED
+}
+
 var File_n0x_control_v1_control_proto protoreflect.FileDescriptor
 
 const file_n0x_control_v1_control_proto_rawDesc = "" +
@@ -8904,7 +9369,7 @@ const file_n0x_control_v1_control_proto_rawDesc = "" +
 	"\r_net_rx_bytesB\x0f\n" +
 	"\r_net_tx_bytes\"e\n" +
 	"\x19ListeningPortsObservation\x12H\n" +
-	"\x0flistening_ports\x18\x01 \x03(\v2\x1f.n0x.workloads.v1.ListeningPortR\x0elisteningPorts\"\xdc\x03\n" +
+	"\x0flistening_ports\x18\x01 \x03(\v2\x1f.n0x.workloads.v1.ListeningPortR\x0elisteningPorts\"\xa4\x04\n" +
 	"\rFlowTelemetry\x120\n" +
 	"\x05flows\x18\x01 \x03(\v2\x1a.n0x.control.v1.FlowRecordR\x05flows\x121\n" +
 	"\x06events\x18\x02 \x03(\v2\x19.n0x.control.v1.FlowEventR\x06events\x12\x16\n" +
@@ -8918,7 +9383,8 @@ const file_n0x_control_v1_control_proto_rawDesc = "" +
 	"\x0flistening_ports\x18\b \x01(\v2).n0x.control.v1.ListeningPortsObservationR\x0elisteningPorts\x128\n" +
 	"\bcounters\x18\t \x01(\v2\x1c.n0x.control.v1.FlowCountersR\bcounters\x12\"\n" +
 	"\fcapabilities\x18\n" +
-	" \x03(\tR\fcapabilities\"\xe1\x06\n" +
+	" \x03(\tR\fcapabilities\x12F\n" +
+	"\rtraffic_flows\x18\v \x03(\v2!.n0x.control.v1.TrafficFlowRecordR\ftrafficFlows\"\xe1\x06\n" +
 	"\fFlowCounters\x12(\n" +
 	"\rallowed_total\x18\x01 \x01(\x04H\x00R\fallowedTotal\x88\x01\x01\x12&\n" +
 	"\fdenied_total\x18\x02 \x01(\x04H\x01R\vdeniedTotal\x88\x01\x01\x129\n" +
@@ -8973,7 +9439,7 @@ const file_n0x_control_v1_control_proto_rawDesc = "" +
 	"\tbounds_ms\x18\x01 \x03(\x01R\bboundsMs\x12\x16\n" +
 	"\x06counts\x18\x02 \x03(\x04R\x06counts\x12\x15\n" +
 	"\x03sum\x18\x03 \x01(\x01H\x00R\x03sum\x88\x01\x01B\x06\n" +
-	"\x04_sum\"\xef\x03\n" +
+	"\x04_sum\"\xa8\x04\n" +
 	"\x16AnswerNodeQueryRequest\x12;\n" +
 	"\asession\x18\x01 \x01(\v2!.n0x.control.v1.RenewLeaseRequestR\asession\x12\x1d\n" +
 	"\n" +
@@ -8983,7 +9449,8 @@ const file_n0x_control_v1_control_proto_rawDesc = "" +
 	"\x05probe\x18\x05 \x01(\v2\x1f.n0x.control.v1.NodeProbeAnswerH\x00R\x05probe\x12>\n" +
 	"\bflow_tap\x18\x06 \x01(\v2!.n0x.control.v1.NodeFlowTapAnswerH\x00R\aflowTap\x12I\n" +
 	"\vdiagnostics\x18\a \x01(\v2%.n0x.control.v1.NodeDiagnosticsAnswerH\x00R\vdiagnostics\x124\n" +
-	"\x04logs\x18\b \x01(\v2\x1e.n0x.control.v1.NodeLogsAnswerH\x00R\x04logsB\b\n" +
+	"\x04logs\x18\b \x01(\v2\x1e.n0x.control.v1.NodeLogsAnswerH\x00R\x04logs\x127\n" +
+	"\x05flows\x18\t \x01(\v2\x1f.n0x.control.v1.NodeFlowsAnswerH\x00R\x05flowsB\b\n" +
 	"\x06result\"\x19\n" +
 	"\x17AnswerNodeQueryResponse\"R\n" +
 	"\x11NodeMetricsAnswer\x12=\n" +
@@ -9401,6 +9868,60 @@ const file_n0x_control_v1_control_proto_rawDesc = "" +
 	"\x15QueryNodeLogsResponse\x127\n" +
 	"\x06status\x18\x01 \x01(\x0e2\x1f.n0x.control.v1.NodeQueryStatusR\x06status\x126\n" +
 	"\x06answer\x18\x02 \x01(\v2\x1e.n0x.control.v1.NodeLogsAnswerR\x06answer\x128\n" +
+	"\x05error\x18\x03 \x01(\x0e2\".n0x.control.v1.NodeQueryErrorCodeR\x05error\"\xec\x05\n" +
+	"\x11TrafficFlowRecord\x12-\n" +
+	"\x13observed_at_unix_ms\x18\x01 \x01(\x03R\x10observedAtUnixMs\x12\x14\n" +
+	"\x05scope\x18\x02 \x01(\tR\x05scope\x12%\n" +
+	"\x0einterface_name\x18\x03 \x01(\tR\rinterfaceName\x12\x19\n" +
+	"\bl2_proto\x18\x04 \x01(\tR\al2Proto\x12\x19\n" +
+	"\bl4_proto\x18\x05 \x01(\tR\al4Proto\x12\x1b\n" +
+	"\tapp_proto\x18\x06 \x01(\tR\bappProto\x120\n" +
+	"\x14app_proto_confidence\x18\a \x01(\tR\x12appProtoConfidence\x12\x15\n" +
+	"\x06src_ip\x18\b \x01(\tR\x05srcIp\x12\x15\n" +
+	"\x06dst_ip\x18\t \x01(\tR\x05dstIp\x12\x19\n" +
+	"\bsrc_port\x18\n" +
+	" \x01(\rR\asrcPort\x12\x19\n" +
+	"\bdst_port\x18\v \x01(\rR\adstPort\x12\x17\n" +
+	"\asrc_mac\x18\f \x01(\tR\x06srcMac\x12\x17\n" +
+	"\adst_mac\x18\r \x01(\tR\x06dstMac\x12\x1c\n" +
+	"\tdirection\x18\x0e \x01(\tR\tdirection\x12\x16\n" +
+	"\x06action\x18\x0f \x01(\tR\x06action\x12\x19\n" +
+	"\bbytes_in\x18\x10 \x01(\x04R\abytesIn\x12\x1b\n" +
+	"\tbytes_out\x18\x11 \x01(\x04R\bbytesOut\x12\x1d\n" +
+	"\n" +
+	"packets_in\x18\x12 \x01(\x04R\tpacketsIn\x12\x1f\n" +
+	"\vpackets_out\x18\x13 \x01(\x04R\n" +
+	"packetsOut\x12\x17\n" +
+	"\atls_sni\x18\x14 \x01(\tR\x06tlsSni\x12\x1f\n" +
+	"\vhttp_method\x18\x15 \x01(\tR\n" +
+	"httpMethod\x12\x1b\n" +
+	"\thttp_host\x18\x16 \x01(\tR\bhttpHost\x12\x1b\n" +
+	"\tdns_qname\x18\x17 \x01(\tR\bdnsQname\x12\x15\n" +
+	"\x06arp_op\x18\x18 \x01(\tR\x05arpOp\x12\x17\n" +
+	"\anode_id\x18\x19 \x01(\tR\x06nodeId\"\xf5\x04\n" +
+	"\x0fNodeFlowsAnswer\x127\n" +
+	"\x05flows\x18\x01 \x03(\v2!.n0x.control.v1.TrafficFlowRecordR\x05flows\x12\x1c\n" +
+	"\ttruncated\x18\x02 \x01(\bR\ttruncated\x12#\n" +
+	"\rtotal_matched\x18\x03 \x01(\rR\ftotalMatched\x12a\n" +
+	"\x12bytes_by_app_proto\x18\x04 \x03(\v24.n0x.control.v1.NodeFlowsAnswer.BytesByAppProtoEntryR\x0fbytesByAppProto\x12d\n" +
+	"\x13counts_by_app_proto\x18\x05 \x03(\v25.n0x.control.v1.NodeFlowsAnswer.CountsByAppProtoEntryR\x10countsByAppProto\x12T\n" +
+	"\rbytes_by_port\x18\x06 \x03(\v20.n0x.control.v1.NodeFlowsAnswer.BytesByPortEntryR\vbytesByPort\x1aB\n" +
+	"\x14BytesByAppProtoEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\x04R\x05value:\x028\x01\x1aC\n" +
+	"\x15CountsByAppProtoEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\x04R\x05value:\x028\x01\x1a>\n" +
+	"\x10BytesByPortEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\rR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\x04R\x05value:\x028\x01\"\xa0\x01\n" +
+	"\x15QueryNodeFlowsRequest\x12+\n" +
+	"\x05scope\x18\x01 \x01(\v2\x15.n0x.control.v1.ScopeR\x05scope\x12%\n" +
+	"\x0eincarnation_id\x18\x02 \x01(\tR\rincarnationId\x123\n" +
+	"\x05query\x18\x03 \x01(\v2\x1d.n0x.signed.v1.NodeFlowsQueryR\x05query\"\xc4\x01\n" +
+	"\x16QueryNodeFlowsResponse\x127\n" +
+	"\x06status\x18\x01 \x01(\x0e2\x1f.n0x.control.v1.NodeQueryStatusR\x06status\x127\n" +
+	"\x06answer\x18\x02 \x01(\v2\x1f.n0x.control.v1.NodeFlowsAnswerR\x06answer\x128\n" +
 	"\x05error\x18\x03 \x01(\x0e2\".n0x.control.v1.NodeQueryErrorCodeR\x05error*\x99\x02\n" +
 	"\x12NodeQueryErrorCode\x12%\n" +
 	"!NODE_QUERY_ERROR_CODE_UNSPECIFIED\x10\x00\x12'\n" +
@@ -9453,7 +9974,7 @@ const file_n0x_control_v1_control_proto_rawDesc = "" +
 	"\x19OwnershipCandidateService\x12Y\n" +
 	"\fGetCandidate\x12#.n0x.control.v1.GetCandidateRequest\x1a$.n0x.control.v1.GetCandidateResponse2o\n" +
 	"\x15OwnershipAdminService\x12V\n" +
-	"\vChangeOwner\x12\".n0x.control.v1.ChangeOwnerRequest\x1a#.n0x.control.v1.ChangeOwnerResponse2\xde\x05\n" +
+	"\vChangeOwner\x12\".n0x.control.v1.ChangeOwnerRequest\x1a#.n0x.control.v1.ChangeOwnerResponse2\xbf\x06\n" +
 	"\x1aControlObservationsService\x12_\n" +
 	"\x0eReadProjection\x12%.n0x.control.v1.ReadProjectionRequest\x1a&.n0x.control.v1.ReadProjectionResponse\x12_\n" +
 	"\x0eReadFlowEvents\x12%.n0x.control.v1.ReadFlowEventsRequest\x1a&.n0x.control.v1.ReadFlowEventsResponse\x12e\n" +
@@ -9461,7 +9982,8 @@ const file_n0x_control_v1_control_proto_rawDesc = "" +
 	"\x0eQueryNodeProbe\x12%.n0x.control.v1.QueryNodeProbeRequest\x1a&.n0x.control.v1.QueryNodeProbeResponse\x12e\n" +
 	"\x10QueryNodeFlowTap\x12'.n0x.control.v1.QueryNodeFlowTapRequest\x1a(.n0x.control.v1.QueryNodeFlowTapResponse\x12q\n" +
 	"\x14QueryNodeDiagnostics\x12+.n0x.control.v1.QueryNodeDiagnosticsRequest\x1a,.n0x.control.v1.QueryNodeDiagnosticsResponse\x12\\\n" +
-	"\rQueryNodeLogs\x12$.n0x.control.v1.QueryNodeLogsRequest\x1a%.n0x.control.v1.QueryNodeLogsResponse2\xa0\x02\n" +
+	"\rQueryNodeLogs\x12$.n0x.control.v1.QueryNodeLogsRequest\x1a%.n0x.control.v1.QueryNodeLogsResponse\x12_\n" +
+	"\x0eQueryNodeFlows\x12%.n0x.control.v1.QueryNodeFlowsRequest\x1a&.n0x.control.v1.QueryNodeFlowsResponse2\xa0\x02\n" +
 	"\x19OwnershipAutomaticService\x12S\n" +
 	"\n" +
 	"ClaimOwner\x12!.n0x.control.v1.ClaimOwnerRequest\x1a\".n0x.control.v1.ClaimOwnerResponse\x12b\n" +
@@ -9498,7 +10020,7 @@ func file_n0x_control_v1_control_proto_rawDescGZIP() []byte {
 }
 
 var file_n0x_control_v1_control_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_n0x_control_v1_control_proto_msgTypes = make([]protoimpl.MessageInfo, 132)
+var file_n0x_control_v1_control_proto_msgTypes = make([]protoimpl.MessageInfo, 139)
 var file_n0x_control_v1_control_proto_goTypes = []any{
 	(NodeQueryErrorCode)(0),                      // 0: n0x.control.v1.NodeQueryErrorCode
 	(NodeQueryStatus)(0),                         // 1: n0x.control.v1.NodeQueryStatus
@@ -9631,33 +10153,41 @@ var file_n0x_control_v1_control_proto_goTypes = []any{
 	(*QueryNodeDiagnosticsResponse)(nil),         // 128: n0x.control.v1.QueryNodeDiagnosticsResponse
 	(*QueryNodeLogsRequest)(nil),                 // 129: n0x.control.v1.QueryNodeLogsRequest
 	(*QueryNodeLogsResponse)(nil),                // 130: n0x.control.v1.QueryNodeLogsResponse
-	nil,                                          // 131: n0x.control.v1.MetricsDocument.GaugesEntry
-	nil,                                          // 132: n0x.control.v1.MetricsDocument.CountersEntry
-	nil,                                          // 133: n0x.control.v1.NodeLogEntry.FieldsEntry
-	nil,                                          // 134: n0x.control.v1.NodeLogsAnswer.LevelCountsEntry
-	(*v1.NodeReport)(nil),                        // 135: n0x.signed.v1.NodeReport
-	(*v11.ListeningPort)(nil),                    // 136: n0x.workloads.v1.ListeningPort
-	(*v1.NodeMetricsQuery)(nil),                  // 137: n0x.signed.v1.NodeMetricsQuery
-	(*v12.AdmitResult)(nil),                      // 138: n0x.connectivity.v1.AdmitResult
-	(*v13.Rule)(nil),                             // 139: n0x.alerts.v1.Rule
-	(*v13.Alert)(nil),                            // 140: n0x.alerts.v1.Alert
-	(*v12.AdmitWorkloadOfferRequest)(nil),        // 141: n0x.connectivity.v1.AdmitWorkloadOfferRequest
-	(*v12.RenewWorkloadOfferRequest)(nil),        // 142: n0x.connectivity.v1.RenewWorkloadOfferRequest
-	(*v11.RegisterWorkloadFromHostRequest)(nil),  // 143: n0x.workloads.v1.RegisterWorkloadFromHostRequest
-	(*v11.RegisterWorkloadFromHostResponse)(nil), // 144: n0x.workloads.v1.RegisterWorkloadFromHostResponse
-	(*v12.AdmitWorkloadOfferResponse)(nil),       // 145: n0x.connectivity.v1.AdmitWorkloadOfferResponse
-	(*v12.RenewWorkloadOfferResponse)(nil),       // 146: n0x.connectivity.v1.RenewWorkloadOfferResponse
-	(*v1.NodeProbeQuery)(nil),                    // 147: n0x.signed.v1.NodeProbeQuery
-	(*v1.NodeFlowTapQuery)(nil),                  // 148: n0x.signed.v1.NodeFlowTapQuery
-	(*v1.NodeDiagnosticsQuery)(nil),              // 149: n0x.signed.v1.NodeDiagnosticsQuery
-	(*v1.NodeLogsQuery)(nil),                     // 150: n0x.signed.v1.NodeLogsQuery
+	(*TrafficFlowRecord)(nil),                    // 131: n0x.control.v1.TrafficFlowRecord
+	(*NodeFlowsAnswer)(nil),                      // 132: n0x.control.v1.NodeFlowsAnswer
+	(*QueryNodeFlowsRequest)(nil),                // 133: n0x.control.v1.QueryNodeFlowsRequest
+	(*QueryNodeFlowsResponse)(nil),               // 134: n0x.control.v1.QueryNodeFlowsResponse
+	nil,                                          // 135: n0x.control.v1.MetricsDocument.GaugesEntry
+	nil,                                          // 136: n0x.control.v1.MetricsDocument.CountersEntry
+	nil,                                          // 137: n0x.control.v1.NodeLogEntry.FieldsEntry
+	nil,                                          // 138: n0x.control.v1.NodeLogsAnswer.LevelCountsEntry
+	nil,                                          // 139: n0x.control.v1.NodeFlowsAnswer.BytesByAppProtoEntry
+	nil,                                          // 140: n0x.control.v1.NodeFlowsAnswer.CountsByAppProtoEntry
+	nil,                                          // 141: n0x.control.v1.NodeFlowsAnswer.BytesByPortEntry
+	(*v1.NodeReport)(nil),                        // 142: n0x.signed.v1.NodeReport
+	(*v11.ListeningPort)(nil),                    // 143: n0x.workloads.v1.ListeningPort
+	(*v1.NodeMetricsQuery)(nil),                  // 144: n0x.signed.v1.NodeMetricsQuery
+	(*v12.AdmitResult)(nil),                      // 145: n0x.connectivity.v1.AdmitResult
+	(*v13.Rule)(nil),                             // 146: n0x.alerts.v1.Rule
+	(*v13.Alert)(nil),                            // 147: n0x.alerts.v1.Alert
+	(*v12.AdmitWorkloadOfferRequest)(nil),        // 148: n0x.connectivity.v1.AdmitWorkloadOfferRequest
+	(*v12.RenewWorkloadOfferRequest)(nil),        // 149: n0x.connectivity.v1.RenewWorkloadOfferRequest
+	(*v11.RegisterWorkloadFromHostRequest)(nil),  // 150: n0x.workloads.v1.RegisterWorkloadFromHostRequest
+	(*v11.RegisterWorkloadFromHostResponse)(nil), // 151: n0x.workloads.v1.RegisterWorkloadFromHostResponse
+	(*v12.AdmitWorkloadOfferResponse)(nil),       // 152: n0x.connectivity.v1.AdmitWorkloadOfferResponse
+	(*v12.RenewWorkloadOfferResponse)(nil),       // 153: n0x.connectivity.v1.RenewWorkloadOfferResponse
+	(*v1.NodeProbeQuery)(nil),                    // 154: n0x.signed.v1.NodeProbeQuery
+	(*v1.NodeFlowTapQuery)(nil),                  // 155: n0x.signed.v1.NodeFlowTapQuery
+	(*v1.NodeDiagnosticsQuery)(nil),              // 156: n0x.signed.v1.NodeDiagnosticsQuery
+	(*v1.NodeLogsQuery)(nil),                     // 157: n0x.signed.v1.NodeLogsQuery
+	(*v1.NodeFlowsQuery)(nil),                    // 158: n0x.signed.v1.NodeFlowsQuery
 }
 var file_n0x_control_v1_control_proto_depIdxs = []int32{
 	3,   // 0: n0x.control.v1.ScopeState.ha_policy:type_name -> n0x.control.v1.HaPolicy
 	10,  // 1: n0x.control.v1.ScopeState.scope:type_name -> n0x.control.v1.Scope
 	10,  // 2: n0x.control.v1.Activation.scope:type_name -> n0x.control.v1.Scope
 	10,  // 3: n0x.control.v1.Emission.scope:type_name -> n0x.control.v1.Scope
-	135, // 4: n0x.control.v1.AckRequest.report:type_name -> n0x.signed.v1.NodeReport
+	142, // 4: n0x.control.v1.AckRequest.report:type_name -> n0x.signed.v1.NodeReport
 	10,  // 5: n0x.control.v1.RecoveryCommit.scope:type_name -> n0x.control.v1.Scope
 	32,  // 6: n0x.control.v1.ObservationView.telemetry:type_name -> n0x.control.v1.FlowTelemetry
 	10,  // 7: n0x.control.v1.Route.scope:type_name -> n0x.control.v1.Scope
@@ -9671,217 +10201,230 @@ var file_n0x_control_v1_control_proto_depIdxs = []int32{
 	10,  // 15: n0x.control.v1.GetSnapshotRequest.scope:type_name -> n0x.control.v1.Scope
 	10,  // 16: n0x.control.v1.RenewLeaseRequest.scope:type_name -> n0x.control.v1.Scope
 	28,  // 17: n0x.control.v1.FlowEvent.flow:type_name -> n0x.control.v1.FlowRecord
-	136, // 18: n0x.control.v1.ListeningPortsObservation.listening_ports:type_name -> n0x.workloads.v1.ListeningPort
+	143, // 18: n0x.control.v1.ListeningPortsObservation.listening_ports:type_name -> n0x.workloads.v1.ListeningPort
 	28,  // 19: n0x.control.v1.FlowTelemetry.flows:type_name -> n0x.control.v1.FlowRecord
 	29,  // 20: n0x.control.v1.FlowTelemetry.events:type_name -> n0x.control.v1.FlowEvent
 	30,  // 21: n0x.control.v1.FlowTelemetry.host:type_name -> n0x.control.v1.HostTelemetry
 	31,  // 22: n0x.control.v1.FlowTelemetry.listening_ports:type_name -> n0x.control.v1.ListeningPortsObservation
 	33,  // 23: n0x.control.v1.FlowTelemetry.counters:type_name -> n0x.control.v1.FlowCounters
-	10,  // 24: n0x.control.v1.ReportFlowsRequest.scope:type_name -> n0x.control.v1.Scope
-	32,  // 25: n0x.control.v1.ReportFlowsRequest.telemetry:type_name -> n0x.control.v1.FlowTelemetry
-	131, // 26: n0x.control.v1.MetricsDocument.gauges:type_name -> n0x.control.v1.MetricsDocument.GaugesEntry
-	132, // 27: n0x.control.v1.MetricsDocument.counters:type_name -> n0x.control.v1.MetricsDocument.CountersEntry
-	38,  // 28: n0x.control.v1.MetricsDocument.latency:type_name -> n0x.control.v1.LatencyHistogram
-	24,  // 29: n0x.control.v1.AnswerNodeQueryRequest.session:type_name -> n0x.control.v1.RenewLeaseRequest
-	41,  // 30: n0x.control.v1.AnswerNodeQueryRequest.metrics:type_name -> n0x.control.v1.NodeMetricsAnswer
-	42,  // 31: n0x.control.v1.AnswerNodeQueryRequest.error:type_name -> n0x.control.v1.NodeQueryError
-	111, // 32: n0x.control.v1.AnswerNodeQueryRequest.probe:type_name -> n0x.control.v1.NodeProbeAnswer
-	113, // 33: n0x.control.v1.AnswerNodeQueryRequest.flow_tap:type_name -> n0x.control.v1.NodeFlowTapAnswer
-	124, // 34: n0x.control.v1.AnswerNodeQueryRequest.diagnostics:type_name -> n0x.control.v1.NodeDiagnosticsAnswer
-	126, // 35: n0x.control.v1.AnswerNodeQueryRequest.logs:type_name -> n0x.control.v1.NodeLogsAnswer
-	36,  // 36: n0x.control.v1.NodeMetricsAnswer.documents:type_name -> n0x.control.v1.MetricsDocument
-	0,   // 37: n0x.control.v1.NodeQueryError.code:type_name -> n0x.control.v1.NodeQueryErrorCode
-	10,  // 38: n0x.control.v1.AcquireAuthorityGrantRequest.scope:type_name -> n0x.control.v1.Scope
-	8,   // 39: n0x.control.v1.CommitRecoveryRequest.request:type_name -> n0x.control.v1.RecoveryCommit
-	5,   // 40: n0x.control.v1.CommitRecoveryResponse.activation:type_name -> n0x.control.v1.Activation
-	10,  // 41: n0x.control.v1.MarkEmissionDeliveredRequest.scope:type_name -> n0x.control.v1.Scope
-	10,  // 42: n0x.control.v1.ReadEmissionRequest.scope:type_name -> n0x.control.v1.Scope
-	6,   // 43: n0x.control.v1.ReadEmissionResponse.emission:type_name -> n0x.control.v1.Emission
-	6,   // 44: n0x.control.v1.CommitEmissionRequest.emission:type_name -> n0x.control.v1.Emission
-	7,   // 45: n0x.control.v1.CommitAckRequest.request:type_name -> n0x.control.v1.AckRequest
-	10,  // 46: n0x.control.v1.ReadScopeRequest.scope:type_name -> n0x.control.v1.Scope
-	4,   // 47: n0x.control.v1.ReadScopeResponse.state:type_name -> n0x.control.v1.ScopeState
-	10,  // 48: n0x.control.v1.ReadConfigurationRequest.scope:type_name -> n0x.control.v1.Scope
-	10,  // 49: n0x.control.v1.ReadActivationRequest.scope:type_name -> n0x.control.v1.Scope
-	5,   // 50: n0x.control.v1.ReadActivationResponse.activation:type_name -> n0x.control.v1.Activation
-	10,  // 51: n0x.control.v1.CommitActivationRequest.scope:type_name -> n0x.control.v1.Scope
-	5,   // 52: n0x.control.v1.CommitActivationResponse.activation:type_name -> n0x.control.v1.Activation
-	10,  // 53: n0x.control.v1.ReadBrokerConfigurationRequest.scope:type_name -> n0x.control.v1.Scope
-	10,  // 54: n0x.control.v1.ReadBrokerScopeRequest.scope:type_name -> n0x.control.v1.Scope
-	4,   // 55: n0x.control.v1.ReadBrokerScopeResponse.state:type_name -> n0x.control.v1.ScopeState
-	10,  // 56: n0x.control.v1.ReadBrokerActivationRequest.scope:type_name -> n0x.control.v1.Scope
-	5,   // 57: n0x.control.v1.ReadBrokerActivationResponse.activation:type_name -> n0x.control.v1.Activation
-	15,  // 58: n0x.control.v1.GetCandidateResponse.candidate:type_name -> n0x.control.v1.OwnerCandidate
-	10,  // 59: n0x.control.v1.ChangeOwnerRequest.scope:type_name -> n0x.control.v1.Scope
-	15,  // 60: n0x.control.v1.ChangeOwnerRequest.candidate:type_name -> n0x.control.v1.OwnerCandidate
-	4,   // 61: n0x.control.v1.ChangeOwnerResponse.state:type_name -> n0x.control.v1.ScopeState
-	10,  // 62: n0x.control.v1.ReadProjectionRequest.scope:type_name -> n0x.control.v1.Scope
-	12,  // 63: n0x.control.v1.ReadProjectionResponse.snapshot:type_name -> n0x.control.v1.ProjectionSnapshot
-	10,  // 64: n0x.control.v1.QueryNodeMetricsRequest.scope:type_name -> n0x.control.v1.Scope
-	137, // 65: n0x.control.v1.QueryNodeMetricsRequest.query:type_name -> n0x.signed.v1.NodeMetricsQuery
-	1,   // 66: n0x.control.v1.QueryNodeMetricsResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
-	36,  // 67: n0x.control.v1.QueryNodeMetricsResponse.documents:type_name -> n0x.control.v1.MetricsDocument
-	0,   // 68: n0x.control.v1.QueryNodeMetricsResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
-	10,  // 69: n0x.control.v1.ClaimOwnerRequest.scope:type_name -> n0x.control.v1.Scope
-	4,   // 70: n0x.control.v1.ClaimOwnerResponse.state:type_name -> n0x.control.v1.ScopeState
-	13,  // 71: n0x.control.v1.ClaimableScopesResponse.snapshot:type_name -> n0x.control.v1.ClaimableSnapshot
-	10,  // 72: n0x.control.v1.HandoffRequest.scope:type_name -> n0x.control.v1.Scope
-	4,   // 73: n0x.control.v1.HandoffResponse.state:type_name -> n0x.control.v1.ScopeState
-	14,  // 74: n0x.control.v1.DrainResponse.result:type_name -> n0x.control.v1.DrainResult
-	10,  // 75: n0x.control.v1.GetRouteCandidateRequest.scope:type_name -> n0x.control.v1.Scope
-	10,  // 76: n0x.control.v1.GetRouteCandidateResponse.scope:type_name -> n0x.control.v1.Scope
-	10,  // 77: n0x.control.v1.ReadRouteRequest.scope:type_name -> n0x.control.v1.Scope
-	11,  // 78: n0x.control.v1.ReadRouteResponse.route:type_name -> n0x.control.v1.Route
-	24,  // 79: n0x.control.v1.AdmitRequest.session:type_name -> n0x.control.v1.RenewLeaseRequest
-	138, // 80: n0x.control.v1.AdmitResponse.result:type_name -> n0x.connectivity.v1.AdmitResult
-	10,  // 81: n0x.control.v1.LocateScopeRequest.scope:type_name -> n0x.control.v1.Scope
-	10,  // 82: n0x.control.v1.ListAlertRulesRequest.scope:type_name -> n0x.control.v1.Scope
-	139, // 83: n0x.control.v1.ListAlertRulesResponse.rules:type_name -> n0x.alerts.v1.Rule
-	140, // 84: n0x.control.v1.ListAlertRulesResponse.firing:type_name -> n0x.alerts.v1.Alert
-	10,  // 85: n0x.control.v1.RecordAlertTransitionsRequest.scope:type_name -> n0x.control.v1.Scope
-	97,  // 86: n0x.control.v1.RecordAlertTransitionsRequest.transitions:type_name -> n0x.control.v1.AlertTransition
-	24,  // 87: n0x.control.v1.AdmitWorkloadOfferRequest.session:type_name -> n0x.control.v1.RenewLeaseRequest
-	141, // 88: n0x.control.v1.AdmitWorkloadOfferRequest.request:type_name -> n0x.connectivity.v1.AdmitWorkloadOfferRequest
-	24,  // 89: n0x.control.v1.RenewWorkloadOfferRequest.session:type_name -> n0x.control.v1.RenewLeaseRequest
-	142, // 90: n0x.control.v1.RenewWorkloadOfferRequest.request:type_name -> n0x.connectivity.v1.RenewWorkloadOfferRequest
-	24,  // 91: n0x.control.v1.RegisterWorkloadFromHostRequest.session:type_name -> n0x.control.v1.RenewLeaseRequest
-	143, // 92: n0x.control.v1.RegisterWorkloadFromHostRequest.request:type_name -> n0x.workloads.v1.RegisterWorkloadFromHostRequest
-	10,  // 93: n0x.control.v1.RegisterNodeWorkloadRequest.scope:type_name -> n0x.control.v1.Scope
-	143, // 94: n0x.control.v1.RegisterNodeWorkloadRequest.request:type_name -> n0x.workloads.v1.RegisterWorkloadFromHostRequest
-	144, // 95: n0x.control.v1.RegisterNodeWorkloadResponse.response:type_name -> n0x.workloads.v1.RegisterWorkloadFromHostResponse
-	10,  // 96: n0x.control.v1.ReadFlowEventsRequest.scope:type_name -> n0x.control.v1.Scope
-	29,  // 97: n0x.control.v1.FlowEventEntry.event:type_name -> n0x.control.v1.FlowEvent
-	106, // 98: n0x.control.v1.ReadFlowEventsResponse.entries:type_name -> n0x.control.v1.FlowEventEntry
-	145, // 99: n0x.control.v1.AdmitWorkloadOfferResponse.response:type_name -> n0x.connectivity.v1.AdmitWorkloadOfferResponse
-	146, // 100: n0x.control.v1.RenewWorkloadOfferResponse.response:type_name -> n0x.connectivity.v1.RenewWorkloadOfferResponse
-	144, // 101: n0x.control.v1.RegisterWorkloadFromHostResponse.response:type_name -> n0x.workloads.v1.RegisterWorkloadFromHostResponse
-	2,   // 102: n0x.control.v1.NodeProbeAnswer.verdict:type_name -> n0x.control.v1.NodeProbeVerdict
-	112, // 103: n0x.control.v1.NodeFlowTapAnswer.samples:type_name -> n0x.control.v1.PairFlowSample
-	10,  // 104: n0x.control.v1.QueryNodeProbeRequest.scope:type_name -> n0x.control.v1.Scope
-	147, // 105: n0x.control.v1.QueryNodeProbeRequest.query:type_name -> n0x.signed.v1.NodeProbeQuery
-	1,   // 106: n0x.control.v1.QueryNodeProbeResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
-	111, // 107: n0x.control.v1.QueryNodeProbeResponse.answer:type_name -> n0x.control.v1.NodeProbeAnswer
-	0,   // 108: n0x.control.v1.QueryNodeProbeResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
-	10,  // 109: n0x.control.v1.QueryNodeFlowTapRequest.scope:type_name -> n0x.control.v1.Scope
-	148, // 110: n0x.control.v1.QueryNodeFlowTapRequest.query:type_name -> n0x.signed.v1.NodeFlowTapQuery
-	1,   // 111: n0x.control.v1.QueryNodeFlowTapResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
-	113, // 112: n0x.control.v1.QueryNodeFlowTapResponse.answer:type_name -> n0x.control.v1.NodeFlowTapAnswer
-	0,   // 113: n0x.control.v1.QueryNodeFlowTapResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
-	118, // 114: n0x.control.v1.NodeDiagnosticsAnswer.memory:type_name -> n0x.control.v1.MemoryDetail
-	119, // 115: n0x.control.v1.NodeDiagnosticsAnswer.processes:type_name -> n0x.control.v1.ProcessInfo
-	120, // 116: n0x.control.v1.NodeDiagnosticsAnswer.mounts:type_name -> n0x.control.v1.MountInfo
-	121, // 117: n0x.control.v1.NodeDiagnosticsAnswer.sockets:type_name -> n0x.control.v1.SocketSummary
-	122, // 118: n0x.control.v1.NodeDiagnosticsAnswer.peers:type_name -> n0x.control.v1.PeerHealth
-	123, // 119: n0x.control.v1.NodeDiagnosticsAnswer.top_ports:type_name -> n0x.control.v1.TopPortCounter
-	133, // 120: n0x.control.v1.NodeLogEntry.fields:type_name -> n0x.control.v1.NodeLogEntry.FieldsEntry
-	125, // 121: n0x.control.v1.NodeLogsAnswer.entries:type_name -> n0x.control.v1.NodeLogEntry
-	134, // 122: n0x.control.v1.NodeLogsAnswer.level_counts:type_name -> n0x.control.v1.NodeLogsAnswer.LevelCountsEntry
-	10,  // 123: n0x.control.v1.QueryNodeDiagnosticsRequest.scope:type_name -> n0x.control.v1.Scope
-	149, // 124: n0x.control.v1.QueryNodeDiagnosticsRequest.query:type_name -> n0x.signed.v1.NodeDiagnosticsQuery
-	1,   // 125: n0x.control.v1.QueryNodeDiagnosticsResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
-	124, // 126: n0x.control.v1.QueryNodeDiagnosticsResponse.answer:type_name -> n0x.control.v1.NodeDiagnosticsAnswer
-	0,   // 127: n0x.control.v1.QueryNodeDiagnosticsResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
-	10,  // 128: n0x.control.v1.QueryNodeLogsRequest.scope:type_name -> n0x.control.v1.Scope
-	150, // 129: n0x.control.v1.QueryNodeLogsRequest.query:type_name -> n0x.signed.v1.NodeLogsQuery
-	1,   // 130: n0x.control.v1.QueryNodeLogsResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
-	126, // 131: n0x.control.v1.QueryNodeLogsResponse.answer:type_name -> n0x.control.v1.NodeLogsAnswer
-	0,   // 132: n0x.control.v1.QueryNodeLogsResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
-	37,  // 133: n0x.control.v1.MetricsDocument.GaugesEntry.value:type_name -> n0x.control.v1.GaugeAggregate
-	16,  // 134: n0x.control.v1.NodeControlService.BeginActivation:input_type -> n0x.control.v1.BeginActivationRequest
-	18,  // 135: n0x.control.v1.NodeControlService.ActivateNode:input_type -> n0x.control.v1.ActivateNodeRequest
-	20,  // 136: n0x.control.v1.NodeControlService.RecoverSession:input_type -> n0x.control.v1.RecoverSessionRequest
-	22,  // 137: n0x.control.v1.NodeControlService.GetSnapshot:input_type -> n0x.control.v1.GetSnapshotRequest
-	24,  // 138: n0x.control.v1.NodeControlService.RenewLease:input_type -> n0x.control.v1.RenewLeaseRequest
-	26,  // 139: n0x.control.v1.NodeControlService.ReportState:input_type -> n0x.control.v1.ReportStateRequest
-	34,  // 140: n0x.control.v1.NodeControlService.ReportFlows:input_type -> n0x.control.v1.ReportFlowsRequest
-	102, // 141: n0x.control.v1.NodeControlService.RegisterWorkloadFromHost:input_type -> n0x.control.v1.RegisterWorkloadFromHostRequest
-	39,  // 142: n0x.control.v1.NodeControlService.AnswerNodeQuery:input_type -> n0x.control.v1.AnswerNodeQueryRequest
-	43,  // 143: n0x.control.v1.AuthorityControlService.PublishConfiguration:input_type -> n0x.control.v1.PublishConfigurationRequest
-	45,  // 144: n0x.control.v1.AuthorityControlService.AcquireAuthorityGrant:input_type -> n0x.control.v1.AcquireAuthorityGrantRequest
-	47,  // 145: n0x.control.v1.AuthorityStoreService.CommitRecovery:input_type -> n0x.control.v1.CommitRecoveryRequest
-	49,  // 146: n0x.control.v1.AuthorityStoreService.MarkEmissionDelivered:input_type -> n0x.control.v1.MarkEmissionDeliveredRequest
-	51,  // 147: n0x.control.v1.AuthorityStoreService.ReadEmission:input_type -> n0x.control.v1.ReadEmissionRequest
-	53,  // 148: n0x.control.v1.AuthorityStoreService.CommitEmission:input_type -> n0x.control.v1.CommitEmissionRequest
-	55,  // 149: n0x.control.v1.AuthorityStoreService.CommitAck:input_type -> n0x.control.v1.CommitAckRequest
-	57,  // 150: n0x.control.v1.AuthorityStoreService.ReadScope:input_type -> n0x.control.v1.ReadScopeRequest
-	59,  // 151: n0x.control.v1.AuthorityStoreService.ReadConfiguration:input_type -> n0x.control.v1.ReadConfigurationRequest
-	61,  // 152: n0x.control.v1.AuthorityStoreService.ReadActivation:input_type -> n0x.control.v1.ReadActivationRequest
-	63,  // 153: n0x.control.v1.AuthorityStoreService.CommitActivation:input_type -> n0x.control.v1.CommitActivationRequest
-	65,  // 154: n0x.control.v1.BrokerStoreService.ReadBrokerConfiguration:input_type -> n0x.control.v1.ReadBrokerConfigurationRequest
-	67,  // 155: n0x.control.v1.BrokerStoreService.ReadBrokerScope:input_type -> n0x.control.v1.ReadBrokerScopeRequest
-	69,  // 156: n0x.control.v1.BrokerStoreService.ReadBrokerActivation:input_type -> n0x.control.v1.ReadBrokerActivationRequest
-	71,  // 157: n0x.control.v1.OwnershipCandidateService.GetCandidate:input_type -> n0x.control.v1.GetCandidateRequest
-	73,  // 158: n0x.control.v1.OwnershipAdminService.ChangeOwner:input_type -> n0x.control.v1.ChangeOwnerRequest
-	75,  // 159: n0x.control.v1.ControlObservationsService.ReadProjection:input_type -> n0x.control.v1.ReadProjectionRequest
-	105, // 160: n0x.control.v1.ControlObservationsService.ReadFlowEvents:input_type -> n0x.control.v1.ReadFlowEventsRequest
-	77,  // 161: n0x.control.v1.ControlObservationsService.QueryNodeMetrics:input_type -> n0x.control.v1.QueryNodeMetricsRequest
-	114, // 162: n0x.control.v1.ControlObservationsService.QueryNodeProbe:input_type -> n0x.control.v1.QueryNodeProbeRequest
-	116, // 163: n0x.control.v1.ControlObservationsService.QueryNodeFlowTap:input_type -> n0x.control.v1.QueryNodeFlowTapRequest
-	127, // 164: n0x.control.v1.ControlObservationsService.QueryNodeDiagnostics:input_type -> n0x.control.v1.QueryNodeDiagnosticsRequest
-	129, // 165: n0x.control.v1.ControlObservationsService.QueryNodeLogs:input_type -> n0x.control.v1.QueryNodeLogsRequest
-	79,  // 166: n0x.control.v1.OwnershipAutomaticService.ClaimOwner:input_type -> n0x.control.v1.ClaimOwnerRequest
-	81,  // 167: n0x.control.v1.OwnershipAutomaticService.ClaimableScopes:input_type -> n0x.control.v1.ClaimableScopesRequest
-	83,  // 168: n0x.control.v1.OwnershipAutomaticService.Handoff:input_type -> n0x.control.v1.HandoffRequest
-	85,  // 169: n0x.control.v1.ControllerDrainService.Drain:input_type -> n0x.control.v1.DrainRequest
-	87,  // 170: n0x.control.v1.OwnerRouteCandidateService.GetRouteCandidate:input_type -> n0x.control.v1.GetRouteCandidateRequest
-	89,  // 171: n0x.control.v1.OwnerRoutesService.ReadRoute:input_type -> n0x.control.v1.ReadRouteRequest
-	91,  // 172: n0x.control.v1.ConnectivityControlService.Admit:input_type -> n0x.control.v1.AdmitRequest
-	100, // 173: n0x.control.v1.ConnectivityControlService.AdmitWorkloadOffer:input_type -> n0x.control.v1.AdmitWorkloadOfferRequest
-	101, // 174: n0x.control.v1.ConnectivityControlService.RenewWorkloadOffer:input_type -> n0x.control.v1.RenewWorkloadOfferRequest
-	93,  // 175: n0x.control.v1.NodeDiscoveryService.LocateScope:input_type -> n0x.control.v1.LocateScopeRequest
-	95,  // 176: n0x.control.v1.AlertEvaluationService.ListAlertRules:input_type -> n0x.control.v1.ListAlertRulesRequest
-	98,  // 177: n0x.control.v1.AlertEvaluationService.RecordAlertTransitions:input_type -> n0x.control.v1.RecordAlertTransitionsRequest
-	103, // 178: n0x.control.v1.NodeWorkloadRegistrationService.RegisterNodeWorkload:input_type -> n0x.control.v1.RegisterNodeWorkloadRequest
-	17,  // 179: n0x.control.v1.NodeControlService.BeginActivation:output_type -> n0x.control.v1.BeginActivationResponse
-	19,  // 180: n0x.control.v1.NodeControlService.ActivateNode:output_type -> n0x.control.v1.ActivateNodeResponse
-	21,  // 181: n0x.control.v1.NodeControlService.RecoverSession:output_type -> n0x.control.v1.RecoverSessionResponse
-	23,  // 182: n0x.control.v1.NodeControlService.GetSnapshot:output_type -> n0x.control.v1.GetSnapshotResponse
-	25,  // 183: n0x.control.v1.NodeControlService.RenewLease:output_type -> n0x.control.v1.RenewLeaseResponse
-	27,  // 184: n0x.control.v1.NodeControlService.ReportState:output_type -> n0x.control.v1.ReportStateResponse
-	35,  // 185: n0x.control.v1.NodeControlService.ReportFlows:output_type -> n0x.control.v1.ReportFlowsResponse
-	110, // 186: n0x.control.v1.NodeControlService.RegisterWorkloadFromHost:output_type -> n0x.control.v1.RegisterWorkloadFromHostResponse
-	40,  // 187: n0x.control.v1.NodeControlService.AnswerNodeQuery:output_type -> n0x.control.v1.AnswerNodeQueryResponse
-	44,  // 188: n0x.control.v1.AuthorityControlService.PublishConfiguration:output_type -> n0x.control.v1.PublishConfigurationResponse
-	46,  // 189: n0x.control.v1.AuthorityControlService.AcquireAuthorityGrant:output_type -> n0x.control.v1.AcquireAuthorityGrantResponse
-	48,  // 190: n0x.control.v1.AuthorityStoreService.CommitRecovery:output_type -> n0x.control.v1.CommitRecoveryResponse
-	50,  // 191: n0x.control.v1.AuthorityStoreService.MarkEmissionDelivered:output_type -> n0x.control.v1.MarkEmissionDeliveredResponse
-	52,  // 192: n0x.control.v1.AuthorityStoreService.ReadEmission:output_type -> n0x.control.v1.ReadEmissionResponse
-	54,  // 193: n0x.control.v1.AuthorityStoreService.CommitEmission:output_type -> n0x.control.v1.CommitEmissionResponse
-	56,  // 194: n0x.control.v1.AuthorityStoreService.CommitAck:output_type -> n0x.control.v1.CommitAckResponse
-	58,  // 195: n0x.control.v1.AuthorityStoreService.ReadScope:output_type -> n0x.control.v1.ReadScopeResponse
-	60,  // 196: n0x.control.v1.AuthorityStoreService.ReadConfiguration:output_type -> n0x.control.v1.ReadConfigurationResponse
-	62,  // 197: n0x.control.v1.AuthorityStoreService.ReadActivation:output_type -> n0x.control.v1.ReadActivationResponse
-	64,  // 198: n0x.control.v1.AuthorityStoreService.CommitActivation:output_type -> n0x.control.v1.CommitActivationResponse
-	66,  // 199: n0x.control.v1.BrokerStoreService.ReadBrokerConfiguration:output_type -> n0x.control.v1.ReadBrokerConfigurationResponse
-	68,  // 200: n0x.control.v1.BrokerStoreService.ReadBrokerScope:output_type -> n0x.control.v1.ReadBrokerScopeResponse
-	70,  // 201: n0x.control.v1.BrokerStoreService.ReadBrokerActivation:output_type -> n0x.control.v1.ReadBrokerActivationResponse
-	72,  // 202: n0x.control.v1.OwnershipCandidateService.GetCandidate:output_type -> n0x.control.v1.GetCandidateResponse
-	74,  // 203: n0x.control.v1.OwnershipAdminService.ChangeOwner:output_type -> n0x.control.v1.ChangeOwnerResponse
-	76,  // 204: n0x.control.v1.ControlObservationsService.ReadProjection:output_type -> n0x.control.v1.ReadProjectionResponse
-	107, // 205: n0x.control.v1.ControlObservationsService.ReadFlowEvents:output_type -> n0x.control.v1.ReadFlowEventsResponse
-	78,  // 206: n0x.control.v1.ControlObservationsService.QueryNodeMetrics:output_type -> n0x.control.v1.QueryNodeMetricsResponse
-	115, // 207: n0x.control.v1.ControlObservationsService.QueryNodeProbe:output_type -> n0x.control.v1.QueryNodeProbeResponse
-	117, // 208: n0x.control.v1.ControlObservationsService.QueryNodeFlowTap:output_type -> n0x.control.v1.QueryNodeFlowTapResponse
-	128, // 209: n0x.control.v1.ControlObservationsService.QueryNodeDiagnostics:output_type -> n0x.control.v1.QueryNodeDiagnosticsResponse
-	130, // 210: n0x.control.v1.ControlObservationsService.QueryNodeLogs:output_type -> n0x.control.v1.QueryNodeLogsResponse
-	80,  // 211: n0x.control.v1.OwnershipAutomaticService.ClaimOwner:output_type -> n0x.control.v1.ClaimOwnerResponse
-	82,  // 212: n0x.control.v1.OwnershipAutomaticService.ClaimableScopes:output_type -> n0x.control.v1.ClaimableScopesResponse
-	84,  // 213: n0x.control.v1.OwnershipAutomaticService.Handoff:output_type -> n0x.control.v1.HandoffResponse
-	86,  // 214: n0x.control.v1.ControllerDrainService.Drain:output_type -> n0x.control.v1.DrainResponse
-	88,  // 215: n0x.control.v1.OwnerRouteCandidateService.GetRouteCandidate:output_type -> n0x.control.v1.GetRouteCandidateResponse
-	90,  // 216: n0x.control.v1.OwnerRoutesService.ReadRoute:output_type -> n0x.control.v1.ReadRouteResponse
-	92,  // 217: n0x.control.v1.ConnectivityControlService.Admit:output_type -> n0x.control.v1.AdmitResponse
-	108, // 218: n0x.control.v1.ConnectivityControlService.AdmitWorkloadOffer:output_type -> n0x.control.v1.AdmitWorkloadOfferResponse
-	109, // 219: n0x.control.v1.ConnectivityControlService.RenewWorkloadOffer:output_type -> n0x.control.v1.RenewWorkloadOfferResponse
-	94,  // 220: n0x.control.v1.NodeDiscoveryService.LocateScope:output_type -> n0x.control.v1.LocateScopeResponse
-	96,  // 221: n0x.control.v1.AlertEvaluationService.ListAlertRules:output_type -> n0x.control.v1.ListAlertRulesResponse
-	99,  // 222: n0x.control.v1.AlertEvaluationService.RecordAlertTransitions:output_type -> n0x.control.v1.RecordAlertTransitionsResponse
-	104, // 223: n0x.control.v1.NodeWorkloadRegistrationService.RegisterNodeWorkload:output_type -> n0x.control.v1.RegisterNodeWorkloadResponse
-	179, // [179:224] is the sub-list for method output_type
-	134, // [134:179] is the sub-list for method input_type
-	134, // [134:134] is the sub-list for extension type_name
-	134, // [134:134] is the sub-list for extension extendee
-	0,   // [0:134] is the sub-list for field type_name
+	131, // 24: n0x.control.v1.FlowTelemetry.traffic_flows:type_name -> n0x.control.v1.TrafficFlowRecord
+	10,  // 25: n0x.control.v1.ReportFlowsRequest.scope:type_name -> n0x.control.v1.Scope
+	32,  // 26: n0x.control.v1.ReportFlowsRequest.telemetry:type_name -> n0x.control.v1.FlowTelemetry
+	135, // 27: n0x.control.v1.MetricsDocument.gauges:type_name -> n0x.control.v1.MetricsDocument.GaugesEntry
+	136, // 28: n0x.control.v1.MetricsDocument.counters:type_name -> n0x.control.v1.MetricsDocument.CountersEntry
+	38,  // 29: n0x.control.v1.MetricsDocument.latency:type_name -> n0x.control.v1.LatencyHistogram
+	24,  // 30: n0x.control.v1.AnswerNodeQueryRequest.session:type_name -> n0x.control.v1.RenewLeaseRequest
+	41,  // 31: n0x.control.v1.AnswerNodeQueryRequest.metrics:type_name -> n0x.control.v1.NodeMetricsAnswer
+	42,  // 32: n0x.control.v1.AnswerNodeQueryRequest.error:type_name -> n0x.control.v1.NodeQueryError
+	111, // 33: n0x.control.v1.AnswerNodeQueryRequest.probe:type_name -> n0x.control.v1.NodeProbeAnswer
+	113, // 34: n0x.control.v1.AnswerNodeQueryRequest.flow_tap:type_name -> n0x.control.v1.NodeFlowTapAnswer
+	124, // 35: n0x.control.v1.AnswerNodeQueryRequest.diagnostics:type_name -> n0x.control.v1.NodeDiagnosticsAnswer
+	126, // 36: n0x.control.v1.AnswerNodeQueryRequest.logs:type_name -> n0x.control.v1.NodeLogsAnswer
+	132, // 37: n0x.control.v1.AnswerNodeQueryRequest.flows:type_name -> n0x.control.v1.NodeFlowsAnswer
+	36,  // 38: n0x.control.v1.NodeMetricsAnswer.documents:type_name -> n0x.control.v1.MetricsDocument
+	0,   // 39: n0x.control.v1.NodeQueryError.code:type_name -> n0x.control.v1.NodeQueryErrorCode
+	10,  // 40: n0x.control.v1.AcquireAuthorityGrantRequest.scope:type_name -> n0x.control.v1.Scope
+	8,   // 41: n0x.control.v1.CommitRecoveryRequest.request:type_name -> n0x.control.v1.RecoveryCommit
+	5,   // 42: n0x.control.v1.CommitRecoveryResponse.activation:type_name -> n0x.control.v1.Activation
+	10,  // 43: n0x.control.v1.MarkEmissionDeliveredRequest.scope:type_name -> n0x.control.v1.Scope
+	10,  // 44: n0x.control.v1.ReadEmissionRequest.scope:type_name -> n0x.control.v1.Scope
+	6,   // 45: n0x.control.v1.ReadEmissionResponse.emission:type_name -> n0x.control.v1.Emission
+	6,   // 46: n0x.control.v1.CommitEmissionRequest.emission:type_name -> n0x.control.v1.Emission
+	7,   // 47: n0x.control.v1.CommitAckRequest.request:type_name -> n0x.control.v1.AckRequest
+	10,  // 48: n0x.control.v1.ReadScopeRequest.scope:type_name -> n0x.control.v1.Scope
+	4,   // 49: n0x.control.v1.ReadScopeResponse.state:type_name -> n0x.control.v1.ScopeState
+	10,  // 50: n0x.control.v1.ReadConfigurationRequest.scope:type_name -> n0x.control.v1.Scope
+	10,  // 51: n0x.control.v1.ReadActivationRequest.scope:type_name -> n0x.control.v1.Scope
+	5,   // 52: n0x.control.v1.ReadActivationResponse.activation:type_name -> n0x.control.v1.Activation
+	10,  // 53: n0x.control.v1.CommitActivationRequest.scope:type_name -> n0x.control.v1.Scope
+	5,   // 54: n0x.control.v1.CommitActivationResponse.activation:type_name -> n0x.control.v1.Activation
+	10,  // 55: n0x.control.v1.ReadBrokerConfigurationRequest.scope:type_name -> n0x.control.v1.Scope
+	10,  // 56: n0x.control.v1.ReadBrokerScopeRequest.scope:type_name -> n0x.control.v1.Scope
+	4,   // 57: n0x.control.v1.ReadBrokerScopeResponse.state:type_name -> n0x.control.v1.ScopeState
+	10,  // 58: n0x.control.v1.ReadBrokerActivationRequest.scope:type_name -> n0x.control.v1.Scope
+	5,   // 59: n0x.control.v1.ReadBrokerActivationResponse.activation:type_name -> n0x.control.v1.Activation
+	15,  // 60: n0x.control.v1.GetCandidateResponse.candidate:type_name -> n0x.control.v1.OwnerCandidate
+	10,  // 61: n0x.control.v1.ChangeOwnerRequest.scope:type_name -> n0x.control.v1.Scope
+	15,  // 62: n0x.control.v1.ChangeOwnerRequest.candidate:type_name -> n0x.control.v1.OwnerCandidate
+	4,   // 63: n0x.control.v1.ChangeOwnerResponse.state:type_name -> n0x.control.v1.ScopeState
+	10,  // 64: n0x.control.v1.ReadProjectionRequest.scope:type_name -> n0x.control.v1.Scope
+	12,  // 65: n0x.control.v1.ReadProjectionResponse.snapshot:type_name -> n0x.control.v1.ProjectionSnapshot
+	10,  // 66: n0x.control.v1.QueryNodeMetricsRequest.scope:type_name -> n0x.control.v1.Scope
+	144, // 67: n0x.control.v1.QueryNodeMetricsRequest.query:type_name -> n0x.signed.v1.NodeMetricsQuery
+	1,   // 68: n0x.control.v1.QueryNodeMetricsResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
+	36,  // 69: n0x.control.v1.QueryNodeMetricsResponse.documents:type_name -> n0x.control.v1.MetricsDocument
+	0,   // 70: n0x.control.v1.QueryNodeMetricsResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
+	10,  // 71: n0x.control.v1.ClaimOwnerRequest.scope:type_name -> n0x.control.v1.Scope
+	4,   // 72: n0x.control.v1.ClaimOwnerResponse.state:type_name -> n0x.control.v1.ScopeState
+	13,  // 73: n0x.control.v1.ClaimableScopesResponse.snapshot:type_name -> n0x.control.v1.ClaimableSnapshot
+	10,  // 74: n0x.control.v1.HandoffRequest.scope:type_name -> n0x.control.v1.Scope
+	4,   // 75: n0x.control.v1.HandoffResponse.state:type_name -> n0x.control.v1.ScopeState
+	14,  // 76: n0x.control.v1.DrainResponse.result:type_name -> n0x.control.v1.DrainResult
+	10,  // 77: n0x.control.v1.GetRouteCandidateRequest.scope:type_name -> n0x.control.v1.Scope
+	10,  // 78: n0x.control.v1.GetRouteCandidateResponse.scope:type_name -> n0x.control.v1.Scope
+	10,  // 79: n0x.control.v1.ReadRouteRequest.scope:type_name -> n0x.control.v1.Scope
+	11,  // 80: n0x.control.v1.ReadRouteResponse.route:type_name -> n0x.control.v1.Route
+	24,  // 81: n0x.control.v1.AdmitRequest.session:type_name -> n0x.control.v1.RenewLeaseRequest
+	145, // 82: n0x.control.v1.AdmitResponse.result:type_name -> n0x.connectivity.v1.AdmitResult
+	10,  // 83: n0x.control.v1.LocateScopeRequest.scope:type_name -> n0x.control.v1.Scope
+	10,  // 84: n0x.control.v1.ListAlertRulesRequest.scope:type_name -> n0x.control.v1.Scope
+	146, // 85: n0x.control.v1.ListAlertRulesResponse.rules:type_name -> n0x.alerts.v1.Rule
+	147, // 86: n0x.control.v1.ListAlertRulesResponse.firing:type_name -> n0x.alerts.v1.Alert
+	10,  // 87: n0x.control.v1.RecordAlertTransitionsRequest.scope:type_name -> n0x.control.v1.Scope
+	97,  // 88: n0x.control.v1.RecordAlertTransitionsRequest.transitions:type_name -> n0x.control.v1.AlertTransition
+	24,  // 89: n0x.control.v1.AdmitWorkloadOfferRequest.session:type_name -> n0x.control.v1.RenewLeaseRequest
+	148, // 90: n0x.control.v1.AdmitWorkloadOfferRequest.request:type_name -> n0x.connectivity.v1.AdmitWorkloadOfferRequest
+	24,  // 91: n0x.control.v1.RenewWorkloadOfferRequest.session:type_name -> n0x.control.v1.RenewLeaseRequest
+	149, // 92: n0x.control.v1.RenewWorkloadOfferRequest.request:type_name -> n0x.connectivity.v1.RenewWorkloadOfferRequest
+	24,  // 93: n0x.control.v1.RegisterWorkloadFromHostRequest.session:type_name -> n0x.control.v1.RenewLeaseRequest
+	150, // 94: n0x.control.v1.RegisterWorkloadFromHostRequest.request:type_name -> n0x.workloads.v1.RegisterWorkloadFromHostRequest
+	10,  // 95: n0x.control.v1.RegisterNodeWorkloadRequest.scope:type_name -> n0x.control.v1.Scope
+	150, // 96: n0x.control.v1.RegisterNodeWorkloadRequest.request:type_name -> n0x.workloads.v1.RegisterWorkloadFromHostRequest
+	151, // 97: n0x.control.v1.RegisterNodeWorkloadResponse.response:type_name -> n0x.workloads.v1.RegisterWorkloadFromHostResponse
+	10,  // 98: n0x.control.v1.ReadFlowEventsRequest.scope:type_name -> n0x.control.v1.Scope
+	29,  // 99: n0x.control.v1.FlowEventEntry.event:type_name -> n0x.control.v1.FlowEvent
+	106, // 100: n0x.control.v1.ReadFlowEventsResponse.entries:type_name -> n0x.control.v1.FlowEventEntry
+	152, // 101: n0x.control.v1.AdmitWorkloadOfferResponse.response:type_name -> n0x.connectivity.v1.AdmitWorkloadOfferResponse
+	153, // 102: n0x.control.v1.RenewWorkloadOfferResponse.response:type_name -> n0x.connectivity.v1.RenewWorkloadOfferResponse
+	151, // 103: n0x.control.v1.RegisterWorkloadFromHostResponse.response:type_name -> n0x.workloads.v1.RegisterWorkloadFromHostResponse
+	2,   // 104: n0x.control.v1.NodeProbeAnswer.verdict:type_name -> n0x.control.v1.NodeProbeVerdict
+	112, // 105: n0x.control.v1.NodeFlowTapAnswer.samples:type_name -> n0x.control.v1.PairFlowSample
+	10,  // 106: n0x.control.v1.QueryNodeProbeRequest.scope:type_name -> n0x.control.v1.Scope
+	154, // 107: n0x.control.v1.QueryNodeProbeRequest.query:type_name -> n0x.signed.v1.NodeProbeQuery
+	1,   // 108: n0x.control.v1.QueryNodeProbeResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
+	111, // 109: n0x.control.v1.QueryNodeProbeResponse.answer:type_name -> n0x.control.v1.NodeProbeAnswer
+	0,   // 110: n0x.control.v1.QueryNodeProbeResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
+	10,  // 111: n0x.control.v1.QueryNodeFlowTapRequest.scope:type_name -> n0x.control.v1.Scope
+	155, // 112: n0x.control.v1.QueryNodeFlowTapRequest.query:type_name -> n0x.signed.v1.NodeFlowTapQuery
+	1,   // 113: n0x.control.v1.QueryNodeFlowTapResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
+	113, // 114: n0x.control.v1.QueryNodeFlowTapResponse.answer:type_name -> n0x.control.v1.NodeFlowTapAnswer
+	0,   // 115: n0x.control.v1.QueryNodeFlowTapResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
+	118, // 116: n0x.control.v1.NodeDiagnosticsAnswer.memory:type_name -> n0x.control.v1.MemoryDetail
+	119, // 117: n0x.control.v1.NodeDiagnosticsAnswer.processes:type_name -> n0x.control.v1.ProcessInfo
+	120, // 118: n0x.control.v1.NodeDiagnosticsAnswer.mounts:type_name -> n0x.control.v1.MountInfo
+	121, // 119: n0x.control.v1.NodeDiagnosticsAnswer.sockets:type_name -> n0x.control.v1.SocketSummary
+	122, // 120: n0x.control.v1.NodeDiagnosticsAnswer.peers:type_name -> n0x.control.v1.PeerHealth
+	123, // 121: n0x.control.v1.NodeDiagnosticsAnswer.top_ports:type_name -> n0x.control.v1.TopPortCounter
+	137, // 122: n0x.control.v1.NodeLogEntry.fields:type_name -> n0x.control.v1.NodeLogEntry.FieldsEntry
+	125, // 123: n0x.control.v1.NodeLogsAnswer.entries:type_name -> n0x.control.v1.NodeLogEntry
+	138, // 124: n0x.control.v1.NodeLogsAnswer.level_counts:type_name -> n0x.control.v1.NodeLogsAnswer.LevelCountsEntry
+	10,  // 125: n0x.control.v1.QueryNodeDiagnosticsRequest.scope:type_name -> n0x.control.v1.Scope
+	156, // 126: n0x.control.v1.QueryNodeDiagnosticsRequest.query:type_name -> n0x.signed.v1.NodeDiagnosticsQuery
+	1,   // 127: n0x.control.v1.QueryNodeDiagnosticsResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
+	124, // 128: n0x.control.v1.QueryNodeDiagnosticsResponse.answer:type_name -> n0x.control.v1.NodeDiagnosticsAnswer
+	0,   // 129: n0x.control.v1.QueryNodeDiagnosticsResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
+	10,  // 130: n0x.control.v1.QueryNodeLogsRequest.scope:type_name -> n0x.control.v1.Scope
+	157, // 131: n0x.control.v1.QueryNodeLogsRequest.query:type_name -> n0x.signed.v1.NodeLogsQuery
+	1,   // 132: n0x.control.v1.QueryNodeLogsResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
+	126, // 133: n0x.control.v1.QueryNodeLogsResponse.answer:type_name -> n0x.control.v1.NodeLogsAnswer
+	0,   // 134: n0x.control.v1.QueryNodeLogsResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
+	131, // 135: n0x.control.v1.NodeFlowsAnswer.flows:type_name -> n0x.control.v1.TrafficFlowRecord
+	139, // 136: n0x.control.v1.NodeFlowsAnswer.bytes_by_app_proto:type_name -> n0x.control.v1.NodeFlowsAnswer.BytesByAppProtoEntry
+	140, // 137: n0x.control.v1.NodeFlowsAnswer.counts_by_app_proto:type_name -> n0x.control.v1.NodeFlowsAnswer.CountsByAppProtoEntry
+	141, // 138: n0x.control.v1.NodeFlowsAnswer.bytes_by_port:type_name -> n0x.control.v1.NodeFlowsAnswer.BytesByPortEntry
+	10,  // 139: n0x.control.v1.QueryNodeFlowsRequest.scope:type_name -> n0x.control.v1.Scope
+	158, // 140: n0x.control.v1.QueryNodeFlowsRequest.query:type_name -> n0x.signed.v1.NodeFlowsQuery
+	1,   // 141: n0x.control.v1.QueryNodeFlowsResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
+	132, // 142: n0x.control.v1.QueryNodeFlowsResponse.answer:type_name -> n0x.control.v1.NodeFlowsAnswer
+	0,   // 143: n0x.control.v1.QueryNodeFlowsResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
+	37,  // 144: n0x.control.v1.MetricsDocument.GaugesEntry.value:type_name -> n0x.control.v1.GaugeAggregate
+	16,  // 145: n0x.control.v1.NodeControlService.BeginActivation:input_type -> n0x.control.v1.BeginActivationRequest
+	18,  // 146: n0x.control.v1.NodeControlService.ActivateNode:input_type -> n0x.control.v1.ActivateNodeRequest
+	20,  // 147: n0x.control.v1.NodeControlService.RecoverSession:input_type -> n0x.control.v1.RecoverSessionRequest
+	22,  // 148: n0x.control.v1.NodeControlService.GetSnapshot:input_type -> n0x.control.v1.GetSnapshotRequest
+	24,  // 149: n0x.control.v1.NodeControlService.RenewLease:input_type -> n0x.control.v1.RenewLeaseRequest
+	26,  // 150: n0x.control.v1.NodeControlService.ReportState:input_type -> n0x.control.v1.ReportStateRequest
+	34,  // 151: n0x.control.v1.NodeControlService.ReportFlows:input_type -> n0x.control.v1.ReportFlowsRequest
+	102, // 152: n0x.control.v1.NodeControlService.RegisterWorkloadFromHost:input_type -> n0x.control.v1.RegisterWorkloadFromHostRequest
+	39,  // 153: n0x.control.v1.NodeControlService.AnswerNodeQuery:input_type -> n0x.control.v1.AnswerNodeQueryRequest
+	43,  // 154: n0x.control.v1.AuthorityControlService.PublishConfiguration:input_type -> n0x.control.v1.PublishConfigurationRequest
+	45,  // 155: n0x.control.v1.AuthorityControlService.AcquireAuthorityGrant:input_type -> n0x.control.v1.AcquireAuthorityGrantRequest
+	47,  // 156: n0x.control.v1.AuthorityStoreService.CommitRecovery:input_type -> n0x.control.v1.CommitRecoveryRequest
+	49,  // 157: n0x.control.v1.AuthorityStoreService.MarkEmissionDelivered:input_type -> n0x.control.v1.MarkEmissionDeliveredRequest
+	51,  // 158: n0x.control.v1.AuthorityStoreService.ReadEmission:input_type -> n0x.control.v1.ReadEmissionRequest
+	53,  // 159: n0x.control.v1.AuthorityStoreService.CommitEmission:input_type -> n0x.control.v1.CommitEmissionRequest
+	55,  // 160: n0x.control.v1.AuthorityStoreService.CommitAck:input_type -> n0x.control.v1.CommitAckRequest
+	57,  // 161: n0x.control.v1.AuthorityStoreService.ReadScope:input_type -> n0x.control.v1.ReadScopeRequest
+	59,  // 162: n0x.control.v1.AuthorityStoreService.ReadConfiguration:input_type -> n0x.control.v1.ReadConfigurationRequest
+	61,  // 163: n0x.control.v1.AuthorityStoreService.ReadActivation:input_type -> n0x.control.v1.ReadActivationRequest
+	63,  // 164: n0x.control.v1.AuthorityStoreService.CommitActivation:input_type -> n0x.control.v1.CommitActivationRequest
+	65,  // 165: n0x.control.v1.BrokerStoreService.ReadBrokerConfiguration:input_type -> n0x.control.v1.ReadBrokerConfigurationRequest
+	67,  // 166: n0x.control.v1.BrokerStoreService.ReadBrokerScope:input_type -> n0x.control.v1.ReadBrokerScopeRequest
+	69,  // 167: n0x.control.v1.BrokerStoreService.ReadBrokerActivation:input_type -> n0x.control.v1.ReadBrokerActivationRequest
+	71,  // 168: n0x.control.v1.OwnershipCandidateService.GetCandidate:input_type -> n0x.control.v1.GetCandidateRequest
+	73,  // 169: n0x.control.v1.OwnershipAdminService.ChangeOwner:input_type -> n0x.control.v1.ChangeOwnerRequest
+	75,  // 170: n0x.control.v1.ControlObservationsService.ReadProjection:input_type -> n0x.control.v1.ReadProjectionRequest
+	105, // 171: n0x.control.v1.ControlObservationsService.ReadFlowEvents:input_type -> n0x.control.v1.ReadFlowEventsRequest
+	77,  // 172: n0x.control.v1.ControlObservationsService.QueryNodeMetrics:input_type -> n0x.control.v1.QueryNodeMetricsRequest
+	114, // 173: n0x.control.v1.ControlObservationsService.QueryNodeProbe:input_type -> n0x.control.v1.QueryNodeProbeRequest
+	116, // 174: n0x.control.v1.ControlObservationsService.QueryNodeFlowTap:input_type -> n0x.control.v1.QueryNodeFlowTapRequest
+	127, // 175: n0x.control.v1.ControlObservationsService.QueryNodeDiagnostics:input_type -> n0x.control.v1.QueryNodeDiagnosticsRequest
+	129, // 176: n0x.control.v1.ControlObservationsService.QueryNodeLogs:input_type -> n0x.control.v1.QueryNodeLogsRequest
+	133, // 177: n0x.control.v1.ControlObservationsService.QueryNodeFlows:input_type -> n0x.control.v1.QueryNodeFlowsRequest
+	79,  // 178: n0x.control.v1.OwnershipAutomaticService.ClaimOwner:input_type -> n0x.control.v1.ClaimOwnerRequest
+	81,  // 179: n0x.control.v1.OwnershipAutomaticService.ClaimableScopes:input_type -> n0x.control.v1.ClaimableScopesRequest
+	83,  // 180: n0x.control.v1.OwnershipAutomaticService.Handoff:input_type -> n0x.control.v1.HandoffRequest
+	85,  // 181: n0x.control.v1.ControllerDrainService.Drain:input_type -> n0x.control.v1.DrainRequest
+	87,  // 182: n0x.control.v1.OwnerRouteCandidateService.GetRouteCandidate:input_type -> n0x.control.v1.GetRouteCandidateRequest
+	89,  // 183: n0x.control.v1.OwnerRoutesService.ReadRoute:input_type -> n0x.control.v1.ReadRouteRequest
+	91,  // 184: n0x.control.v1.ConnectivityControlService.Admit:input_type -> n0x.control.v1.AdmitRequest
+	100, // 185: n0x.control.v1.ConnectivityControlService.AdmitWorkloadOffer:input_type -> n0x.control.v1.AdmitWorkloadOfferRequest
+	101, // 186: n0x.control.v1.ConnectivityControlService.RenewWorkloadOffer:input_type -> n0x.control.v1.RenewWorkloadOfferRequest
+	93,  // 187: n0x.control.v1.NodeDiscoveryService.LocateScope:input_type -> n0x.control.v1.LocateScopeRequest
+	95,  // 188: n0x.control.v1.AlertEvaluationService.ListAlertRules:input_type -> n0x.control.v1.ListAlertRulesRequest
+	98,  // 189: n0x.control.v1.AlertEvaluationService.RecordAlertTransitions:input_type -> n0x.control.v1.RecordAlertTransitionsRequest
+	103, // 190: n0x.control.v1.NodeWorkloadRegistrationService.RegisterNodeWorkload:input_type -> n0x.control.v1.RegisterNodeWorkloadRequest
+	17,  // 191: n0x.control.v1.NodeControlService.BeginActivation:output_type -> n0x.control.v1.BeginActivationResponse
+	19,  // 192: n0x.control.v1.NodeControlService.ActivateNode:output_type -> n0x.control.v1.ActivateNodeResponse
+	21,  // 193: n0x.control.v1.NodeControlService.RecoverSession:output_type -> n0x.control.v1.RecoverSessionResponse
+	23,  // 194: n0x.control.v1.NodeControlService.GetSnapshot:output_type -> n0x.control.v1.GetSnapshotResponse
+	25,  // 195: n0x.control.v1.NodeControlService.RenewLease:output_type -> n0x.control.v1.RenewLeaseResponse
+	27,  // 196: n0x.control.v1.NodeControlService.ReportState:output_type -> n0x.control.v1.ReportStateResponse
+	35,  // 197: n0x.control.v1.NodeControlService.ReportFlows:output_type -> n0x.control.v1.ReportFlowsResponse
+	110, // 198: n0x.control.v1.NodeControlService.RegisterWorkloadFromHost:output_type -> n0x.control.v1.RegisterWorkloadFromHostResponse
+	40,  // 199: n0x.control.v1.NodeControlService.AnswerNodeQuery:output_type -> n0x.control.v1.AnswerNodeQueryResponse
+	44,  // 200: n0x.control.v1.AuthorityControlService.PublishConfiguration:output_type -> n0x.control.v1.PublishConfigurationResponse
+	46,  // 201: n0x.control.v1.AuthorityControlService.AcquireAuthorityGrant:output_type -> n0x.control.v1.AcquireAuthorityGrantResponse
+	48,  // 202: n0x.control.v1.AuthorityStoreService.CommitRecovery:output_type -> n0x.control.v1.CommitRecoveryResponse
+	50,  // 203: n0x.control.v1.AuthorityStoreService.MarkEmissionDelivered:output_type -> n0x.control.v1.MarkEmissionDeliveredResponse
+	52,  // 204: n0x.control.v1.AuthorityStoreService.ReadEmission:output_type -> n0x.control.v1.ReadEmissionResponse
+	54,  // 205: n0x.control.v1.AuthorityStoreService.CommitEmission:output_type -> n0x.control.v1.CommitEmissionResponse
+	56,  // 206: n0x.control.v1.AuthorityStoreService.CommitAck:output_type -> n0x.control.v1.CommitAckResponse
+	58,  // 207: n0x.control.v1.AuthorityStoreService.ReadScope:output_type -> n0x.control.v1.ReadScopeResponse
+	60,  // 208: n0x.control.v1.AuthorityStoreService.ReadConfiguration:output_type -> n0x.control.v1.ReadConfigurationResponse
+	62,  // 209: n0x.control.v1.AuthorityStoreService.ReadActivation:output_type -> n0x.control.v1.ReadActivationResponse
+	64,  // 210: n0x.control.v1.AuthorityStoreService.CommitActivation:output_type -> n0x.control.v1.CommitActivationResponse
+	66,  // 211: n0x.control.v1.BrokerStoreService.ReadBrokerConfiguration:output_type -> n0x.control.v1.ReadBrokerConfigurationResponse
+	68,  // 212: n0x.control.v1.BrokerStoreService.ReadBrokerScope:output_type -> n0x.control.v1.ReadBrokerScopeResponse
+	70,  // 213: n0x.control.v1.BrokerStoreService.ReadBrokerActivation:output_type -> n0x.control.v1.ReadBrokerActivationResponse
+	72,  // 214: n0x.control.v1.OwnershipCandidateService.GetCandidate:output_type -> n0x.control.v1.GetCandidateResponse
+	74,  // 215: n0x.control.v1.OwnershipAdminService.ChangeOwner:output_type -> n0x.control.v1.ChangeOwnerResponse
+	76,  // 216: n0x.control.v1.ControlObservationsService.ReadProjection:output_type -> n0x.control.v1.ReadProjectionResponse
+	107, // 217: n0x.control.v1.ControlObservationsService.ReadFlowEvents:output_type -> n0x.control.v1.ReadFlowEventsResponse
+	78,  // 218: n0x.control.v1.ControlObservationsService.QueryNodeMetrics:output_type -> n0x.control.v1.QueryNodeMetricsResponse
+	115, // 219: n0x.control.v1.ControlObservationsService.QueryNodeProbe:output_type -> n0x.control.v1.QueryNodeProbeResponse
+	117, // 220: n0x.control.v1.ControlObservationsService.QueryNodeFlowTap:output_type -> n0x.control.v1.QueryNodeFlowTapResponse
+	128, // 221: n0x.control.v1.ControlObservationsService.QueryNodeDiagnostics:output_type -> n0x.control.v1.QueryNodeDiagnosticsResponse
+	130, // 222: n0x.control.v1.ControlObservationsService.QueryNodeLogs:output_type -> n0x.control.v1.QueryNodeLogsResponse
+	134, // 223: n0x.control.v1.ControlObservationsService.QueryNodeFlows:output_type -> n0x.control.v1.QueryNodeFlowsResponse
+	80,  // 224: n0x.control.v1.OwnershipAutomaticService.ClaimOwner:output_type -> n0x.control.v1.ClaimOwnerResponse
+	82,  // 225: n0x.control.v1.OwnershipAutomaticService.ClaimableScopes:output_type -> n0x.control.v1.ClaimableScopesResponse
+	84,  // 226: n0x.control.v1.OwnershipAutomaticService.Handoff:output_type -> n0x.control.v1.HandoffResponse
+	86,  // 227: n0x.control.v1.ControllerDrainService.Drain:output_type -> n0x.control.v1.DrainResponse
+	88,  // 228: n0x.control.v1.OwnerRouteCandidateService.GetRouteCandidate:output_type -> n0x.control.v1.GetRouteCandidateResponse
+	90,  // 229: n0x.control.v1.OwnerRoutesService.ReadRoute:output_type -> n0x.control.v1.ReadRouteResponse
+	92,  // 230: n0x.control.v1.ConnectivityControlService.Admit:output_type -> n0x.control.v1.AdmitResponse
+	108, // 231: n0x.control.v1.ConnectivityControlService.AdmitWorkloadOffer:output_type -> n0x.control.v1.AdmitWorkloadOfferResponse
+	109, // 232: n0x.control.v1.ConnectivityControlService.RenewWorkloadOffer:output_type -> n0x.control.v1.RenewWorkloadOfferResponse
+	94,  // 233: n0x.control.v1.NodeDiscoveryService.LocateScope:output_type -> n0x.control.v1.LocateScopeResponse
+	96,  // 234: n0x.control.v1.AlertEvaluationService.ListAlertRules:output_type -> n0x.control.v1.ListAlertRulesResponse
+	99,  // 235: n0x.control.v1.AlertEvaluationService.RecordAlertTransitions:output_type -> n0x.control.v1.RecordAlertTransitionsResponse
+	104, // 236: n0x.control.v1.NodeWorkloadRegistrationService.RegisterNodeWorkload:output_type -> n0x.control.v1.RegisterNodeWorkloadResponse
+	191, // [191:237] is the sub-list for method output_type
+	145, // [145:191] is the sub-list for method input_type
+	145, // [145:145] is the sub-list for extension type_name
+	145, // [145:145] is the sub-list for extension extendee
+	0,   // [0:145] is the sub-list for field type_name
 }
 
 func init() { file_n0x_control_v1_control_proto_init() }
@@ -9899,6 +10442,7 @@ func file_n0x_control_v1_control_proto_init() {
 		(*AnswerNodeQueryRequest_FlowTap)(nil),
 		(*AnswerNodeQueryRequest_Diagnostics)(nil),
 		(*AnswerNodeQueryRequest_Logs)(nil),
+		(*AnswerNodeQueryRequest_Flows)(nil),
 	}
 	file_n0x_control_v1_control_proto_msgTypes[100].OneofWrappers = []any{}
 	file_n0x_control_v1_control_proto_msgTypes[102].OneofWrappers = []any{}
@@ -9911,7 +10455,7 @@ func file_n0x_control_v1_control_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_control_v1_control_proto_rawDesc), len(file_n0x_control_v1_control_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   132,
+			NumMessages:   139,
 			NumExtensions: 0,
 			NumServices:   15,
 		},

@@ -1370,6 +1370,7 @@ const (
 	ControlObservationsService_QueryNodeFlowTap_FullMethodName     = "/n0x.control.v1.ControlObservationsService/QueryNodeFlowTap"
 	ControlObservationsService_QueryNodeDiagnostics_FullMethodName = "/n0x.control.v1.ControlObservationsService/QueryNodeDiagnostics"
 	ControlObservationsService_QueryNodeLogs_FullMethodName        = "/n0x.control.v1.ControlObservationsService/QueryNodeLogs"
+	ControlObservationsService_QueryNodeFlows_FullMethodName       = "/n0x.control.v1.ControlObservationsService/QueryNodeFlows"
 )
 
 // ControlObservationsServiceClient is the client API for ControlObservationsService service.
@@ -1387,6 +1388,7 @@ type ControlObservationsServiceClient interface {
 	QueryNodeFlowTap(ctx context.Context, in *QueryNodeFlowTapRequest, opts ...grpc.CallOption) (*QueryNodeFlowTapResponse, error)
 	QueryNodeDiagnostics(ctx context.Context, in *QueryNodeDiagnosticsRequest, opts ...grpc.CallOption) (*QueryNodeDiagnosticsResponse, error)
 	QueryNodeLogs(ctx context.Context, in *QueryNodeLogsRequest, opts ...grpc.CallOption) (*QueryNodeLogsResponse, error)
+	QueryNodeFlows(ctx context.Context, in *QueryNodeFlowsRequest, opts ...grpc.CallOption) (*QueryNodeFlowsResponse, error)
 }
 
 type controlObservationsServiceClient struct {
@@ -1467,6 +1469,16 @@ func (c *controlObservationsServiceClient) QueryNodeLogs(ctx context.Context, in
 	return out, nil
 }
 
+func (c *controlObservationsServiceClient) QueryNodeFlows(ctx context.Context, in *QueryNodeFlowsRequest, opts ...grpc.CallOption) (*QueryNodeFlowsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(QueryNodeFlowsResponse)
+	err := c.cc.Invoke(ctx, ControlObservationsService_QueryNodeFlows_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ControlObservationsServiceServer is the server API for ControlObservationsService service.
 // All implementations must embed UnimplementedControlObservationsServiceServer
 // for forward compatibility.
@@ -1482,6 +1494,7 @@ type ControlObservationsServiceServer interface {
 	QueryNodeFlowTap(context.Context, *QueryNodeFlowTapRequest) (*QueryNodeFlowTapResponse, error)
 	QueryNodeDiagnostics(context.Context, *QueryNodeDiagnosticsRequest) (*QueryNodeDiagnosticsResponse, error)
 	QueryNodeLogs(context.Context, *QueryNodeLogsRequest) (*QueryNodeLogsResponse, error)
+	QueryNodeFlows(context.Context, *QueryNodeFlowsRequest) (*QueryNodeFlowsResponse, error)
 	mustEmbedUnimplementedControlObservationsServiceServer()
 }
 
@@ -1512,6 +1525,9 @@ func (UnimplementedControlObservationsServiceServer) QueryNodeDiagnostics(contex
 }
 func (UnimplementedControlObservationsServiceServer) QueryNodeLogs(context.Context, *QueryNodeLogsRequest) (*QueryNodeLogsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method QueryNodeLogs not implemented")
+}
+func (UnimplementedControlObservationsServiceServer) QueryNodeFlows(context.Context, *QueryNodeFlowsRequest) (*QueryNodeFlowsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method QueryNodeFlows not implemented")
 }
 func (UnimplementedControlObservationsServiceServer) mustEmbedUnimplementedControlObservationsServiceServer() {
 }
@@ -1661,6 +1677,24 @@ func _ControlObservationsService_QueryNodeLogs_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ControlObservationsService_QueryNodeFlows_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryNodeFlowsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ControlObservationsServiceServer).QueryNodeFlows(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ControlObservationsService_QueryNodeFlows_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ControlObservationsServiceServer).QueryNodeFlows(ctx, req.(*QueryNodeFlowsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ControlObservationsService_ServiceDesc is the grpc.ServiceDesc for ControlObservationsService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1695,6 +1729,10 @@ var ControlObservationsService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "QueryNodeLogs",
 			Handler:    _ControlObservationsService_QueryNodeLogs_Handler,
+		},
+		{
+			MethodName: "QueryNodeFlows",
+			Handler:    _ControlObservationsService_QueryNodeFlows_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

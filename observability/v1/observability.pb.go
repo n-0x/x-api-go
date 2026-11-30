@@ -488,6 +488,270 @@ func (x *GetRetentionPolicyResponse) GetConfigurableCentralDays() []uint32 {
 	return nil
 }
 
+type QueryFlowsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId      string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	NodeIds       []string               `protobuf:"bytes,3,rep,name=node_ids,json=nodeIds,proto3" json:"node_ids,omitempty"`
+	Scope         string                 `protobuf:"bytes,4,opt,name=scope,proto3" json:"scope,omitempty"`
+	InterfaceName string                 `protobuf:"bytes,5,opt,name=interface_name,json=interfaceName,proto3" json:"interface_name,omitempty"`
+	L2Protos      []string               `protobuf:"bytes,6,rep,name=l2_protos,json=l2Protos,proto3" json:"l2_protos,omitempty"`
+	L4Protos      []string               `protobuf:"bytes,7,rep,name=l4_protos,json=l4Protos,proto3" json:"l4_protos,omitempty"`
+	AppProtos     []string               `protobuf:"bytes,8,rep,name=app_protos,json=appProtos,proto3" json:"app_protos,omitempty"`
+	SrcIp         string                 `protobuf:"bytes,9,opt,name=src_ip,json=srcIp,proto3" json:"src_ip,omitempty"`
+	DstIp         string                 `protobuf:"bytes,10,opt,name=dst_ip,json=dstIp,proto3" json:"dst_ip,omitempty"`
+	Port          uint32                 `protobuf:"varint,11,opt,name=port,proto3" json:"port,omitempty"`
+	Action        string                 `protobuf:"bytes,12,opt,name=action,proto3" json:"action,omitempty"`
+	SinceUnixMs   int64                  `protobuf:"varint,13,opt,name=since_unix_ms,json=sinceUnixMs,proto3" json:"since_unix_ms,omitempty"`
+	UntilUnixMs   int64                  `protobuf:"varint,14,opt,name=until_unix_ms,json=untilUnixMs,proto3" json:"until_unix_ms,omitempty"`
+	Contains      string                 `protobuf:"bytes,15,opt,name=contains,proto3" json:"contains,omitempty"`
+	Limit         uint32                 `protobuf:"varint,16,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryFlowsRequest) Reset() {
+	*x = QueryFlowsRequest{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryFlowsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryFlowsRequest) ProtoMessage() {}
+
+func (x *QueryFlowsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryFlowsRequest.ProtoReflect.Descriptor instead.
+func (*QueryFlowsRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *QueryFlowsRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *QueryFlowsRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *QueryFlowsRequest) GetNodeIds() []string {
+	if x != nil {
+		return x.NodeIds
+	}
+	return nil
+}
+
+func (x *QueryFlowsRequest) GetScope() string {
+	if x != nil {
+		return x.Scope
+	}
+	return ""
+}
+
+func (x *QueryFlowsRequest) GetInterfaceName() string {
+	if x != nil {
+		return x.InterfaceName
+	}
+	return ""
+}
+
+func (x *QueryFlowsRequest) GetL2Protos() []string {
+	if x != nil {
+		return x.L2Protos
+	}
+	return nil
+}
+
+func (x *QueryFlowsRequest) GetL4Protos() []string {
+	if x != nil {
+		return x.L4Protos
+	}
+	return nil
+}
+
+func (x *QueryFlowsRequest) GetAppProtos() []string {
+	if x != nil {
+		return x.AppProtos
+	}
+	return nil
+}
+
+func (x *QueryFlowsRequest) GetSrcIp() string {
+	if x != nil {
+		return x.SrcIp
+	}
+	return ""
+}
+
+func (x *QueryFlowsRequest) GetDstIp() string {
+	if x != nil {
+		return x.DstIp
+	}
+	return ""
+}
+
+func (x *QueryFlowsRequest) GetPort() uint32 {
+	if x != nil {
+		return x.Port
+	}
+	return 0
+}
+
+func (x *QueryFlowsRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *QueryFlowsRequest) GetSinceUnixMs() int64 {
+	if x != nil {
+		return x.SinceUnixMs
+	}
+	return 0
+}
+
+func (x *QueryFlowsRequest) GetUntilUnixMs() int64 {
+	if x != nil {
+		return x.UntilUnixMs
+	}
+	return 0
+}
+
+func (x *QueryFlowsRequest) GetContains() string {
+	if x != nil {
+		return x.Contains
+	}
+	return ""
+}
+
+func (x *QueryFlowsRequest) GetLimit() uint32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type QueryFlowsResponse struct {
+	state            protoimpl.MessageState   `protogen:"open.v1"`
+	Availability     v1.Availability          `protobuf:"varint,1,opt,name=availability,proto3,enum=n0x.metrics.v1.Availability" json:"availability,omitempty"`
+	Flows            []*v11.TrafficFlowRecord `protobuf:"bytes,2,rep,name=flows,proto3" json:"flows,omitempty"`
+	Truncated        bool                     `protobuf:"varint,3,opt,name=truncated,proto3" json:"truncated,omitempty"`
+	TotalMatched     uint32                   `protobuf:"varint,4,opt,name=total_matched,json=totalMatched,proto3" json:"total_matched,omitempty"`
+	BytesByAppProto  map[string]uint64        `protobuf:"bytes,5,rep,name=bytes_by_app_proto,json=bytesByAppProto,proto3" json:"bytes_by_app_proto,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	CountsByAppProto map[string]uint64        `protobuf:"bytes,6,rep,name=counts_by_app_proto,json=countsByAppProto,proto3" json:"counts_by_app_proto,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	BytesByPort      map[uint32]uint64        `protobuf:"bytes,7,rep,name=bytes_by_port,json=bytesByPort,proto3" json:"bytes_by_port,omitempty" protobuf_key:"varint,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	Source           string                   `protobuf:"bytes,8,opt,name=source,proto3" json:"source,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *QueryFlowsResponse) Reset() {
+	*x = QueryFlowsResponse{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryFlowsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryFlowsResponse) ProtoMessage() {}
+
+func (x *QueryFlowsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryFlowsResponse.ProtoReflect.Descriptor instead.
+func (*QueryFlowsResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *QueryFlowsResponse) GetAvailability() v1.Availability {
+	if x != nil {
+		return x.Availability
+	}
+	return v1.Availability(0)
+}
+
+func (x *QueryFlowsResponse) GetFlows() []*v11.TrafficFlowRecord {
+	if x != nil {
+		return x.Flows
+	}
+	return nil
+}
+
+func (x *QueryFlowsResponse) GetTruncated() bool {
+	if x != nil {
+		return x.Truncated
+	}
+	return false
+}
+
+func (x *QueryFlowsResponse) GetTotalMatched() uint32 {
+	if x != nil {
+		return x.TotalMatched
+	}
+	return 0
+}
+
+func (x *QueryFlowsResponse) GetBytesByAppProto() map[string]uint64 {
+	if x != nil {
+		return x.BytesByAppProto
+	}
+	return nil
+}
+
+func (x *QueryFlowsResponse) GetCountsByAppProto() map[string]uint64 {
+	if x != nil {
+		return x.CountsByAppProto
+	}
+	return nil
+}
+
+func (x *QueryFlowsResponse) GetBytesByPort() map[uint32]uint64 {
+	if x != nil {
+		return x.BytesByPort
+	}
+	return nil
+}
+
+func (x *QueryFlowsResponse) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
 var File_n0x_observability_v1_observability_proto protoreflect.FileDescriptor
 
 const file_n0x_observability_v1_observability_proto_rawDesc = "" +
@@ -533,14 +797,55 @@ const file_n0x_observability_v1_observability_proto_rawDesc = "" +
 	"\x14local_retention_days\x18\x02 \x01(\rR\x12localRetentionDays\x126\n" +
 	"\x17central_storage_enabled\x18\x03 \x01(\bR\x15centralStorageEnabled\x12\x1b\n" +
 	"\tplan_tier\x18\x04 \x01(\tR\bplanTier\x12:\n" +
-	"\x19configurable_central_days\x18\x05 \x03(\rR\x17configurableCentralDays2\xa2\x06\n" +
+	"\x19configurable_central_days\x18\x05 \x03(\rR\x17configurableCentralDays\"\xd4\x03\n" +
+	"\x11QueryFlowsRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12\x19\n" +
+	"\bnode_ids\x18\x03 \x03(\tR\anodeIds\x12\x14\n" +
+	"\x05scope\x18\x04 \x01(\tR\x05scope\x12%\n" +
+	"\x0einterface_name\x18\x05 \x01(\tR\rinterfaceName\x12\x1b\n" +
+	"\tl2_protos\x18\x06 \x03(\tR\bl2Protos\x12\x1b\n" +
+	"\tl4_protos\x18\a \x03(\tR\bl4Protos\x12\x1d\n" +
+	"\n" +
+	"app_protos\x18\b \x03(\tR\tappProtos\x12\x15\n" +
+	"\x06src_ip\x18\t \x01(\tR\x05srcIp\x12\x15\n" +
+	"\x06dst_ip\x18\n" +
+	" \x01(\tR\x05dstIp\x12\x12\n" +
+	"\x04port\x18\v \x01(\rR\x04port\x12\x16\n" +
+	"\x06action\x18\f \x01(\tR\x06action\x12\"\n" +
+	"\rsince_unix_ms\x18\r \x01(\x03R\vsinceUnixMs\x12\"\n" +
+	"\runtil_unix_ms\x18\x0e \x01(\x03R\vuntilUnixMs\x12\x1a\n" +
+	"\bcontains\x18\x0f \x01(\tR\bcontains\x12\x14\n" +
+	"\x05limit\x18\x10 \x01(\rR\x05limit\"\xed\x05\n" +
+	"\x12QueryFlowsResponse\x12@\n" +
+	"\favailability\x18\x01 \x01(\x0e2\x1c.n0x.metrics.v1.AvailabilityR\favailability\x127\n" +
+	"\x05flows\x18\x02 \x03(\v2!.n0x.control.v1.TrafficFlowRecordR\x05flows\x12\x1c\n" +
+	"\ttruncated\x18\x03 \x01(\bR\ttruncated\x12#\n" +
+	"\rtotal_matched\x18\x04 \x01(\rR\ftotalMatched\x12j\n" +
+	"\x12bytes_by_app_proto\x18\x05 \x03(\v2=.n0x.observability.v1.QueryFlowsResponse.BytesByAppProtoEntryR\x0fbytesByAppProto\x12m\n" +
+	"\x13counts_by_app_proto\x18\x06 \x03(\v2>.n0x.observability.v1.QueryFlowsResponse.CountsByAppProtoEntryR\x10countsByAppProto\x12]\n" +
+	"\rbytes_by_port\x18\a \x03(\v29.n0x.observability.v1.QueryFlowsResponse.BytesByPortEntryR\vbytesByPort\x12\x16\n" +
+	"\x06source\x18\b \x01(\tR\x06source\x1aB\n" +
+	"\x14BytesByAppProtoEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\x04R\x05value:\x028\x01\x1aC\n" +
+	"\x15CountsByAppProtoEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\x04R\x05value:\x028\x01\x1a>\n" +
+	"\x10BytesByPortEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\rR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\x04R\x05value:\x028\x012\x81\b\n" +
 	"\x14ObservabilityService\x12\x88\x02\n" +
 	"\x12GetNodeDiagnostics\x12/.n0x.observability.v1.GetNodeDiagnosticsRequest\x1a0.n0x.observability.v1.GetNodeDiagnosticsResponse\"\x8e\x01\xb2\xe1\x18\x89\x01\b\x01\x12\n" +
 	"nodes.read\x1ayGet live host and overlay diagnostics for a node, including CPU, memory, processes, sockets, mounts, peers and top ports.\x12\xee\x01\n" +
 	"\rQueryNodeLogs\x12*.n0x.observability.v1.QueryNodeLogsRequest\x1a+.n0x.observability.v1.QueryNodeLogsResponse\"\x83\x01\xb2\xe1\x18\x7f\b\x01\x12\n" +
 	"nodes.read\x1aoQuery recent log entries from a node, filtered by source, minimum severity level, time range, text or workload.\x12\x8d\x02\n" +
 	"\x12GetRetentionPolicy\x12/.n0x.observability.v1.GetRetentionPolicyRequest\x1a0.n0x.observability.v1.GetRetentionPolicyResponse\"\x93\x01\xb2\xe1\x18\x8e\x01\b\x01\x12\n" +
-	"nodes.read\x1a~Get the tenant observability retention policy, including central and local retention days, plan tier and configurable options.B;Z9github.com/n-0x/x-api-go/observability/v1;observabilityv1b\x06proto3"
+	"nodes.read\x1a~Get the tenant observability retention policy, including central and local retention days, plan tier and configurable options.\x12\xdc\x01\n" +
+	"\n" +
+	"QueryFlows\x12'.n0x.observability.v1.QueryFlowsRequest\x1a(.n0x.observability.v1.QueryFlowsResponse\"{\xb2\xe1\x18w\b\x01\x12\n" +
+	"nodes.read\x1agQuery filtered L2-L7 traffic flows across overlay and host interfaces by protocol, port, IP, or action.B;Z9github.com/n-0x/x-api-go/observability/v1;observabilityv1b\x06proto3"
 
 var (
 	file_n0x_observability_v1_observability_proto_rawDescOnce sync.Once
@@ -554,7 +859,7 @@ func file_n0x_observability_v1_observability_proto_rawDescGZIP() []byte {
 	return file_n0x_observability_v1_observability_proto_rawDescData
 }
 
-var file_n0x_observability_v1_observability_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_n0x_observability_v1_observability_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_n0x_observability_v1_observability_proto_goTypes = []any{
 	(*GetNodeDiagnosticsRequest)(nil),  // 0: n0x.observability.v1.GetNodeDiagnosticsRequest
 	(*GetNodeDiagnosticsResponse)(nil), // 1: n0x.observability.v1.GetNodeDiagnosticsResponse
@@ -562,26 +867,39 @@ var file_n0x_observability_v1_observability_proto_goTypes = []any{
 	(*QueryNodeLogsResponse)(nil),      // 3: n0x.observability.v1.QueryNodeLogsResponse
 	(*GetRetentionPolicyRequest)(nil),  // 4: n0x.observability.v1.GetRetentionPolicyRequest
 	(*GetRetentionPolicyResponse)(nil), // 5: n0x.observability.v1.GetRetentionPolicyResponse
-	(v1.Availability)(0),               // 6: n0x.metrics.v1.Availability
-	(*v11.NodeDiagnosticsAnswer)(nil),  // 7: n0x.control.v1.NodeDiagnosticsAnswer
-	(*v11.NodeLogsAnswer)(nil),         // 8: n0x.control.v1.NodeLogsAnswer
+	(*QueryFlowsRequest)(nil),          // 6: n0x.observability.v1.QueryFlowsRequest
+	(*QueryFlowsResponse)(nil),         // 7: n0x.observability.v1.QueryFlowsResponse
+	nil,                                // 8: n0x.observability.v1.QueryFlowsResponse.BytesByAppProtoEntry
+	nil,                                // 9: n0x.observability.v1.QueryFlowsResponse.CountsByAppProtoEntry
+	nil,                                // 10: n0x.observability.v1.QueryFlowsResponse.BytesByPortEntry
+	(v1.Availability)(0),               // 11: n0x.metrics.v1.Availability
+	(*v11.NodeDiagnosticsAnswer)(nil),  // 12: n0x.control.v1.NodeDiagnosticsAnswer
+	(*v11.NodeLogsAnswer)(nil),         // 13: n0x.control.v1.NodeLogsAnswer
+	(*v11.TrafficFlowRecord)(nil),      // 14: n0x.control.v1.TrafficFlowRecord
 }
 var file_n0x_observability_v1_observability_proto_depIdxs = []int32{
-	6, // 0: n0x.observability.v1.GetNodeDiagnosticsResponse.availability:type_name -> n0x.metrics.v1.Availability
-	7, // 1: n0x.observability.v1.GetNodeDiagnosticsResponse.diagnostics:type_name -> n0x.control.v1.NodeDiagnosticsAnswer
-	6, // 2: n0x.observability.v1.QueryNodeLogsResponse.availability:type_name -> n0x.metrics.v1.Availability
-	8, // 3: n0x.observability.v1.QueryNodeLogsResponse.logs:type_name -> n0x.control.v1.NodeLogsAnswer
-	0, // 4: n0x.observability.v1.ObservabilityService.GetNodeDiagnostics:input_type -> n0x.observability.v1.GetNodeDiagnosticsRequest
-	2, // 5: n0x.observability.v1.ObservabilityService.QueryNodeLogs:input_type -> n0x.observability.v1.QueryNodeLogsRequest
-	4, // 6: n0x.observability.v1.ObservabilityService.GetRetentionPolicy:input_type -> n0x.observability.v1.GetRetentionPolicyRequest
-	1, // 7: n0x.observability.v1.ObservabilityService.GetNodeDiagnostics:output_type -> n0x.observability.v1.GetNodeDiagnosticsResponse
-	3, // 8: n0x.observability.v1.ObservabilityService.QueryNodeLogs:output_type -> n0x.observability.v1.QueryNodeLogsResponse
-	5, // 9: n0x.observability.v1.ObservabilityService.GetRetentionPolicy:output_type -> n0x.observability.v1.GetRetentionPolicyResponse
-	7, // [7:10] is the sub-list for method output_type
-	4, // [4:7] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	11, // 0: n0x.observability.v1.GetNodeDiagnosticsResponse.availability:type_name -> n0x.metrics.v1.Availability
+	12, // 1: n0x.observability.v1.GetNodeDiagnosticsResponse.diagnostics:type_name -> n0x.control.v1.NodeDiagnosticsAnswer
+	11, // 2: n0x.observability.v1.QueryNodeLogsResponse.availability:type_name -> n0x.metrics.v1.Availability
+	13, // 3: n0x.observability.v1.QueryNodeLogsResponse.logs:type_name -> n0x.control.v1.NodeLogsAnswer
+	11, // 4: n0x.observability.v1.QueryFlowsResponse.availability:type_name -> n0x.metrics.v1.Availability
+	14, // 5: n0x.observability.v1.QueryFlowsResponse.flows:type_name -> n0x.control.v1.TrafficFlowRecord
+	8,  // 6: n0x.observability.v1.QueryFlowsResponse.bytes_by_app_proto:type_name -> n0x.observability.v1.QueryFlowsResponse.BytesByAppProtoEntry
+	9,  // 7: n0x.observability.v1.QueryFlowsResponse.counts_by_app_proto:type_name -> n0x.observability.v1.QueryFlowsResponse.CountsByAppProtoEntry
+	10, // 8: n0x.observability.v1.QueryFlowsResponse.bytes_by_port:type_name -> n0x.observability.v1.QueryFlowsResponse.BytesByPortEntry
+	0,  // 9: n0x.observability.v1.ObservabilityService.GetNodeDiagnostics:input_type -> n0x.observability.v1.GetNodeDiagnosticsRequest
+	2,  // 10: n0x.observability.v1.ObservabilityService.QueryNodeLogs:input_type -> n0x.observability.v1.QueryNodeLogsRequest
+	4,  // 11: n0x.observability.v1.ObservabilityService.GetRetentionPolicy:input_type -> n0x.observability.v1.GetRetentionPolicyRequest
+	6,  // 12: n0x.observability.v1.ObservabilityService.QueryFlows:input_type -> n0x.observability.v1.QueryFlowsRequest
+	1,  // 13: n0x.observability.v1.ObservabilityService.GetNodeDiagnostics:output_type -> n0x.observability.v1.GetNodeDiagnosticsResponse
+	3,  // 14: n0x.observability.v1.ObservabilityService.QueryNodeLogs:output_type -> n0x.observability.v1.QueryNodeLogsResponse
+	5,  // 15: n0x.observability.v1.ObservabilityService.GetRetentionPolicy:output_type -> n0x.observability.v1.GetRetentionPolicyResponse
+	7,  // 16: n0x.observability.v1.ObservabilityService.QueryFlows:output_type -> n0x.observability.v1.QueryFlowsResponse
+	13, // [13:17] is the sub-list for method output_type
+	9,  // [9:13] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_n0x_observability_v1_observability_proto_init() }
@@ -595,7 +913,7 @@ func file_n0x_observability_v1_observability_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_observability_v1_observability_proto_rawDesc), len(file_n0x_observability_v1_observability_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

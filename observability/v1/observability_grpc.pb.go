@@ -22,6 +22,7 @@ const (
 	ObservabilityService_GetNodeDiagnostics_FullMethodName = "/n0x.observability.v1.ObservabilityService/GetNodeDiagnostics"
 	ObservabilityService_QueryNodeLogs_FullMethodName      = "/n0x.observability.v1.ObservabilityService/QueryNodeLogs"
 	ObservabilityService_GetRetentionPolicy_FullMethodName = "/n0x.observability.v1.ObservabilityService/GetRetentionPolicy"
+	ObservabilityService_QueryFlows_FullMethodName         = "/n0x.observability.v1.ObservabilityService/QueryFlows"
 )
 
 // ObservabilityServiceClient is the client API for ObservabilityService service.
@@ -34,6 +35,7 @@ type ObservabilityServiceClient interface {
 	GetNodeDiagnostics(ctx context.Context, in *GetNodeDiagnosticsRequest, opts ...grpc.CallOption) (*GetNodeDiagnosticsResponse, error)
 	QueryNodeLogs(ctx context.Context, in *QueryNodeLogsRequest, opts ...grpc.CallOption) (*QueryNodeLogsResponse, error)
 	GetRetentionPolicy(ctx context.Context, in *GetRetentionPolicyRequest, opts ...grpc.CallOption) (*GetRetentionPolicyResponse, error)
+	QueryFlows(ctx context.Context, in *QueryFlowsRequest, opts ...grpc.CallOption) (*QueryFlowsResponse, error)
 }
 
 type observabilityServiceClient struct {
@@ -74,6 +76,16 @@ func (c *observabilityServiceClient) GetRetentionPolicy(ctx context.Context, in 
 	return out, nil
 }
 
+func (c *observabilityServiceClient) QueryFlows(ctx context.Context, in *QueryFlowsRequest, opts ...grpc.CallOption) (*QueryFlowsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(QueryFlowsResponse)
+	err := c.cc.Invoke(ctx, ObservabilityService_QueryFlows_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ObservabilityServiceServer is the server API for ObservabilityService service.
 // All implementations must embed UnimplementedObservabilityServiceServer
 // for forward compatibility.
@@ -84,6 +96,7 @@ type ObservabilityServiceServer interface {
 	GetNodeDiagnostics(context.Context, *GetNodeDiagnosticsRequest) (*GetNodeDiagnosticsResponse, error)
 	QueryNodeLogs(context.Context, *QueryNodeLogsRequest) (*QueryNodeLogsResponse, error)
 	GetRetentionPolicy(context.Context, *GetRetentionPolicyRequest) (*GetRetentionPolicyResponse, error)
+	QueryFlows(context.Context, *QueryFlowsRequest) (*QueryFlowsResponse, error)
 	mustEmbedUnimplementedObservabilityServiceServer()
 }
 
@@ -102,6 +115,9 @@ func (UnimplementedObservabilityServiceServer) QueryNodeLogs(context.Context, *Q
 }
 func (UnimplementedObservabilityServiceServer) GetRetentionPolicy(context.Context, *GetRetentionPolicyRequest) (*GetRetentionPolicyResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetRetentionPolicy not implemented")
+}
+func (UnimplementedObservabilityServiceServer) QueryFlows(context.Context, *QueryFlowsRequest) (*QueryFlowsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method QueryFlows not implemented")
 }
 func (UnimplementedObservabilityServiceServer) mustEmbedUnimplementedObservabilityServiceServer() {}
 func (UnimplementedObservabilityServiceServer) testEmbeddedByValue()                              {}
@@ -178,6 +194,24 @@ func _ObservabilityService_GetRetentionPolicy_Handler(srv interface{}, ctx conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ObservabilityService_QueryFlows_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryFlowsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObservabilityServiceServer).QueryFlows(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ObservabilityService_QueryFlows_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObservabilityServiceServer).QueryFlows(ctx, req.(*QueryFlowsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ObservabilityService_ServiceDesc is the grpc.ServiceDesc for ObservabilityService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -196,6 +230,10 @@ var ObservabilityService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetRetentionPolicy",
 			Handler:    _ObservabilityService_GetRetentionPolicy_Handler,
+		},
+		{
+			MethodName: "QueryFlows",
+			Handler:    _ObservabilityService_QueryFlows_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

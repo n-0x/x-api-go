@@ -33,6 +33,9 @@ const (
 	// ObservabilityServiceGetRetentionPolicyProcedure is the procedure name of the
 	// ObservabilityService's GetRetentionPolicy RPC.
 	ObservabilityServiceGetRetentionPolicyProcedure = "/n0x.observability.v1.ObservabilityService/GetRetentionPolicy"
+	// ObservabilityServiceQueryFlowsProcedure is the procedure name of the ObservabilityService's
+	// QueryFlows RPC.
+	ObservabilityServiceQueryFlowsProcedure = "/n0x.observability.v1.ObservabilityService/QueryFlows"
 )
 
 var (
@@ -57,6 +60,13 @@ var (
 			Procedure:  ObservabilityServiceGetRetentionPolicyProcedure,
 		}
 	})
+	observabilityServiceQueryFlowsSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_observability_v1_observability_proto.Services().ByName("ObservabilityService").Methods().ByName("QueryFlows"),
+			Procedure:  ObservabilityServiceQueryFlowsProcedure,
+		}
+	})
 )
 
 // ObservabilityServiceClient is a client for the n0x.observability.v1.ObservabilityService service.
@@ -64,6 +74,7 @@ type ObservabilityServiceClient interface {
 	GetNodeDiagnostics(context.Context, *v1.GetNodeDiagnosticsRequest) (*v1.GetNodeDiagnosticsResponse, error)
 	QueryNodeLogs(context.Context, *v1.QueryNodeLogsRequest) (*v1.QueryNodeLogsResponse, error)
 	GetRetentionPolicy(context.Context, *v1.GetRetentionPolicyRequest) (*v1.GetRetentionPolicyResponse, error)
+	QueryFlows(context.Context, *v1.QueryFlowsRequest) (*v1.QueryFlowsResponse, error)
 }
 
 // NewObservabilityServiceClient constructs a client for the
@@ -79,6 +90,7 @@ type ObservabilityServiceHandler interface {
 	GetNodeDiagnostics(context.Context, *v1.GetNodeDiagnosticsRequest) (*v1.GetNodeDiagnosticsResponse, error)
 	QueryNodeLogs(context.Context, *v1.QueryNodeLogsRequest) (*v1.QueryNodeLogsResponse, error)
 	GetRetentionPolicy(context.Context, *v1.GetRetentionPolicyRequest) (*v1.GetRetentionPolicyResponse, error)
+	QueryFlows(context.Context, *v1.QueryFlowsRequest) (*v1.QueryFlowsResponse, error)
 }
 
 // RegisterObservabilityServiceHandler registers svc as the
@@ -89,6 +101,7 @@ func RegisterObservabilityServiceHandler(server *connect.Server, svc Observabili
 		connect.Method{Spec: observabilityServiceGetNodeDiagnosticsSpec(), Handler: adapter.getNodeDiagnostics},
 		connect.Method{Spec: observabilityServiceQueryNodeLogsSpec(), Handler: adapter.queryNodeLogs},
 		connect.Method{Spec: observabilityServiceGetRetentionPolicySpec(), Handler: adapter.getRetentionPolicy},
+		connect.Method{Spec: observabilityServiceQueryFlowsSpec(), Handler: adapter.queryFlows},
 	)
 }
 
@@ -105,6 +118,10 @@ func (UnimplementedObservabilityServiceHandler) QueryNodeLogs(context.Context, *
 
 func (UnimplementedObservabilityServiceHandler) GetRetentionPolicy(context.Context, *v1.GetRetentionPolicyRequest) (*v1.GetRetentionPolicyResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.observability.v1.ObservabilityService.GetRetentionPolicy is not implemented")
+}
+
+func (UnimplementedObservabilityServiceHandler) QueryFlows(context.Context, *v1.QueryFlowsRequest) (*v1.QueryFlowsResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.observability.v1.ObservabilityService.QueryFlows is not implemented")
 }
 
 type observabilityServiceClient struct {
@@ -130,6 +147,14 @@ func (c *observabilityServiceClient) QueryNodeLogs(ctx context.Context, req *v1.
 func (c *observabilityServiceClient) GetRetentionPolicy(ctx context.Context, req *v1.GetRetentionPolicyRequest) (*v1.GetRetentionPolicyResponse, error) {
 	var res v1.GetRetentionPolicyResponse
 	if err := c.client.CallUnary(ctx, observabilityServiceGetRetentionPolicySpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *observabilityServiceClient) QueryFlows(ctx context.Context, req *v1.QueryFlowsRequest) (*v1.QueryFlowsResponse, error) {
+	var res v1.QueryFlowsResponse
+	if err := c.client.CallUnary(ctx, observabilityServiceQueryFlowsSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -167,6 +192,18 @@ func (h observabilityServiceHandler) getRetentionPolicy(ctx context.Context, _ c
 		return err
 	}
 	res, err := h.svc.GetRetentionPolicy(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h observabilityServiceHandler) queryFlows(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.QueryFlowsRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.QueryFlows(ctx, &req)
 	if err != nil {
 		return err
 	}
