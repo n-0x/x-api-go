@@ -36,6 +36,24 @@ const (
 	// ObservabilityServiceQueryFlowsProcedure is the procedure name of the ObservabilityService's
 	// QueryFlows RPC.
 	ObservabilityServiceQueryFlowsProcedure = "/n0x.observability.v1.ObservabilityService/QueryFlows"
+	// ObservabilityServiceExecuteDataQueryProcedure is the procedure name of the ObservabilityService's
+	// ExecuteDataQuery RPC.
+	ObservabilityServiceExecuteDataQueryProcedure = "/n0x.observability.v1.ObservabilityService/ExecuteDataQuery"
+	// ObservabilityServiceListDashboardsProcedure is the procedure name of the ObservabilityService's
+	// ListDashboards RPC.
+	ObservabilityServiceListDashboardsProcedure = "/n0x.observability.v1.ObservabilityService/ListDashboards"
+	// ObservabilityServiceGetDashboardProcedure is the procedure name of the ObservabilityService's
+	// GetDashboard RPC.
+	ObservabilityServiceGetDashboardProcedure = "/n0x.observability.v1.ObservabilityService/GetDashboard"
+	// ObservabilityServiceCreateDashboardProcedure is the procedure name of the ObservabilityService's
+	// CreateDashboard RPC.
+	ObservabilityServiceCreateDashboardProcedure = "/n0x.observability.v1.ObservabilityService/CreateDashboard"
+	// ObservabilityServiceUpdateDashboardProcedure is the procedure name of the ObservabilityService's
+	// UpdateDashboard RPC.
+	ObservabilityServiceUpdateDashboardProcedure = "/n0x.observability.v1.ObservabilityService/UpdateDashboard"
+	// ObservabilityServiceDeleteDashboardProcedure is the procedure name of the ObservabilityService's
+	// DeleteDashboard RPC.
+	ObservabilityServiceDeleteDashboardProcedure = "/n0x.observability.v1.ObservabilityService/DeleteDashboard"
 )
 
 var (
@@ -67,6 +85,48 @@ var (
 			Procedure:  ObservabilityServiceQueryFlowsProcedure,
 		}
 	})
+	observabilityServiceExecuteDataQuerySpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_observability_v1_observability_proto.Services().ByName("ObservabilityService").Methods().ByName("ExecuteDataQuery"),
+			Procedure:  ObservabilityServiceExecuteDataQueryProcedure,
+		}
+	})
+	observabilityServiceListDashboardsSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_observability_v1_observability_proto.Services().ByName("ObservabilityService").Methods().ByName("ListDashboards"),
+			Procedure:  ObservabilityServiceListDashboardsProcedure,
+		}
+	})
+	observabilityServiceGetDashboardSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_observability_v1_observability_proto.Services().ByName("ObservabilityService").Methods().ByName("GetDashboard"),
+			Procedure:  ObservabilityServiceGetDashboardProcedure,
+		}
+	})
+	observabilityServiceCreateDashboardSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_observability_v1_observability_proto.Services().ByName("ObservabilityService").Methods().ByName("CreateDashboard"),
+			Procedure:  ObservabilityServiceCreateDashboardProcedure,
+		}
+	})
+	observabilityServiceUpdateDashboardSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_observability_v1_observability_proto.Services().ByName("ObservabilityService").Methods().ByName("UpdateDashboard"),
+			Procedure:  ObservabilityServiceUpdateDashboardProcedure,
+		}
+	})
+	observabilityServiceDeleteDashboardSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_observability_v1_observability_proto.Services().ByName("ObservabilityService").Methods().ByName("DeleteDashboard"),
+			Procedure:  ObservabilityServiceDeleteDashboardProcedure,
+		}
+	})
 )
 
 // ObservabilityServiceClient is a client for the n0x.observability.v1.ObservabilityService service.
@@ -75,6 +135,12 @@ type ObservabilityServiceClient interface {
 	QueryNodeLogs(context.Context, *v1.QueryNodeLogsRequest) (*v1.QueryNodeLogsResponse, error)
 	GetRetentionPolicy(context.Context, *v1.GetRetentionPolicyRequest) (*v1.GetRetentionPolicyResponse, error)
 	QueryFlows(context.Context, *v1.QueryFlowsRequest) (*v1.QueryFlowsResponse, error)
+	ExecuteDataQuery(context.Context, *v1.ExecuteDataQueryRequest) (*v1.ExecuteDataQueryResponse, error)
+	ListDashboards(context.Context, *v1.ListDashboardsRequest) (*v1.ListDashboardsResponse, error)
+	GetDashboard(context.Context, *v1.GetDashboardRequest) (*v1.GetDashboardResponse, error)
+	CreateDashboard(context.Context, *v1.CreateDashboardRequest) (*v1.CreateDashboardResponse, error)
+	UpdateDashboard(context.Context, *v1.UpdateDashboardRequest) (*v1.UpdateDashboardResponse, error)
+	DeleteDashboard(context.Context, *v1.DeleteDashboardRequest) (*v1.DeleteDashboardResponse, error)
 }
 
 // NewObservabilityServiceClient constructs a client for the
@@ -91,6 +157,12 @@ type ObservabilityServiceHandler interface {
 	QueryNodeLogs(context.Context, *v1.QueryNodeLogsRequest) (*v1.QueryNodeLogsResponse, error)
 	GetRetentionPolicy(context.Context, *v1.GetRetentionPolicyRequest) (*v1.GetRetentionPolicyResponse, error)
 	QueryFlows(context.Context, *v1.QueryFlowsRequest) (*v1.QueryFlowsResponse, error)
+	ExecuteDataQuery(context.Context, *v1.ExecuteDataQueryRequest) (*v1.ExecuteDataQueryResponse, error)
+	ListDashboards(context.Context, *v1.ListDashboardsRequest) (*v1.ListDashboardsResponse, error)
+	GetDashboard(context.Context, *v1.GetDashboardRequest) (*v1.GetDashboardResponse, error)
+	CreateDashboard(context.Context, *v1.CreateDashboardRequest) (*v1.CreateDashboardResponse, error)
+	UpdateDashboard(context.Context, *v1.UpdateDashboardRequest) (*v1.UpdateDashboardResponse, error)
+	DeleteDashboard(context.Context, *v1.DeleteDashboardRequest) (*v1.DeleteDashboardResponse, error)
 }
 
 // RegisterObservabilityServiceHandler registers svc as the
@@ -102,6 +174,12 @@ func RegisterObservabilityServiceHandler(server *connect.Server, svc Observabili
 		connect.Method{Spec: observabilityServiceQueryNodeLogsSpec(), Handler: adapter.queryNodeLogs},
 		connect.Method{Spec: observabilityServiceGetRetentionPolicySpec(), Handler: adapter.getRetentionPolicy},
 		connect.Method{Spec: observabilityServiceQueryFlowsSpec(), Handler: adapter.queryFlows},
+		connect.Method{Spec: observabilityServiceExecuteDataQuerySpec(), Handler: adapter.executeDataQuery},
+		connect.Method{Spec: observabilityServiceListDashboardsSpec(), Handler: adapter.listDashboards},
+		connect.Method{Spec: observabilityServiceGetDashboardSpec(), Handler: adapter.getDashboard},
+		connect.Method{Spec: observabilityServiceCreateDashboardSpec(), Handler: adapter.createDashboard},
+		connect.Method{Spec: observabilityServiceUpdateDashboardSpec(), Handler: adapter.updateDashboard},
+		connect.Method{Spec: observabilityServiceDeleteDashboardSpec(), Handler: adapter.deleteDashboard},
 	)
 }
 
@@ -122,6 +200,30 @@ func (UnimplementedObservabilityServiceHandler) GetRetentionPolicy(context.Conte
 
 func (UnimplementedObservabilityServiceHandler) QueryFlows(context.Context, *v1.QueryFlowsRequest) (*v1.QueryFlowsResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.observability.v1.ObservabilityService.QueryFlows is not implemented")
+}
+
+func (UnimplementedObservabilityServiceHandler) ExecuteDataQuery(context.Context, *v1.ExecuteDataQueryRequest) (*v1.ExecuteDataQueryResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.observability.v1.ObservabilityService.ExecuteDataQuery is not implemented")
+}
+
+func (UnimplementedObservabilityServiceHandler) ListDashboards(context.Context, *v1.ListDashboardsRequest) (*v1.ListDashboardsResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.observability.v1.ObservabilityService.ListDashboards is not implemented")
+}
+
+func (UnimplementedObservabilityServiceHandler) GetDashboard(context.Context, *v1.GetDashboardRequest) (*v1.GetDashboardResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.observability.v1.ObservabilityService.GetDashboard is not implemented")
+}
+
+func (UnimplementedObservabilityServiceHandler) CreateDashboard(context.Context, *v1.CreateDashboardRequest) (*v1.CreateDashboardResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.observability.v1.ObservabilityService.CreateDashboard is not implemented")
+}
+
+func (UnimplementedObservabilityServiceHandler) UpdateDashboard(context.Context, *v1.UpdateDashboardRequest) (*v1.UpdateDashboardResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.observability.v1.ObservabilityService.UpdateDashboard is not implemented")
+}
+
+func (UnimplementedObservabilityServiceHandler) DeleteDashboard(context.Context, *v1.DeleteDashboardRequest) (*v1.DeleteDashboardResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.observability.v1.ObservabilityService.DeleteDashboard is not implemented")
 }
 
 type observabilityServiceClient struct {
@@ -155,6 +257,54 @@ func (c *observabilityServiceClient) GetRetentionPolicy(ctx context.Context, req
 func (c *observabilityServiceClient) QueryFlows(ctx context.Context, req *v1.QueryFlowsRequest) (*v1.QueryFlowsResponse, error) {
 	var res v1.QueryFlowsResponse
 	if err := c.client.CallUnary(ctx, observabilityServiceQueryFlowsSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *observabilityServiceClient) ExecuteDataQuery(ctx context.Context, req *v1.ExecuteDataQueryRequest) (*v1.ExecuteDataQueryResponse, error) {
+	var res v1.ExecuteDataQueryResponse
+	if err := c.client.CallUnary(ctx, observabilityServiceExecuteDataQuerySpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *observabilityServiceClient) ListDashboards(ctx context.Context, req *v1.ListDashboardsRequest) (*v1.ListDashboardsResponse, error) {
+	var res v1.ListDashboardsResponse
+	if err := c.client.CallUnary(ctx, observabilityServiceListDashboardsSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *observabilityServiceClient) GetDashboard(ctx context.Context, req *v1.GetDashboardRequest) (*v1.GetDashboardResponse, error) {
+	var res v1.GetDashboardResponse
+	if err := c.client.CallUnary(ctx, observabilityServiceGetDashboardSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *observabilityServiceClient) CreateDashboard(ctx context.Context, req *v1.CreateDashboardRequest) (*v1.CreateDashboardResponse, error) {
+	var res v1.CreateDashboardResponse
+	if err := c.client.CallUnary(ctx, observabilityServiceCreateDashboardSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *observabilityServiceClient) UpdateDashboard(ctx context.Context, req *v1.UpdateDashboardRequest) (*v1.UpdateDashboardResponse, error) {
+	var res v1.UpdateDashboardResponse
+	if err := c.client.CallUnary(ctx, observabilityServiceUpdateDashboardSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *observabilityServiceClient) DeleteDashboard(ctx context.Context, req *v1.DeleteDashboardRequest) (*v1.DeleteDashboardResponse, error) {
+	var res v1.DeleteDashboardResponse
+	if err := c.client.CallUnary(ctx, observabilityServiceDeleteDashboardSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -204,6 +354,78 @@ func (h observabilityServiceHandler) queryFlows(ctx context.Context, _ connect.S
 		return err
 	}
 	res, err := h.svc.QueryFlows(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h observabilityServiceHandler) executeDataQuery(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.ExecuteDataQueryRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.ExecuteDataQuery(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h observabilityServiceHandler) listDashboards(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.ListDashboardsRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.ListDashboards(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h observabilityServiceHandler) getDashboard(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.GetDashboardRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.GetDashboard(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h observabilityServiceHandler) createDashboard(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.CreateDashboardRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.CreateDashboard(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h observabilityServiceHandler) updateDashboard(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.UpdateDashboardRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.UpdateDashboard(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h observabilityServiceHandler) deleteDashboard(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.DeleteDashboardRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.DeleteDashboard(ctx, &req)
 	if err != nil {
 		return err
 	}

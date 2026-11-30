@@ -23,6 +23,12 @@ const (
 	ObservabilityService_QueryNodeLogs_FullMethodName      = "/n0x.observability.v1.ObservabilityService/QueryNodeLogs"
 	ObservabilityService_GetRetentionPolicy_FullMethodName = "/n0x.observability.v1.ObservabilityService/GetRetentionPolicy"
 	ObservabilityService_QueryFlows_FullMethodName         = "/n0x.observability.v1.ObservabilityService/QueryFlows"
+	ObservabilityService_ExecuteDataQuery_FullMethodName   = "/n0x.observability.v1.ObservabilityService/ExecuteDataQuery"
+	ObservabilityService_ListDashboards_FullMethodName     = "/n0x.observability.v1.ObservabilityService/ListDashboards"
+	ObservabilityService_GetDashboard_FullMethodName       = "/n0x.observability.v1.ObservabilityService/GetDashboard"
+	ObservabilityService_CreateDashboard_FullMethodName    = "/n0x.observability.v1.ObservabilityService/CreateDashboard"
+	ObservabilityService_UpdateDashboard_FullMethodName    = "/n0x.observability.v1.ObservabilityService/UpdateDashboard"
+	ObservabilityService_DeleteDashboard_FullMethodName    = "/n0x.observability.v1.ObservabilityService/DeleteDashboard"
 )
 
 // ObservabilityServiceClient is the client API for ObservabilityService service.
@@ -36,6 +42,12 @@ type ObservabilityServiceClient interface {
 	QueryNodeLogs(ctx context.Context, in *QueryNodeLogsRequest, opts ...grpc.CallOption) (*QueryNodeLogsResponse, error)
 	GetRetentionPolicy(ctx context.Context, in *GetRetentionPolicyRequest, opts ...grpc.CallOption) (*GetRetentionPolicyResponse, error)
 	QueryFlows(ctx context.Context, in *QueryFlowsRequest, opts ...grpc.CallOption) (*QueryFlowsResponse, error)
+	ExecuteDataQuery(ctx context.Context, in *ExecuteDataQueryRequest, opts ...grpc.CallOption) (*ExecuteDataQueryResponse, error)
+	ListDashboards(ctx context.Context, in *ListDashboardsRequest, opts ...grpc.CallOption) (*ListDashboardsResponse, error)
+	GetDashboard(ctx context.Context, in *GetDashboardRequest, opts ...grpc.CallOption) (*GetDashboardResponse, error)
+	CreateDashboard(ctx context.Context, in *CreateDashboardRequest, opts ...grpc.CallOption) (*CreateDashboardResponse, error)
+	UpdateDashboard(ctx context.Context, in *UpdateDashboardRequest, opts ...grpc.CallOption) (*UpdateDashboardResponse, error)
+	DeleteDashboard(ctx context.Context, in *DeleteDashboardRequest, opts ...grpc.CallOption) (*DeleteDashboardResponse, error)
 }
 
 type observabilityServiceClient struct {
@@ -86,6 +98,66 @@ func (c *observabilityServiceClient) QueryFlows(ctx context.Context, in *QueryFl
 	return out, nil
 }
 
+func (c *observabilityServiceClient) ExecuteDataQuery(ctx context.Context, in *ExecuteDataQueryRequest, opts ...grpc.CallOption) (*ExecuteDataQueryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ExecuteDataQueryResponse)
+	err := c.cc.Invoke(ctx, ObservabilityService_ExecuteDataQuery_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *observabilityServiceClient) ListDashboards(ctx context.Context, in *ListDashboardsRequest, opts ...grpc.CallOption) (*ListDashboardsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListDashboardsResponse)
+	err := c.cc.Invoke(ctx, ObservabilityService_ListDashboards_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *observabilityServiceClient) GetDashboard(ctx context.Context, in *GetDashboardRequest, opts ...grpc.CallOption) (*GetDashboardResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetDashboardResponse)
+	err := c.cc.Invoke(ctx, ObservabilityService_GetDashboard_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *observabilityServiceClient) CreateDashboard(ctx context.Context, in *CreateDashboardRequest, opts ...grpc.CallOption) (*CreateDashboardResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateDashboardResponse)
+	err := c.cc.Invoke(ctx, ObservabilityService_CreateDashboard_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *observabilityServiceClient) UpdateDashboard(ctx context.Context, in *UpdateDashboardRequest, opts ...grpc.CallOption) (*UpdateDashboardResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateDashboardResponse)
+	err := c.cc.Invoke(ctx, ObservabilityService_UpdateDashboard_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *observabilityServiceClient) DeleteDashboard(ctx context.Context, in *DeleteDashboardRequest, opts ...grpc.CallOption) (*DeleteDashboardResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteDashboardResponse)
+	err := c.cc.Invoke(ctx, ObservabilityService_DeleteDashboard_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ObservabilityServiceServer is the server API for ObservabilityService service.
 // All implementations must embed UnimplementedObservabilityServiceServer
 // for forward compatibility.
@@ -97,6 +169,12 @@ type ObservabilityServiceServer interface {
 	QueryNodeLogs(context.Context, *QueryNodeLogsRequest) (*QueryNodeLogsResponse, error)
 	GetRetentionPolicy(context.Context, *GetRetentionPolicyRequest) (*GetRetentionPolicyResponse, error)
 	QueryFlows(context.Context, *QueryFlowsRequest) (*QueryFlowsResponse, error)
+	ExecuteDataQuery(context.Context, *ExecuteDataQueryRequest) (*ExecuteDataQueryResponse, error)
+	ListDashboards(context.Context, *ListDashboardsRequest) (*ListDashboardsResponse, error)
+	GetDashboard(context.Context, *GetDashboardRequest) (*GetDashboardResponse, error)
+	CreateDashboard(context.Context, *CreateDashboardRequest) (*CreateDashboardResponse, error)
+	UpdateDashboard(context.Context, *UpdateDashboardRequest) (*UpdateDashboardResponse, error)
+	DeleteDashboard(context.Context, *DeleteDashboardRequest) (*DeleteDashboardResponse, error)
 	mustEmbedUnimplementedObservabilityServiceServer()
 }
 
@@ -118,6 +196,24 @@ func (UnimplementedObservabilityServiceServer) GetRetentionPolicy(context.Contex
 }
 func (UnimplementedObservabilityServiceServer) QueryFlows(context.Context, *QueryFlowsRequest) (*QueryFlowsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method QueryFlows not implemented")
+}
+func (UnimplementedObservabilityServiceServer) ExecuteDataQuery(context.Context, *ExecuteDataQueryRequest) (*ExecuteDataQueryResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ExecuteDataQuery not implemented")
+}
+func (UnimplementedObservabilityServiceServer) ListDashboards(context.Context, *ListDashboardsRequest) (*ListDashboardsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListDashboards not implemented")
+}
+func (UnimplementedObservabilityServiceServer) GetDashboard(context.Context, *GetDashboardRequest) (*GetDashboardResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetDashboard not implemented")
+}
+func (UnimplementedObservabilityServiceServer) CreateDashboard(context.Context, *CreateDashboardRequest) (*CreateDashboardResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateDashboard not implemented")
+}
+func (UnimplementedObservabilityServiceServer) UpdateDashboard(context.Context, *UpdateDashboardRequest) (*UpdateDashboardResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateDashboard not implemented")
+}
+func (UnimplementedObservabilityServiceServer) DeleteDashboard(context.Context, *DeleteDashboardRequest) (*DeleteDashboardResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteDashboard not implemented")
 }
 func (UnimplementedObservabilityServiceServer) mustEmbedUnimplementedObservabilityServiceServer() {}
 func (UnimplementedObservabilityServiceServer) testEmbeddedByValue()                              {}
@@ -212,6 +308,114 @@ func _ObservabilityService_QueryFlows_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ObservabilityService_ExecuteDataQuery_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ExecuteDataQueryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObservabilityServiceServer).ExecuteDataQuery(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ObservabilityService_ExecuteDataQuery_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObservabilityServiceServer).ExecuteDataQuery(ctx, req.(*ExecuteDataQueryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ObservabilityService_ListDashboards_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListDashboardsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObservabilityServiceServer).ListDashboards(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ObservabilityService_ListDashboards_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObservabilityServiceServer).ListDashboards(ctx, req.(*ListDashboardsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ObservabilityService_GetDashboard_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetDashboardRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObservabilityServiceServer).GetDashboard(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ObservabilityService_GetDashboard_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObservabilityServiceServer).GetDashboard(ctx, req.(*GetDashboardRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ObservabilityService_CreateDashboard_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateDashboardRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObservabilityServiceServer).CreateDashboard(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ObservabilityService_CreateDashboard_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObservabilityServiceServer).CreateDashboard(ctx, req.(*CreateDashboardRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ObservabilityService_UpdateDashboard_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateDashboardRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObservabilityServiceServer).UpdateDashboard(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ObservabilityService_UpdateDashboard_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObservabilityServiceServer).UpdateDashboard(ctx, req.(*UpdateDashboardRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ObservabilityService_DeleteDashboard_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteDashboardRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObservabilityServiceServer).DeleteDashboard(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ObservabilityService_DeleteDashboard_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObservabilityServiceServer).DeleteDashboard(ctx, req.(*DeleteDashboardRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ObservabilityService_ServiceDesc is the grpc.ServiceDesc for ObservabilityService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -234,6 +438,30 @@ var ObservabilityService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "QueryFlows",
 			Handler:    _ObservabilityService_QueryFlows_Handler,
+		},
+		{
+			MethodName: "ExecuteDataQuery",
+			Handler:    _ObservabilityService_ExecuteDataQuery_Handler,
+		},
+		{
+			MethodName: "ListDashboards",
+			Handler:    _ObservabilityService_ListDashboards_Handler,
+		},
+		{
+			MethodName: "GetDashboard",
+			Handler:    _ObservabilityService_GetDashboard_Handler,
+		},
+		{
+			MethodName: "CreateDashboard",
+			Handler:    _ObservabilityService_CreateDashboard_Handler,
+		},
+		{
+			MethodName: "UpdateDashboard",
+			Handler:    _ObservabilityService_UpdateDashboard_Handler,
+		},
+		{
+			MethodName: "DeleteDashboard",
+			Handler:    _ObservabilityService_DeleteDashboard_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

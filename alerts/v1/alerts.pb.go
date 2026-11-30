@@ -28,14 +28,20 @@ type Rule struct {
 	Id       string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	TenantId string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
 	Name     string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	// offline, restarted, cpu_high or memory_high.
-	Type          string            `protobuf:"bytes,4,opt,name=type,proto3" json:"type,omitempty"`
-	Scope         *v1.ScopeSelector `protobuf:"bytes,5,opt,name=scope,proto3" json:"scope,omitempty"`
-	Threshold     float64           `protobuf:"fixed64,6,opt,name=threshold,proto3" json:"threshold,omitempty"`
-	ForSeconds    int64             `protobuf:"varint,7,opt,name=for_seconds,json=forSeconds,proto3" json:"for_seconds,omitempty"`
-	Severity      string            `protobuf:"bytes,8,opt,name=severity,proto3" json:"severity,omitempty"`
-	Enabled       bool              `protobuf:"varint,9,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Version       string            `protobuf:"bytes,10,opt,name=version,proto3" json:"version,omitempty"`
+	// offline, restarted, cpu_high, memory_high, or data_query.
+	Type       string            `protobuf:"bytes,4,opt,name=type,proto3" json:"type,omitempty"`
+	Scope      *v1.ScopeSelector `protobuf:"bytes,5,opt,name=scope,proto3" json:"scope,omitempty"`
+	Threshold  float64           `protobuf:"fixed64,6,opt,name=threshold,proto3" json:"threshold,omitempty"`
+	ForSeconds int64             `protobuf:"varint,7,opt,name=for_seconds,json=forSeconds,proto3" json:"for_seconds,omitempty"`
+	Severity   string            `protobuf:"bytes,8,opt,name=severity,proto3" json:"severity,omitempty"`
+	Enabled    bool              `protobuf:"varint,9,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Version    string            `protobuf:"bytes,10,opt,name=version,proto3" json:"version,omitempty"`
+	// JSON-encoded n0x.observability.v1.DataQuery when type == "data_query".
+	DataQueryJson string `protobuf:"bytes,11,opt,name=data_query_json,json=dataQueryJson,proto3" json:"data_query_json,omitempty"`
+	// gt, gte, lt, lte, or eq when type == "data_query".
+	ConditionOp string `protobuf:"bytes,12,opt,name=condition_op,json=conditionOp,proto3" json:"condition_op,omitempty"`
+	// last, sum, avg, max, min, or count when type == "data_query".
+	EvalReducer   string `protobuf:"bytes,13,opt,name=eval_reducer,json=evalReducer,proto3" json:"eval_reducer,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -136,6 +142,27 @@ func (x *Rule) GetEnabled() bool {
 func (x *Rule) GetVersion() string {
 	if x != nil {
 		return x.Version
+	}
+	return ""
+}
+
+func (x *Rule) GetDataQueryJson() string {
+	if x != nil {
+		return x.DataQueryJson
+	}
+	return ""
+}
+
+func (x *Rule) GetConditionOp() string {
+	if x != nil {
+		return x.ConditionOp
+	}
+	return ""
+}
+
+func (x *Rule) GetEvalReducer() string {
+	if x != nil {
+		return x.EvalReducer
 	}
 	return ""
 }
@@ -813,7 +840,7 @@ var File_n0x_alerts_v1_alerts_proto protoreflect.FileDescriptor
 
 const file_n0x_alerts_v1_alerts_proto_rawDesc = "" +
 	"\n" +
-	"\x1an0x/alerts/v1/alerts.proto\x12\rn0x.alerts.v1\x1a\x1cn0x/catalog/v1/catalog.proto\x1a\x1en0x/playbook/v1/playbook.proto\"\xa0\x02\n" +
+	"\x1an0x/alerts/v1/alerts.proto\x12\rn0x.alerts.v1\x1a\x1cn0x/catalog/v1/catalog.proto\x1a\x1en0x/playbook/v1/playbook.proto\"\x8e\x03\n" +
 	"\x04Rule\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
 	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12\x12\n" +
@@ -826,7 +853,10 @@ const file_n0x_alerts_v1_alerts_proto_rawDesc = "" +
 	"\bseverity\x18\b \x01(\tR\bseverity\x12\x18\n" +
 	"\aenabled\x18\t \x01(\bR\aenabled\x12\x18\n" +
 	"\aversion\x18\n" +
-	" \x01(\tR\aversion\"\xd1\x01\n" +
+	" \x01(\tR\aversion\x12&\n" +
+	"\x0fdata_query_json\x18\v \x01(\tR\rdataQueryJson\x12!\n" +
+	"\fcondition_op\x18\f \x01(\tR\vconditionOp\x12!\n" +
+	"\feval_reducer\x18\r \x01(\tR\vevalReducer\"\xd1\x01\n" +
 	"\x05Alert\x12\x17\n" +
 	"\arule_id\x18\x01 \x01(\tR\x06ruleId\x12%\n" +
 	"\x0eincarnation_id\x18\x02 \x01(\tR\rincarnationId\x12\x14\n" +

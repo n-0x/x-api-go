@@ -752,6 +752,1653 @@ func (x *QueryFlowsResponse) GetSource() string {
 	return ""
 }
 
+type DataFilter struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Scope         string                 `protobuf:"bytes,1,opt,name=scope,proto3" json:"scope,omitempty"`
+	InterfaceName string                 `protobuf:"bytes,2,opt,name=interface_name,json=interfaceName,proto3" json:"interface_name,omitempty"`
+	L2Protos      []string               `protobuf:"bytes,3,rep,name=l2_protos,json=l2Protos,proto3" json:"l2_protos,omitempty"`
+	L4Protos      []string               `protobuf:"bytes,4,rep,name=l4_protos,json=l4Protos,proto3" json:"l4_protos,omitempty"`
+	AppProtos     []string               `protobuf:"bytes,5,rep,name=app_protos,json=appProtos,proto3" json:"app_protos,omitempty"`
+	AnyIp         string                 `protobuf:"bytes,6,opt,name=any_ip,json=anyIp,proto3" json:"any_ip,omitempty"`
+	SrcIp         string                 `protobuf:"bytes,7,opt,name=src_ip,json=srcIp,proto3" json:"src_ip,omitempty"`
+	DstIp         string                 `protobuf:"bytes,8,opt,name=dst_ip,json=dstIp,proto3" json:"dst_ip,omitempty"`
+	Port          uint32                 `protobuf:"varint,9,opt,name=port,proto3" json:"port,omitempty"`
+	Action        string                 `protobuf:"bytes,10,opt,name=action,proto3" json:"action,omitempty"`
+	Contains      string                 `protobuf:"bytes,11,opt,name=contains,proto3" json:"contains,omitempty"`
+	Metric        string                 `protobuf:"bytes,12,opt,name=metric,proto3" json:"metric,omitempty"`
+	LogSources    []string               `protobuf:"bytes,13,rep,name=log_sources,json=logSources,proto3" json:"log_sources,omitempty"`
+	MinLevel      string                 `protobuf:"bytes,14,opt,name=min_level,json=minLevel,proto3" json:"min_level,omitempty"`
+	EventKinds    []string               `protobuf:"bytes,15,rep,name=event_kinds,json=eventKinds,proto3" json:"event_kinds,omitempty"`
+	HttpHost      string                 `protobuf:"bytes,16,opt,name=http_host,json=httpHost,proto3" json:"http_host,omitempty"`
+	TlsSni        string                 `protobuf:"bytes,17,opt,name=tls_sni,json=tlsSni,proto3" json:"tls_sni,omitempty"`
+	DnsQname      string                 `protobuf:"bytes,18,opt,name=dns_qname,json=dnsQname,proto3" json:"dns_qname,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DataFilter) Reset() {
+	*x = DataFilter{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DataFilter) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DataFilter) ProtoMessage() {}
+
+func (x *DataFilter) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DataFilter.ProtoReflect.Descriptor instead.
+func (*DataFilter) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *DataFilter) GetScope() string {
+	if x != nil {
+		return x.Scope
+	}
+	return ""
+}
+
+func (x *DataFilter) GetInterfaceName() string {
+	if x != nil {
+		return x.InterfaceName
+	}
+	return ""
+}
+
+func (x *DataFilter) GetL2Protos() []string {
+	if x != nil {
+		return x.L2Protos
+	}
+	return nil
+}
+
+func (x *DataFilter) GetL4Protos() []string {
+	if x != nil {
+		return x.L4Protos
+	}
+	return nil
+}
+
+func (x *DataFilter) GetAppProtos() []string {
+	if x != nil {
+		return x.AppProtos
+	}
+	return nil
+}
+
+func (x *DataFilter) GetAnyIp() string {
+	if x != nil {
+		return x.AnyIp
+	}
+	return ""
+}
+
+func (x *DataFilter) GetSrcIp() string {
+	if x != nil {
+		return x.SrcIp
+	}
+	return ""
+}
+
+func (x *DataFilter) GetDstIp() string {
+	if x != nil {
+		return x.DstIp
+	}
+	return ""
+}
+
+func (x *DataFilter) GetPort() uint32 {
+	if x != nil {
+		return x.Port
+	}
+	return 0
+}
+
+func (x *DataFilter) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *DataFilter) GetContains() string {
+	if x != nil {
+		return x.Contains
+	}
+	return ""
+}
+
+func (x *DataFilter) GetMetric() string {
+	if x != nil {
+		return x.Metric
+	}
+	return ""
+}
+
+func (x *DataFilter) GetLogSources() []string {
+	if x != nil {
+		return x.LogSources
+	}
+	return nil
+}
+
+func (x *DataFilter) GetMinLevel() string {
+	if x != nil {
+		return x.MinLevel
+	}
+	return ""
+}
+
+func (x *DataFilter) GetEventKinds() []string {
+	if x != nil {
+		return x.EventKinds
+	}
+	return nil
+}
+
+func (x *DataFilter) GetHttpHost() string {
+	if x != nil {
+		return x.HttpHost
+	}
+	return ""
+}
+
+func (x *DataFilter) GetTlsSni() string {
+	if x != nil {
+		return x.TlsSni
+	}
+	return ""
+}
+
+func (x *DataFilter) GetDnsQname() string {
+	if x != nil {
+		return x.DnsQname
+	}
+	return ""
+}
+
+type DataQuery struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	RefId string                 `protobuf:"bytes,1,opt,name=ref_id,json=refId,proto3" json:"ref_id,omitempty"`
+	Name  string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// flows, metrics, logs, events, or nodes.
+	Source      string      `protobuf:"bytes,3,opt,name=source,proto3" json:"source,omitempty"`
+	NodeIds     []string    `protobuf:"bytes,4,rep,name=node_ids,json=nodeIds,proto3" json:"node_ids,omitempty"`
+	Range       v1.Range    `protobuf:"varint,5,opt,name=range,proto3,enum=n0x.metrics.v1.Range" json:"range,omitempty"`
+	SinceUnixMs int64       `protobuf:"varint,6,opt,name=since_unix_ms,json=sinceUnixMs,proto3" json:"since_unix_ms,omitempty"`
+	UntilUnixMs int64       `protobuf:"varint,7,opt,name=until_unix_ms,json=untilUnixMs,proto3" json:"until_unix_ms,omitempty"`
+	Filter      *DataFilter `protobuf:"bytes,8,opt,name=filter,proto3" json:"filter,omitempty"`
+	// auto, 10s, 30s, 1m, 5m, 15m, or 1h.
+	BucketSize string   `protobuf:"bytes,9,opt,name=bucket_size,json=bucketSize,proto3" json:"bucket_size,omitempty"`
+	GroupBy    []string `protobuf:"bytes,10,rep,name=group_by,json=groupBy,proto3" json:"group_by,omitempty"`
+	// sum_bytes, sum_bytes_in, sum_bytes_out, sum_packets, count, avg, min, max, p95, rate_bps, rate_pps, or raw.
+	Aggregation string `protobuf:"bytes,11,opt,name=aggregation,proto3" json:"aggregation,omitempty"`
+	Limit       uint32 `protobuf:"varint,12,opt,name=limit,proto3" json:"limit,omitempty"`
+	// desc or asc.
+	SortDir       string `protobuf:"bytes,13,opt,name=sort_dir,json=sortDir,proto3" json:"sort_dir,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DataQuery) Reset() {
+	*x = DataQuery{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DataQuery) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DataQuery) ProtoMessage() {}
+
+func (x *DataQuery) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DataQuery.ProtoReflect.Descriptor instead.
+func (*DataQuery) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *DataQuery) GetRefId() string {
+	if x != nil {
+		return x.RefId
+	}
+	return ""
+}
+
+func (x *DataQuery) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *DataQuery) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *DataQuery) GetNodeIds() []string {
+	if x != nil {
+		return x.NodeIds
+	}
+	return nil
+}
+
+func (x *DataQuery) GetRange() v1.Range {
+	if x != nil {
+		return x.Range
+	}
+	return v1.Range(0)
+}
+
+func (x *DataQuery) GetSinceUnixMs() int64 {
+	if x != nil {
+		return x.SinceUnixMs
+	}
+	return 0
+}
+
+func (x *DataQuery) GetUntilUnixMs() int64 {
+	if x != nil {
+		return x.UntilUnixMs
+	}
+	return 0
+}
+
+func (x *DataQuery) GetFilter() *DataFilter {
+	if x != nil {
+		return x.Filter
+	}
+	return nil
+}
+
+func (x *DataQuery) GetBucketSize() string {
+	if x != nil {
+		return x.BucketSize
+	}
+	return ""
+}
+
+func (x *DataQuery) GetGroupBy() []string {
+	if x != nil {
+		return x.GroupBy
+	}
+	return nil
+}
+
+func (x *DataQuery) GetAggregation() string {
+	if x != nil {
+		return x.Aggregation
+	}
+	return ""
+}
+
+func (x *DataQuery) GetLimit() uint32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *DataQuery) GetSortDir() string {
+	if x != nil {
+		return x.SortDir
+	}
+	return ""
+}
+
+type ExecuteDataQueryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId      string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	Queries       []*DataQuery           `protobuf:"bytes,3,rep,name=queries,proto3" json:"queries,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExecuteDataQueryRequest) Reset() {
+	*x = ExecuteDataQueryRequest{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExecuteDataQueryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExecuteDataQueryRequest) ProtoMessage() {}
+
+func (x *ExecuteDataQueryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExecuteDataQueryRequest.ProtoReflect.Descriptor instead.
+func (*ExecuteDataQueryRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *ExecuteDataQueryRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *ExecuteDataQueryRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *ExecuteDataQueryRequest) GetQueries() []*DataQuery {
+	if x != nil {
+		return x.Queries
+	}
+	return nil
+}
+
+type DataColumn struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Name  string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// time, number, string, or bool.
+	Type          string `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
+	Unit          string `protobuf:"bytes,3,opt,name=unit,proto3" json:"unit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DataColumn) Reset() {
+	*x = DataColumn{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DataColumn) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DataColumn) ProtoMessage() {}
+
+func (x *DataColumn) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DataColumn.ProtoReflect.Descriptor instead.
+func (*DataColumn) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *DataColumn) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *DataColumn) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *DataColumn) GetUnit() string {
+	if x != nil {
+		return x.Unit
+	}
+	return ""
+}
+
+type DataValue struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Kind:
+	//
+	//	*DataValue_Text
+	//	*DataValue_Number
+	//	*DataValue_TimestampMs
+	//	*DataValue_Flag
+	Kind          isDataValue_Kind `protobuf_oneof:"kind"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DataValue) Reset() {
+	*x = DataValue{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DataValue) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DataValue) ProtoMessage() {}
+
+func (x *DataValue) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DataValue.ProtoReflect.Descriptor instead.
+func (*DataValue) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *DataValue) GetKind() isDataValue_Kind {
+	if x != nil {
+		return x.Kind
+	}
+	return nil
+}
+
+func (x *DataValue) GetText() string {
+	if x != nil {
+		if x, ok := x.Kind.(*DataValue_Text); ok {
+			return x.Text
+		}
+	}
+	return ""
+}
+
+func (x *DataValue) GetNumber() float64 {
+	if x != nil {
+		if x, ok := x.Kind.(*DataValue_Number); ok {
+			return x.Number
+		}
+	}
+	return 0
+}
+
+func (x *DataValue) GetTimestampMs() int64 {
+	if x != nil {
+		if x, ok := x.Kind.(*DataValue_TimestampMs); ok {
+			return x.TimestampMs
+		}
+	}
+	return 0
+}
+
+func (x *DataValue) GetFlag() bool {
+	if x != nil {
+		if x, ok := x.Kind.(*DataValue_Flag); ok {
+			return x.Flag
+		}
+	}
+	return false
+}
+
+type isDataValue_Kind interface {
+	isDataValue_Kind()
+}
+
+type DataValue_Text struct {
+	Text string `protobuf:"bytes,1,opt,name=text,proto3,oneof"`
+}
+
+type DataValue_Number struct {
+	Number float64 `protobuf:"fixed64,2,opt,name=number,proto3,oneof"`
+}
+
+type DataValue_TimestampMs struct {
+	TimestampMs int64 `protobuf:"varint,3,opt,name=timestamp_ms,json=timestampMs,proto3,oneof"`
+}
+
+type DataValue_Flag struct {
+	Flag bool `protobuf:"varint,4,opt,name=flag,proto3,oneof"`
+}
+
+func (*DataValue_Text) isDataValue_Kind() {}
+
+func (*DataValue_Number) isDataValue_Kind() {}
+
+func (*DataValue_TimestampMs) isDataValue_Kind() {}
+
+func (*DataValue_Flag) isDataValue_Kind() {}
+
+type DataRow struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Values        []*DataValue           `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DataRow) Reset() {
+	*x = DataRow{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DataRow) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DataRow) ProtoMessage() {}
+
+func (x *DataRow) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DataRow.ProtoReflect.Descriptor instead.
+func (*DataRow) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *DataRow) GetValues() []*DataValue {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
+type DataPoint struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TimestampMs   int64                  `protobuf:"varint,1,opt,name=timestamp_ms,json=timestampMs,proto3" json:"timestamp_ms,omitempty"`
+	Value         float64                `protobuf:"fixed64,2,opt,name=value,proto3" json:"value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DataPoint) Reset() {
+	*x = DataPoint{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DataPoint) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DataPoint) ProtoMessage() {}
+
+func (x *DataPoint) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DataPoint.ProtoReflect.Descriptor instead.
+func (*DataPoint) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *DataPoint) GetTimestampMs() int64 {
+	if x != nil {
+		return x.TimestampMs
+	}
+	return 0
+}
+
+func (x *DataPoint) GetValue() float64 {
+	if x != nil {
+		return x.Value
+	}
+	return 0
+}
+
+type TimeSeriesData struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           string                 `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Label         string                 `protobuf:"bytes,2,opt,name=label,proto3" json:"label,omitempty"`
+	Labels        map[string]string      `protobuf:"bytes,3,rep,name=labels,proto3" json:"labels,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Unit          string                 `protobuf:"bytes,4,opt,name=unit,proto3" json:"unit,omitempty"`
+	Points        []*DataPoint           `protobuf:"bytes,5,rep,name=points,proto3" json:"points,omitempty"`
+	Total         float64                `protobuf:"fixed64,6,opt,name=total,proto3" json:"total,omitempty"`
+	Latest        float64                `protobuf:"fixed64,7,opt,name=latest,proto3" json:"latest,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TimeSeriesData) Reset() {
+	*x = TimeSeriesData{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TimeSeriesData) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TimeSeriesData) ProtoMessage() {}
+
+func (x *TimeSeriesData) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TimeSeriesData.ProtoReflect.Descriptor instead.
+func (*TimeSeriesData) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *TimeSeriesData) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *TimeSeriesData) GetLabel() string {
+	if x != nil {
+		return x.Label
+	}
+	return ""
+}
+
+func (x *TimeSeriesData) GetLabels() map[string]string {
+	if x != nil {
+		return x.Labels
+	}
+	return nil
+}
+
+func (x *TimeSeriesData) GetUnit() string {
+	if x != nil {
+		return x.Unit
+	}
+	return ""
+}
+
+func (x *TimeSeriesData) GetPoints() []*DataPoint {
+	if x != nil {
+		return x.Points
+	}
+	return nil
+}
+
+func (x *TimeSeriesData) GetTotal() float64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *TimeSeriesData) GetLatest() float64 {
+	if x != nil {
+		return x.Latest
+	}
+	return 0
+}
+
+type DataFrame struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	RefId string                 `protobuf:"bytes,1,opt,name=ref_id,json=refId,proto3" json:"ref_id,omitempty"`
+	Name  string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// timeseries, categorical, table, or stat.
+	FrameKind string `protobuf:"bytes,3,opt,name=frame_kind,json=frameKind,proto3" json:"frame_kind,omitempty"`
+	// bytes, bps, packets, pps, count, percent, or ms.
+	Unit         string            `protobuf:"bytes,4,opt,name=unit,proto3" json:"unit,omitempty"`
+	Columns      []*DataColumn     `protobuf:"bytes,5,rep,name=columns,proto3" json:"columns,omitempty"`
+	Rows         []*DataRow        `protobuf:"bytes,6,rep,name=rows,proto3" json:"rows,omitempty"`
+	Series       []*TimeSeriesData `protobuf:"bytes,7,rep,name=series,proto3" json:"series,omitempty"`
+	TotalMatched uint32            `protobuf:"varint,8,opt,name=total_matched,json=totalMatched,proto3" json:"total_matched,omitempty"`
+	Truncated    bool              `protobuf:"varint,9,opt,name=truncated,proto3" json:"truncated,omitempty"`
+	// central, live_node, or merged.
+	DataSource    string `protobuf:"bytes,10,opt,name=data_source,json=dataSource,proto3" json:"data_source,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DataFrame) Reset() {
+	*x = DataFrame{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DataFrame) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DataFrame) ProtoMessage() {}
+
+func (x *DataFrame) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DataFrame.ProtoReflect.Descriptor instead.
+func (*DataFrame) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *DataFrame) GetRefId() string {
+	if x != nil {
+		return x.RefId
+	}
+	return ""
+}
+
+func (x *DataFrame) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *DataFrame) GetFrameKind() string {
+	if x != nil {
+		return x.FrameKind
+	}
+	return ""
+}
+
+func (x *DataFrame) GetUnit() string {
+	if x != nil {
+		return x.Unit
+	}
+	return ""
+}
+
+func (x *DataFrame) GetColumns() []*DataColumn {
+	if x != nil {
+		return x.Columns
+	}
+	return nil
+}
+
+func (x *DataFrame) GetRows() []*DataRow {
+	if x != nil {
+		return x.Rows
+	}
+	return nil
+}
+
+func (x *DataFrame) GetSeries() []*TimeSeriesData {
+	if x != nil {
+		return x.Series
+	}
+	return nil
+}
+
+func (x *DataFrame) GetTotalMatched() uint32 {
+	if x != nil {
+		return x.TotalMatched
+	}
+	return 0
+}
+
+func (x *DataFrame) GetTruncated() bool {
+	if x != nil {
+		return x.Truncated
+	}
+	return false
+}
+
+func (x *DataFrame) GetDataSource() string {
+	if x != nil {
+		return x.DataSource
+	}
+	return ""
+}
+
+type ExecuteDataQueryResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Availability  v1.Availability        `protobuf:"varint,1,opt,name=availability,proto3,enum=n0x.metrics.v1.Availability" json:"availability,omitempty"`
+	Frames        []*DataFrame           `protobuf:"bytes,2,rep,name=frames,proto3" json:"frames,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExecuteDataQueryResponse) Reset() {
+	*x = ExecuteDataQueryResponse{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExecuteDataQueryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExecuteDataQueryResponse) ProtoMessage() {}
+
+func (x *ExecuteDataQueryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExecuteDataQueryResponse.ProtoReflect.Descriptor instead.
+func (*ExecuteDataQueryResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *ExecuteDataQueryResponse) GetAvailability() v1.Availability {
+	if x != nil {
+		return x.Availability
+	}
+	return v1.Availability(0)
+}
+
+func (x *ExecuteDataQueryResponse) GetFrames() []*DataFrame {
+	if x != nil {
+		return x.Frames
+	}
+	return nil
+}
+
+type DashboardPanel struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Title string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	// timeseries, area, bar, horizontal_bar, donut, stat, table, or sankey.
+	Viz           string       `protobuf:"bytes,3,opt,name=viz,proto3" json:"viz,omitempty"`
+	ColSpan       uint32       `protobuf:"varint,4,opt,name=col_span,json=colSpan,proto3" json:"col_span,omitempty"`
+	Height        uint32       `protobuf:"varint,5,opt,name=height,proto3" json:"height,omitempty"`
+	Queries       []*DataQuery `protobuf:"bytes,6,rep,name=queries,proto3" json:"queries,omitempty"`
+	OptionsJson   string       `protobuf:"bytes,7,opt,name=options_json,json=optionsJson,proto3" json:"options_json,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DashboardPanel) Reset() {
+	*x = DashboardPanel{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DashboardPanel) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DashboardPanel) ProtoMessage() {}
+
+func (x *DashboardPanel) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DashboardPanel.ProtoReflect.Descriptor instead.
+func (*DashboardPanel) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *DashboardPanel) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DashboardPanel) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *DashboardPanel) GetViz() string {
+	if x != nil {
+		return x.Viz
+	}
+	return ""
+}
+
+func (x *DashboardPanel) GetColSpan() uint32 {
+	if x != nil {
+		return x.ColSpan
+	}
+	return 0
+}
+
+func (x *DashboardPanel) GetHeight() uint32 {
+	if x != nil {
+		return x.Height
+	}
+	return 0
+}
+
+func (x *DashboardPanel) GetQueries() []*DataQuery {
+	if x != nil {
+		return x.Queries
+	}
+	return nil
+}
+
+func (x *DashboardPanel) GetOptionsJson() string {
+	if x != nil {
+		return x.OptionsJson
+	}
+	return ""
+}
+
+type Dashboard struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantId        string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	Title           string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	Description     string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	VariablesJson   string                 `protobuf:"bytes,5,opt,name=variables_json,json=variablesJson,proto3" json:"variables_json,omitempty"`
+	Panels          []*DashboardPanel      `protobuf:"bytes,6,rep,name=panels,proto3" json:"panels,omitempty"`
+	CreatedAtUnixMs int64                  `protobuf:"varint,7,opt,name=created_at_unix_ms,json=createdAtUnixMs,proto3" json:"created_at_unix_ms,omitempty"`
+	UpdatedAtUnixMs int64                  `protobuf:"varint,8,opt,name=updated_at_unix_ms,json=updatedAtUnixMs,proto3" json:"updated_at_unix_ms,omitempty"`
+	Version         string                 `protobuf:"bytes,9,opt,name=version,proto3" json:"version,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *Dashboard) Reset() {
+	*x = Dashboard{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Dashboard) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Dashboard) ProtoMessage() {}
+
+func (x *Dashboard) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Dashboard.ProtoReflect.Descriptor instead.
+func (*Dashboard) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *Dashboard) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Dashboard) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *Dashboard) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *Dashboard) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *Dashboard) GetVariablesJson() string {
+	if x != nil {
+		return x.VariablesJson
+	}
+	return ""
+}
+
+func (x *Dashboard) GetPanels() []*DashboardPanel {
+	if x != nil {
+		return x.Panels
+	}
+	return nil
+}
+
+func (x *Dashboard) GetCreatedAtUnixMs() int64 {
+	if x != nil {
+		return x.CreatedAtUnixMs
+	}
+	return 0
+}
+
+func (x *Dashboard) GetUpdatedAtUnixMs() int64 {
+	if x != nil {
+		return x.UpdatedAtUnixMs
+	}
+	return 0
+}
+
+func (x *Dashboard) GetVersion() string {
+	if x != nil {
+		return x.Version
+	}
+	return ""
+}
+
+type ListDashboardsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId      string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDashboardsRequest) Reset() {
+	*x = ListDashboardsRequest{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDashboardsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDashboardsRequest) ProtoMessage() {}
+
+func (x *ListDashboardsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDashboardsRequest.ProtoReflect.Descriptor instead.
+func (*ListDashboardsRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *ListDashboardsRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *ListDashboardsRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+type ListDashboardsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Dashboards    []*Dashboard           `protobuf:"bytes,1,rep,name=dashboards,proto3" json:"dashboards,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDashboardsResponse) Reset() {
+	*x = ListDashboardsResponse{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDashboardsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDashboardsResponse) ProtoMessage() {}
+
+func (x *ListDashboardsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDashboardsResponse.ProtoReflect.Descriptor instead.
+func (*ListDashboardsResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *ListDashboardsResponse) GetDashboards() []*Dashboard {
+	if x != nil {
+		return x.Dashboards
+	}
+	return nil
+}
+
+type GetDashboardRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId      string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	Id            string                 `protobuf:"bytes,3,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetDashboardRequest) Reset() {
+	*x = GetDashboardRequest{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetDashboardRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetDashboardRequest) ProtoMessage() {}
+
+func (x *GetDashboardRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetDashboardRequest.ProtoReflect.Descriptor instead.
+func (*GetDashboardRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *GetDashboardRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *GetDashboardRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *GetDashboardRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type GetDashboardResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Dashboard     *Dashboard             `protobuf:"bytes,1,opt,name=dashboard,proto3" json:"dashboard,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetDashboardResponse) Reset() {
+	*x = GetDashboardResponse{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetDashboardResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetDashboardResponse) ProtoMessage() {}
+
+func (x *GetDashboardResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetDashboardResponse.ProtoReflect.Descriptor instead.
+func (*GetDashboardResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *GetDashboardResponse) GetDashboard() *Dashboard {
+	if x != nil {
+		return x.Dashboard
+	}
+	return nil
+}
+
+type CreateDashboardRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId      string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	Dashboard     *Dashboard             `protobuf:"bytes,3,opt,name=dashboard,proto3" json:"dashboard,omitempty"`
+	RequestId     string                 `protobuf:"bytes,4,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateDashboardRequest) Reset() {
+	*x = CreateDashboardRequest{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateDashboardRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateDashboardRequest) ProtoMessage() {}
+
+func (x *CreateDashboardRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateDashboardRequest.ProtoReflect.Descriptor instead.
+func (*CreateDashboardRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *CreateDashboardRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *CreateDashboardRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *CreateDashboardRequest) GetDashboard() *Dashboard {
+	if x != nil {
+		return x.Dashboard
+	}
+	return nil
+}
+
+func (x *CreateDashboardRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+type CreateDashboardResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Dashboard     *Dashboard             `protobuf:"bytes,1,opt,name=dashboard,proto3" json:"dashboard,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateDashboardResponse) Reset() {
+	*x = CreateDashboardResponse{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateDashboardResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateDashboardResponse) ProtoMessage() {}
+
+func (x *CreateDashboardResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateDashboardResponse.ProtoReflect.Descriptor instead.
+func (*CreateDashboardResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *CreateDashboardResponse) GetDashboard() *Dashboard {
+	if x != nil {
+		return x.Dashboard
+	}
+	return nil
+}
+
+type UpdateDashboardRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	AccountId       string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId        string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	Dashboard       *Dashboard             `protobuf:"bytes,3,opt,name=dashboard,proto3" json:"dashboard,omitempty"`
+	ExpectedVersion string                 `protobuf:"bytes,4,opt,name=expected_version,json=expectedVersion,proto3" json:"expected_version,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *UpdateDashboardRequest) Reset() {
+	*x = UpdateDashboardRequest{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateDashboardRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateDashboardRequest) ProtoMessage() {}
+
+func (x *UpdateDashboardRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateDashboardRequest.ProtoReflect.Descriptor instead.
+func (*UpdateDashboardRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *UpdateDashboardRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *UpdateDashboardRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *UpdateDashboardRequest) GetDashboard() *Dashboard {
+	if x != nil {
+		return x.Dashboard
+	}
+	return nil
+}
+
+func (x *UpdateDashboardRequest) GetExpectedVersion() string {
+	if x != nil {
+		return x.ExpectedVersion
+	}
+	return ""
+}
+
+type UpdateDashboardResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Dashboard     *Dashboard             `protobuf:"bytes,1,opt,name=dashboard,proto3" json:"dashboard,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateDashboardResponse) Reset() {
+	*x = UpdateDashboardResponse{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateDashboardResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateDashboardResponse) ProtoMessage() {}
+
+func (x *UpdateDashboardResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateDashboardResponse.ProtoReflect.Descriptor instead.
+func (*UpdateDashboardResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *UpdateDashboardResponse) GetDashboard() *Dashboard {
+	if x != nil {
+		return x.Dashboard
+	}
+	return nil
+}
+
+type DeleteDashboardRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	AccountId       string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId        string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	Id              string                 `protobuf:"bytes,3,opt,name=id,proto3" json:"id,omitempty"`
+	ExpectedVersion string                 `protobuf:"bytes,4,opt,name=expected_version,json=expectedVersion,proto3" json:"expected_version,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *DeleteDashboardRequest) Reset() {
+	*x = DeleteDashboardRequest{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteDashboardRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteDashboardRequest) ProtoMessage() {}
+
+func (x *DeleteDashboardRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteDashboardRequest.ProtoReflect.Descriptor instead.
+func (*DeleteDashboardRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *DeleteDashboardRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *DeleteDashboardRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *DeleteDashboardRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DeleteDashboardRequest) GetExpectedVersion() string {
+	if x != nil {
+		return x.ExpectedVersion
+	}
+	return ""
+}
+
+type DeleteDashboardResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteDashboardResponse) Reset() {
+	*x = DeleteDashboardResponse{}
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteDashboardResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteDashboardResponse) ProtoMessage() {}
+
+func (x *DeleteDashboardResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_observability_v1_observability_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteDashboardResponse.ProtoReflect.Descriptor instead.
+func (*DeleteDashboardResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_observability_v1_observability_proto_rawDescGZIP(), []int{29}
+}
+
 var File_n0x_observability_v1_observability_proto protoreflect.FileDescriptor
 
 const file_n0x_observability_v1_observability_proto_rawDesc = "" +
@@ -835,7 +2482,153 @@ const file_n0x_observability_v1_observability_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\x04R\x05value:\x028\x01\x1a>\n" +
 	"\x10BytesByPortEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\rR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x04R\x05value:\x028\x012\x81\b\n" +
+	"\x05value\x18\x02 \x01(\x04R\x05value:\x028\x01\"\xf9\x03\n" +
+	"\n" +
+	"DataFilter\x12\x14\n" +
+	"\x05scope\x18\x01 \x01(\tR\x05scope\x12%\n" +
+	"\x0einterface_name\x18\x02 \x01(\tR\rinterfaceName\x12\x1b\n" +
+	"\tl2_protos\x18\x03 \x03(\tR\bl2Protos\x12\x1b\n" +
+	"\tl4_protos\x18\x04 \x03(\tR\bl4Protos\x12\x1d\n" +
+	"\n" +
+	"app_protos\x18\x05 \x03(\tR\tappProtos\x12\x15\n" +
+	"\x06any_ip\x18\x06 \x01(\tR\x05anyIp\x12\x15\n" +
+	"\x06src_ip\x18\a \x01(\tR\x05srcIp\x12\x15\n" +
+	"\x06dst_ip\x18\b \x01(\tR\x05dstIp\x12\x12\n" +
+	"\x04port\x18\t \x01(\rR\x04port\x12\x16\n" +
+	"\x06action\x18\n" +
+	" \x01(\tR\x06action\x12\x1a\n" +
+	"\bcontains\x18\v \x01(\tR\bcontains\x12\x16\n" +
+	"\x06metric\x18\f \x01(\tR\x06metric\x12\x1f\n" +
+	"\vlog_sources\x18\r \x03(\tR\n" +
+	"logSources\x12\x1b\n" +
+	"\tmin_level\x18\x0e \x01(\tR\bminLevel\x12\x1f\n" +
+	"\vevent_kinds\x18\x0f \x03(\tR\n" +
+	"eventKinds\x12\x1b\n" +
+	"\thttp_host\x18\x10 \x01(\tR\bhttpHost\x12\x17\n" +
+	"\atls_sni\x18\x11 \x01(\tR\x06tlsSni\x12\x1b\n" +
+	"\tdns_qname\x18\x12 \x01(\tR\bdnsQname\"\xa7\x03\n" +
+	"\tDataQuery\x12\x15\n" +
+	"\x06ref_id\x18\x01 \x01(\tR\x05refId\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x16\n" +
+	"\x06source\x18\x03 \x01(\tR\x06source\x12\x19\n" +
+	"\bnode_ids\x18\x04 \x03(\tR\anodeIds\x12+\n" +
+	"\x05range\x18\x05 \x01(\x0e2\x15.n0x.metrics.v1.RangeR\x05range\x12\"\n" +
+	"\rsince_unix_ms\x18\x06 \x01(\x03R\vsinceUnixMs\x12\"\n" +
+	"\runtil_unix_ms\x18\a \x01(\x03R\vuntilUnixMs\x128\n" +
+	"\x06filter\x18\b \x01(\v2 .n0x.observability.v1.DataFilterR\x06filter\x12\x1f\n" +
+	"\vbucket_size\x18\t \x01(\tR\n" +
+	"bucketSize\x12\x19\n" +
+	"\bgroup_by\x18\n" +
+	" \x03(\tR\agroupBy\x12 \n" +
+	"\vaggregation\x18\v \x01(\tR\vaggregation\x12\x14\n" +
+	"\x05limit\x18\f \x01(\rR\x05limit\x12\x19\n" +
+	"\bsort_dir\x18\r \x01(\tR\asortDir\"\x90\x01\n" +
+	"\x17ExecuteDataQueryRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x129\n" +
+	"\aqueries\x18\x03 \x03(\v2\x1f.n0x.observability.v1.DataQueryR\aqueries\"H\n" +
+	"\n" +
+	"DataColumn\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
+	"\x04type\x18\x02 \x01(\tR\x04type\x12\x12\n" +
+	"\x04unit\x18\x03 \x01(\tR\x04unit\"~\n" +
+	"\tDataValue\x12\x14\n" +
+	"\x04text\x18\x01 \x01(\tH\x00R\x04text\x12\x18\n" +
+	"\x06number\x18\x02 \x01(\x01H\x00R\x06number\x12#\n" +
+	"\ftimestamp_ms\x18\x03 \x01(\x03H\x00R\vtimestampMs\x12\x14\n" +
+	"\x04flag\x18\x04 \x01(\bH\x00R\x04flagB\x06\n" +
+	"\x04kind\"B\n" +
+	"\aDataRow\x127\n" +
+	"\x06values\x18\x01 \x03(\v2\x1f.n0x.observability.v1.DataValueR\x06values\"D\n" +
+	"\tDataPoint\x12!\n" +
+	"\ftimestamp_ms\x18\x01 \x01(\x03R\vtimestampMs\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\x01R\x05value\"\xb8\x02\n" +
+	"\x0eTimeSeriesData\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05label\x18\x02 \x01(\tR\x05label\x12H\n" +
+	"\x06labels\x18\x03 \x03(\v20.n0x.observability.v1.TimeSeriesData.LabelsEntryR\x06labels\x12\x12\n" +
+	"\x04unit\x18\x04 \x01(\tR\x04unit\x127\n" +
+	"\x06points\x18\x05 \x03(\v2\x1f.n0x.observability.v1.DataPointR\x06points\x12\x14\n" +
+	"\x05total\x18\x06 \x01(\x01R\x05total\x12\x16\n" +
+	"\x06latest\x18\a \x01(\x01R\x06latest\x1a9\n" +
+	"\vLabelsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xfa\x02\n" +
+	"\tDataFrame\x12\x15\n" +
+	"\x06ref_id\x18\x01 \x01(\tR\x05refId\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1d\n" +
+	"\n" +
+	"frame_kind\x18\x03 \x01(\tR\tframeKind\x12\x12\n" +
+	"\x04unit\x18\x04 \x01(\tR\x04unit\x12:\n" +
+	"\acolumns\x18\x05 \x03(\v2 .n0x.observability.v1.DataColumnR\acolumns\x121\n" +
+	"\x04rows\x18\x06 \x03(\v2\x1d.n0x.observability.v1.DataRowR\x04rows\x12<\n" +
+	"\x06series\x18\a \x03(\v2$.n0x.observability.v1.TimeSeriesDataR\x06series\x12#\n" +
+	"\rtotal_matched\x18\b \x01(\rR\ftotalMatched\x12\x1c\n" +
+	"\ttruncated\x18\t \x01(\bR\ttruncated\x12\x1f\n" +
+	"\vdata_source\x18\n" +
+	" \x01(\tR\n" +
+	"dataSource\"\x95\x01\n" +
+	"\x18ExecuteDataQueryResponse\x12@\n" +
+	"\favailability\x18\x01 \x01(\x0e2\x1c.n0x.metrics.v1.AvailabilityR\favailability\x127\n" +
+	"\x06frames\x18\x02 \x03(\v2\x1f.n0x.observability.v1.DataFrameR\x06frames\"\xd9\x01\n" +
+	"\x0eDashboardPanel\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\x12\x10\n" +
+	"\x03viz\x18\x03 \x01(\tR\x03viz\x12\x19\n" +
+	"\bcol_span\x18\x04 \x01(\rR\acolSpan\x12\x16\n" +
+	"\x06height\x18\x05 \x01(\rR\x06height\x129\n" +
+	"\aqueries\x18\x06 \x03(\v2\x1f.n0x.observability.v1.DataQueryR\aqueries\x12!\n" +
+	"\foptions_json\x18\a \x01(\tR\voptionsJson\"\xc9\x02\n" +
+	"\tDashboard\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x12 \n" +
+	"\vdescription\x18\x04 \x01(\tR\vdescription\x12%\n" +
+	"\x0evariables_json\x18\x05 \x01(\tR\rvariablesJson\x12<\n" +
+	"\x06panels\x18\x06 \x03(\v2$.n0x.observability.v1.DashboardPanelR\x06panels\x12+\n" +
+	"\x12created_at_unix_ms\x18\a \x01(\x03R\x0fcreatedAtUnixMs\x12+\n" +
+	"\x12updated_at_unix_ms\x18\b \x01(\x03R\x0fupdatedAtUnixMs\x12\x18\n" +
+	"\aversion\x18\t \x01(\tR\aversion\"S\n" +
+	"\x15ListDashboardsRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\"Y\n" +
+	"\x16ListDashboardsResponse\x12?\n" +
+	"\n" +
+	"dashboards\x18\x01 \x03(\v2\x1f.n0x.observability.v1.DashboardR\n" +
+	"dashboards\"a\n" +
+	"\x13GetDashboardRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12\x0e\n" +
+	"\x02id\x18\x03 \x01(\tR\x02id\"U\n" +
+	"\x14GetDashboardResponse\x12=\n" +
+	"\tdashboard\x18\x01 \x01(\v2\x1f.n0x.observability.v1.DashboardR\tdashboard\"\xb2\x01\n" +
+	"\x16CreateDashboardRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12=\n" +
+	"\tdashboard\x18\x03 \x01(\v2\x1f.n0x.observability.v1.DashboardR\tdashboard\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x04 \x01(\tR\trequestId\"X\n" +
+	"\x17CreateDashboardResponse\x12=\n" +
+	"\tdashboard\x18\x01 \x01(\v2\x1f.n0x.observability.v1.DashboardR\tdashboard\"\xbe\x01\n" +
+	"\x16UpdateDashboardRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12=\n" +
+	"\tdashboard\x18\x03 \x01(\v2\x1f.n0x.observability.v1.DashboardR\tdashboard\x12)\n" +
+	"\x10expected_version\x18\x04 \x01(\tR\x0fexpectedVersion\"X\n" +
+	"\x17UpdateDashboardResponse\x12=\n" +
+	"\tdashboard\x18\x01 \x01(\v2\x1f.n0x.observability.v1.DashboardR\tdashboard\"\x8f\x01\n" +
+	"\x16DeleteDashboardRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12\x0e\n" +
+	"\x02id\x18\x03 \x01(\tR\x02id\x12)\n" +
+	"\x10expected_version\x18\x04 \x01(\tR\x0fexpectedVersion\"\x19\n" +
+	"\x17DeleteDashboardResponse2\xed\x11\n" +
 	"\x14ObservabilityService\x12\x88\x02\n" +
 	"\x12GetNodeDiagnostics\x12/.n0x.observability.v1.GetNodeDiagnosticsRequest\x1a0.n0x.observability.v1.GetNodeDiagnosticsResponse\"\x8e\x01\xb2\xe1\x18\x89\x01\b\x01\x12\n" +
 	"nodes.read\x1ayGet live host and overlay diagnostics for a node, including CPU, memory, processes, sockets, mounts, peers and top ports.\x12\xee\x01\n" +
@@ -845,7 +2638,16 @@ const file_n0x_observability_v1_observability_proto_rawDesc = "" +
 	"nodes.read\x1a~Get the tenant observability retention policy, including central and local retention days, plan tier and configurable options.\x12\xdc\x01\n" +
 	"\n" +
 	"QueryFlows\x12'.n0x.observability.v1.QueryFlowsRequest\x1a(.n0x.observability.v1.QueryFlowsResponse\"{\xb2\xe1\x18w\b\x01\x12\n" +
-	"nodes.read\x1agQuery filtered L2-L7 traffic flows across overlay and host interfaces by protocol, port, IP, or action.B;Z9github.com/n-0x/x-api-go/observability/v1;observabilityv1b\x06proto3"
+	"nodes.read\x1agQuery filtered L2-L7 traffic flows across overlay and host interfaces by protocol, port, IP, or action.\x12\xf7\x01\n" +
+	"\x10ExecuteDataQuery\x12-.n0x.observability.v1.ExecuteDataQueryRequest\x1a..n0x.observability.v1.ExecuteDataQueryResponse\"\x83\x01\xb2\xe1\x18\x7f\b\x01\x12\n" +
+	"nodes.read\x1aoExecute declarative queries over flows, metrics, logs, events or nodes and return typed aggregated data frames.\x12\xc0\x01\n" +
+	"\x0eListDashboards\x12+.n0x.observability.v1.ListDashboardsRequest\x1a,.n0x.observability.v1.ListDashboardsResponse\"S\xb2\xe1\x18O\b\x01\x12\n" +
+	"nodes.read\x1a?List saved observability dashboards configured for this tenant.\x12\xbb\x01\n" +
+	"\fGetDashboard\x12).n0x.observability.v1.GetDashboardRequest\x1a*.n0x.observability.v1.GetDashboardResponse\"T\xb2\xe1\x18P\b\x01\x12\n" +
+	"nodes.read\x1a@Get one saved observability dashboard and its panel definitions.\x12\xd6\x01\n" +
+	"\x0fCreateDashboard\x12,.n0x.observability.v1.CreateDashboardRequest\x1a-.n0x.observability.v1.CreateDashboardResponse\"f\xb2\xe1\x18b\b\x03\x12\vnodes.write\x1aQCreate a saved observability dashboard composed of declarative data query panels.\x12\xda\x01\n" +
+	"\x0fUpdateDashboard\x12,.n0x.observability.v1.UpdateDashboardRequest\x1a-.n0x.observability.v1.UpdateDashboardResponse\"j\xb2\xe1\x18f\b\x03\x12\vnodes.write\x1aUUpdate a saved observability dashboard title, description, variables or panel layout.\x12\xb8\x01\n" +
+	"\x0fDeleteDashboard\x12,.n0x.observability.v1.DeleteDashboardRequest\x1a-.n0x.observability.v1.DeleteDashboardResponse\"H\xb2\xe1\x18D\b\x03\x12\vnodes.write\x1a3Delete a saved observability dashboard permanently.B;Z9github.com/n-0x/x-api-go/observability/v1;observabilityv1b\x06proto3"
 
 var (
 	file_n0x_observability_v1_observability_proto_rawDescOnce sync.Once
@@ -859,7 +2661,7 @@ func file_n0x_observability_v1_observability_proto_rawDescGZIP() []byte {
 	return file_n0x_observability_v1_observability_proto_rawDescData
 }
 
-var file_n0x_observability_v1_observability_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_n0x_observability_v1_observability_proto_msgTypes = make([]protoimpl.MessageInfo, 34)
 var file_n0x_observability_v1_observability_proto_goTypes = []any{
 	(*GetNodeDiagnosticsRequest)(nil),  // 0: n0x.observability.v1.GetNodeDiagnosticsRequest
 	(*GetNodeDiagnosticsResponse)(nil), // 1: n0x.observability.v1.GetNodeDiagnosticsResponse
@@ -869,37 +2671,92 @@ var file_n0x_observability_v1_observability_proto_goTypes = []any{
 	(*GetRetentionPolicyResponse)(nil), // 5: n0x.observability.v1.GetRetentionPolicyResponse
 	(*QueryFlowsRequest)(nil),          // 6: n0x.observability.v1.QueryFlowsRequest
 	(*QueryFlowsResponse)(nil),         // 7: n0x.observability.v1.QueryFlowsResponse
-	nil,                                // 8: n0x.observability.v1.QueryFlowsResponse.BytesByAppProtoEntry
-	nil,                                // 9: n0x.observability.v1.QueryFlowsResponse.CountsByAppProtoEntry
-	nil,                                // 10: n0x.observability.v1.QueryFlowsResponse.BytesByPortEntry
-	(v1.Availability)(0),               // 11: n0x.metrics.v1.Availability
-	(*v11.NodeDiagnosticsAnswer)(nil),  // 12: n0x.control.v1.NodeDiagnosticsAnswer
-	(*v11.NodeLogsAnswer)(nil),         // 13: n0x.control.v1.NodeLogsAnswer
-	(*v11.TrafficFlowRecord)(nil),      // 14: n0x.control.v1.TrafficFlowRecord
+	(*DataFilter)(nil),                 // 8: n0x.observability.v1.DataFilter
+	(*DataQuery)(nil),                  // 9: n0x.observability.v1.DataQuery
+	(*ExecuteDataQueryRequest)(nil),    // 10: n0x.observability.v1.ExecuteDataQueryRequest
+	(*DataColumn)(nil),                 // 11: n0x.observability.v1.DataColumn
+	(*DataValue)(nil),                  // 12: n0x.observability.v1.DataValue
+	(*DataRow)(nil),                    // 13: n0x.observability.v1.DataRow
+	(*DataPoint)(nil),                  // 14: n0x.observability.v1.DataPoint
+	(*TimeSeriesData)(nil),             // 15: n0x.observability.v1.TimeSeriesData
+	(*DataFrame)(nil),                  // 16: n0x.observability.v1.DataFrame
+	(*ExecuteDataQueryResponse)(nil),   // 17: n0x.observability.v1.ExecuteDataQueryResponse
+	(*DashboardPanel)(nil),             // 18: n0x.observability.v1.DashboardPanel
+	(*Dashboard)(nil),                  // 19: n0x.observability.v1.Dashboard
+	(*ListDashboardsRequest)(nil),      // 20: n0x.observability.v1.ListDashboardsRequest
+	(*ListDashboardsResponse)(nil),     // 21: n0x.observability.v1.ListDashboardsResponse
+	(*GetDashboardRequest)(nil),        // 22: n0x.observability.v1.GetDashboardRequest
+	(*GetDashboardResponse)(nil),       // 23: n0x.observability.v1.GetDashboardResponse
+	(*CreateDashboardRequest)(nil),     // 24: n0x.observability.v1.CreateDashboardRequest
+	(*CreateDashboardResponse)(nil),    // 25: n0x.observability.v1.CreateDashboardResponse
+	(*UpdateDashboardRequest)(nil),     // 26: n0x.observability.v1.UpdateDashboardRequest
+	(*UpdateDashboardResponse)(nil),    // 27: n0x.observability.v1.UpdateDashboardResponse
+	(*DeleteDashboardRequest)(nil),     // 28: n0x.observability.v1.DeleteDashboardRequest
+	(*DeleteDashboardResponse)(nil),    // 29: n0x.observability.v1.DeleteDashboardResponse
+	nil,                                // 30: n0x.observability.v1.QueryFlowsResponse.BytesByAppProtoEntry
+	nil,                                // 31: n0x.observability.v1.QueryFlowsResponse.CountsByAppProtoEntry
+	nil,                                // 32: n0x.observability.v1.QueryFlowsResponse.BytesByPortEntry
+	nil,                                // 33: n0x.observability.v1.TimeSeriesData.LabelsEntry
+	(v1.Availability)(0),               // 34: n0x.metrics.v1.Availability
+	(*v11.NodeDiagnosticsAnswer)(nil),  // 35: n0x.control.v1.NodeDiagnosticsAnswer
+	(*v11.NodeLogsAnswer)(nil),         // 36: n0x.control.v1.NodeLogsAnswer
+	(*v11.TrafficFlowRecord)(nil),      // 37: n0x.control.v1.TrafficFlowRecord
+	(v1.Range)(0),                      // 38: n0x.metrics.v1.Range
 }
 var file_n0x_observability_v1_observability_proto_depIdxs = []int32{
-	11, // 0: n0x.observability.v1.GetNodeDiagnosticsResponse.availability:type_name -> n0x.metrics.v1.Availability
-	12, // 1: n0x.observability.v1.GetNodeDiagnosticsResponse.diagnostics:type_name -> n0x.control.v1.NodeDiagnosticsAnswer
-	11, // 2: n0x.observability.v1.QueryNodeLogsResponse.availability:type_name -> n0x.metrics.v1.Availability
-	13, // 3: n0x.observability.v1.QueryNodeLogsResponse.logs:type_name -> n0x.control.v1.NodeLogsAnswer
-	11, // 4: n0x.observability.v1.QueryFlowsResponse.availability:type_name -> n0x.metrics.v1.Availability
-	14, // 5: n0x.observability.v1.QueryFlowsResponse.flows:type_name -> n0x.control.v1.TrafficFlowRecord
-	8,  // 6: n0x.observability.v1.QueryFlowsResponse.bytes_by_app_proto:type_name -> n0x.observability.v1.QueryFlowsResponse.BytesByAppProtoEntry
-	9,  // 7: n0x.observability.v1.QueryFlowsResponse.counts_by_app_proto:type_name -> n0x.observability.v1.QueryFlowsResponse.CountsByAppProtoEntry
-	10, // 8: n0x.observability.v1.QueryFlowsResponse.bytes_by_port:type_name -> n0x.observability.v1.QueryFlowsResponse.BytesByPortEntry
-	0,  // 9: n0x.observability.v1.ObservabilityService.GetNodeDiagnostics:input_type -> n0x.observability.v1.GetNodeDiagnosticsRequest
-	2,  // 10: n0x.observability.v1.ObservabilityService.QueryNodeLogs:input_type -> n0x.observability.v1.QueryNodeLogsRequest
-	4,  // 11: n0x.observability.v1.ObservabilityService.GetRetentionPolicy:input_type -> n0x.observability.v1.GetRetentionPolicyRequest
-	6,  // 12: n0x.observability.v1.ObservabilityService.QueryFlows:input_type -> n0x.observability.v1.QueryFlowsRequest
-	1,  // 13: n0x.observability.v1.ObservabilityService.GetNodeDiagnostics:output_type -> n0x.observability.v1.GetNodeDiagnosticsResponse
-	3,  // 14: n0x.observability.v1.ObservabilityService.QueryNodeLogs:output_type -> n0x.observability.v1.QueryNodeLogsResponse
-	5,  // 15: n0x.observability.v1.ObservabilityService.GetRetentionPolicy:output_type -> n0x.observability.v1.GetRetentionPolicyResponse
-	7,  // 16: n0x.observability.v1.ObservabilityService.QueryFlows:output_type -> n0x.observability.v1.QueryFlowsResponse
-	13, // [13:17] is the sub-list for method output_type
-	9,  // [9:13] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	34, // 0: n0x.observability.v1.GetNodeDiagnosticsResponse.availability:type_name -> n0x.metrics.v1.Availability
+	35, // 1: n0x.observability.v1.GetNodeDiagnosticsResponse.diagnostics:type_name -> n0x.control.v1.NodeDiagnosticsAnswer
+	34, // 2: n0x.observability.v1.QueryNodeLogsResponse.availability:type_name -> n0x.metrics.v1.Availability
+	36, // 3: n0x.observability.v1.QueryNodeLogsResponse.logs:type_name -> n0x.control.v1.NodeLogsAnswer
+	34, // 4: n0x.observability.v1.QueryFlowsResponse.availability:type_name -> n0x.metrics.v1.Availability
+	37, // 5: n0x.observability.v1.QueryFlowsResponse.flows:type_name -> n0x.control.v1.TrafficFlowRecord
+	30, // 6: n0x.observability.v1.QueryFlowsResponse.bytes_by_app_proto:type_name -> n0x.observability.v1.QueryFlowsResponse.BytesByAppProtoEntry
+	31, // 7: n0x.observability.v1.QueryFlowsResponse.counts_by_app_proto:type_name -> n0x.observability.v1.QueryFlowsResponse.CountsByAppProtoEntry
+	32, // 8: n0x.observability.v1.QueryFlowsResponse.bytes_by_port:type_name -> n0x.observability.v1.QueryFlowsResponse.BytesByPortEntry
+	38, // 9: n0x.observability.v1.DataQuery.range:type_name -> n0x.metrics.v1.Range
+	8,  // 10: n0x.observability.v1.DataQuery.filter:type_name -> n0x.observability.v1.DataFilter
+	9,  // 11: n0x.observability.v1.ExecuteDataQueryRequest.queries:type_name -> n0x.observability.v1.DataQuery
+	12, // 12: n0x.observability.v1.DataRow.values:type_name -> n0x.observability.v1.DataValue
+	33, // 13: n0x.observability.v1.TimeSeriesData.labels:type_name -> n0x.observability.v1.TimeSeriesData.LabelsEntry
+	14, // 14: n0x.observability.v1.TimeSeriesData.points:type_name -> n0x.observability.v1.DataPoint
+	11, // 15: n0x.observability.v1.DataFrame.columns:type_name -> n0x.observability.v1.DataColumn
+	13, // 16: n0x.observability.v1.DataFrame.rows:type_name -> n0x.observability.v1.DataRow
+	15, // 17: n0x.observability.v1.DataFrame.series:type_name -> n0x.observability.v1.TimeSeriesData
+	34, // 18: n0x.observability.v1.ExecuteDataQueryResponse.availability:type_name -> n0x.metrics.v1.Availability
+	16, // 19: n0x.observability.v1.ExecuteDataQueryResponse.frames:type_name -> n0x.observability.v1.DataFrame
+	9,  // 20: n0x.observability.v1.DashboardPanel.queries:type_name -> n0x.observability.v1.DataQuery
+	18, // 21: n0x.observability.v1.Dashboard.panels:type_name -> n0x.observability.v1.DashboardPanel
+	19, // 22: n0x.observability.v1.ListDashboardsResponse.dashboards:type_name -> n0x.observability.v1.Dashboard
+	19, // 23: n0x.observability.v1.GetDashboardResponse.dashboard:type_name -> n0x.observability.v1.Dashboard
+	19, // 24: n0x.observability.v1.CreateDashboardRequest.dashboard:type_name -> n0x.observability.v1.Dashboard
+	19, // 25: n0x.observability.v1.CreateDashboardResponse.dashboard:type_name -> n0x.observability.v1.Dashboard
+	19, // 26: n0x.observability.v1.UpdateDashboardRequest.dashboard:type_name -> n0x.observability.v1.Dashboard
+	19, // 27: n0x.observability.v1.UpdateDashboardResponse.dashboard:type_name -> n0x.observability.v1.Dashboard
+	0,  // 28: n0x.observability.v1.ObservabilityService.GetNodeDiagnostics:input_type -> n0x.observability.v1.GetNodeDiagnosticsRequest
+	2,  // 29: n0x.observability.v1.ObservabilityService.QueryNodeLogs:input_type -> n0x.observability.v1.QueryNodeLogsRequest
+	4,  // 30: n0x.observability.v1.ObservabilityService.GetRetentionPolicy:input_type -> n0x.observability.v1.GetRetentionPolicyRequest
+	6,  // 31: n0x.observability.v1.ObservabilityService.QueryFlows:input_type -> n0x.observability.v1.QueryFlowsRequest
+	10, // 32: n0x.observability.v1.ObservabilityService.ExecuteDataQuery:input_type -> n0x.observability.v1.ExecuteDataQueryRequest
+	20, // 33: n0x.observability.v1.ObservabilityService.ListDashboards:input_type -> n0x.observability.v1.ListDashboardsRequest
+	22, // 34: n0x.observability.v1.ObservabilityService.GetDashboard:input_type -> n0x.observability.v1.GetDashboardRequest
+	24, // 35: n0x.observability.v1.ObservabilityService.CreateDashboard:input_type -> n0x.observability.v1.CreateDashboardRequest
+	26, // 36: n0x.observability.v1.ObservabilityService.UpdateDashboard:input_type -> n0x.observability.v1.UpdateDashboardRequest
+	28, // 37: n0x.observability.v1.ObservabilityService.DeleteDashboard:input_type -> n0x.observability.v1.DeleteDashboardRequest
+	1,  // 38: n0x.observability.v1.ObservabilityService.GetNodeDiagnostics:output_type -> n0x.observability.v1.GetNodeDiagnosticsResponse
+	3,  // 39: n0x.observability.v1.ObservabilityService.QueryNodeLogs:output_type -> n0x.observability.v1.QueryNodeLogsResponse
+	5,  // 40: n0x.observability.v1.ObservabilityService.GetRetentionPolicy:output_type -> n0x.observability.v1.GetRetentionPolicyResponse
+	7,  // 41: n0x.observability.v1.ObservabilityService.QueryFlows:output_type -> n0x.observability.v1.QueryFlowsResponse
+	17, // 42: n0x.observability.v1.ObservabilityService.ExecuteDataQuery:output_type -> n0x.observability.v1.ExecuteDataQueryResponse
+	21, // 43: n0x.observability.v1.ObservabilityService.ListDashboards:output_type -> n0x.observability.v1.ListDashboardsResponse
+	23, // 44: n0x.observability.v1.ObservabilityService.GetDashboard:output_type -> n0x.observability.v1.GetDashboardResponse
+	25, // 45: n0x.observability.v1.ObservabilityService.CreateDashboard:output_type -> n0x.observability.v1.CreateDashboardResponse
+	27, // 46: n0x.observability.v1.ObservabilityService.UpdateDashboard:output_type -> n0x.observability.v1.UpdateDashboardResponse
+	29, // 47: n0x.observability.v1.ObservabilityService.DeleteDashboard:output_type -> n0x.observability.v1.DeleteDashboardResponse
+	38, // [38:48] is the sub-list for method output_type
+	28, // [28:38] is the sub-list for method input_type
+	28, // [28:28] is the sub-list for extension type_name
+	28, // [28:28] is the sub-list for extension extendee
+	0,  // [0:28] is the sub-list for field type_name
 }
 
 func init() { file_n0x_observability_v1_observability_proto_init() }
@@ -907,13 +2764,19 @@ func file_n0x_observability_v1_observability_proto_init() {
 	if File_n0x_observability_v1_observability_proto != nil {
 		return
 	}
+	file_n0x_observability_v1_observability_proto_msgTypes[12].OneofWrappers = []any{
+		(*DataValue_Text)(nil),
+		(*DataValue_Number)(nil),
+		(*DataValue_TimestampMs)(nil),
+		(*DataValue_Flag)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_observability_v1_observability_proto_rawDesc), len(file_n0x_observability_v1_observability_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   11,
+			NumMessages:   34,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

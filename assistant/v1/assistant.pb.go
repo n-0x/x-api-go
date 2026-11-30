@@ -163,6 +163,8 @@ const (
 	CanvasArtifactKind_CANVAS_ARTIFACT_KIND_QUERY_VIEW CanvasArtifactKind = 11
 	// {"text":"plain text, at most 400 code points","tone":"info|warning"}
 	CanvasArtifactKind_CANVAS_ARTIFACT_KIND_NOTE CanvasArtifactKind = 12
+	// {"viz":"timeseries|area|bar|horizontal_bar|donut|stat|table|sankey","queries":[{...DataQuery...}],"options":{...}}
+	CanvasArtifactKind_CANVAS_ARTIFACT_KIND_DATA_PANEL CanvasArtifactKind = 13
 )
 
 // Enum value maps for CanvasArtifactKind.
@@ -181,6 +183,7 @@ var (
 		10: "CANVAS_ARTIFACT_KIND_ALERTS",
 		11: "CANVAS_ARTIFACT_KIND_QUERY_VIEW",
 		12: "CANVAS_ARTIFACT_KIND_NOTE",
+		13: "CANVAS_ARTIFACT_KIND_DATA_PANEL",
 	}
 	CanvasArtifactKind_value = map[string]int32{
 		"CANVAS_ARTIFACT_KIND_UNSPECIFIED":        0,
@@ -196,6 +199,7 @@ var (
 		"CANVAS_ARTIFACT_KIND_ALERTS":             10,
 		"CANVAS_ARTIFACT_KIND_QUERY_VIEW":         11,
 		"CANVAS_ARTIFACT_KIND_NOTE":               12,
+		"CANVAS_ARTIFACT_KIND_DATA_PANEL":         13,
 	}
 )
 
@@ -2992,7 +2996,7 @@ const file_n0x_assistant_v1_assistant_proto_rawDesc = "" +
 	"\x15TOOL_OUTCOME_EXECUTED\x10\x01\x12\x19\n" +
 	"\x15TOOL_OUTCOME_PROPOSED\x10\x02\x12%\n" +
 	"!TOOL_OUTCOME_PENDING_CONFIRMATION\x10\x03\x12\x19\n" +
-	"\x15TOOL_OUTCOME_REJECTED\x10\x04*\x87\x04\n" +
+	"\x15TOOL_OUTCOME_REJECTED\x10\x04*\xac\x04\n" +
 	"\x12CanvasArtifactKind\x12$\n" +
 	" CANVAS_ARTIFACT_KIND_UNSPECIFIED\x10\x00\x12&\n" +
 	"\"CANVAS_ARTIFACT_KIND_METRIC_SERIES\x10\x01\x12*\n" +
@@ -3007,7 +3011,8 @@ const file_n0x_assistant_v1_assistant_proto_rawDesc = "" +
 	"\x1bCANVAS_ARTIFACT_KIND_ALERTS\x10\n" +
 	"\x12#\n" +
 	"\x1fCANVAS_ARTIFACT_KIND_QUERY_VIEW\x10\v\x12\x1d\n" +
-	"\x19CANVAS_ARTIFACT_KIND_NOTE\x10\f*\xa2\x01\n" +
+	"\x19CANVAS_ARTIFACT_KIND_NOTE\x10\f\x12#\n" +
+	"\x1fCANVAS_ARTIFACT_KIND_DATA_PANEL\x10\r*\xa2\x01\n" +
 	"\x12CanvasArtifactRole\x12$\n" +
 	" CANVAS_ARTIFACT_ROLE_UNSPECIFIED\x10\x00\x12\x1f\n" +
 	"\x1bCANVAS_ARTIFACT_ROLE_ANSWER\x10\x01\x12!\n" +
