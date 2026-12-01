@@ -98,8 +98,9 @@ type Operation struct {
 	// Obligatorio en READ, GOVERNED y EFFECT (CI lo comprueba). En PERSON_ONLY y
 	// EXCLUDED es informativo: el permiso que el servidor pide a una persona
 	// para esa operacion; puede estar vacio, por ejemplo si la autoriza su
-	// propia credencial o un token de runtime. state.read es sintetico: el
-	// servidor lo expande a nodes.read y policies.read.
+	// propia credencial o un token de runtime. state.read y probe.read son
+	// sinteticos: el servidor expande state.read a nodes.read y policies.read, y
+	// probe.read a nodes.read, policies.read e iam.read.
 	Permission string `protobuf:"bytes,2,opt,name=permission,proto3" json:"permission,omitempty"`
 	// Texto de los resultados de search: una frase en ingles, ASCII imprimible,
 	// que empieza en mayuscula y acaba en punto, de hasta 160 caracteres. Dice

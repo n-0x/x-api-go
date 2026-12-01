@@ -26,6 +26,10 @@ const (
 	ResourceService_GetOperation_FullMethodName         = "/n0x.authority.v1.ResourceService/GetOperation"
 	ResourceService_GetRetirement_FullMethodName        = "/n0x.authority.v1.ResourceService/GetRetirement"
 	ResourceService_CreateEnrollmentCode_FullMethodName = "/n0x.authority.v1.ResourceService/CreateEnrollmentCode"
+	ResourceService_SetNodeTags_FullMethodName          = "/n0x.authority.v1.ResourceService/SetNodeTags"
+	ResourceService_SetNodeRoute_FullMethodName         = "/n0x.authority.v1.ResourceService/SetNodeRoute"
+	ResourceService_RetireNode_FullMethodName           = "/n0x.authority.v1.ResourceService/RetireNode"
+	ResourceService_CreateExternalNode_FullMethodName   = "/n0x.authority.v1.ResourceService/CreateExternalNode"
 )
 
 // ResourceServiceClient is the client API for ResourceService service.
@@ -39,6 +43,10 @@ type ResourceServiceClient interface {
 	GetOperation(ctx context.Context, in *GetOperationRequest, opts ...grpc.CallOption) (*GetOperationResponse, error)
 	GetRetirement(ctx context.Context, in *GetRetirementRequest, opts ...grpc.CallOption) (*GetRetirementResponse, error)
 	CreateEnrollmentCode(ctx context.Context, in *CreateEnrollmentCodeRequest, opts ...grpc.CallOption) (*CreateEnrollmentCodeResponse, error)
+	SetNodeTags(ctx context.Context, in *SetNodeTagsRequest, opts ...grpc.CallOption) (*SetNodeTagsResponse, error)
+	SetNodeRoute(ctx context.Context, in *SetNodeRouteRequest, opts ...grpc.CallOption) (*SetNodeRouteResponse, error)
+	RetireNode(ctx context.Context, in *RetireNodeRequest, opts ...grpc.CallOption) (*RetireNodeResponse, error)
+	CreateExternalNode(ctx context.Context, in *CreateExternalNodeRequest, opts ...grpc.CallOption) (*CreateExternalNodeResponse, error)
 }
 
 type resourceServiceClient struct {
@@ -119,6 +127,46 @@ func (c *resourceServiceClient) CreateEnrollmentCode(ctx context.Context, in *Cr
 	return out, nil
 }
 
+func (c *resourceServiceClient) SetNodeTags(ctx context.Context, in *SetNodeTagsRequest, opts ...grpc.CallOption) (*SetNodeTagsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetNodeTagsResponse)
+	err := c.cc.Invoke(ctx, ResourceService_SetNodeTags_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *resourceServiceClient) SetNodeRoute(ctx context.Context, in *SetNodeRouteRequest, opts ...grpc.CallOption) (*SetNodeRouteResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetNodeRouteResponse)
+	err := c.cc.Invoke(ctx, ResourceService_SetNodeRoute_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *resourceServiceClient) RetireNode(ctx context.Context, in *RetireNodeRequest, opts ...grpc.CallOption) (*RetireNodeResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RetireNodeResponse)
+	err := c.cc.Invoke(ctx, ResourceService_RetireNode_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *resourceServiceClient) CreateExternalNode(ctx context.Context, in *CreateExternalNodeRequest, opts ...grpc.CallOption) (*CreateExternalNodeResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateExternalNodeResponse)
+	err := c.cc.Invoke(ctx, ResourceService_CreateExternalNode_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ResourceServiceServer is the server API for ResourceService service.
 // All implementations must embed UnimplementedResourceServiceServer
 // for forward compatibility.
@@ -130,6 +178,10 @@ type ResourceServiceServer interface {
 	GetOperation(context.Context, *GetOperationRequest) (*GetOperationResponse, error)
 	GetRetirement(context.Context, *GetRetirementRequest) (*GetRetirementResponse, error)
 	CreateEnrollmentCode(context.Context, *CreateEnrollmentCodeRequest) (*CreateEnrollmentCodeResponse, error)
+	SetNodeTags(context.Context, *SetNodeTagsRequest) (*SetNodeTagsResponse, error)
+	SetNodeRoute(context.Context, *SetNodeRouteRequest) (*SetNodeRouteResponse, error)
+	RetireNode(context.Context, *RetireNodeRequest) (*RetireNodeResponse, error)
+	CreateExternalNode(context.Context, *CreateExternalNodeRequest) (*CreateExternalNodeResponse, error)
 	mustEmbedUnimplementedResourceServiceServer()
 }
 
@@ -160,6 +212,18 @@ func (UnimplementedResourceServiceServer) GetRetirement(context.Context, *GetRet
 }
 func (UnimplementedResourceServiceServer) CreateEnrollmentCode(context.Context, *CreateEnrollmentCodeRequest) (*CreateEnrollmentCodeResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateEnrollmentCode not implemented")
+}
+func (UnimplementedResourceServiceServer) SetNodeTags(context.Context, *SetNodeTagsRequest) (*SetNodeTagsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetNodeTags not implemented")
+}
+func (UnimplementedResourceServiceServer) SetNodeRoute(context.Context, *SetNodeRouteRequest) (*SetNodeRouteResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetNodeRoute not implemented")
+}
+func (UnimplementedResourceServiceServer) RetireNode(context.Context, *RetireNodeRequest) (*RetireNodeResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RetireNode not implemented")
+}
+func (UnimplementedResourceServiceServer) CreateExternalNode(context.Context, *CreateExternalNodeRequest) (*CreateExternalNodeResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateExternalNode not implemented")
 }
 func (UnimplementedResourceServiceServer) mustEmbedUnimplementedResourceServiceServer() {}
 func (UnimplementedResourceServiceServer) testEmbeddedByValue()                         {}
@@ -308,6 +372,78 @@ func _ResourceService_CreateEnrollmentCode_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ResourceService_SetNodeTags_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetNodeTagsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ResourceServiceServer).SetNodeTags(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ResourceService_SetNodeTags_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ResourceServiceServer).SetNodeTags(ctx, req.(*SetNodeTagsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ResourceService_SetNodeRoute_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetNodeRouteRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ResourceServiceServer).SetNodeRoute(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ResourceService_SetNodeRoute_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ResourceServiceServer).SetNodeRoute(ctx, req.(*SetNodeRouteRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ResourceService_RetireNode_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RetireNodeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ResourceServiceServer).RetireNode(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ResourceService_RetireNode_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ResourceServiceServer).RetireNode(ctx, req.(*RetireNodeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ResourceService_CreateExternalNode_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateExternalNodeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ResourceServiceServer).CreateExternalNode(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ResourceService_CreateExternalNode_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ResourceServiceServer).CreateExternalNode(ctx, req.(*CreateExternalNodeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ResourceService_ServiceDesc is the grpc.ServiceDesc for ResourceService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -342,6 +478,22 @@ var ResourceService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateEnrollmentCode",
 			Handler:    _ResourceService_CreateEnrollmentCode_Handler,
+		},
+		{
+			MethodName: "SetNodeTags",
+			Handler:    _ResourceService_SetNodeTags_Handler,
+		},
+		{
+			MethodName: "SetNodeRoute",
+			Handler:    _ResourceService_SetNodeRoute_Handler,
+		},
+		{
+			MethodName: "RetireNode",
+			Handler:    _ResourceService_RetireNode_Handler,
+		},
+		{
+			MethodName: "CreateExternalNode",
+			Handler:    _ResourceService_CreateExternalNode_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

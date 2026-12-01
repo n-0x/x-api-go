@@ -48,6 +48,17 @@ const (
 	// ResourceServiceCreateEnrollmentCodeProcedure is the procedure name of the ResourceService's
 	// CreateEnrollmentCode RPC.
 	ResourceServiceCreateEnrollmentCodeProcedure = "/n0x.authority.v1.ResourceService/CreateEnrollmentCode"
+	// ResourceServiceSetNodeTagsProcedure is the procedure name of the ResourceService's SetNodeTags
+	// RPC.
+	ResourceServiceSetNodeTagsProcedure = "/n0x.authority.v1.ResourceService/SetNodeTags"
+	// ResourceServiceSetNodeRouteProcedure is the procedure name of the ResourceService's SetNodeRoute
+	// RPC.
+	ResourceServiceSetNodeRouteProcedure = "/n0x.authority.v1.ResourceService/SetNodeRoute"
+	// ResourceServiceRetireNodeProcedure is the procedure name of the ResourceService's RetireNode RPC.
+	ResourceServiceRetireNodeProcedure = "/n0x.authority.v1.ResourceService/RetireNode"
+	// ResourceServiceCreateExternalNodeProcedure is the procedure name of the ResourceService's
+	// CreateExternalNode RPC.
+	ResourceServiceCreateExternalNodeProcedure = "/n0x.authority.v1.ResourceService/CreateExternalNode"
 	// TenantServiceListTenantsProcedure is the procedure name of the TenantService's ListTenants RPC.
 	TenantServiceListTenantsProcedure = "/n0x.authority.v1.TenantService/ListTenants"
 	// TenantServiceGetTenantProcedure is the procedure name of the TenantService's GetTenant RPC.
@@ -160,6 +171,34 @@ var (
 			Procedure:  ResourceServiceCreateEnrollmentCodeProcedure,
 		}
 	})
+	resourceServiceSetNodeTagsSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_authority_v1_authority_proto.Services().ByName("ResourceService").Methods().ByName("SetNodeTags"),
+			Procedure:  ResourceServiceSetNodeTagsProcedure,
+		}
+	})
+	resourceServiceSetNodeRouteSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_authority_v1_authority_proto.Services().ByName("ResourceService").Methods().ByName("SetNodeRoute"),
+			Procedure:  ResourceServiceSetNodeRouteProcedure,
+		}
+	})
+	resourceServiceRetireNodeSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_authority_v1_authority_proto.Services().ByName("ResourceService").Methods().ByName("RetireNode"),
+			Procedure:  ResourceServiceRetireNodeProcedure,
+		}
+	})
+	resourceServiceCreateExternalNodeSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_authority_v1_authority_proto.Services().ByName("ResourceService").Methods().ByName("CreateExternalNode"),
+			Procedure:  ResourceServiceCreateExternalNodeProcedure,
+		}
+	})
 )
 
 // ResourceServiceClient is a client for the n0x.authority.v1.ResourceService service.
@@ -171,6 +210,10 @@ type ResourceServiceClient interface {
 	GetOperation(context.Context, *v1.GetOperationRequest) (*v1.GetOperationResponse, error)
 	GetRetirement(context.Context, *v1.GetRetirementRequest) (*v1.GetRetirementResponse, error)
 	CreateEnrollmentCode(context.Context, *v1.CreateEnrollmentCodeRequest) (*v1.CreateEnrollmentCodeResponse, error)
+	SetNodeTags(context.Context, *v1.SetNodeTagsRequest) (*v1.SetNodeTagsResponse, error)
+	SetNodeRoute(context.Context, *v1.SetNodeRouteRequest) (*v1.SetNodeRouteResponse, error)
+	RetireNode(context.Context, *v1.RetireNodeRequest) (*v1.RetireNodeResponse, error)
+	CreateExternalNode(context.Context, *v1.CreateExternalNodeRequest) (*v1.CreateExternalNodeResponse, error)
 }
 
 // NewResourceServiceClient constructs a client for the n0x.authority.v1.ResourceService service.
@@ -188,6 +231,10 @@ type ResourceServiceHandler interface {
 	GetOperation(context.Context, *v1.GetOperationRequest) (*v1.GetOperationResponse, error)
 	GetRetirement(context.Context, *v1.GetRetirementRequest) (*v1.GetRetirementResponse, error)
 	CreateEnrollmentCode(context.Context, *v1.CreateEnrollmentCodeRequest) (*v1.CreateEnrollmentCodeResponse, error)
+	SetNodeTags(context.Context, *v1.SetNodeTagsRequest) (*v1.SetNodeTagsResponse, error)
+	SetNodeRoute(context.Context, *v1.SetNodeRouteRequest) (*v1.SetNodeRouteResponse, error)
+	RetireNode(context.Context, *v1.RetireNodeRequest) (*v1.RetireNodeResponse, error)
+	CreateExternalNode(context.Context, *v1.CreateExternalNodeRequest) (*v1.CreateExternalNodeResponse, error)
 }
 
 // RegisterResourceServiceHandler registers svc as the n0x.authority.v1.ResourceService
@@ -202,6 +249,10 @@ func RegisterResourceServiceHandler(server *connect.Server, svc ResourceServiceH
 		connect.Method{Spec: resourceServiceGetOperationSpec(), Handler: adapter.getOperation},
 		connect.Method{Spec: resourceServiceGetRetirementSpec(), Handler: adapter.getRetirement},
 		connect.Method{Spec: resourceServiceCreateEnrollmentCodeSpec(), Handler: adapter.createEnrollmentCode},
+		connect.Method{Spec: resourceServiceSetNodeTagsSpec(), Handler: adapter.setNodeTags},
+		connect.Method{Spec: resourceServiceSetNodeRouteSpec(), Handler: adapter.setNodeRoute},
+		connect.Method{Spec: resourceServiceRetireNodeSpec(), Handler: adapter.retireNode},
+		connect.Method{Spec: resourceServiceCreateExternalNodeSpec(), Handler: adapter.createExternalNode},
 	)
 }
 
@@ -234,6 +285,22 @@ func (UnimplementedResourceServiceHandler) GetRetirement(context.Context, *v1.Ge
 
 func (UnimplementedResourceServiceHandler) CreateEnrollmentCode(context.Context, *v1.CreateEnrollmentCodeRequest) (*v1.CreateEnrollmentCodeResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.authority.v1.ResourceService.CreateEnrollmentCode is not implemented")
+}
+
+func (UnimplementedResourceServiceHandler) SetNodeTags(context.Context, *v1.SetNodeTagsRequest) (*v1.SetNodeTagsResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.authority.v1.ResourceService.SetNodeTags is not implemented")
+}
+
+func (UnimplementedResourceServiceHandler) SetNodeRoute(context.Context, *v1.SetNodeRouteRequest) (*v1.SetNodeRouteResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.authority.v1.ResourceService.SetNodeRoute is not implemented")
+}
+
+func (UnimplementedResourceServiceHandler) RetireNode(context.Context, *v1.RetireNodeRequest) (*v1.RetireNodeResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.authority.v1.ResourceService.RetireNode is not implemented")
+}
+
+func (UnimplementedResourceServiceHandler) CreateExternalNode(context.Context, *v1.CreateExternalNodeRequest) (*v1.CreateExternalNodeResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.authority.v1.ResourceService.CreateExternalNode is not implemented")
 }
 
 type resourceServiceClient struct {
@@ -291,6 +358,38 @@ func (c *resourceServiceClient) GetRetirement(ctx context.Context, req *v1.GetRe
 func (c *resourceServiceClient) CreateEnrollmentCode(ctx context.Context, req *v1.CreateEnrollmentCodeRequest) (*v1.CreateEnrollmentCodeResponse, error) {
 	var res v1.CreateEnrollmentCodeResponse
 	if err := c.client.CallUnary(ctx, resourceServiceCreateEnrollmentCodeSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *resourceServiceClient) SetNodeTags(ctx context.Context, req *v1.SetNodeTagsRequest) (*v1.SetNodeTagsResponse, error) {
+	var res v1.SetNodeTagsResponse
+	if err := c.client.CallUnary(ctx, resourceServiceSetNodeTagsSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *resourceServiceClient) SetNodeRoute(ctx context.Context, req *v1.SetNodeRouteRequest) (*v1.SetNodeRouteResponse, error) {
+	var res v1.SetNodeRouteResponse
+	if err := c.client.CallUnary(ctx, resourceServiceSetNodeRouteSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *resourceServiceClient) RetireNode(ctx context.Context, req *v1.RetireNodeRequest) (*v1.RetireNodeResponse, error) {
+	var res v1.RetireNodeResponse
+	if err := c.client.CallUnary(ctx, resourceServiceRetireNodeSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *resourceServiceClient) CreateExternalNode(ctx context.Context, req *v1.CreateExternalNodeRequest) (*v1.CreateExternalNodeResponse, error) {
+	var res v1.CreateExternalNodeResponse
+	if err := c.client.CallUnary(ctx, resourceServiceCreateExternalNodeSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -376,6 +475,54 @@ func (h resourceServiceHandler) createEnrollmentCode(ctx context.Context, _ conn
 		return err
 	}
 	res, err := h.svc.CreateEnrollmentCode(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h resourceServiceHandler) setNodeTags(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.SetNodeTagsRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.SetNodeTags(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h resourceServiceHandler) setNodeRoute(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.SetNodeRouteRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.SetNodeRoute(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h resourceServiceHandler) retireNode(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.RetireNodeRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.RetireNode(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h resourceServiceHandler) createExternalNode(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.CreateExternalNodeRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.CreateExternalNode(ctx, &req)
 	if err != nil {
 		return err
 	}

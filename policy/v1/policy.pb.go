@@ -7505,7 +7505,7 @@ const file_n0x_policy_v1_policy_proto_rawDesc = "" +
 	"\x1dPAIR_FLOW_VERDICT_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\x19PAIR_FLOW_VERDICT_ALLOWED\x10\x01\x12\x1c\n" +
 	"\x18PAIR_FLOW_VERDICT_DENIED\x10\x02\x12)\n" +
-	"%PAIR_FLOW_VERDICT_NO_BASELINE_TRAFFIC\x10\x032\x90\x1d\n" +
+	"%PAIR_FLOW_VERDICT_NO_BASELINE_TRAFFIC\x10\x032\x8d\x1d\n" +
 	"\x14NetworkPolicyService\x12\xce\x01\n" +
 	"\fListPolicies\x12\".n0x.policy.v1.ListPoliciesRequest\x1a#.n0x.policy.v1.ListPoliciesResponse\"u\xb2\xe1\x18q\b\x01\x12\rpolicies.read\x1a^List network and guardrail policies, optionally filtered by effect or including an open draft.\x12\xb4\x01\n" +
 	"\tGetPolicy\x12\x1f.n0x.policy.v1.GetPolicyRequest\x1a .n0x.policy.v1.GetPolicyResponse\"d\xb2\xe1\x18`\b\x01\x12\rpolicies.read\x1aMGet one network or guardrail policy with its rules, selectors and conditions.\x12\xca\x01\n" +
@@ -7525,8 +7525,9 @@ const file_n0x_policy_v1_policy_proto_rawDesc = "" +
 	"\x0fListPolicyTests\x12%.n0x.policy.v1.ListPolicyTestsRequest\x1a&.n0x.policy.v1.ListPolicyTestsResponse\"a\xb2\xe1\x18]\b\x01\x12\rpolicies.read\x1aJList persistent policy test assertions enforced before publishing changes.\x12\xcb\x01\n" +
 	"\x10CreatePolicyTest\x12&.n0x.policy.v1.CreatePolicyTestRequest\x1a'.n0x.policy.v1.CreatePolicyTestResponse\"f\xb2\xe1\x18b\b\x02\x12\x0epolicies.write\x1aNAdd a persistent allow or deny test assertion to the tenant policy test suite.\x12{\n" +
 	"\x10UpdatePolicyTest\x12&.n0x.policy.v1.UpdatePolicyTestRequest\x1a'.n0x.policy.v1.UpdatePolicyTestResponse\"\x16\xb2\xe1\x18\x12\b\x04\x12\x0epolicies.write\x12{\n" +
-	"\x10RemovePolicyTest\x12&.n0x.policy.v1.RemovePolicyTestRequest\x1a'.n0x.policy.v1.RemovePolicyTestResponse\"\x16\xb2\xe1\x18\x12\b\x04\x12\x0epolicies.write\x12\xd3\x01\n" +
-	"\x14RunConnectivityProbe\x12*.n0x.policy.v1.RunConnectivityProbeRequest\x1a+.n0x.policy.v1.RunConnectivityProbeResponse\"b\xb2\xe1\x18^\b\x01\x12\rpolicies.read\x1aKRun an active bounded connectivity probe between two same-scope identities.\x12q\n" +
+	"\x10RemovePolicyTest\x12&.n0x.policy.v1.RemovePolicyTestRequest\x1a'.n0x.policy.v1.RemovePolicyTestResponse\"\x16\xb2\xe1\x18\x12\b\x04\x12\x0epolicies.write\x12\xd0\x01\n" +
+	"\x14RunConnectivityProbe\x12*.n0x.policy.v1.RunConnectivityProbeRequest\x1a+.n0x.policy.v1.RunConnectivityProbeResponse\"_\xb2\xe1\x18[\b\x01\x12\n" +
+	"probe.read\x1aKRun an active bounded connectivity probe between two same-scope identities.\x12q\n" +
 	"\rWatchPairFlow\x12#.n0x.policy.v1.WatchPairFlowRequest\x1a$.n0x.policy.v1.WatchPairFlowResponse\"\x13\xb2\xe1\x18\x0f\b\x05\x12\vevents.read0\x01B-Z+github.com/n-0x/x-api-go/policy/v1;policyv1b\x06proto3"
 
 var (

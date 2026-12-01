@@ -2822,6 +2822,559 @@ func (x *CreateEnrollmentCodeResponse) GetEnrollmentCode() *EnrollmentCode {
 	return nil
 }
 
+type SetNodeTagsRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	AccountId        string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId         string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	Scope            *Scope                 `protobuf:"bytes,3,opt,name=scope,proto3" json:"scope,omitempty"`
+	ExpectedRevision string                 `protobuf:"bytes,4,opt,name=expected_revision,json=expectedRevision,proto3" json:"expected_revision,omitempty"`
+	RequestId        string                 `protobuf:"bytes,5,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	IncarnationId    string                 `protobuf:"bytes,6,opt,name=incarnation_id,json=incarnationId,proto3" json:"incarnation_id,omitempty"`
+	// Replaces all tags on the node; an empty list clears tags.
+	Tags          []string `protobuf:"bytes,7,rep,name=tags,proto3" json:"tags,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetNodeTagsRequest) Reset() {
+	*x = SetNodeTagsRequest{}
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetNodeTagsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetNodeTagsRequest) ProtoMessage() {}
+
+func (x *SetNodeTagsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetNodeTagsRequest.ProtoReflect.Descriptor instead.
+func (*SetNodeTagsRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *SetNodeTagsRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *SetNodeTagsRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *SetNodeTagsRequest) GetScope() *Scope {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *SetNodeTagsRequest) GetExpectedRevision() string {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return ""
+}
+
+func (x *SetNodeTagsRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *SetNodeTagsRequest) GetIncarnationId() string {
+	if x != nil {
+		return x.IncarnationId
+	}
+	return ""
+}
+
+func (x *SetNodeTagsRequest) GetTags() []string {
+	if x != nil {
+		return x.Tags
+	}
+	return nil
+}
+
+type SetNodeTagsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Operation     *Operation             `protobuf:"bytes,1,opt,name=operation,proto3" json:"operation,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetNodeTagsResponse) Reset() {
+	*x = SetNodeTagsResponse{}
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetNodeTagsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetNodeTagsResponse) ProtoMessage() {}
+
+func (x *SetNodeTagsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetNodeTagsResponse.ProtoReflect.Descriptor instead.
+func (*SetNodeTagsResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *SetNodeTagsResponse) GetOperation() *Operation {
+	if x != nil {
+		return x.Operation
+	}
+	return nil
+}
+
+type SetNodeRouteRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	AccountId        string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId         string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	Scope            *Scope                 `protobuf:"bytes,3,opt,name=scope,proto3" json:"scope,omitempty"`
+	ExpectedRevision string                 `protobuf:"bytes,4,opt,name=expected_revision,json=expectedRevision,proto3" json:"expected_revision,omitempty"`
+	RequestId        string                 `protobuf:"bytes,5,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	IncarnationId    string                 `protobuf:"bytes,6,opt,name=incarnation_id,json=incarnationId,proto3" json:"incarnation_id,omitempty"`
+	Advertised       bool                   `protobuf:"varint,7,opt,name=advertised,proto3" json:"advertised,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *SetNodeRouteRequest) Reset() {
+	*x = SetNodeRouteRequest{}
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetNodeRouteRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetNodeRouteRequest) ProtoMessage() {}
+
+func (x *SetNodeRouteRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetNodeRouteRequest.ProtoReflect.Descriptor instead.
+func (*SetNodeRouteRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *SetNodeRouteRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *SetNodeRouteRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *SetNodeRouteRequest) GetScope() *Scope {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *SetNodeRouteRequest) GetExpectedRevision() string {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return ""
+}
+
+func (x *SetNodeRouteRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *SetNodeRouteRequest) GetIncarnationId() string {
+	if x != nil {
+		return x.IncarnationId
+	}
+	return ""
+}
+
+func (x *SetNodeRouteRequest) GetAdvertised() bool {
+	if x != nil {
+		return x.Advertised
+	}
+	return false
+}
+
+type SetNodeRouteResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Operation     *Operation             `protobuf:"bytes,1,opt,name=operation,proto3" json:"operation,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetNodeRouteResponse) Reset() {
+	*x = SetNodeRouteResponse{}
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetNodeRouteResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetNodeRouteResponse) ProtoMessage() {}
+
+func (x *SetNodeRouteResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetNodeRouteResponse.ProtoReflect.Descriptor instead.
+func (*SetNodeRouteResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *SetNodeRouteResponse) GetOperation() *Operation {
+	if x != nil {
+		return x.Operation
+	}
+	return nil
+}
+
+type RetireNodeRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	AccountId        string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId         string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	Scope            *Scope                 `protobuf:"bytes,3,opt,name=scope,proto3" json:"scope,omitempty"`
+	ExpectedRevision string                 `protobuf:"bytes,4,opt,name=expected_revision,json=expectedRevision,proto3" json:"expected_revision,omitempty"`
+	RequestId        string                 `protobuf:"bytes,5,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	IncarnationId    string                 `protobuf:"bytes,6,opt,name=incarnation_id,json=incarnationId,proto3" json:"incarnation_id,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *RetireNodeRequest) Reset() {
+	*x = RetireNodeRequest{}
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RetireNodeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RetireNodeRequest) ProtoMessage() {}
+
+func (x *RetireNodeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RetireNodeRequest.ProtoReflect.Descriptor instead.
+func (*RetireNodeRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *RetireNodeRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *RetireNodeRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *RetireNodeRequest) GetScope() *Scope {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *RetireNodeRequest) GetExpectedRevision() string {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return ""
+}
+
+func (x *RetireNodeRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *RetireNodeRequest) GetIncarnationId() string {
+	if x != nil {
+		return x.IncarnationId
+	}
+	return ""
+}
+
+type RetireNodeResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Operation     *Operation             `protobuf:"bytes,1,opt,name=operation,proto3" json:"operation,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RetireNodeResponse) Reset() {
+	*x = RetireNodeResponse{}
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RetireNodeResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RetireNodeResponse) ProtoMessage() {}
+
+func (x *RetireNodeResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RetireNodeResponse.ProtoReflect.Descriptor instead.
+func (*RetireNodeResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *RetireNodeResponse) GetOperation() *Operation {
+	if x != nil {
+		return x.Operation
+	}
+	return nil
+}
+
+type CreateExternalNodeRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	AccountId        string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId         string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	Scope            *Scope                 `protobuf:"bytes,3,opt,name=scope,proto3" json:"scope,omitempty"`
+	ExpectedRevision string                 `protobuf:"bytes,4,opt,name=expected_revision,json=expectedRevision,proto3" json:"expected_revision,omitempty"`
+	RequestId        string                 `protobuf:"bytes,5,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	Name             string                 `protobuf:"bytes,6,opt,name=name,proto3" json:"name,omitempty"`
+	Endpoint         string                 `protobuf:"bytes,7,opt,name=endpoint,proto3" json:"endpoint,omitempty"`
+	Advertised       bool                   `protobuf:"varint,8,opt,name=advertised,proto3" json:"advertised,omitempty"`
+	Tags             []string               `protobuf:"bytes,9,rep,name=tags,proto3" json:"tags,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *CreateExternalNodeRequest) Reset() {
+	*x = CreateExternalNodeRequest{}
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateExternalNodeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateExternalNodeRequest) ProtoMessage() {}
+
+func (x *CreateExternalNodeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateExternalNodeRequest.ProtoReflect.Descriptor instead.
+func (*CreateExternalNodeRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *CreateExternalNodeRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *CreateExternalNodeRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *CreateExternalNodeRequest) GetScope() *Scope {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *CreateExternalNodeRequest) GetExpectedRevision() string {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return ""
+}
+
+func (x *CreateExternalNodeRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *CreateExternalNodeRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *CreateExternalNodeRequest) GetEndpoint() string {
+	if x != nil {
+		return x.Endpoint
+	}
+	return ""
+}
+
+func (x *CreateExternalNodeRequest) GetAdvertised() bool {
+	if x != nil {
+		return x.Advertised
+	}
+	return false
+}
+
+func (x *CreateExternalNodeRequest) GetTags() []string {
+	if x != nil {
+		return x.Tags
+	}
+	return nil
+}
+
+type CreateExternalNodeResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Operation     *Operation             `protobuf:"bytes,1,opt,name=operation,proto3" json:"operation,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateExternalNodeResponse) Reset() {
+	*x = CreateExternalNodeResponse{}
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateExternalNodeResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateExternalNodeResponse) ProtoMessage() {}
+
+func (x *CreateExternalNodeResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateExternalNodeResponse.ProtoReflect.Descriptor instead.
+func (*CreateExternalNodeResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *CreateExternalNodeResponse) GetOperation() *Operation {
+	if x != nil {
+		return x.Operation
+	}
+	return nil
+}
+
 type ListTenantsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
@@ -2831,7 +3384,7 @@ type ListTenantsRequest struct {
 
 func (x *ListTenantsRequest) Reset() {
 	*x = ListTenantsRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[36]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2843,7 +3396,7 @@ func (x *ListTenantsRequest) String() string {
 func (*ListTenantsRequest) ProtoMessage() {}
 
 func (x *ListTenantsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[36]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2856,7 +3409,7 @@ func (x *ListTenantsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTenantsRequest.ProtoReflect.Descriptor instead.
 func (*ListTenantsRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{36}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *ListTenantsRequest) GetAccountId() string {
@@ -2875,7 +3428,7 @@ type ListTenantsResponse struct {
 
 func (x *ListTenantsResponse) Reset() {
 	*x = ListTenantsResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[37]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2887,7 +3440,7 @@ func (x *ListTenantsResponse) String() string {
 func (*ListTenantsResponse) ProtoMessage() {}
 
 func (x *ListTenantsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[37]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2900,7 +3453,7 @@ func (x *ListTenantsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTenantsResponse.ProtoReflect.Descriptor instead.
 func (*ListTenantsResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{37}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *ListTenantsResponse) GetTenants() []*Tenant {
@@ -2920,7 +3473,7 @@ type GetTenantRequest struct {
 
 func (x *GetTenantRequest) Reset() {
 	*x = GetTenantRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[38]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2932,7 +3485,7 @@ func (x *GetTenantRequest) String() string {
 func (*GetTenantRequest) ProtoMessage() {}
 
 func (x *GetTenantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[38]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2945,7 +3498,7 @@ func (x *GetTenantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTenantRequest.ProtoReflect.Descriptor instead.
 func (*GetTenantRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{38}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *GetTenantRequest) GetAccountId() string {
@@ -2971,7 +3524,7 @@ type GetTenantResponse struct {
 
 func (x *GetTenantResponse) Reset() {
 	*x = GetTenantResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[39]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2983,7 +3536,7 @@ func (x *GetTenantResponse) String() string {
 func (*GetTenantResponse) ProtoMessage() {}
 
 func (x *GetTenantResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[39]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2996,7 +3549,7 @@ func (x *GetTenantResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTenantResponse.ProtoReflect.Descriptor instead.
 func (*GetTenantResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{39}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *GetTenantResponse) GetTenant() *Tenant {
@@ -3028,7 +3581,7 @@ type CreateTenantRequest struct {
 
 func (x *CreateTenantRequest) Reset() {
 	*x = CreateTenantRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[40]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3040,7 +3593,7 @@ func (x *CreateTenantRequest) String() string {
 func (*CreateTenantRequest) ProtoMessage() {}
 
 func (x *CreateTenantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[40]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3053,7 +3606,7 @@ func (x *CreateTenantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTenantRequest.ProtoReflect.Descriptor instead.
 func (*CreateTenantRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{40}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *CreateTenantRequest) GetAccountId() string {
@@ -3121,7 +3674,7 @@ type CreateTenantResponse struct {
 
 func (x *CreateTenantResponse) Reset() {
 	*x = CreateTenantResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[41]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3133,7 +3686,7 @@ func (x *CreateTenantResponse) String() string {
 func (*CreateTenantResponse) ProtoMessage() {}
 
 func (x *CreateTenantResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[41]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3146,7 +3699,7 @@ func (x *CreateTenantResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTenantResponse.ProtoReflect.Descriptor instead.
 func (*CreateTenantResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{41}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *CreateTenantResponse) GetTenant() *Tenant {
@@ -3177,7 +3730,7 @@ type UpdateTenantSettingsRequest struct {
 
 func (x *UpdateTenantSettingsRequest) Reset() {
 	*x = UpdateTenantSettingsRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[42]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3189,7 +3742,7 @@ func (x *UpdateTenantSettingsRequest) String() string {
 func (*UpdateTenantSettingsRequest) ProtoMessage() {}
 
 func (x *UpdateTenantSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[42]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3202,7 +3755,7 @@ func (x *UpdateTenantSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTenantSettingsRequest.ProtoReflect.Descriptor instead.
 func (*UpdateTenantSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{42}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *UpdateTenantSettingsRequest) GetAccountId() string {
@@ -3271,7 +3824,7 @@ type UpdateTenantSettingsResponse struct {
 
 func (x *UpdateTenantSettingsResponse) Reset() {
 	*x = UpdateTenantSettingsResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[43]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3283,7 +3836,7 @@ func (x *UpdateTenantSettingsResponse) String() string {
 func (*UpdateTenantSettingsResponse) ProtoMessage() {}
 
 func (x *UpdateTenantSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[43]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3296,7 +3849,7 @@ func (x *UpdateTenantSettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTenantSettingsResponse.ProtoReflect.Descriptor instead.
 func (*UpdateTenantSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{43}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *UpdateTenantSettingsResponse) GetTenant() *Tenant {
@@ -3323,7 +3876,7 @@ type ListPermissionsRequest struct {
 
 func (x *ListPermissionsRequest) Reset() {
 	*x = ListPermissionsRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[44]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3335,7 +3888,7 @@ func (x *ListPermissionsRequest) String() string {
 func (*ListPermissionsRequest) ProtoMessage() {}
 
 func (x *ListPermissionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[44]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3348,7 +3901,7 @@ func (x *ListPermissionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPermissionsRequest.ProtoReflect.Descriptor instead.
 func (*ListPermissionsRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{44}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *ListPermissionsRequest) GetAccountId() string {
@@ -3374,7 +3927,7 @@ type ListPermissionsResponse struct {
 
 func (x *ListPermissionsResponse) Reset() {
 	*x = ListPermissionsResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[45]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3386,7 +3939,7 @@ func (x *ListPermissionsResponse) String() string {
 func (*ListPermissionsResponse) ProtoMessage() {}
 
 func (x *ListPermissionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[45]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3399,7 +3952,7 @@ func (x *ListPermissionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPermissionsResponse.ProtoReflect.Descriptor instead.
 func (*ListPermissionsResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{45}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *ListPermissionsResponse) GetPermissions() []string {
@@ -3419,7 +3972,7 @@ type ListRolesRequest struct {
 
 func (x *ListRolesRequest) Reset() {
 	*x = ListRolesRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[46]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3431,7 +3984,7 @@ func (x *ListRolesRequest) String() string {
 func (*ListRolesRequest) ProtoMessage() {}
 
 func (x *ListRolesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[46]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3444,7 +3997,7 @@ func (x *ListRolesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRolesRequest.ProtoReflect.Descriptor instead.
 func (*ListRolesRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{46}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *ListRolesRequest) GetAccountId() string {
@@ -3470,7 +4023,7 @@ type ListRolesResponse struct {
 
 func (x *ListRolesResponse) Reset() {
 	*x = ListRolesResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[47]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3482,7 +4035,7 @@ func (x *ListRolesResponse) String() string {
 func (*ListRolesResponse) ProtoMessage() {}
 
 func (x *ListRolesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[47]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3495,7 +4048,7 @@ func (x *ListRolesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRolesResponse.ProtoReflect.Descriptor instead.
 func (*ListRolesResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{47}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ListRolesResponse) GetRoles() []*Role {
@@ -3516,7 +4069,7 @@ type PutRoleRequest struct {
 
 func (x *PutRoleRequest) Reset() {
 	*x = PutRoleRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[48]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3528,7 +4081,7 @@ func (x *PutRoleRequest) String() string {
 func (*PutRoleRequest) ProtoMessage() {}
 
 func (x *PutRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[48]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3541,7 +4094,7 @@ func (x *PutRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutRoleRequest.ProtoReflect.Descriptor instead.
 func (*PutRoleRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{48}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *PutRoleRequest) GetAccountId() string {
@@ -3573,7 +4126,7 @@ type PutRoleResponse struct {
 
 func (x *PutRoleResponse) Reset() {
 	*x = PutRoleResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[49]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3585,7 +4138,7 @@ func (x *PutRoleResponse) String() string {
 func (*PutRoleResponse) ProtoMessage() {}
 
 func (x *PutRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[49]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3598,7 +4151,7 @@ func (x *PutRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutRoleResponse.ProtoReflect.Descriptor instead.
 func (*PutRoleResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{49}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{57}
 }
 
 type ListRoleBindingsRequest struct {
@@ -3611,7 +4164,7 @@ type ListRoleBindingsRequest struct {
 
 func (x *ListRoleBindingsRequest) Reset() {
 	*x = ListRoleBindingsRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[50]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3623,7 +4176,7 @@ func (x *ListRoleBindingsRequest) String() string {
 func (*ListRoleBindingsRequest) ProtoMessage() {}
 
 func (x *ListRoleBindingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[50]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3636,7 +4189,7 @@ func (x *ListRoleBindingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRoleBindingsRequest.ProtoReflect.Descriptor instead.
 func (*ListRoleBindingsRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{50}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *ListRoleBindingsRequest) GetAccountId() string {
@@ -3662,7 +4215,7 @@ type ListRoleBindingsResponse struct {
 
 func (x *ListRoleBindingsResponse) Reset() {
 	*x = ListRoleBindingsResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[51]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3674,7 +4227,7 @@ func (x *ListRoleBindingsResponse) String() string {
 func (*ListRoleBindingsResponse) ProtoMessage() {}
 
 func (x *ListRoleBindingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[51]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3687,7 +4240,7 @@ func (x *ListRoleBindingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRoleBindingsResponse.ProtoReflect.Descriptor instead.
 func (*ListRoleBindingsResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{51}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *ListRoleBindingsResponse) GetBindings() []*RoleBinding {
@@ -3708,7 +4261,7 @@ type PutRoleBindingRequest struct {
 
 func (x *PutRoleBindingRequest) Reset() {
 	*x = PutRoleBindingRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[52]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3720,7 +4273,7 @@ func (x *PutRoleBindingRequest) String() string {
 func (*PutRoleBindingRequest) ProtoMessage() {}
 
 func (x *PutRoleBindingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[52]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3733,7 +4286,7 @@ func (x *PutRoleBindingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutRoleBindingRequest.ProtoReflect.Descriptor instead.
 func (*PutRoleBindingRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{52}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *PutRoleBindingRequest) GetAccountId() string {
@@ -3765,7 +4318,7 @@ type PutRoleBindingResponse struct {
 
 func (x *PutRoleBindingResponse) Reset() {
 	*x = PutRoleBindingResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[53]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3777,7 +4330,7 @@ func (x *PutRoleBindingResponse) String() string {
 func (*PutRoleBindingResponse) ProtoMessage() {}
 
 func (x *PutRoleBindingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[53]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3790,7 +4343,7 @@ func (x *PutRoleBindingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutRoleBindingResponse.ProtoReflect.Descriptor instead.
 func (*PutRoleBindingResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{53}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{61}
 }
 
 type DeleteRoleBindingRequest struct {
@@ -3804,7 +4357,7 @@ type DeleteRoleBindingRequest struct {
 
 func (x *DeleteRoleBindingRequest) Reset() {
 	*x = DeleteRoleBindingRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[54]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3816,7 +4369,7 @@ func (x *DeleteRoleBindingRequest) String() string {
 func (*DeleteRoleBindingRequest) ProtoMessage() {}
 
 func (x *DeleteRoleBindingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[54]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3829,7 +4382,7 @@ func (x *DeleteRoleBindingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRoleBindingRequest.ProtoReflect.Descriptor instead.
 func (*DeleteRoleBindingRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{54}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *DeleteRoleBindingRequest) GetAccountId() string {
@@ -3861,7 +4414,7 @@ type DeleteRoleBindingResponse struct {
 
 func (x *DeleteRoleBindingResponse) Reset() {
 	*x = DeleteRoleBindingResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[55]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3873,7 +4426,7 @@ func (x *DeleteRoleBindingResponse) String() string {
 func (*DeleteRoleBindingResponse) ProtoMessage() {}
 
 func (x *DeleteRoleBindingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[55]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3886,7 +4439,7 @@ func (x *DeleteRoleBindingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRoleBindingResponse.ProtoReflect.Descriptor instead.
 func (*DeleteRoleBindingResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{55}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{63}
 }
 
 type ListServiceAccountsRequest struct {
@@ -3898,7 +4451,7 @@ type ListServiceAccountsRequest struct {
 
 func (x *ListServiceAccountsRequest) Reset() {
 	*x = ListServiceAccountsRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[56]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3910,7 +4463,7 @@ func (x *ListServiceAccountsRequest) String() string {
 func (*ListServiceAccountsRequest) ProtoMessage() {}
 
 func (x *ListServiceAccountsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[56]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3923,7 +4476,7 @@ func (x *ListServiceAccountsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListServiceAccountsRequest.ProtoReflect.Descriptor instead.
 func (*ListServiceAccountsRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{56}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *ListServiceAccountsRequest) GetAccountId() string {
@@ -3942,7 +4495,7 @@ type ListServiceAccountsResponse struct {
 
 func (x *ListServiceAccountsResponse) Reset() {
 	*x = ListServiceAccountsResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[57]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3954,7 +4507,7 @@ func (x *ListServiceAccountsResponse) String() string {
 func (*ListServiceAccountsResponse) ProtoMessage() {}
 
 func (x *ListServiceAccountsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[57]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3967,7 +4520,7 @@ func (x *ListServiceAccountsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListServiceAccountsResponse.ProtoReflect.Descriptor instead.
 func (*ListServiceAccountsResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{57}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *ListServiceAccountsResponse) GetServiceAccounts() []*ServiceAccount {
@@ -3987,7 +4540,7 @@ type CreateServiceAccountRequest struct {
 
 func (x *CreateServiceAccountRequest) Reset() {
 	*x = CreateServiceAccountRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[58]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3999,7 +4552,7 @@ func (x *CreateServiceAccountRequest) String() string {
 func (*CreateServiceAccountRequest) ProtoMessage() {}
 
 func (x *CreateServiceAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[58]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4012,7 +4565,7 @@ func (x *CreateServiceAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateServiceAccountRequest.ProtoReflect.Descriptor instead.
 func (*CreateServiceAccountRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{58}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *CreateServiceAccountRequest) GetAccountId() string {
@@ -4038,7 +4591,7 @@ type CreateServiceAccountResponse struct {
 
 func (x *CreateServiceAccountResponse) Reset() {
 	*x = CreateServiceAccountResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[59]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4050,7 +4603,7 @@ func (x *CreateServiceAccountResponse) String() string {
 func (*CreateServiceAccountResponse) ProtoMessage() {}
 
 func (x *CreateServiceAccountResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[59]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4063,7 +4616,7 @@ func (x *CreateServiceAccountResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateServiceAccountResponse.ProtoReflect.Descriptor instead.
 func (*CreateServiceAccountResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{59}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *CreateServiceAccountResponse) GetServiceAccount() *ServiceAccount {
@@ -4085,7 +4638,7 @@ type SetServiceAccountStateRequest struct {
 
 func (x *SetServiceAccountStateRequest) Reset() {
 	*x = SetServiceAccountStateRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[60]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4097,7 +4650,7 @@ func (x *SetServiceAccountStateRequest) String() string {
 func (*SetServiceAccountStateRequest) ProtoMessage() {}
 
 func (x *SetServiceAccountStateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[60]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4110,7 +4663,7 @@ func (x *SetServiceAccountStateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetServiceAccountStateRequest.ProtoReflect.Descriptor instead.
 func (*SetServiceAccountStateRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{60}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *SetServiceAccountStateRequest) GetAccountId() string {
@@ -4149,7 +4702,7 @@ type SetServiceAccountStateResponse struct {
 
 func (x *SetServiceAccountStateResponse) Reset() {
 	*x = SetServiceAccountStateResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[61]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4161,7 +4714,7 @@ func (x *SetServiceAccountStateResponse) String() string {
 func (*SetServiceAccountStateResponse) ProtoMessage() {}
 
 func (x *SetServiceAccountStateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[61]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4174,7 +4727,7 @@ func (x *SetServiceAccountStateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetServiceAccountStateResponse.ProtoReflect.Descriptor instead.
 func (*SetServiceAccountStateResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{61}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{69}
 }
 
 type ListApiKeysRequest struct {
@@ -4188,7 +4741,7 @@ type ListApiKeysRequest struct {
 
 func (x *ListApiKeysRequest) Reset() {
 	*x = ListApiKeysRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[62]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4200,7 +4753,7 @@ func (x *ListApiKeysRequest) String() string {
 func (*ListApiKeysRequest) ProtoMessage() {}
 
 func (x *ListApiKeysRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[62]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4213,7 +4766,7 @@ func (x *ListApiKeysRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListApiKeysRequest.ProtoReflect.Descriptor instead.
 func (*ListApiKeysRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{62}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *ListApiKeysRequest) GetAccountId() string {
@@ -4246,7 +4799,7 @@ type ListApiKeysResponse struct {
 
 func (x *ListApiKeysResponse) Reset() {
 	*x = ListApiKeysResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[63]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4258,7 +4811,7 @@ func (x *ListApiKeysResponse) String() string {
 func (*ListApiKeysResponse) ProtoMessage() {}
 
 func (x *ListApiKeysResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[63]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4271,7 +4824,7 @@ func (x *ListApiKeysResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListApiKeysResponse.ProtoReflect.Descriptor instead.
 func (*ListApiKeysResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{63}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *ListApiKeysResponse) GetApiKeys() []*ApiKey {
@@ -4293,7 +4846,7 @@ type CreateApiKeyRequest struct {
 
 func (x *CreateApiKeyRequest) Reset() {
 	*x = CreateApiKeyRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[64]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4305,7 +4858,7 @@ func (x *CreateApiKeyRequest) String() string {
 func (*CreateApiKeyRequest) ProtoMessage() {}
 
 func (x *CreateApiKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[64]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4318,7 +4871,7 @@ func (x *CreateApiKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateApiKeyRequest.ProtoReflect.Descriptor instead.
 func (*CreateApiKeyRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{64}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *CreateApiKeyRequest) GetAccountId() string {
@@ -4359,7 +4912,7 @@ type CreateApiKeyResponse struct {
 
 func (x *CreateApiKeyResponse) Reset() {
 	*x = CreateApiKeyResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[65]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4371,7 +4924,7 @@ func (x *CreateApiKeyResponse) String() string {
 func (*CreateApiKeyResponse) ProtoMessage() {}
 
 func (x *CreateApiKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[65]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4384,7 +4937,7 @@ func (x *CreateApiKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateApiKeyResponse.ProtoReflect.Descriptor instead.
 func (*CreateApiKeyResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{65}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *CreateApiKeyResponse) GetKey() *ApiKey {
@@ -4411,7 +4964,7 @@ type RevokeApiKeyRequest struct {
 
 func (x *RevokeApiKeyRequest) Reset() {
 	*x = RevokeApiKeyRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[66]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4423,7 +4976,7 @@ func (x *RevokeApiKeyRequest) String() string {
 func (*RevokeApiKeyRequest) ProtoMessage() {}
 
 func (x *RevokeApiKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[66]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4436,7 +4989,7 @@ func (x *RevokeApiKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeApiKeyRequest.ProtoReflect.Descriptor instead.
 func (*RevokeApiKeyRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{66}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *RevokeApiKeyRequest) GetAccountId() string {
@@ -4461,7 +5014,7 @@ type RevokeApiKeyResponse struct {
 
 func (x *RevokeApiKeyResponse) Reset() {
 	*x = RevokeApiKeyResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[67]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4473,7 +5026,7 @@ func (x *RevokeApiKeyResponse) String() string {
 func (*RevokeApiKeyResponse) ProtoMessage() {}
 
 func (x *RevokeApiKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[67]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4486,7 +5039,7 @@ func (x *RevokeApiKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeApiKeyResponse.ProtoReflect.Descriptor instead.
 func (*RevokeApiKeyResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{67}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{75}
 }
 
 type MigratePrimaryRequest struct {
@@ -4499,7 +5052,7 @@ type MigratePrimaryRequest struct {
 
 func (x *MigratePrimaryRequest) Reset() {
 	*x = MigratePrimaryRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[68]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4511,7 +5064,7 @@ func (x *MigratePrimaryRequest) String() string {
 func (*MigratePrimaryRequest) ProtoMessage() {}
 
 func (x *MigratePrimaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[68]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4524,7 +5077,7 @@ func (x *MigratePrimaryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MigratePrimaryRequest.ProtoReflect.Descriptor instead.
 func (*MigratePrimaryRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{68}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *MigratePrimaryRequest) GetCidr() string {
@@ -4549,7 +5102,7 @@ type MigratePrimaryResponse struct {
 
 func (x *MigratePrimaryResponse) Reset() {
 	*x = MigratePrimaryResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[69]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4561,7 +5114,7 @@ func (x *MigratePrimaryResponse) String() string {
 func (*MigratePrimaryResponse) ProtoMessage() {}
 
 func (x *MigratePrimaryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[69]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4574,7 +5127,7 @@ func (x *MigratePrimaryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MigratePrimaryResponse.ProtoReflect.Descriptor instead.
 func (*MigratePrimaryResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{69}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{77}
 }
 
 type ExecuteAdminCommandRequest struct {
@@ -4601,7 +5154,7 @@ type ExecuteAdminCommandRequest struct {
 
 func (x *ExecuteAdminCommandRequest) Reset() {
 	*x = ExecuteAdminCommandRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[70]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4613,7 +5166,7 @@ func (x *ExecuteAdminCommandRequest) String() string {
 func (*ExecuteAdminCommandRequest) ProtoMessage() {}
 
 func (x *ExecuteAdminCommandRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[70]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4626,7 +5179,7 @@ func (x *ExecuteAdminCommandRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteAdminCommandRequest.ProtoReflect.Descriptor instead.
 func (*ExecuteAdminCommandRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{70}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *ExecuteAdminCommandRequest) GetAccountId() string {
@@ -4729,7 +5282,7 @@ type ExecuteAdminCommandResponse struct {
 
 func (x *ExecuteAdminCommandResponse) Reset() {
 	*x = ExecuteAdminCommandResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[71]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4741,7 +5294,7 @@ func (x *ExecuteAdminCommandResponse) String() string {
 func (*ExecuteAdminCommandResponse) ProtoMessage() {}
 
 func (x *ExecuteAdminCommandResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[71]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4754,7 +5307,7 @@ func (x *ExecuteAdminCommandResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteAdminCommandResponse.ProtoReflect.Descriptor instead.
 func (*ExecuteAdminCommandResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{71}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *ExecuteAdminCommandResponse) GetOperation() *Operation {
@@ -4776,7 +5329,7 @@ type GetAdminStateRequest struct {
 
 func (x *GetAdminStateRequest) Reset() {
 	*x = GetAdminStateRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[72]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4788,7 +5341,7 @@ func (x *GetAdminStateRequest) String() string {
 func (*GetAdminStateRequest) ProtoMessage() {}
 
 func (x *GetAdminStateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[72]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4801,7 +5354,7 @@ func (x *GetAdminStateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAdminStateRequest.ProtoReflect.Descriptor instead.
 func (*GetAdminStateRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{72}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *GetAdminStateRequest) GetAccountId() string {
@@ -4841,7 +5394,7 @@ type GetAdminStateResponse struct {
 
 func (x *GetAdminStateResponse) Reset() {
 	*x = GetAdminStateResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[73]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4853,7 +5406,7 @@ func (x *GetAdminStateResponse) String() string {
 func (*GetAdminStateResponse) ProtoMessage() {}
 
 func (x *GetAdminStateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[73]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4866,7 +5419,7 @@ func (x *GetAdminStateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAdminStateResponse.ProtoReflect.Descriptor instead.
 func (*GetAdminStateResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{73}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *GetAdminStateResponse) GetState() *State {
@@ -4888,7 +5441,7 @@ type GetAdminScopeRequest struct {
 
 func (x *GetAdminScopeRequest) Reset() {
 	*x = GetAdminScopeRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[74]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4900,7 +5453,7 @@ func (x *GetAdminScopeRequest) String() string {
 func (*GetAdminScopeRequest) ProtoMessage() {}
 
 func (x *GetAdminScopeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[74]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4913,7 +5466,7 @@ func (x *GetAdminScopeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAdminScopeRequest.ProtoReflect.Descriptor instead.
 func (*GetAdminScopeRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{74}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *GetAdminScopeRequest) GetAccountId() string {
@@ -4953,7 +5506,7 @@ type GetAdminScopeResponse struct {
 
 func (x *GetAdminScopeResponse) Reset() {
 	*x = GetAdminScopeResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[75]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4965,7 +5518,7 @@ func (x *GetAdminScopeResponse) String() string {
 func (*GetAdminScopeResponse) ProtoMessage() {}
 
 func (x *GetAdminScopeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[75]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4978,7 +5531,7 @@ func (x *GetAdminScopeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAdminScopeResponse.ProtoReflect.Descriptor instead.
 func (*GetAdminScopeResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{75}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *GetAdminScopeResponse) GetScope() *ScopeState {
@@ -5000,7 +5553,7 @@ type ListAdminNodesRequest struct {
 
 func (x *ListAdminNodesRequest) Reset() {
 	*x = ListAdminNodesRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[76]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5012,7 +5565,7 @@ func (x *ListAdminNodesRequest) String() string {
 func (*ListAdminNodesRequest) ProtoMessage() {}
 
 func (x *ListAdminNodesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[76]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5025,7 +5578,7 @@ func (x *ListAdminNodesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAdminNodesRequest.ProtoReflect.Descriptor instead.
 func (*ListAdminNodesRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{76}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *ListAdminNodesRequest) GetAccountId() string {
@@ -5065,7 +5618,7 @@ type ListAdminNodesResponse struct {
 
 func (x *ListAdminNodesResponse) Reset() {
 	*x = ListAdminNodesResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[77]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5077,7 +5630,7 @@ func (x *ListAdminNodesResponse) String() string {
 func (*ListAdminNodesResponse) ProtoMessage() {}
 
 func (x *ListAdminNodesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[77]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5090,7 +5643,7 @@ func (x *ListAdminNodesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAdminNodesResponse.ProtoReflect.Descriptor instead.
 func (*ListAdminNodesResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{77}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *ListAdminNodesResponse) GetNodes() []*Node {
@@ -5113,7 +5666,7 @@ type GetAdminOperationRequest struct {
 
 func (x *GetAdminOperationRequest) Reset() {
 	*x = GetAdminOperationRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[78]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5125,7 +5678,7 @@ func (x *GetAdminOperationRequest) String() string {
 func (*GetAdminOperationRequest) ProtoMessage() {}
 
 func (x *GetAdminOperationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[78]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5138,7 +5691,7 @@ func (x *GetAdminOperationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAdminOperationRequest.ProtoReflect.Descriptor instead.
 func (*GetAdminOperationRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{78}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *GetAdminOperationRequest) GetAccountId() string {
@@ -5185,7 +5738,7 @@ type GetAdminOperationResponse struct {
 
 func (x *GetAdminOperationResponse) Reset() {
 	*x = GetAdminOperationResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[79]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5197,7 +5750,7 @@ func (x *GetAdminOperationResponse) String() string {
 func (*GetAdminOperationResponse) ProtoMessage() {}
 
 func (x *GetAdminOperationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[79]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5210,7 +5763,7 @@ func (x *GetAdminOperationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAdminOperationResponse.ProtoReflect.Descriptor instead.
 func (*GetAdminOperationResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{79}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *GetAdminOperationResponse) GetOperation() *Operation {
@@ -5233,7 +5786,7 @@ type GetAdminRetirementRequest struct {
 
 func (x *GetAdminRetirementRequest) Reset() {
 	*x = GetAdminRetirementRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[80]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5245,7 +5798,7 @@ func (x *GetAdminRetirementRequest) String() string {
 func (*GetAdminRetirementRequest) ProtoMessage() {}
 
 func (x *GetAdminRetirementRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[80]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5258,7 +5811,7 @@ func (x *GetAdminRetirementRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAdminRetirementRequest.ProtoReflect.Descriptor instead.
 func (*GetAdminRetirementRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{80}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *GetAdminRetirementRequest) GetAccountId() string {
@@ -5305,7 +5858,7 @@ type GetAdminRetirementResponse struct {
 
 func (x *GetAdminRetirementResponse) Reset() {
 	*x = GetAdminRetirementResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[81]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5317,7 +5870,7 @@ func (x *GetAdminRetirementResponse) String() string {
 func (*GetAdminRetirementResponse) ProtoMessage() {}
 
 func (x *GetAdminRetirementResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[81]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5330,7 +5883,7 @@ func (x *GetAdminRetirementResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAdminRetirementResponse.ProtoReflect.Descriptor instead.
 func (*GetAdminRetirementResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{81}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *GetAdminRetirementResponse) GetRetirement() *Retirement {
@@ -5352,7 +5905,7 @@ type CreateAdminEnrollmentCodeRequest struct {
 
 func (x *CreateAdminEnrollmentCodeRequest) Reset() {
 	*x = CreateAdminEnrollmentCodeRequest{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[82]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5364,7 +5917,7 @@ func (x *CreateAdminEnrollmentCodeRequest) String() string {
 func (*CreateAdminEnrollmentCodeRequest) ProtoMessage() {}
 
 func (x *CreateAdminEnrollmentCodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[82]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5377,7 +5930,7 @@ func (x *CreateAdminEnrollmentCodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateAdminEnrollmentCodeRequest.ProtoReflect.Descriptor instead.
 func (*CreateAdminEnrollmentCodeRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{82}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *CreateAdminEnrollmentCodeRequest) GetAccountId() string {
@@ -5417,7 +5970,7 @@ type CreateAdminEnrollmentCodeResponse struct {
 
 func (x *CreateAdminEnrollmentCodeResponse) Reset() {
 	*x = CreateAdminEnrollmentCodeResponse{}
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[83]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5429,7 +5982,7 @@ func (x *CreateAdminEnrollmentCodeResponse) String() string {
 func (*CreateAdminEnrollmentCodeResponse) ProtoMessage() {}
 
 func (x *CreateAdminEnrollmentCodeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_authority_v1_authority_proto_msgTypes[83]
+	mi := &file_n0x_authority_v1_authority_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5442,7 +5995,7 @@ func (x *CreateAdminEnrollmentCodeResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use CreateAdminEnrollmentCodeResponse.ProtoReflect.Descriptor instead.
 func (*CreateAdminEnrollmentCodeResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{83}
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *CreateAdminEnrollmentCodeResponse) GetEnrollmentCode() *EnrollmentCode {
@@ -5733,7 +6286,60 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"\x05scope\x18\x03 \x01(\v2\x17.n0x.authority.v1.ScopeR\x05scope\x12%\n" +
 	"\x0eincarnation_id\x18\x04 \x01(\tR\rincarnationId\"i\n" +
 	"\x1cCreateEnrollmentCodeResponse\x12I\n" +
-	"\x0fenrollment_code\x18\x01 \x01(\v2 .n0x.authority.v1.EnrollmentCodeR\x0eenrollmentCode\"3\n" +
+	"\x0fenrollment_code\x18\x01 \x01(\v2 .n0x.authority.v1.EnrollmentCodeR\x0eenrollmentCode\"\x86\x02\n" +
+	"\x12SetNodeTagsRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12-\n" +
+	"\x05scope\x18\x03 \x01(\v2\x17.n0x.authority.v1.ScopeR\x05scope\x12+\n" +
+	"\x11expected_revision\x18\x04 \x01(\tR\x10expectedRevision\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x05 \x01(\tR\trequestId\x12%\n" +
+	"\x0eincarnation_id\x18\x06 \x01(\tR\rincarnationId\x12\x12\n" +
+	"\x04tags\x18\a \x03(\tR\x04tags\"P\n" +
+	"\x13SetNodeTagsResponse\x129\n" +
+	"\toperation\x18\x01 \x01(\v2\x1b.n0x.authority.v1.OperationR\toperation\"\x93\x02\n" +
+	"\x13SetNodeRouteRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12-\n" +
+	"\x05scope\x18\x03 \x01(\v2\x17.n0x.authority.v1.ScopeR\x05scope\x12+\n" +
+	"\x11expected_revision\x18\x04 \x01(\tR\x10expectedRevision\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x05 \x01(\tR\trequestId\x12%\n" +
+	"\x0eincarnation_id\x18\x06 \x01(\tR\rincarnationId\x12\x1e\n" +
+	"\n" +
+	"advertised\x18\a \x01(\bR\n" +
+	"advertised\"Q\n" +
+	"\x14SetNodeRouteResponse\x129\n" +
+	"\toperation\x18\x01 \x01(\v2\x1b.n0x.authority.v1.OperationR\toperation\"\xf1\x01\n" +
+	"\x11RetireNodeRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12-\n" +
+	"\x05scope\x18\x03 \x01(\v2\x17.n0x.authority.v1.ScopeR\x05scope\x12+\n" +
+	"\x11expected_revision\x18\x04 \x01(\tR\x10expectedRevision\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x05 \x01(\tR\trequestId\x12%\n" +
+	"\x0eincarnation_id\x18\x06 \x01(\tR\rincarnationId\"O\n" +
+	"\x12RetireNodeResponse\x129\n" +
+	"\toperation\x18\x01 \x01(\v2\x1b.n0x.authority.v1.OperationR\toperation\"\xb6\x02\n" +
+	"\x19CreateExternalNodeRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12-\n" +
+	"\x05scope\x18\x03 \x01(\v2\x17.n0x.authority.v1.ScopeR\x05scope\x12+\n" +
+	"\x11expected_revision\x18\x04 \x01(\tR\x10expectedRevision\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x05 \x01(\tR\trequestId\x12\x12\n" +
+	"\x04name\x18\x06 \x01(\tR\x04name\x12\x1a\n" +
+	"\bendpoint\x18\a \x01(\tR\bendpoint\x12\x1e\n" +
+	"\n" +
+	"advertised\x18\b \x01(\bR\n" +
+	"advertised\x12\x12\n" +
+	"\x04tags\x18\t \x03(\tR\x04tags\"W\n" +
+	"\x1aCreateExternalNodeResponse\x129\n" +
+	"\toperation\x18\x01 \x01(\v2\x1b.n0x.authority.v1.OperationR\toperation\"3\n" +
 	"\x12ListTenantsRequest\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tR\taccountId\"I\n" +
@@ -5939,7 +6545,7 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"\x05scope\x18\x03 \x01(\v2\x17.n0x.authority.v1.ScopeR\x05scope\x12%\n" +
 	"\x0eincarnation_id\x18\x04 \x01(\tR\rincarnationId\"n\n" +
 	"!CreateAdminEnrollmentCodeResponse\x12I\n" +
-	"\x0fenrollment_code\x18\x01 \x01(\v2 .n0x.authority.v1.EnrollmentCodeR\x0eenrollmentCode2\x94\t\n" +
+	"\x0fenrollment_code\x18\x01 \x01(\v2 .n0x.authority.v1.EnrollmentCodeR\x0eenrollmentCode2\xb9\x0e\n" +
 	"\x0fResourceService\x12k\n" +
 	"\x0eExecuteCommand\x12'.n0x.authority.v1.ExecuteCommandRequest\x1a(.n0x.authority.v1.ExecuteCommandResponse\"\x06\xb2\xe1\x18\x02\b\x05\x12\xc2\x01\n" +
 	"\bGetState\x12!.n0x.authority.v1.GetStateRequest\x1a\".n0x.authority.v1.GetStateResponse\"o\xb2\xe1\x18k\b\x01\x12\n" +
@@ -5951,26 +6557,31 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"state.read\x1aXGet the progress of a node operation, such as creation or retirement, by its request id.\x12\x9c\x01\n" +
 	"\rGetRetirement\x12&.n0x.authority.v1.GetRetirementRequest\x1a'.n0x.authority.v1.GetRetirementResponse\":\xb2\xe1\x186\b\x01\x12\n" +
 	"state.read\x1a&Get the progress of a node retirement.\x12\x8b\x01\n" +
-	"\x14CreateEnrollmentCode\x12-.n0x.authority.v1.CreateEnrollmentCodeRequest\x1a..n0x.authority.v1.CreateEnrollmentCodeResponse\"\x14\xb2\xe1\x18\x10\b\x04\x12\fnodes.enroll2\x97\x03\n" +
+	"\x14CreateEnrollmentCode\x12-.n0x.authority.v1.CreateEnrollmentCodeRequest\x1a..n0x.authority.v1.CreateEnrollmentCodeResponse\"\x14\xb2\xe1\x18\x10\b\x04\x12\fnodes.enroll\x12\x95\x01\n" +
+	"\vSetNodeTags\x12$.n0x.authority.v1.SetNodeTagsRequest\x1a%.n0x.authority.v1.SetNodeTagsResponse\"9\xb2\xe1\x185\b\x03\x12\vnodes.write\x1a$Replace the tags assigned to a node.\x12\xa5\x01\n" +
+	"\fSetNodeRoute\x12%.n0x.authority.v1.SetNodeRouteRequest\x1a&.n0x.authority.v1.SetNodeRouteResponse\"F\xb2\xe1\x18B\b\x03\x12\vnodes.write\x1a1Enable or disable route advertisement for a node.\x12\xa1\x01\n" +
+	"\n" +
+	"RetireNode\x12#.n0x.authority.v1.RetireNodeRequest\x1a$.n0x.authority.v1.RetireNodeResponse\"H\xb2\xe1\x18D\b\x03\x12\vnodes.write\x1a3Retire a node and decommission it from the network.\x12\xbe\x01\n" +
+	"\x12CreateExternalNode\x12+.n0x.authority.v1.CreateExternalNodeRequest\x1a,.n0x.authority.v1.CreateExternalNodeResponse\"M\xb2\xe1\x18I\b\x03\x12\vnodes.write\x1a8Register an external node in the network for enrollment.2\x97\x03\n" +
 	"\rTenantService\x12Z\n" +
 	"\vListTenants\x12$.n0x.authority.v1.ListTenantsRequest\x1a%.n0x.authority.v1.ListTenantsResponse\x12T\n" +
 	"\tGetTenant\x12\".n0x.authority.v1.GetTenantRequest\x1a#.n0x.authority.v1.GetTenantResponse\x12]\n" +
 	"\fCreateTenant\x12%.n0x.authority.v1.CreateTenantRequest\x1a&.n0x.authority.v1.CreateTenantResponse\x12u\n" +
-	"\x14UpdateTenantSettings\x12-.n0x.authority.v1.UpdateTenantSettingsRequest\x1a..n0x.authority.v1.UpdateTenantSettingsResponse2\xda\t\n" +
+	"\x14UpdateTenantSettings\x12-.n0x.authority.v1.UpdateTenantSettingsRequest\x1a..n0x.authority.v1.UpdateTenantSettingsResponse2\xf3\r\n" +
 	"\n" +
-	"IamService\x12f\n" +
-	"\x0fListPermissions\x12(.n0x.authority.v1.ListPermissionsRequest\x1a).n0x.authority.v1.ListPermissionsResponse\x12T\n" +
-	"\tListRoles\x12\".n0x.authority.v1.ListRolesRequest\x1a#.n0x.authority.v1.ListRolesResponse\x12N\n" +
-	"\aPutRole\x12 .n0x.authority.v1.PutRoleRequest\x1a!.n0x.authority.v1.PutRoleResponse\x12i\n" +
-	"\x10ListRoleBindings\x12).n0x.authority.v1.ListRoleBindingsRequest\x1a*.n0x.authority.v1.ListRoleBindingsResponse\x12c\n" +
-	"\x0ePutRoleBinding\x12'.n0x.authority.v1.PutRoleBindingRequest\x1a(.n0x.authority.v1.PutRoleBindingResponse\x12l\n" +
-	"\x11DeleteRoleBinding\x12*.n0x.authority.v1.DeleteRoleBindingRequest\x1a+.n0x.authority.v1.DeleteRoleBindingResponse\x12r\n" +
-	"\x13ListServiceAccounts\x12,.n0x.authority.v1.ListServiceAccountsRequest\x1a-.n0x.authority.v1.ListServiceAccountsResponse\x12u\n" +
-	"\x14CreateServiceAccount\x12-.n0x.authority.v1.CreateServiceAccountRequest\x1a..n0x.authority.v1.CreateServiceAccountResponse\x12{\n" +
-	"\x16SetServiceAccountState\x12/.n0x.authority.v1.SetServiceAccountStateRequest\x1a0.n0x.authority.v1.SetServiceAccountStateResponse\x12Z\n" +
-	"\vListApiKeys\x12$.n0x.authority.v1.ListApiKeysRequest\x1a%.n0x.authority.v1.ListApiKeysResponse\x12]\n" +
-	"\fCreateApiKey\x12%.n0x.authority.v1.CreateApiKeyRequest\x1a&.n0x.authority.v1.CreateApiKeyResponse\x12]\n" +
-	"\fRevokeApiKey\x12%.n0x.authority.v1.RevokeApiKeyRequest\x1a&.n0x.authority.v1.RevokeApiKeyResponse2\xf6\x06\n" +
+	"IamService\x12\xb2\x01\n" +
+	"\x0fListPermissions\x12(.n0x.authority.v1.ListPermissionsRequest\x1a).n0x.authority.v1.ListPermissionsResponse\"J\xb2\xe1\x18F\b\x01\x12\biam.read\x1a8List IAM permissions available in the account or tenant.\x12\x96\x01\n" +
+	"\tListRoles\x12\".n0x.authority.v1.ListRolesRequest\x1a#.n0x.authority.v1.ListRolesResponse\"@\xb2\xe1\x18<\b\x01\x12\biam.read\x1a.List IAM roles and their assigned permissions.\x12a\n" +
+	"\aPutRole\x12 .n0x.authority.v1.PutRoleRequest\x1a!.n0x.authority.v1.PutRoleResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tiam.write\x12\xbf\x01\n" +
+	"\x10ListRoleBindings\x12).n0x.authority.v1.ListRoleBindingsRequest\x1a*.n0x.authority.v1.ListRoleBindingsResponse\"T\xb2\xe1\x18P\b\x01\x12\biam.read\x1aBList IAM role bindings assigning roles to principals on resources.\x12v\n" +
+	"\x0ePutRoleBinding\x12'.n0x.authority.v1.PutRoleBindingRequest\x1a(.n0x.authority.v1.PutRoleBindingResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tiam.write\x12\x7f\n" +
+	"\x11DeleteRoleBinding\x12*.n0x.authority.v1.DeleteRoleBindingRequest\x1a+.n0x.authority.v1.DeleteRoleBindingResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tiam.write\x12\xc0\x01\n" +
+	"\x13ListServiceAccounts\x12,.n0x.authority.v1.ListServiceAccountsRequest\x1a-.n0x.authority.v1.ListServiceAccountsResponse\"L\xb2\xe1\x18H\b\x01\x12\biam.read\x1a:List IAM service accounts in the account with their state.\x12\x88\x01\n" +
+	"\x14CreateServiceAccount\x12-.n0x.authority.v1.CreateServiceAccountRequest\x1a..n0x.authority.v1.CreateServiceAccountResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tiam.write\x12\x8e\x01\n" +
+	"\x16SetServiceAccountState\x12/.n0x.authority.v1.SetServiceAccountStateRequest\x1a0.n0x.authority.v1.SetServiceAccountStateResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tiam.write\x12\xb5\x01\n" +
+	"\vListApiKeys\x12$.n0x.authority.v1.ListApiKeysRequest\x1a%.n0x.authority.v1.ListApiKeysResponse\"Y\xb2\xe1\x18U\b\x01\x12\biam.read\x1aGList IAM service account API keys with their resource scope and status.\x12p\n" +
+	"\fCreateApiKey\x12%.n0x.authority.v1.CreateApiKeyRequest\x1a&.n0x.authority.v1.CreateApiKeyResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tiam.write\x12p\n" +
+	"\fRevokeApiKey\x12%.n0x.authority.v1.RevokeApiKeyRequest\x1a&.n0x.authority.v1.RevokeApiKeyResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tiam.write2\xf6\x06\n" +
 	"\fAdminService\x12c\n" +
 	"\x0eMigratePrimary\x12'.n0x.authority.v1.MigratePrimaryRequest\x1a(.n0x.authority.v1.MigratePrimaryResponse\x12r\n" +
 	"\x13ExecuteAdminCommand\x12,.n0x.authority.v1.ExecuteAdminCommandRequest\x1a-.n0x.authority.v1.ExecuteAdminCommandResponse\x12`\n" +
@@ -5993,7 +6604,7 @@ func file_n0x_authority_v1_authority_proto_rawDescGZIP() []byte {
 	return file_n0x_authority_v1_authority_proto_rawDescData
 }
 
-var file_n0x_authority_v1_authority_proto_msgTypes = make([]protoimpl.MessageInfo, 84)
+var file_n0x_authority_v1_authority_proto_msgTypes = make([]protoimpl.MessageInfo, 92)
 var file_n0x_authority_v1_authority_proto_goTypes = []any{
 	(*Scope)(nil),                             // 0: n0x.authority.v1.Scope
 	(*RetirementStatus)(nil),                  // 1: n0x.authority.v1.RetirementStatus
@@ -6031,183 +6642,207 @@ var file_n0x_authority_v1_authority_proto_goTypes = []any{
 	(*GetRetirementResponse)(nil),             // 33: n0x.authority.v1.GetRetirementResponse
 	(*CreateEnrollmentCodeRequest)(nil),       // 34: n0x.authority.v1.CreateEnrollmentCodeRequest
 	(*CreateEnrollmentCodeResponse)(nil),      // 35: n0x.authority.v1.CreateEnrollmentCodeResponse
-	(*ListTenantsRequest)(nil),                // 36: n0x.authority.v1.ListTenantsRequest
-	(*ListTenantsResponse)(nil),               // 37: n0x.authority.v1.ListTenantsResponse
-	(*GetTenantRequest)(nil),                  // 38: n0x.authority.v1.GetTenantRequest
-	(*GetTenantResponse)(nil),                 // 39: n0x.authority.v1.GetTenantResponse
-	(*CreateTenantRequest)(nil),               // 40: n0x.authority.v1.CreateTenantRequest
-	(*CreateTenantResponse)(nil),              // 41: n0x.authority.v1.CreateTenantResponse
-	(*UpdateTenantSettingsRequest)(nil),       // 42: n0x.authority.v1.UpdateTenantSettingsRequest
-	(*UpdateTenantSettingsResponse)(nil),      // 43: n0x.authority.v1.UpdateTenantSettingsResponse
-	(*ListPermissionsRequest)(nil),            // 44: n0x.authority.v1.ListPermissionsRequest
-	(*ListPermissionsResponse)(nil),           // 45: n0x.authority.v1.ListPermissionsResponse
-	(*ListRolesRequest)(nil),                  // 46: n0x.authority.v1.ListRolesRequest
-	(*ListRolesResponse)(nil),                 // 47: n0x.authority.v1.ListRolesResponse
-	(*PutRoleRequest)(nil),                    // 48: n0x.authority.v1.PutRoleRequest
-	(*PutRoleResponse)(nil),                   // 49: n0x.authority.v1.PutRoleResponse
-	(*ListRoleBindingsRequest)(nil),           // 50: n0x.authority.v1.ListRoleBindingsRequest
-	(*ListRoleBindingsResponse)(nil),          // 51: n0x.authority.v1.ListRoleBindingsResponse
-	(*PutRoleBindingRequest)(nil),             // 52: n0x.authority.v1.PutRoleBindingRequest
-	(*PutRoleBindingResponse)(nil),            // 53: n0x.authority.v1.PutRoleBindingResponse
-	(*DeleteRoleBindingRequest)(nil),          // 54: n0x.authority.v1.DeleteRoleBindingRequest
-	(*DeleteRoleBindingResponse)(nil),         // 55: n0x.authority.v1.DeleteRoleBindingResponse
-	(*ListServiceAccountsRequest)(nil),        // 56: n0x.authority.v1.ListServiceAccountsRequest
-	(*ListServiceAccountsResponse)(nil),       // 57: n0x.authority.v1.ListServiceAccountsResponse
-	(*CreateServiceAccountRequest)(nil),       // 58: n0x.authority.v1.CreateServiceAccountRequest
-	(*CreateServiceAccountResponse)(nil),      // 59: n0x.authority.v1.CreateServiceAccountResponse
-	(*SetServiceAccountStateRequest)(nil),     // 60: n0x.authority.v1.SetServiceAccountStateRequest
-	(*SetServiceAccountStateResponse)(nil),    // 61: n0x.authority.v1.SetServiceAccountStateResponse
-	(*ListApiKeysRequest)(nil),                // 62: n0x.authority.v1.ListApiKeysRequest
-	(*ListApiKeysResponse)(nil),               // 63: n0x.authority.v1.ListApiKeysResponse
-	(*CreateApiKeyRequest)(nil),               // 64: n0x.authority.v1.CreateApiKeyRequest
-	(*CreateApiKeyResponse)(nil),              // 65: n0x.authority.v1.CreateApiKeyResponse
-	(*RevokeApiKeyRequest)(nil),               // 66: n0x.authority.v1.RevokeApiKeyRequest
-	(*RevokeApiKeyResponse)(nil),              // 67: n0x.authority.v1.RevokeApiKeyResponse
-	(*MigratePrimaryRequest)(nil),             // 68: n0x.authority.v1.MigratePrimaryRequest
-	(*MigratePrimaryResponse)(nil),            // 69: n0x.authority.v1.MigratePrimaryResponse
-	(*ExecuteAdminCommandRequest)(nil),        // 70: n0x.authority.v1.ExecuteAdminCommandRequest
-	(*ExecuteAdminCommandResponse)(nil),       // 71: n0x.authority.v1.ExecuteAdminCommandResponse
-	(*GetAdminStateRequest)(nil),              // 72: n0x.authority.v1.GetAdminStateRequest
-	(*GetAdminStateResponse)(nil),             // 73: n0x.authority.v1.GetAdminStateResponse
-	(*GetAdminScopeRequest)(nil),              // 74: n0x.authority.v1.GetAdminScopeRequest
-	(*GetAdminScopeResponse)(nil),             // 75: n0x.authority.v1.GetAdminScopeResponse
-	(*ListAdminNodesRequest)(nil),             // 76: n0x.authority.v1.ListAdminNodesRequest
-	(*ListAdminNodesResponse)(nil),            // 77: n0x.authority.v1.ListAdminNodesResponse
-	(*GetAdminOperationRequest)(nil),          // 78: n0x.authority.v1.GetAdminOperationRequest
-	(*GetAdminOperationResponse)(nil),         // 79: n0x.authority.v1.GetAdminOperationResponse
-	(*GetAdminRetirementRequest)(nil),         // 80: n0x.authority.v1.GetAdminRetirementRequest
-	(*GetAdminRetirementResponse)(nil),        // 81: n0x.authority.v1.GetAdminRetirementResponse
-	(*CreateAdminEnrollmentCodeRequest)(nil),  // 82: n0x.authority.v1.CreateAdminEnrollmentCodeRequest
-	(*CreateAdminEnrollmentCodeResponse)(nil), // 83: n0x.authority.v1.CreateAdminEnrollmentCodeResponse
-	(*v1.FlowTelemetry)(nil),                  // 84: n0x.control.v1.FlowTelemetry
-	(*v11.Rule)(nil),                          // 85: n0x.signed.v1.Rule
-	(*durationpb.Duration)(nil),               // 86: google.protobuf.Duration
+	(*SetNodeTagsRequest)(nil),                // 36: n0x.authority.v1.SetNodeTagsRequest
+	(*SetNodeTagsResponse)(nil),               // 37: n0x.authority.v1.SetNodeTagsResponse
+	(*SetNodeRouteRequest)(nil),               // 38: n0x.authority.v1.SetNodeRouteRequest
+	(*SetNodeRouteResponse)(nil),              // 39: n0x.authority.v1.SetNodeRouteResponse
+	(*RetireNodeRequest)(nil),                 // 40: n0x.authority.v1.RetireNodeRequest
+	(*RetireNodeResponse)(nil),                // 41: n0x.authority.v1.RetireNodeResponse
+	(*CreateExternalNodeRequest)(nil),         // 42: n0x.authority.v1.CreateExternalNodeRequest
+	(*CreateExternalNodeResponse)(nil),        // 43: n0x.authority.v1.CreateExternalNodeResponse
+	(*ListTenantsRequest)(nil),                // 44: n0x.authority.v1.ListTenantsRequest
+	(*ListTenantsResponse)(nil),               // 45: n0x.authority.v1.ListTenantsResponse
+	(*GetTenantRequest)(nil),                  // 46: n0x.authority.v1.GetTenantRequest
+	(*GetTenantResponse)(nil),                 // 47: n0x.authority.v1.GetTenantResponse
+	(*CreateTenantRequest)(nil),               // 48: n0x.authority.v1.CreateTenantRequest
+	(*CreateTenantResponse)(nil),              // 49: n0x.authority.v1.CreateTenantResponse
+	(*UpdateTenantSettingsRequest)(nil),       // 50: n0x.authority.v1.UpdateTenantSettingsRequest
+	(*UpdateTenantSettingsResponse)(nil),      // 51: n0x.authority.v1.UpdateTenantSettingsResponse
+	(*ListPermissionsRequest)(nil),            // 52: n0x.authority.v1.ListPermissionsRequest
+	(*ListPermissionsResponse)(nil),           // 53: n0x.authority.v1.ListPermissionsResponse
+	(*ListRolesRequest)(nil),                  // 54: n0x.authority.v1.ListRolesRequest
+	(*ListRolesResponse)(nil),                 // 55: n0x.authority.v1.ListRolesResponse
+	(*PutRoleRequest)(nil),                    // 56: n0x.authority.v1.PutRoleRequest
+	(*PutRoleResponse)(nil),                   // 57: n0x.authority.v1.PutRoleResponse
+	(*ListRoleBindingsRequest)(nil),           // 58: n0x.authority.v1.ListRoleBindingsRequest
+	(*ListRoleBindingsResponse)(nil),          // 59: n0x.authority.v1.ListRoleBindingsResponse
+	(*PutRoleBindingRequest)(nil),             // 60: n0x.authority.v1.PutRoleBindingRequest
+	(*PutRoleBindingResponse)(nil),            // 61: n0x.authority.v1.PutRoleBindingResponse
+	(*DeleteRoleBindingRequest)(nil),          // 62: n0x.authority.v1.DeleteRoleBindingRequest
+	(*DeleteRoleBindingResponse)(nil),         // 63: n0x.authority.v1.DeleteRoleBindingResponse
+	(*ListServiceAccountsRequest)(nil),        // 64: n0x.authority.v1.ListServiceAccountsRequest
+	(*ListServiceAccountsResponse)(nil),       // 65: n0x.authority.v1.ListServiceAccountsResponse
+	(*CreateServiceAccountRequest)(nil),       // 66: n0x.authority.v1.CreateServiceAccountRequest
+	(*CreateServiceAccountResponse)(nil),      // 67: n0x.authority.v1.CreateServiceAccountResponse
+	(*SetServiceAccountStateRequest)(nil),     // 68: n0x.authority.v1.SetServiceAccountStateRequest
+	(*SetServiceAccountStateResponse)(nil),    // 69: n0x.authority.v1.SetServiceAccountStateResponse
+	(*ListApiKeysRequest)(nil),                // 70: n0x.authority.v1.ListApiKeysRequest
+	(*ListApiKeysResponse)(nil),               // 71: n0x.authority.v1.ListApiKeysResponse
+	(*CreateApiKeyRequest)(nil),               // 72: n0x.authority.v1.CreateApiKeyRequest
+	(*CreateApiKeyResponse)(nil),              // 73: n0x.authority.v1.CreateApiKeyResponse
+	(*RevokeApiKeyRequest)(nil),               // 74: n0x.authority.v1.RevokeApiKeyRequest
+	(*RevokeApiKeyResponse)(nil),              // 75: n0x.authority.v1.RevokeApiKeyResponse
+	(*MigratePrimaryRequest)(nil),             // 76: n0x.authority.v1.MigratePrimaryRequest
+	(*MigratePrimaryResponse)(nil),            // 77: n0x.authority.v1.MigratePrimaryResponse
+	(*ExecuteAdminCommandRequest)(nil),        // 78: n0x.authority.v1.ExecuteAdminCommandRequest
+	(*ExecuteAdminCommandResponse)(nil),       // 79: n0x.authority.v1.ExecuteAdminCommandResponse
+	(*GetAdminStateRequest)(nil),              // 80: n0x.authority.v1.GetAdminStateRequest
+	(*GetAdminStateResponse)(nil),             // 81: n0x.authority.v1.GetAdminStateResponse
+	(*GetAdminScopeRequest)(nil),              // 82: n0x.authority.v1.GetAdminScopeRequest
+	(*GetAdminScopeResponse)(nil),             // 83: n0x.authority.v1.GetAdminScopeResponse
+	(*ListAdminNodesRequest)(nil),             // 84: n0x.authority.v1.ListAdminNodesRequest
+	(*ListAdminNodesResponse)(nil),            // 85: n0x.authority.v1.ListAdminNodesResponse
+	(*GetAdminOperationRequest)(nil),          // 86: n0x.authority.v1.GetAdminOperationRequest
+	(*GetAdminOperationResponse)(nil),         // 87: n0x.authority.v1.GetAdminOperationResponse
+	(*GetAdminRetirementRequest)(nil),         // 88: n0x.authority.v1.GetAdminRetirementRequest
+	(*GetAdminRetirementResponse)(nil),        // 89: n0x.authority.v1.GetAdminRetirementResponse
+	(*CreateAdminEnrollmentCodeRequest)(nil),  // 90: n0x.authority.v1.CreateAdminEnrollmentCodeRequest
+	(*CreateAdminEnrollmentCodeResponse)(nil), // 91: n0x.authority.v1.CreateAdminEnrollmentCodeResponse
+	(*v1.FlowTelemetry)(nil),                  // 92: n0x.control.v1.FlowTelemetry
+	(*v11.Rule)(nil),                          // 93: n0x.signed.v1.Rule
+	(*durationpb.Duration)(nil),               // 94: google.protobuf.Duration
 }
 var file_n0x_authority_v1_authority_proto_depIdxs = []int32{
-	1,  // 0: n0x.authority.v1.NodeView.retirement:type_name -> n0x.authority.v1.RetirementStatus
-	84, // 1: n0x.authority.v1.NodeView.telemetry:type_name -> n0x.control.v1.FlowTelemetry
-	0,  // 2: n0x.authority.v1.Operation.scope:type_name -> n0x.authority.v1.Scope
-	3,  // 3: n0x.authority.v1.Operation.actor:type_name -> n0x.authority.v1.OperationActor
-	0,  // 4: n0x.authority.v1.State.scope:type_name -> n0x.authority.v1.Scope
-	2,  // 5: n0x.authority.v1.State.nodes:type_name -> n0x.authority.v1.NodeView
-	4,  // 6: n0x.authority.v1.State.operations:type_name -> n0x.authority.v1.Operation
-	85, // 7: n0x.authority.v1.State.rules:type_name -> n0x.signed.v1.Rule
-	5,  // 8: n0x.authority.v1.State.controllers:type_name -> n0x.authority.v1.ControllerView
-	0,  // 9: n0x.authority.v1.ScopeState.scope:type_name -> n0x.authority.v1.Scope
-	0,  // 10: n0x.authority.v1.Node.scope:type_name -> n0x.authority.v1.Scope
-	8,  // 11: n0x.authority.v1.Node.resources:type_name -> n0x.authority.v1.NodeResources
-	0,  // 12: n0x.authority.v1.Retirement.scope:type_name -> n0x.authority.v1.Scope
-	0,  // 13: n0x.authority.v1.Tenant.scope:type_name -> n0x.authority.v1.Scope
-	13, // 14: n0x.authority.v1.Tenant.inactivity_timeouts:type_name -> n0x.authority.v1.TenantInactivityTimeouts
-	86, // 15: n0x.authority.v1.TenantInactivityTimeouts.person:type_name -> google.protobuf.Duration
-	86, // 16: n0x.authority.v1.TenantInactivityTimeouts.node:type_name -> google.protobuf.Duration
-	86, // 17: n0x.authority.v1.TenantInactivityTimeouts.service_account:type_name -> google.protobuf.Duration
-	18, // 18: n0x.authority.v1.MembershipUpdate.binding:type_name -> n0x.authority.v1.AccountBinding
-	85, // 19: n0x.authority.v1.RuleSet.rules:type_name -> n0x.signed.v1.Rule
-	0,  // 20: n0x.authority.v1.ExecuteCommandRequest.scope:type_name -> n0x.authority.v1.Scope
-	20, // 21: n0x.authority.v1.ExecuteCommandRequest.policy:type_name -> n0x.authority.v1.RuleSet
-	21, // 22: n0x.authority.v1.ExecuteCommandRequest.tags:type_name -> n0x.authority.v1.TagSet
-	4,  // 23: n0x.authority.v1.ExecuteCommandResponse.operation:type_name -> n0x.authority.v1.Operation
-	6,  // 24: n0x.authority.v1.GetStateResponse.state:type_name -> n0x.authority.v1.State
-	7,  // 25: n0x.authority.v1.GetScopeResponse.scope:type_name -> n0x.authority.v1.ScopeState
-	9,  // 26: n0x.authority.v1.ListNodesResponse.nodes:type_name -> n0x.authority.v1.Node
-	4,  // 27: n0x.authority.v1.GetOperationResponse.operation:type_name -> n0x.authority.v1.Operation
-	10, // 28: n0x.authority.v1.GetRetirementResponse.retirement:type_name -> n0x.authority.v1.Retirement
-	0,  // 29: n0x.authority.v1.CreateEnrollmentCodeRequest.scope:type_name -> n0x.authority.v1.Scope
-	11, // 30: n0x.authority.v1.CreateEnrollmentCodeResponse.enrollment_code:type_name -> n0x.authority.v1.EnrollmentCode
-	12, // 31: n0x.authority.v1.ListTenantsResponse.tenants:type_name -> n0x.authority.v1.Tenant
-	12, // 32: n0x.authority.v1.GetTenantResponse.tenant:type_name -> n0x.authority.v1.Tenant
-	13, // 33: n0x.authority.v1.CreateTenantRequest.inactivity_timeouts:type_name -> n0x.authority.v1.TenantInactivityTimeouts
-	12, // 34: n0x.authority.v1.CreateTenantResponse.tenant:type_name -> n0x.authority.v1.Tenant
-	13, // 35: n0x.authority.v1.UpdateTenantSettingsRequest.inactivity_timeouts:type_name -> n0x.authority.v1.TenantInactivityTimeouts
-	12, // 36: n0x.authority.v1.UpdateTenantSettingsResponse.tenant:type_name -> n0x.authority.v1.Tenant
-	14, // 37: n0x.authority.v1.ListRolesResponse.roles:type_name -> n0x.authority.v1.Role
-	14, // 38: n0x.authority.v1.PutRoleRequest.role:type_name -> n0x.authority.v1.Role
-	15, // 39: n0x.authority.v1.ListRoleBindingsResponse.bindings:type_name -> n0x.authority.v1.RoleBinding
-	15, // 40: n0x.authority.v1.PutRoleBindingRequest.binding:type_name -> n0x.authority.v1.RoleBinding
-	16, // 41: n0x.authority.v1.ListServiceAccountsResponse.service_accounts:type_name -> n0x.authority.v1.ServiceAccount
-	16, // 42: n0x.authority.v1.CreateServiceAccountResponse.service_account:type_name -> n0x.authority.v1.ServiceAccount
-	17, // 43: n0x.authority.v1.ListApiKeysResponse.api_keys:type_name -> n0x.authority.v1.ApiKey
-	17, // 44: n0x.authority.v1.CreateApiKeyResponse.key:type_name -> n0x.authority.v1.ApiKey
-	19, // 45: n0x.authority.v1.MigratePrimaryRequest.memberships:type_name -> n0x.authority.v1.MembershipUpdate
-	0,  // 46: n0x.authority.v1.ExecuteAdminCommandRequest.scope:type_name -> n0x.authority.v1.Scope
-	20, // 47: n0x.authority.v1.ExecuteAdminCommandRequest.policy:type_name -> n0x.authority.v1.RuleSet
-	21, // 48: n0x.authority.v1.ExecuteAdminCommandRequest.tags:type_name -> n0x.authority.v1.TagSet
-	4,  // 49: n0x.authority.v1.ExecuteAdminCommandResponse.operation:type_name -> n0x.authority.v1.Operation
-	6,  // 50: n0x.authority.v1.GetAdminStateResponse.state:type_name -> n0x.authority.v1.State
-	7,  // 51: n0x.authority.v1.GetAdminScopeResponse.scope:type_name -> n0x.authority.v1.ScopeState
-	9,  // 52: n0x.authority.v1.ListAdminNodesResponse.nodes:type_name -> n0x.authority.v1.Node
-	4,  // 53: n0x.authority.v1.GetAdminOperationResponse.operation:type_name -> n0x.authority.v1.Operation
-	10, // 54: n0x.authority.v1.GetAdminRetirementResponse.retirement:type_name -> n0x.authority.v1.Retirement
-	0,  // 55: n0x.authority.v1.CreateAdminEnrollmentCodeRequest.scope:type_name -> n0x.authority.v1.Scope
-	11, // 56: n0x.authority.v1.CreateAdminEnrollmentCodeResponse.enrollment_code:type_name -> n0x.authority.v1.EnrollmentCode
-	22, // 57: n0x.authority.v1.ResourceService.ExecuteCommand:input_type -> n0x.authority.v1.ExecuteCommandRequest
-	24, // 58: n0x.authority.v1.ResourceService.GetState:input_type -> n0x.authority.v1.GetStateRequest
-	26, // 59: n0x.authority.v1.ResourceService.GetScope:input_type -> n0x.authority.v1.GetScopeRequest
-	28, // 60: n0x.authority.v1.ResourceService.ListNodes:input_type -> n0x.authority.v1.ListNodesRequest
-	30, // 61: n0x.authority.v1.ResourceService.GetOperation:input_type -> n0x.authority.v1.GetOperationRequest
-	32, // 62: n0x.authority.v1.ResourceService.GetRetirement:input_type -> n0x.authority.v1.GetRetirementRequest
-	34, // 63: n0x.authority.v1.ResourceService.CreateEnrollmentCode:input_type -> n0x.authority.v1.CreateEnrollmentCodeRequest
-	36, // 64: n0x.authority.v1.TenantService.ListTenants:input_type -> n0x.authority.v1.ListTenantsRequest
-	38, // 65: n0x.authority.v1.TenantService.GetTenant:input_type -> n0x.authority.v1.GetTenantRequest
-	40, // 66: n0x.authority.v1.TenantService.CreateTenant:input_type -> n0x.authority.v1.CreateTenantRequest
-	42, // 67: n0x.authority.v1.TenantService.UpdateTenantSettings:input_type -> n0x.authority.v1.UpdateTenantSettingsRequest
-	44, // 68: n0x.authority.v1.IamService.ListPermissions:input_type -> n0x.authority.v1.ListPermissionsRequest
-	46, // 69: n0x.authority.v1.IamService.ListRoles:input_type -> n0x.authority.v1.ListRolesRequest
-	48, // 70: n0x.authority.v1.IamService.PutRole:input_type -> n0x.authority.v1.PutRoleRequest
-	50, // 71: n0x.authority.v1.IamService.ListRoleBindings:input_type -> n0x.authority.v1.ListRoleBindingsRequest
-	52, // 72: n0x.authority.v1.IamService.PutRoleBinding:input_type -> n0x.authority.v1.PutRoleBindingRequest
-	54, // 73: n0x.authority.v1.IamService.DeleteRoleBinding:input_type -> n0x.authority.v1.DeleteRoleBindingRequest
-	56, // 74: n0x.authority.v1.IamService.ListServiceAccounts:input_type -> n0x.authority.v1.ListServiceAccountsRequest
-	58, // 75: n0x.authority.v1.IamService.CreateServiceAccount:input_type -> n0x.authority.v1.CreateServiceAccountRequest
-	60, // 76: n0x.authority.v1.IamService.SetServiceAccountState:input_type -> n0x.authority.v1.SetServiceAccountStateRequest
-	62, // 77: n0x.authority.v1.IamService.ListApiKeys:input_type -> n0x.authority.v1.ListApiKeysRequest
-	64, // 78: n0x.authority.v1.IamService.CreateApiKey:input_type -> n0x.authority.v1.CreateApiKeyRequest
-	66, // 79: n0x.authority.v1.IamService.RevokeApiKey:input_type -> n0x.authority.v1.RevokeApiKeyRequest
-	68, // 80: n0x.authority.v1.AdminService.MigratePrimary:input_type -> n0x.authority.v1.MigratePrimaryRequest
-	70, // 81: n0x.authority.v1.AdminService.ExecuteAdminCommand:input_type -> n0x.authority.v1.ExecuteAdminCommandRequest
-	72, // 82: n0x.authority.v1.AdminService.GetAdminState:input_type -> n0x.authority.v1.GetAdminStateRequest
-	74, // 83: n0x.authority.v1.AdminService.GetAdminScope:input_type -> n0x.authority.v1.GetAdminScopeRequest
-	76, // 84: n0x.authority.v1.AdminService.ListAdminNodes:input_type -> n0x.authority.v1.ListAdminNodesRequest
-	78, // 85: n0x.authority.v1.AdminService.GetAdminOperation:input_type -> n0x.authority.v1.GetAdminOperationRequest
-	80, // 86: n0x.authority.v1.AdminService.GetAdminRetirement:input_type -> n0x.authority.v1.GetAdminRetirementRequest
-	82, // 87: n0x.authority.v1.AdminService.CreateAdminEnrollmentCode:input_type -> n0x.authority.v1.CreateAdminEnrollmentCodeRequest
-	23, // 88: n0x.authority.v1.ResourceService.ExecuteCommand:output_type -> n0x.authority.v1.ExecuteCommandResponse
-	25, // 89: n0x.authority.v1.ResourceService.GetState:output_type -> n0x.authority.v1.GetStateResponse
-	27, // 90: n0x.authority.v1.ResourceService.GetScope:output_type -> n0x.authority.v1.GetScopeResponse
-	29, // 91: n0x.authority.v1.ResourceService.ListNodes:output_type -> n0x.authority.v1.ListNodesResponse
-	31, // 92: n0x.authority.v1.ResourceService.GetOperation:output_type -> n0x.authority.v1.GetOperationResponse
-	33, // 93: n0x.authority.v1.ResourceService.GetRetirement:output_type -> n0x.authority.v1.GetRetirementResponse
-	35, // 94: n0x.authority.v1.ResourceService.CreateEnrollmentCode:output_type -> n0x.authority.v1.CreateEnrollmentCodeResponse
-	37, // 95: n0x.authority.v1.TenantService.ListTenants:output_type -> n0x.authority.v1.ListTenantsResponse
-	39, // 96: n0x.authority.v1.TenantService.GetTenant:output_type -> n0x.authority.v1.GetTenantResponse
-	41, // 97: n0x.authority.v1.TenantService.CreateTenant:output_type -> n0x.authority.v1.CreateTenantResponse
-	43, // 98: n0x.authority.v1.TenantService.UpdateTenantSettings:output_type -> n0x.authority.v1.UpdateTenantSettingsResponse
-	45, // 99: n0x.authority.v1.IamService.ListPermissions:output_type -> n0x.authority.v1.ListPermissionsResponse
-	47, // 100: n0x.authority.v1.IamService.ListRoles:output_type -> n0x.authority.v1.ListRolesResponse
-	49, // 101: n0x.authority.v1.IamService.PutRole:output_type -> n0x.authority.v1.PutRoleResponse
-	51, // 102: n0x.authority.v1.IamService.ListRoleBindings:output_type -> n0x.authority.v1.ListRoleBindingsResponse
-	53, // 103: n0x.authority.v1.IamService.PutRoleBinding:output_type -> n0x.authority.v1.PutRoleBindingResponse
-	55, // 104: n0x.authority.v1.IamService.DeleteRoleBinding:output_type -> n0x.authority.v1.DeleteRoleBindingResponse
-	57, // 105: n0x.authority.v1.IamService.ListServiceAccounts:output_type -> n0x.authority.v1.ListServiceAccountsResponse
-	59, // 106: n0x.authority.v1.IamService.CreateServiceAccount:output_type -> n0x.authority.v1.CreateServiceAccountResponse
-	61, // 107: n0x.authority.v1.IamService.SetServiceAccountState:output_type -> n0x.authority.v1.SetServiceAccountStateResponse
-	63, // 108: n0x.authority.v1.IamService.ListApiKeys:output_type -> n0x.authority.v1.ListApiKeysResponse
-	65, // 109: n0x.authority.v1.IamService.CreateApiKey:output_type -> n0x.authority.v1.CreateApiKeyResponse
-	67, // 110: n0x.authority.v1.IamService.RevokeApiKey:output_type -> n0x.authority.v1.RevokeApiKeyResponse
-	69, // 111: n0x.authority.v1.AdminService.MigratePrimary:output_type -> n0x.authority.v1.MigratePrimaryResponse
-	71, // 112: n0x.authority.v1.AdminService.ExecuteAdminCommand:output_type -> n0x.authority.v1.ExecuteAdminCommandResponse
-	73, // 113: n0x.authority.v1.AdminService.GetAdminState:output_type -> n0x.authority.v1.GetAdminStateResponse
-	75, // 114: n0x.authority.v1.AdminService.GetAdminScope:output_type -> n0x.authority.v1.GetAdminScopeResponse
-	77, // 115: n0x.authority.v1.AdminService.ListAdminNodes:output_type -> n0x.authority.v1.ListAdminNodesResponse
-	79, // 116: n0x.authority.v1.AdminService.GetAdminOperation:output_type -> n0x.authority.v1.GetAdminOperationResponse
-	81, // 117: n0x.authority.v1.AdminService.GetAdminRetirement:output_type -> n0x.authority.v1.GetAdminRetirementResponse
-	83, // 118: n0x.authority.v1.AdminService.CreateAdminEnrollmentCode:output_type -> n0x.authority.v1.CreateAdminEnrollmentCodeResponse
-	88, // [88:119] is the sub-list for method output_type
-	57, // [57:88] is the sub-list for method input_type
-	57, // [57:57] is the sub-list for extension type_name
-	57, // [57:57] is the sub-list for extension extendee
-	0,  // [0:57] is the sub-list for field type_name
+	1,   // 0: n0x.authority.v1.NodeView.retirement:type_name -> n0x.authority.v1.RetirementStatus
+	92,  // 1: n0x.authority.v1.NodeView.telemetry:type_name -> n0x.control.v1.FlowTelemetry
+	0,   // 2: n0x.authority.v1.Operation.scope:type_name -> n0x.authority.v1.Scope
+	3,   // 3: n0x.authority.v1.Operation.actor:type_name -> n0x.authority.v1.OperationActor
+	0,   // 4: n0x.authority.v1.State.scope:type_name -> n0x.authority.v1.Scope
+	2,   // 5: n0x.authority.v1.State.nodes:type_name -> n0x.authority.v1.NodeView
+	4,   // 6: n0x.authority.v1.State.operations:type_name -> n0x.authority.v1.Operation
+	93,  // 7: n0x.authority.v1.State.rules:type_name -> n0x.signed.v1.Rule
+	5,   // 8: n0x.authority.v1.State.controllers:type_name -> n0x.authority.v1.ControllerView
+	0,   // 9: n0x.authority.v1.ScopeState.scope:type_name -> n0x.authority.v1.Scope
+	0,   // 10: n0x.authority.v1.Node.scope:type_name -> n0x.authority.v1.Scope
+	8,   // 11: n0x.authority.v1.Node.resources:type_name -> n0x.authority.v1.NodeResources
+	0,   // 12: n0x.authority.v1.Retirement.scope:type_name -> n0x.authority.v1.Scope
+	0,   // 13: n0x.authority.v1.Tenant.scope:type_name -> n0x.authority.v1.Scope
+	13,  // 14: n0x.authority.v1.Tenant.inactivity_timeouts:type_name -> n0x.authority.v1.TenantInactivityTimeouts
+	94,  // 15: n0x.authority.v1.TenantInactivityTimeouts.person:type_name -> google.protobuf.Duration
+	94,  // 16: n0x.authority.v1.TenantInactivityTimeouts.node:type_name -> google.protobuf.Duration
+	94,  // 17: n0x.authority.v1.TenantInactivityTimeouts.service_account:type_name -> google.protobuf.Duration
+	18,  // 18: n0x.authority.v1.MembershipUpdate.binding:type_name -> n0x.authority.v1.AccountBinding
+	93,  // 19: n0x.authority.v1.RuleSet.rules:type_name -> n0x.signed.v1.Rule
+	0,   // 20: n0x.authority.v1.ExecuteCommandRequest.scope:type_name -> n0x.authority.v1.Scope
+	20,  // 21: n0x.authority.v1.ExecuteCommandRequest.policy:type_name -> n0x.authority.v1.RuleSet
+	21,  // 22: n0x.authority.v1.ExecuteCommandRequest.tags:type_name -> n0x.authority.v1.TagSet
+	4,   // 23: n0x.authority.v1.ExecuteCommandResponse.operation:type_name -> n0x.authority.v1.Operation
+	6,   // 24: n0x.authority.v1.GetStateResponse.state:type_name -> n0x.authority.v1.State
+	7,   // 25: n0x.authority.v1.GetScopeResponse.scope:type_name -> n0x.authority.v1.ScopeState
+	9,   // 26: n0x.authority.v1.ListNodesResponse.nodes:type_name -> n0x.authority.v1.Node
+	4,   // 27: n0x.authority.v1.GetOperationResponse.operation:type_name -> n0x.authority.v1.Operation
+	10,  // 28: n0x.authority.v1.GetRetirementResponse.retirement:type_name -> n0x.authority.v1.Retirement
+	0,   // 29: n0x.authority.v1.CreateEnrollmentCodeRequest.scope:type_name -> n0x.authority.v1.Scope
+	11,  // 30: n0x.authority.v1.CreateEnrollmentCodeResponse.enrollment_code:type_name -> n0x.authority.v1.EnrollmentCode
+	0,   // 31: n0x.authority.v1.SetNodeTagsRequest.scope:type_name -> n0x.authority.v1.Scope
+	4,   // 32: n0x.authority.v1.SetNodeTagsResponse.operation:type_name -> n0x.authority.v1.Operation
+	0,   // 33: n0x.authority.v1.SetNodeRouteRequest.scope:type_name -> n0x.authority.v1.Scope
+	4,   // 34: n0x.authority.v1.SetNodeRouteResponse.operation:type_name -> n0x.authority.v1.Operation
+	0,   // 35: n0x.authority.v1.RetireNodeRequest.scope:type_name -> n0x.authority.v1.Scope
+	4,   // 36: n0x.authority.v1.RetireNodeResponse.operation:type_name -> n0x.authority.v1.Operation
+	0,   // 37: n0x.authority.v1.CreateExternalNodeRequest.scope:type_name -> n0x.authority.v1.Scope
+	4,   // 38: n0x.authority.v1.CreateExternalNodeResponse.operation:type_name -> n0x.authority.v1.Operation
+	12,  // 39: n0x.authority.v1.ListTenantsResponse.tenants:type_name -> n0x.authority.v1.Tenant
+	12,  // 40: n0x.authority.v1.GetTenantResponse.tenant:type_name -> n0x.authority.v1.Tenant
+	13,  // 41: n0x.authority.v1.CreateTenantRequest.inactivity_timeouts:type_name -> n0x.authority.v1.TenantInactivityTimeouts
+	12,  // 42: n0x.authority.v1.CreateTenantResponse.tenant:type_name -> n0x.authority.v1.Tenant
+	13,  // 43: n0x.authority.v1.UpdateTenantSettingsRequest.inactivity_timeouts:type_name -> n0x.authority.v1.TenantInactivityTimeouts
+	12,  // 44: n0x.authority.v1.UpdateTenantSettingsResponse.tenant:type_name -> n0x.authority.v1.Tenant
+	14,  // 45: n0x.authority.v1.ListRolesResponse.roles:type_name -> n0x.authority.v1.Role
+	14,  // 46: n0x.authority.v1.PutRoleRequest.role:type_name -> n0x.authority.v1.Role
+	15,  // 47: n0x.authority.v1.ListRoleBindingsResponse.bindings:type_name -> n0x.authority.v1.RoleBinding
+	15,  // 48: n0x.authority.v1.PutRoleBindingRequest.binding:type_name -> n0x.authority.v1.RoleBinding
+	16,  // 49: n0x.authority.v1.ListServiceAccountsResponse.service_accounts:type_name -> n0x.authority.v1.ServiceAccount
+	16,  // 50: n0x.authority.v1.CreateServiceAccountResponse.service_account:type_name -> n0x.authority.v1.ServiceAccount
+	17,  // 51: n0x.authority.v1.ListApiKeysResponse.api_keys:type_name -> n0x.authority.v1.ApiKey
+	17,  // 52: n0x.authority.v1.CreateApiKeyResponse.key:type_name -> n0x.authority.v1.ApiKey
+	19,  // 53: n0x.authority.v1.MigratePrimaryRequest.memberships:type_name -> n0x.authority.v1.MembershipUpdate
+	0,   // 54: n0x.authority.v1.ExecuteAdminCommandRequest.scope:type_name -> n0x.authority.v1.Scope
+	20,  // 55: n0x.authority.v1.ExecuteAdminCommandRequest.policy:type_name -> n0x.authority.v1.RuleSet
+	21,  // 56: n0x.authority.v1.ExecuteAdminCommandRequest.tags:type_name -> n0x.authority.v1.TagSet
+	4,   // 57: n0x.authority.v1.ExecuteAdminCommandResponse.operation:type_name -> n0x.authority.v1.Operation
+	6,   // 58: n0x.authority.v1.GetAdminStateResponse.state:type_name -> n0x.authority.v1.State
+	7,   // 59: n0x.authority.v1.GetAdminScopeResponse.scope:type_name -> n0x.authority.v1.ScopeState
+	9,   // 60: n0x.authority.v1.ListAdminNodesResponse.nodes:type_name -> n0x.authority.v1.Node
+	4,   // 61: n0x.authority.v1.GetAdminOperationResponse.operation:type_name -> n0x.authority.v1.Operation
+	10,  // 62: n0x.authority.v1.GetAdminRetirementResponse.retirement:type_name -> n0x.authority.v1.Retirement
+	0,   // 63: n0x.authority.v1.CreateAdminEnrollmentCodeRequest.scope:type_name -> n0x.authority.v1.Scope
+	11,  // 64: n0x.authority.v1.CreateAdminEnrollmentCodeResponse.enrollment_code:type_name -> n0x.authority.v1.EnrollmentCode
+	22,  // 65: n0x.authority.v1.ResourceService.ExecuteCommand:input_type -> n0x.authority.v1.ExecuteCommandRequest
+	24,  // 66: n0x.authority.v1.ResourceService.GetState:input_type -> n0x.authority.v1.GetStateRequest
+	26,  // 67: n0x.authority.v1.ResourceService.GetScope:input_type -> n0x.authority.v1.GetScopeRequest
+	28,  // 68: n0x.authority.v1.ResourceService.ListNodes:input_type -> n0x.authority.v1.ListNodesRequest
+	30,  // 69: n0x.authority.v1.ResourceService.GetOperation:input_type -> n0x.authority.v1.GetOperationRequest
+	32,  // 70: n0x.authority.v1.ResourceService.GetRetirement:input_type -> n0x.authority.v1.GetRetirementRequest
+	34,  // 71: n0x.authority.v1.ResourceService.CreateEnrollmentCode:input_type -> n0x.authority.v1.CreateEnrollmentCodeRequest
+	36,  // 72: n0x.authority.v1.ResourceService.SetNodeTags:input_type -> n0x.authority.v1.SetNodeTagsRequest
+	38,  // 73: n0x.authority.v1.ResourceService.SetNodeRoute:input_type -> n0x.authority.v1.SetNodeRouteRequest
+	40,  // 74: n0x.authority.v1.ResourceService.RetireNode:input_type -> n0x.authority.v1.RetireNodeRequest
+	42,  // 75: n0x.authority.v1.ResourceService.CreateExternalNode:input_type -> n0x.authority.v1.CreateExternalNodeRequest
+	44,  // 76: n0x.authority.v1.TenantService.ListTenants:input_type -> n0x.authority.v1.ListTenantsRequest
+	46,  // 77: n0x.authority.v1.TenantService.GetTenant:input_type -> n0x.authority.v1.GetTenantRequest
+	48,  // 78: n0x.authority.v1.TenantService.CreateTenant:input_type -> n0x.authority.v1.CreateTenantRequest
+	50,  // 79: n0x.authority.v1.TenantService.UpdateTenantSettings:input_type -> n0x.authority.v1.UpdateTenantSettingsRequest
+	52,  // 80: n0x.authority.v1.IamService.ListPermissions:input_type -> n0x.authority.v1.ListPermissionsRequest
+	54,  // 81: n0x.authority.v1.IamService.ListRoles:input_type -> n0x.authority.v1.ListRolesRequest
+	56,  // 82: n0x.authority.v1.IamService.PutRole:input_type -> n0x.authority.v1.PutRoleRequest
+	58,  // 83: n0x.authority.v1.IamService.ListRoleBindings:input_type -> n0x.authority.v1.ListRoleBindingsRequest
+	60,  // 84: n0x.authority.v1.IamService.PutRoleBinding:input_type -> n0x.authority.v1.PutRoleBindingRequest
+	62,  // 85: n0x.authority.v1.IamService.DeleteRoleBinding:input_type -> n0x.authority.v1.DeleteRoleBindingRequest
+	64,  // 86: n0x.authority.v1.IamService.ListServiceAccounts:input_type -> n0x.authority.v1.ListServiceAccountsRequest
+	66,  // 87: n0x.authority.v1.IamService.CreateServiceAccount:input_type -> n0x.authority.v1.CreateServiceAccountRequest
+	68,  // 88: n0x.authority.v1.IamService.SetServiceAccountState:input_type -> n0x.authority.v1.SetServiceAccountStateRequest
+	70,  // 89: n0x.authority.v1.IamService.ListApiKeys:input_type -> n0x.authority.v1.ListApiKeysRequest
+	72,  // 90: n0x.authority.v1.IamService.CreateApiKey:input_type -> n0x.authority.v1.CreateApiKeyRequest
+	74,  // 91: n0x.authority.v1.IamService.RevokeApiKey:input_type -> n0x.authority.v1.RevokeApiKeyRequest
+	76,  // 92: n0x.authority.v1.AdminService.MigratePrimary:input_type -> n0x.authority.v1.MigratePrimaryRequest
+	78,  // 93: n0x.authority.v1.AdminService.ExecuteAdminCommand:input_type -> n0x.authority.v1.ExecuteAdminCommandRequest
+	80,  // 94: n0x.authority.v1.AdminService.GetAdminState:input_type -> n0x.authority.v1.GetAdminStateRequest
+	82,  // 95: n0x.authority.v1.AdminService.GetAdminScope:input_type -> n0x.authority.v1.GetAdminScopeRequest
+	84,  // 96: n0x.authority.v1.AdminService.ListAdminNodes:input_type -> n0x.authority.v1.ListAdminNodesRequest
+	86,  // 97: n0x.authority.v1.AdminService.GetAdminOperation:input_type -> n0x.authority.v1.GetAdminOperationRequest
+	88,  // 98: n0x.authority.v1.AdminService.GetAdminRetirement:input_type -> n0x.authority.v1.GetAdminRetirementRequest
+	90,  // 99: n0x.authority.v1.AdminService.CreateAdminEnrollmentCode:input_type -> n0x.authority.v1.CreateAdminEnrollmentCodeRequest
+	23,  // 100: n0x.authority.v1.ResourceService.ExecuteCommand:output_type -> n0x.authority.v1.ExecuteCommandResponse
+	25,  // 101: n0x.authority.v1.ResourceService.GetState:output_type -> n0x.authority.v1.GetStateResponse
+	27,  // 102: n0x.authority.v1.ResourceService.GetScope:output_type -> n0x.authority.v1.GetScopeResponse
+	29,  // 103: n0x.authority.v1.ResourceService.ListNodes:output_type -> n0x.authority.v1.ListNodesResponse
+	31,  // 104: n0x.authority.v1.ResourceService.GetOperation:output_type -> n0x.authority.v1.GetOperationResponse
+	33,  // 105: n0x.authority.v1.ResourceService.GetRetirement:output_type -> n0x.authority.v1.GetRetirementResponse
+	35,  // 106: n0x.authority.v1.ResourceService.CreateEnrollmentCode:output_type -> n0x.authority.v1.CreateEnrollmentCodeResponse
+	37,  // 107: n0x.authority.v1.ResourceService.SetNodeTags:output_type -> n0x.authority.v1.SetNodeTagsResponse
+	39,  // 108: n0x.authority.v1.ResourceService.SetNodeRoute:output_type -> n0x.authority.v1.SetNodeRouteResponse
+	41,  // 109: n0x.authority.v1.ResourceService.RetireNode:output_type -> n0x.authority.v1.RetireNodeResponse
+	43,  // 110: n0x.authority.v1.ResourceService.CreateExternalNode:output_type -> n0x.authority.v1.CreateExternalNodeResponse
+	45,  // 111: n0x.authority.v1.TenantService.ListTenants:output_type -> n0x.authority.v1.ListTenantsResponse
+	47,  // 112: n0x.authority.v1.TenantService.GetTenant:output_type -> n0x.authority.v1.GetTenantResponse
+	49,  // 113: n0x.authority.v1.TenantService.CreateTenant:output_type -> n0x.authority.v1.CreateTenantResponse
+	51,  // 114: n0x.authority.v1.TenantService.UpdateTenantSettings:output_type -> n0x.authority.v1.UpdateTenantSettingsResponse
+	53,  // 115: n0x.authority.v1.IamService.ListPermissions:output_type -> n0x.authority.v1.ListPermissionsResponse
+	55,  // 116: n0x.authority.v1.IamService.ListRoles:output_type -> n0x.authority.v1.ListRolesResponse
+	57,  // 117: n0x.authority.v1.IamService.PutRole:output_type -> n0x.authority.v1.PutRoleResponse
+	59,  // 118: n0x.authority.v1.IamService.ListRoleBindings:output_type -> n0x.authority.v1.ListRoleBindingsResponse
+	61,  // 119: n0x.authority.v1.IamService.PutRoleBinding:output_type -> n0x.authority.v1.PutRoleBindingResponse
+	63,  // 120: n0x.authority.v1.IamService.DeleteRoleBinding:output_type -> n0x.authority.v1.DeleteRoleBindingResponse
+	65,  // 121: n0x.authority.v1.IamService.ListServiceAccounts:output_type -> n0x.authority.v1.ListServiceAccountsResponse
+	67,  // 122: n0x.authority.v1.IamService.CreateServiceAccount:output_type -> n0x.authority.v1.CreateServiceAccountResponse
+	69,  // 123: n0x.authority.v1.IamService.SetServiceAccountState:output_type -> n0x.authority.v1.SetServiceAccountStateResponse
+	71,  // 124: n0x.authority.v1.IamService.ListApiKeys:output_type -> n0x.authority.v1.ListApiKeysResponse
+	73,  // 125: n0x.authority.v1.IamService.CreateApiKey:output_type -> n0x.authority.v1.CreateApiKeyResponse
+	75,  // 126: n0x.authority.v1.IamService.RevokeApiKey:output_type -> n0x.authority.v1.RevokeApiKeyResponse
+	77,  // 127: n0x.authority.v1.AdminService.MigratePrimary:output_type -> n0x.authority.v1.MigratePrimaryResponse
+	79,  // 128: n0x.authority.v1.AdminService.ExecuteAdminCommand:output_type -> n0x.authority.v1.ExecuteAdminCommandResponse
+	81,  // 129: n0x.authority.v1.AdminService.GetAdminState:output_type -> n0x.authority.v1.GetAdminStateResponse
+	83,  // 130: n0x.authority.v1.AdminService.GetAdminScope:output_type -> n0x.authority.v1.GetAdminScopeResponse
+	85,  // 131: n0x.authority.v1.AdminService.ListAdminNodes:output_type -> n0x.authority.v1.ListAdminNodesResponse
+	87,  // 132: n0x.authority.v1.AdminService.GetAdminOperation:output_type -> n0x.authority.v1.GetAdminOperationResponse
+	89,  // 133: n0x.authority.v1.AdminService.GetAdminRetirement:output_type -> n0x.authority.v1.GetAdminRetirementResponse
+	91,  // 134: n0x.authority.v1.AdminService.CreateAdminEnrollmentCode:output_type -> n0x.authority.v1.CreateAdminEnrollmentCodeResponse
+	100, // [100:135] is the sub-list for method output_type
+	65,  // [65:100] is the sub-list for method input_type
+	65,  // [65:65] is the sub-list for extension type_name
+	65,  // [65:65] is the sub-list for extension extendee
+	0,   // [0:65] is the sub-list for field type_name
 }
 
 func init() { file_n0x_authority_v1_authority_proto_init() }
@@ -6216,15 +6851,15 @@ func file_n0x_authority_v1_authority_proto_init() {
 		return
 	}
 	file_n0x_authority_v1_authority_proto_msgTypes[12].OneofWrappers = []any{}
-	file_n0x_authority_v1_authority_proto_msgTypes[40].OneofWrappers = []any{}
-	file_n0x_authority_v1_authority_proto_msgTypes[42].OneofWrappers = []any{}
+	file_n0x_authority_v1_authority_proto_msgTypes[48].OneofWrappers = []any{}
+	file_n0x_authority_v1_authority_proto_msgTypes[50].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_authority_v1_authority_proto_rawDesc), len(file_n0x_authority_v1_authority_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   84,
+			NumMessages:   92,
 			NumExtensions: 0,
 			NumServices:   4,
 		},
