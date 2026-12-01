@@ -4979,9 +4979,14 @@ type ManagerProcessConfig_AssistantConfig struct {
 	// Activa el bucle de herramientas search y call (lecturas con token
 	// delegado de conversacion). Ausente o false: una llamada al modelo por
 	// turno, sin herramientas.
-	ToolsEnabled  bool `protobuf:"varint,5,opt,name=tools_enabled,json=toolsEnabled,proto3" json:"tools_enabled,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	ToolsEnabled        bool    `protobuf:"varint,5,opt,name=tools_enabled,json=toolsEnabled,proto3" json:"tools_enabled,omitempty"`
+	RouterModel         string  `protobuf:"bytes,6,opt,name=router_model,json=routerModel,proto3" json:"router_model,omitempty"`
+	FastModel           string  `protobuf:"bytes,7,opt,name=fast_model,json=fastModel,proto3" json:"fast_model,omitempty"`
+	SmartModel          string  `protobuf:"bytes,8,opt,name=smart_model,json=smartModel,proto3" json:"smart_model,omitempty"`
+	ReasoningEffort     string  `protobuf:"bytes,9,opt,name=reasoning_effort,json=reasoningEffort,proto3" json:"reasoning_effort,omitempty"`
+	RouterMinConfidence float64 `protobuf:"fixed64,10,opt,name=router_min_confidence,json=routerMinConfidence,proto3" json:"router_min_confidence,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *ManagerProcessConfig_AssistantConfig) Reset() {
@@ -5047,6 +5052,41 @@ func (x *ManagerProcessConfig_AssistantConfig) GetToolsEnabled() bool {
 		return x.ToolsEnabled
 	}
 	return false
+}
+
+func (x *ManagerProcessConfig_AssistantConfig) GetRouterModel() string {
+	if x != nil {
+		return x.RouterModel
+	}
+	return ""
+}
+
+func (x *ManagerProcessConfig_AssistantConfig) GetFastModel() string {
+	if x != nil {
+		return x.FastModel
+	}
+	return ""
+}
+
+func (x *ManagerProcessConfig_AssistantConfig) GetSmartModel() string {
+	if x != nil {
+		return x.SmartModel
+	}
+	return ""
+}
+
+func (x *ManagerProcessConfig_AssistantConfig) GetReasoningEffort() string {
+	if x != nil {
+		return x.ReasoningEffort
+	}
+	return ""
+}
+
+func (x *ManagerProcessConfig_AssistantConfig) GetRouterMinConfidence() float64 {
+	if x != nil {
+		return x.RouterMinConfidence
+	}
+	return 0
 }
 
 type ManagerProcessConfig_PlaybooksConfig struct {
@@ -5305,7 +5345,7 @@ const file_n0x_files_v1_files_proto_rawDesc = "" +
 	"\x1eassignment_instance_trust_file\x18& \x01(\tH\x01R\x1bassignmentInstanceTrustFile\x88\x01\x01\x12W\n" +
 	"\x16proxy_table_publishers\x18' \x03(\v2!.n0x.files.v1.ProxyTablePublisherR\x14proxyTablePublishersB'\n" +
 	"%_assignment_instance_signing_key_fileB!\n" +
-	"\x1f_assignment_instance_trust_file\"\xea\x0f\n" +
+	"\x1f_assignment_instance_trust_file\"\xac\x11\n" +
 	"\x14ManagerProcessConfig\x12\x1b\n" +
 	"\tauth_mode\x18\x01 \x01(\tR\bauthMode\x12@\n" +
 	"\x0egoogle_sign_in\x18\x02 \x01(\v2\x1a.n0x.files.v1.GoogleSignInR\fgoogleSignIn\x125\n" +
@@ -5339,13 +5379,21 @@ const file_n0x_files_v1_files_proto_rawDesc = "" +
 	"\tplaybooks\x18\x1b \x01(\v22.n0x.files.v1.ManagerProcessConfig.PlaybooksConfigR\tplaybooks\x12E\n" +
 	"\x1dproxy_return_signing_key_file\x18\x1c \x01(\tH\x00R\x19proxyReturnSigningKeyFile\x88\x01\x01\x122\n" +
 	"\x13proxy_return_key_id\x18\x1d \x01(\tH\x01R\x10proxyReturnKeyId\x88\x01\x01\x123\n" +
-	"\x13proxy_public_domain\x18\x1e \x01(\tH\x02R\x11proxyPublicDomain\x88\x01\x01\x1a\xbf\x01\n" +
+	"\x13proxy_public_domain\x18\x1e \x01(\tH\x02R\x11proxyPublicDomain\x88\x01\x01\x1a\x81\x03\n" +
 	"\x0fAssistantConfig\x12\x18\n" +
 	"\aenabled\x18\x01 \x01(\bR\aenabled\x12+\n" +
 	"\x11gateway_endpoints\x18\x02 \x03(\tR\x10gatewayEndpoints\x12*\n" +
 	"\x11gateway_spiffe_id\x18\x03 \x01(\tR\x0fgatewaySpiffeId\x12\x14\n" +
 	"\x05model\x18\x04 \x01(\tR\x05model\x12#\n" +
-	"\rtools_enabled\x18\x05 \x01(\bR\ftoolsEnabled\x1a\xc5\x01\n" +
+	"\rtools_enabled\x18\x05 \x01(\bR\ftoolsEnabled\x12!\n" +
+	"\frouter_model\x18\x06 \x01(\tR\vrouterModel\x12\x1d\n" +
+	"\n" +
+	"fast_model\x18\a \x01(\tR\tfastModel\x12\x1f\n" +
+	"\vsmart_model\x18\b \x01(\tR\n" +
+	"smartModel\x12)\n" +
+	"\x10reasoning_effort\x18\t \x01(\tR\x0freasoningEffort\x122\n" +
+	"\x15router_min_confidence\x18\n" +
+	" \x01(\x01R\x13routerMinConfidence\x1a\xc5\x01\n" +
 	"\x0fPlaybooksConfig\x12\x18\n" +
 	"\aenabled\x18\x01 \x01(\bR\aenabled\x12)\n" +
 	"\x10authority_origin\x18\x02 \x01(\tR\x0fauthorityOrigin\x12+\n" +
