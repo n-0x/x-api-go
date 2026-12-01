@@ -4872,9 +4872,16 @@ type AssignmentsProcessConfig struct {
 	InferenceSpiffeId *string                `protobuf:"bytes,7,opt,name=inference_spiffe_id,json=inferenceSpiffeId,proto3,oneof" json:"inference_spiffe_id,omitempty"`
 	Model             *string                `protobuf:"bytes,8,opt,name=model,proto3,oneof" json:"model,omitempty"`
 	// Intervalo de sondeo en segundos; ausente conserva el valor del runtime.
-	PollSeconds   *uint32 `protobuf:"varint,9,opt,name=poll_seconds,json=pollSeconds,proto3,oneof" json:"poll_seconds,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	PollSeconds             *uint32  `protobuf:"varint,9,opt,name=poll_seconds,json=pollSeconds,proto3,oneof" json:"poll_seconds,omitempty"`
+	Socket                  string   `protobuf:"bytes,10,opt,name=socket,proto3" json:"socket,omitempty"`
+	SpiffeId                string   `protobuf:"bytes,11,opt,name=spiffe_id,json=spiffeId,proto3" json:"spiffe_id,omitempty"`
+	TrustDomain             string   `protobuf:"bytes,12,opt,name=trust_domain,json=trustDomain,proto3" json:"trust_domain,omitempty"`
+	FederatedTrustDomains   []string `protobuf:"bytes,13,rep,name=federated_trust_domains,json=federatedTrustDomains,proto3" json:"federated_trust_domains,omitempty"`
+	RenewSeconds            float64  `protobuf:"fixed64,14,opt,name=renew_seconds,json=renewSeconds,proto3" json:"renew_seconds,omitempty"`
+	Concurrency             uint32   `protobuf:"varint,15,opt,name=concurrency,proto3" json:"concurrency,omitempty"`
+	InferenceTimeoutSeconds float64  `protobuf:"fixed64,16,opt,name=inference_timeout_seconds,json=inferenceTimeoutSeconds,proto3" json:"inference_timeout_seconds,omitempty"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
 }
 
 func (x *AssignmentsProcessConfig) Reset() {
@@ -4966,6 +4973,55 @@ func (x *AssignmentsProcessConfig) GetModel() string {
 func (x *AssignmentsProcessConfig) GetPollSeconds() uint32 {
 	if x != nil && x.PollSeconds != nil {
 		return *x.PollSeconds
+	}
+	return 0
+}
+
+func (x *AssignmentsProcessConfig) GetSocket() string {
+	if x != nil {
+		return x.Socket
+	}
+	return ""
+}
+
+func (x *AssignmentsProcessConfig) GetSpiffeId() string {
+	if x != nil {
+		return x.SpiffeId
+	}
+	return ""
+}
+
+func (x *AssignmentsProcessConfig) GetTrustDomain() string {
+	if x != nil {
+		return x.TrustDomain
+	}
+	return ""
+}
+
+func (x *AssignmentsProcessConfig) GetFederatedTrustDomains() []string {
+	if x != nil {
+		return x.FederatedTrustDomains
+	}
+	return nil
+}
+
+func (x *AssignmentsProcessConfig) GetRenewSeconds() float64 {
+	if x != nil {
+		return x.RenewSeconds
+	}
+	return 0
+}
+
+func (x *AssignmentsProcessConfig) GetConcurrency() uint32 {
+	if x != nil {
+		return x.Concurrency
+	}
+	return 0
+}
+
+func (x *AssignmentsProcessConfig) GetInferenceTimeoutSeconds() float64 {
+	if x != nil {
+		return x.InferenceTimeoutSeconds
 	}
 	return 0
 }
@@ -5784,7 +5840,7 @@ const file_n0x_files_v1_files_proto_rawDesc = "" +
 	"\r_tenant_labelB\f\n" +
 	"\n" +
 	"_cert_fileB\v\n" +
-	"\t_key_file\"\xb9\x04\n" +
+	"\t_key_file\"\xcc\x06\n" +
 	"\x18AssignmentsProcessConfig\x12(\n" +
 	"\rauthority_url\x18\x01 \x01(\tH\x00R\fauthorityUrl\x88\x01\x01\x123\n" +
 	"\x13authority_spiffe_id\x18\x02 \x01(\tH\x01R\x11authoritySpiffeId\x88\x01\x01\x12)\n" +
@@ -5795,7 +5851,15 @@ const file_n0x_files_v1_files_proto_rawDesc = "" +
 	"\rinference_url\x18\x06 \x01(\tH\x05R\finferenceUrl\x88\x01\x01\x123\n" +
 	"\x13inference_spiffe_id\x18\a \x01(\tH\x06R\x11inferenceSpiffeId\x88\x01\x01\x12\x19\n" +
 	"\x05model\x18\b \x01(\tH\aR\x05model\x88\x01\x01\x12&\n" +
-	"\fpoll_seconds\x18\t \x01(\rH\bR\vpollSeconds\x88\x01\x01B\x10\n" +
+	"\fpoll_seconds\x18\t \x01(\rH\bR\vpollSeconds\x88\x01\x01\x12\x16\n" +
+	"\x06socket\x18\n" +
+	" \x01(\tR\x06socket\x12\x1b\n" +
+	"\tspiffe_id\x18\v \x01(\tR\bspiffeId\x12!\n" +
+	"\ftrust_domain\x18\f \x01(\tR\vtrustDomain\x126\n" +
+	"\x17federated_trust_domains\x18\r \x03(\tR\x15federatedTrustDomains\x12#\n" +
+	"\rrenew_seconds\x18\x0e \x01(\x01R\frenewSeconds\x12 \n" +
+	"\vconcurrency\x18\x0f \x01(\rR\vconcurrency\x12:\n" +
+	"\x19inference_timeout_seconds\x18\x10 \x01(\x01R\x17inferenceTimeoutSecondsB\x10\n" +
 	"\x0e_authority_urlB\x16\n" +
 	"\x14_authority_spiffe_idB\x11\n" +
 	"\x0f_svid_cert_fileB\x10\n" +

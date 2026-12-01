@@ -32,6 +32,12 @@ const (
 	AssignmentsService_GetAssignmentMetrics_FullMethodName           = "/n0x.assignments.v1.AssignmentsService/GetAssignmentMetrics"
 	AssignmentsService_RevertAssignmentChange_FullMethodName         = "/n0x.assignments.v1.AssignmentsService/RevertAssignmentChange"
 	AssignmentsService_AcceptRecommendation_FullMethodName           = "/n0x.assignments.v1.AssignmentsService/AcceptRecommendation"
+	AssignmentsService_CreateCustomAssignment_FullMethodName         = "/n0x.assignments.v1.AssignmentsService/CreateCustomAssignment"
+	AssignmentsService_ListCustomAssignments_FullMethodName          = "/n0x.assignments.v1.AssignmentsService/ListCustomAssignments"
+	AssignmentsService_GetCustomAssignment_FullMethodName            = "/n0x.assignments.v1.AssignmentsService/GetCustomAssignment"
+	AssignmentsService_UpdateCustomAssignment_FullMethodName         = "/n0x.assignments.v1.AssignmentsService/UpdateCustomAssignment"
+	AssignmentsService_DeleteCustomAssignment_FullMethodName         = "/n0x.assignments.v1.AssignmentsService/DeleteCustomAssignment"
+	AssignmentsService_ListCustomAssignmentPatterns_FullMethodName   = "/n0x.assignments.v1.AssignmentsService/ListCustomAssignmentPatterns"
 	AssignmentsService_StartAssignmentRun_FullMethodName             = "/n0x.assignments.v1.AssignmentsService/StartAssignmentRun"
 	AssignmentsService_AppendAssignmentStep_FullMethodName           = "/n0x.assignments.v1.AssignmentsService/AppendAssignmentStep"
 	AssignmentsService_RecordAssignmentFinding_FullMethodName        = "/n0x.assignments.v1.AssignmentsService/RecordAssignmentFinding"
@@ -59,7 +65,14 @@ type AssignmentsServiceClient interface {
 	// Future authority-management surface; not implemented by the first release.
 	GetAssignmentMetrics(ctx context.Context, in *GetAssignmentMetricsRequest, opts ...grpc.CallOption) (*GetAssignmentMetricsResponse, error)
 	RevertAssignmentChange(ctx context.Context, in *RevertAssignmentChangeRequest, opts ...grpc.CallOption) (*RevertAssignmentChangeResponse, error)
+	// Supports allowlisted GOVERNED policy mutations (CreatePolicy, UpdatePolicy, RemovePolicy).
 	AcceptRecommendation(ctx context.Context, in *AcceptRecommendationRequest, opts ...grpc.CallOption) (*AcceptRecommendationResponse, error)
+	CreateCustomAssignment(ctx context.Context, in *CreateCustomAssignmentRequest, opts ...grpc.CallOption) (*CreateCustomAssignmentResponse, error)
+	ListCustomAssignments(ctx context.Context, in *ListCustomAssignmentsRequest, opts ...grpc.CallOption) (*ListCustomAssignmentsResponse, error)
+	GetCustomAssignment(ctx context.Context, in *GetCustomAssignmentRequest, opts ...grpc.CallOption) (*GetCustomAssignmentResponse, error)
+	UpdateCustomAssignment(ctx context.Context, in *UpdateCustomAssignmentRequest, opts ...grpc.CallOption) (*UpdateCustomAssignmentResponse, error)
+	DeleteCustomAssignment(ctx context.Context, in *DeleteCustomAssignmentRequest, opts ...grpc.CallOption) (*DeleteCustomAssignmentResponse, error)
+	ListCustomAssignmentPatterns(ctx context.Context, in *ListCustomAssignmentPatternsRequest, opts ...grpc.CallOption) (*ListCustomAssignmentPatternsResponse, error)
 	// Runtime writes require /system/assignments mTLS plus a short-lived instance
 	// token bound to that SVID. The instance service account remains the IAM actor.
 	// No direct database access; server validates lineage and stores timestamps.
@@ -212,6 +225,66 @@ func (c *assignmentsServiceClient) AcceptRecommendation(ctx context.Context, in 
 	return out, nil
 }
 
+func (c *assignmentsServiceClient) CreateCustomAssignment(ctx context.Context, in *CreateCustomAssignmentRequest, opts ...grpc.CallOption) (*CreateCustomAssignmentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateCustomAssignmentResponse)
+	err := c.cc.Invoke(ctx, AssignmentsService_CreateCustomAssignment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assignmentsServiceClient) ListCustomAssignments(ctx context.Context, in *ListCustomAssignmentsRequest, opts ...grpc.CallOption) (*ListCustomAssignmentsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListCustomAssignmentsResponse)
+	err := c.cc.Invoke(ctx, AssignmentsService_ListCustomAssignments_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assignmentsServiceClient) GetCustomAssignment(ctx context.Context, in *GetCustomAssignmentRequest, opts ...grpc.CallOption) (*GetCustomAssignmentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCustomAssignmentResponse)
+	err := c.cc.Invoke(ctx, AssignmentsService_GetCustomAssignment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assignmentsServiceClient) UpdateCustomAssignment(ctx context.Context, in *UpdateCustomAssignmentRequest, opts ...grpc.CallOption) (*UpdateCustomAssignmentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateCustomAssignmentResponse)
+	err := c.cc.Invoke(ctx, AssignmentsService_UpdateCustomAssignment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assignmentsServiceClient) DeleteCustomAssignment(ctx context.Context, in *DeleteCustomAssignmentRequest, opts ...grpc.CallOption) (*DeleteCustomAssignmentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteCustomAssignmentResponse)
+	err := c.cc.Invoke(ctx, AssignmentsService_DeleteCustomAssignment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assignmentsServiceClient) ListCustomAssignmentPatterns(ctx context.Context, in *ListCustomAssignmentPatternsRequest, opts ...grpc.CallOption) (*ListCustomAssignmentPatternsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListCustomAssignmentPatternsResponse)
+	err := c.cc.Invoke(ctx, AssignmentsService_ListCustomAssignmentPatterns_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *assignmentsServiceClient) StartAssignmentRun(ctx context.Context, in *StartAssignmentRunRequest, opts ...grpc.CallOption) (*StartAssignmentRunResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(StartAssignmentRunResponse)
@@ -291,7 +364,14 @@ type AssignmentsServiceServer interface {
 	// Future authority-management surface; not implemented by the first release.
 	GetAssignmentMetrics(context.Context, *GetAssignmentMetricsRequest) (*GetAssignmentMetricsResponse, error)
 	RevertAssignmentChange(context.Context, *RevertAssignmentChangeRequest) (*RevertAssignmentChangeResponse, error)
+	// Supports allowlisted GOVERNED policy mutations (CreatePolicy, UpdatePolicy, RemovePolicy).
 	AcceptRecommendation(context.Context, *AcceptRecommendationRequest) (*AcceptRecommendationResponse, error)
+	CreateCustomAssignment(context.Context, *CreateCustomAssignmentRequest) (*CreateCustomAssignmentResponse, error)
+	ListCustomAssignments(context.Context, *ListCustomAssignmentsRequest) (*ListCustomAssignmentsResponse, error)
+	GetCustomAssignment(context.Context, *GetCustomAssignmentRequest) (*GetCustomAssignmentResponse, error)
+	UpdateCustomAssignment(context.Context, *UpdateCustomAssignmentRequest) (*UpdateCustomAssignmentResponse, error)
+	DeleteCustomAssignment(context.Context, *DeleteCustomAssignmentRequest) (*DeleteCustomAssignmentResponse, error)
+	ListCustomAssignmentPatterns(context.Context, *ListCustomAssignmentPatternsRequest) (*ListCustomAssignmentPatternsResponse, error)
 	// Runtime writes require /system/assignments mTLS plus a short-lived instance
 	// token bound to that SVID. The instance service account remains the IAM actor.
 	// No direct database access; server validates lineage and stores timestamps.
@@ -352,6 +432,24 @@ func (UnimplementedAssignmentsServiceServer) RevertAssignmentChange(context.Cont
 }
 func (UnimplementedAssignmentsServiceServer) AcceptRecommendation(context.Context, *AcceptRecommendationRequest) (*AcceptRecommendationResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method AcceptRecommendation not implemented")
+}
+func (UnimplementedAssignmentsServiceServer) CreateCustomAssignment(context.Context, *CreateCustomAssignmentRequest) (*CreateCustomAssignmentResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateCustomAssignment not implemented")
+}
+func (UnimplementedAssignmentsServiceServer) ListCustomAssignments(context.Context, *ListCustomAssignmentsRequest) (*ListCustomAssignmentsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListCustomAssignments not implemented")
+}
+func (UnimplementedAssignmentsServiceServer) GetCustomAssignment(context.Context, *GetCustomAssignmentRequest) (*GetCustomAssignmentResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetCustomAssignment not implemented")
+}
+func (UnimplementedAssignmentsServiceServer) UpdateCustomAssignment(context.Context, *UpdateCustomAssignmentRequest) (*UpdateCustomAssignmentResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateCustomAssignment not implemented")
+}
+func (UnimplementedAssignmentsServiceServer) DeleteCustomAssignment(context.Context, *DeleteCustomAssignmentRequest) (*DeleteCustomAssignmentResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteCustomAssignment not implemented")
+}
+func (UnimplementedAssignmentsServiceServer) ListCustomAssignmentPatterns(context.Context, *ListCustomAssignmentPatternsRequest) (*ListCustomAssignmentPatternsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListCustomAssignmentPatterns not implemented")
 }
 func (UnimplementedAssignmentsServiceServer) StartAssignmentRun(context.Context, *StartAssignmentRunRequest) (*StartAssignmentRunResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method StartAssignmentRun not implemented")
@@ -626,6 +724,114 @@ func _AssignmentsService_AcceptRecommendation_Handler(srv interface{}, ctx conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AssignmentsService_CreateCustomAssignment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateCustomAssignmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssignmentsServiceServer).CreateCustomAssignment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssignmentsService_CreateCustomAssignment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssignmentsServiceServer).CreateCustomAssignment(ctx, req.(*CreateCustomAssignmentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssignmentsService_ListCustomAssignments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListCustomAssignmentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssignmentsServiceServer).ListCustomAssignments(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssignmentsService_ListCustomAssignments_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssignmentsServiceServer).ListCustomAssignments(ctx, req.(*ListCustomAssignmentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssignmentsService_GetCustomAssignment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCustomAssignmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssignmentsServiceServer).GetCustomAssignment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssignmentsService_GetCustomAssignment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssignmentsServiceServer).GetCustomAssignment(ctx, req.(*GetCustomAssignmentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssignmentsService_UpdateCustomAssignment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateCustomAssignmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssignmentsServiceServer).UpdateCustomAssignment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssignmentsService_UpdateCustomAssignment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssignmentsServiceServer).UpdateCustomAssignment(ctx, req.(*UpdateCustomAssignmentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssignmentsService_DeleteCustomAssignment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteCustomAssignmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssignmentsServiceServer).DeleteCustomAssignment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssignmentsService_DeleteCustomAssignment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssignmentsServiceServer).DeleteCustomAssignment(ctx, req.(*DeleteCustomAssignmentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssignmentsService_ListCustomAssignmentPatterns_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListCustomAssignmentPatternsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssignmentsServiceServer).ListCustomAssignmentPatterns(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssignmentsService_ListCustomAssignmentPatterns_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssignmentsServiceServer).ListCustomAssignmentPatterns(ctx, req.(*ListCustomAssignmentPatternsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AssignmentsService_StartAssignmentRun_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(StartAssignmentRunRequest)
 	if err := dec(in); err != nil {
@@ -792,6 +998,30 @@ var AssignmentsService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AcceptRecommendation",
 			Handler:    _AssignmentsService_AcceptRecommendation_Handler,
+		},
+		{
+			MethodName: "CreateCustomAssignment",
+			Handler:    _AssignmentsService_CreateCustomAssignment_Handler,
+		},
+		{
+			MethodName: "ListCustomAssignments",
+			Handler:    _AssignmentsService_ListCustomAssignments_Handler,
+		},
+		{
+			MethodName: "GetCustomAssignment",
+			Handler:    _AssignmentsService_GetCustomAssignment_Handler,
+		},
+		{
+			MethodName: "UpdateCustomAssignment",
+			Handler:    _AssignmentsService_UpdateCustomAssignment_Handler,
+		},
+		{
+			MethodName: "DeleteCustomAssignment",
+			Handler:    _AssignmentsService_DeleteCustomAssignment_Handler,
+		},
+		{
+			MethodName: "ListCustomAssignmentPatterns",
+			Handler:    _AssignmentsService_ListCustomAssignmentPatterns_Handler,
 		},
 		{
 			MethodName: "StartAssignmentRun",

@@ -63,6 +63,24 @@ const (
 	// AssignmentsServiceAcceptRecommendationProcedure is the procedure name of the AssignmentsService's
 	// AcceptRecommendation RPC.
 	AssignmentsServiceAcceptRecommendationProcedure = "/n0x.assignments.v1.AssignmentsService/AcceptRecommendation"
+	// AssignmentsServiceCreateCustomAssignmentProcedure is the procedure name of the
+	// AssignmentsService's CreateCustomAssignment RPC.
+	AssignmentsServiceCreateCustomAssignmentProcedure = "/n0x.assignments.v1.AssignmentsService/CreateCustomAssignment"
+	// AssignmentsServiceListCustomAssignmentsProcedure is the procedure name of the
+	// AssignmentsService's ListCustomAssignments RPC.
+	AssignmentsServiceListCustomAssignmentsProcedure = "/n0x.assignments.v1.AssignmentsService/ListCustomAssignments"
+	// AssignmentsServiceGetCustomAssignmentProcedure is the procedure name of the AssignmentsService's
+	// GetCustomAssignment RPC.
+	AssignmentsServiceGetCustomAssignmentProcedure = "/n0x.assignments.v1.AssignmentsService/GetCustomAssignment"
+	// AssignmentsServiceUpdateCustomAssignmentProcedure is the procedure name of the
+	// AssignmentsService's UpdateCustomAssignment RPC.
+	AssignmentsServiceUpdateCustomAssignmentProcedure = "/n0x.assignments.v1.AssignmentsService/UpdateCustomAssignment"
+	// AssignmentsServiceDeleteCustomAssignmentProcedure is the procedure name of the
+	// AssignmentsService's DeleteCustomAssignment RPC.
+	AssignmentsServiceDeleteCustomAssignmentProcedure = "/n0x.assignments.v1.AssignmentsService/DeleteCustomAssignment"
+	// AssignmentsServiceListCustomAssignmentPatternsProcedure is the procedure name of the
+	// AssignmentsService's ListCustomAssignmentPatterns RPC.
+	AssignmentsServiceListCustomAssignmentPatternsProcedure = "/n0x.assignments.v1.AssignmentsService/ListCustomAssignmentPatterns"
 	// AssignmentsServiceStartAssignmentRunProcedure is the procedure name of the AssignmentsService's
 	// StartAssignmentRun RPC.
 	AssignmentsServiceStartAssignmentRunProcedure = "/n0x.assignments.v1.AssignmentsService/StartAssignmentRun"
@@ -175,6 +193,48 @@ var (
 			Procedure:  AssignmentsServiceAcceptRecommendationProcedure,
 		}
 	})
+	assignmentsServiceCreateCustomAssignmentSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_assignments_v1_assignments_proto.Services().ByName("AssignmentsService").Methods().ByName("CreateCustomAssignment"),
+			Procedure:  AssignmentsServiceCreateCustomAssignmentProcedure,
+		}
+	})
+	assignmentsServiceListCustomAssignmentsSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_assignments_v1_assignments_proto.Services().ByName("AssignmentsService").Methods().ByName("ListCustomAssignments"),
+			Procedure:  AssignmentsServiceListCustomAssignmentsProcedure,
+		}
+	})
+	assignmentsServiceGetCustomAssignmentSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_assignments_v1_assignments_proto.Services().ByName("AssignmentsService").Methods().ByName("GetCustomAssignment"),
+			Procedure:  AssignmentsServiceGetCustomAssignmentProcedure,
+		}
+	})
+	assignmentsServiceUpdateCustomAssignmentSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_assignments_v1_assignments_proto.Services().ByName("AssignmentsService").Methods().ByName("UpdateCustomAssignment"),
+			Procedure:  AssignmentsServiceUpdateCustomAssignmentProcedure,
+		}
+	})
+	assignmentsServiceDeleteCustomAssignmentSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_assignments_v1_assignments_proto.Services().ByName("AssignmentsService").Methods().ByName("DeleteCustomAssignment"),
+			Procedure:  AssignmentsServiceDeleteCustomAssignmentProcedure,
+		}
+	})
+	assignmentsServiceListCustomAssignmentPatternsSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_assignments_v1_assignments_proto.Services().ByName("AssignmentsService").Methods().ByName("ListCustomAssignmentPatterns"),
+			Procedure:  AssignmentsServiceListCustomAssignmentPatternsProcedure,
+		}
+	})
 	assignmentsServiceStartAssignmentRunSpec = sync.OnceValue(func() connect.Spec {
 		return connect.Spec{
 			StreamType: connect.StreamTypeUnary,
@@ -236,7 +296,14 @@ type AssignmentsServiceClient interface {
 	// Future authority-management surface; not implemented by the first release.
 	GetAssignmentMetrics(context.Context, *v1.GetAssignmentMetricsRequest) (*v1.GetAssignmentMetricsResponse, error)
 	RevertAssignmentChange(context.Context, *v1.RevertAssignmentChangeRequest) (*v1.RevertAssignmentChangeResponse, error)
+	// Supports allowlisted GOVERNED policy mutations (CreatePolicy, UpdatePolicy, RemovePolicy).
 	AcceptRecommendation(context.Context, *v1.AcceptRecommendationRequest) (*v1.AcceptRecommendationResponse, error)
+	CreateCustomAssignment(context.Context, *v1.CreateCustomAssignmentRequest) (*v1.CreateCustomAssignmentResponse, error)
+	ListCustomAssignments(context.Context, *v1.ListCustomAssignmentsRequest) (*v1.ListCustomAssignmentsResponse, error)
+	GetCustomAssignment(context.Context, *v1.GetCustomAssignmentRequest) (*v1.GetCustomAssignmentResponse, error)
+	UpdateCustomAssignment(context.Context, *v1.UpdateCustomAssignmentRequest) (*v1.UpdateCustomAssignmentResponse, error)
+	DeleteCustomAssignment(context.Context, *v1.DeleteCustomAssignmentRequest) (*v1.DeleteCustomAssignmentResponse, error)
+	ListCustomAssignmentPatterns(context.Context, *v1.ListCustomAssignmentPatternsRequest) (*v1.ListCustomAssignmentPatternsResponse, error)
 	// Runtime writes require /system/assignments mTLS plus a short-lived instance
 	// token bound to that SVID. The instance service account remains the IAM actor.
 	// No direct database access; server validates lineage and stores timestamps.
@@ -275,7 +342,14 @@ type AssignmentsServiceHandler interface {
 	// Future authority-management surface; not implemented by the first release.
 	GetAssignmentMetrics(context.Context, *v1.GetAssignmentMetricsRequest) (*v1.GetAssignmentMetricsResponse, error)
 	RevertAssignmentChange(context.Context, *v1.RevertAssignmentChangeRequest) (*v1.RevertAssignmentChangeResponse, error)
+	// Supports allowlisted GOVERNED policy mutations (CreatePolicy, UpdatePolicy, RemovePolicy).
 	AcceptRecommendation(context.Context, *v1.AcceptRecommendationRequest) (*v1.AcceptRecommendationResponse, error)
+	CreateCustomAssignment(context.Context, *v1.CreateCustomAssignmentRequest) (*v1.CreateCustomAssignmentResponse, error)
+	ListCustomAssignments(context.Context, *v1.ListCustomAssignmentsRequest) (*v1.ListCustomAssignmentsResponse, error)
+	GetCustomAssignment(context.Context, *v1.GetCustomAssignmentRequest) (*v1.GetCustomAssignmentResponse, error)
+	UpdateCustomAssignment(context.Context, *v1.UpdateCustomAssignmentRequest) (*v1.UpdateCustomAssignmentResponse, error)
+	DeleteCustomAssignment(context.Context, *v1.DeleteCustomAssignmentRequest) (*v1.DeleteCustomAssignmentResponse, error)
+	ListCustomAssignmentPatterns(context.Context, *v1.ListCustomAssignmentPatternsRequest) (*v1.ListCustomAssignmentPatternsResponse, error)
 	// Runtime writes require /system/assignments mTLS plus a short-lived instance
 	// token bound to that SVID. The instance service account remains the IAM actor.
 	// No direct database access; server validates lineage and stores timestamps.
@@ -308,6 +382,12 @@ func RegisterAssignmentsServiceHandler(server *connect.Server, svc AssignmentsSe
 		connect.Method{Spec: assignmentsServiceGetAssignmentMetricsSpec(), Handler: adapter.getAssignmentMetrics},
 		connect.Method{Spec: assignmentsServiceRevertAssignmentChangeSpec(), Handler: adapter.revertAssignmentChange},
 		connect.Method{Spec: assignmentsServiceAcceptRecommendationSpec(), Handler: adapter.acceptRecommendation},
+		connect.Method{Spec: assignmentsServiceCreateCustomAssignmentSpec(), Handler: adapter.createCustomAssignment},
+		connect.Method{Spec: assignmentsServiceListCustomAssignmentsSpec(), Handler: adapter.listCustomAssignments},
+		connect.Method{Spec: assignmentsServiceGetCustomAssignmentSpec(), Handler: adapter.getCustomAssignment},
+		connect.Method{Spec: assignmentsServiceUpdateCustomAssignmentSpec(), Handler: adapter.updateCustomAssignment},
+		connect.Method{Spec: assignmentsServiceDeleteCustomAssignmentSpec(), Handler: adapter.deleteCustomAssignment},
+		connect.Method{Spec: assignmentsServiceListCustomAssignmentPatternsSpec(), Handler: adapter.listCustomAssignmentPatterns},
 		connect.Method{Spec: assignmentsServiceStartAssignmentRunSpec(), Handler: adapter.startAssignmentRun},
 		connect.Method{Spec: assignmentsServiceAppendAssignmentStepSpec(), Handler: adapter.appendAssignmentStep},
 		connect.Method{Spec: assignmentsServiceRecordAssignmentFindingSpec(), Handler: adapter.recordAssignmentFinding},
@@ -370,6 +450,30 @@ func (UnimplementedAssignmentsServiceHandler) RevertAssignmentChange(context.Con
 
 func (UnimplementedAssignmentsServiceHandler) AcceptRecommendation(context.Context, *v1.AcceptRecommendationRequest) (*v1.AcceptRecommendationResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.assignments.v1.AssignmentsService.AcceptRecommendation is not implemented")
+}
+
+func (UnimplementedAssignmentsServiceHandler) CreateCustomAssignment(context.Context, *v1.CreateCustomAssignmentRequest) (*v1.CreateCustomAssignmentResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.assignments.v1.AssignmentsService.CreateCustomAssignment is not implemented")
+}
+
+func (UnimplementedAssignmentsServiceHandler) ListCustomAssignments(context.Context, *v1.ListCustomAssignmentsRequest) (*v1.ListCustomAssignmentsResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.assignments.v1.AssignmentsService.ListCustomAssignments is not implemented")
+}
+
+func (UnimplementedAssignmentsServiceHandler) GetCustomAssignment(context.Context, *v1.GetCustomAssignmentRequest) (*v1.GetCustomAssignmentResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.assignments.v1.AssignmentsService.GetCustomAssignment is not implemented")
+}
+
+func (UnimplementedAssignmentsServiceHandler) UpdateCustomAssignment(context.Context, *v1.UpdateCustomAssignmentRequest) (*v1.UpdateCustomAssignmentResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.assignments.v1.AssignmentsService.UpdateCustomAssignment is not implemented")
+}
+
+func (UnimplementedAssignmentsServiceHandler) DeleteCustomAssignment(context.Context, *v1.DeleteCustomAssignmentRequest) (*v1.DeleteCustomAssignmentResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.assignments.v1.AssignmentsService.DeleteCustomAssignment is not implemented")
+}
+
+func (UnimplementedAssignmentsServiceHandler) ListCustomAssignmentPatterns(context.Context, *v1.ListCustomAssignmentPatternsRequest) (*v1.ListCustomAssignmentPatternsResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.assignments.v1.AssignmentsService.ListCustomAssignmentPatterns is not implemented")
 }
 
 func (UnimplementedAssignmentsServiceHandler) StartAssignmentRun(context.Context, *v1.StartAssignmentRunRequest) (*v1.StartAssignmentRunResponse, error) {
@@ -499,6 +603,54 @@ func (c *assignmentsServiceClient) RevertAssignmentChange(ctx context.Context, r
 func (c *assignmentsServiceClient) AcceptRecommendation(ctx context.Context, req *v1.AcceptRecommendationRequest) (*v1.AcceptRecommendationResponse, error) {
 	var res v1.AcceptRecommendationResponse
 	if err := c.client.CallUnary(ctx, assignmentsServiceAcceptRecommendationSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *assignmentsServiceClient) CreateCustomAssignment(ctx context.Context, req *v1.CreateCustomAssignmentRequest) (*v1.CreateCustomAssignmentResponse, error) {
+	var res v1.CreateCustomAssignmentResponse
+	if err := c.client.CallUnary(ctx, assignmentsServiceCreateCustomAssignmentSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *assignmentsServiceClient) ListCustomAssignments(ctx context.Context, req *v1.ListCustomAssignmentsRequest) (*v1.ListCustomAssignmentsResponse, error) {
+	var res v1.ListCustomAssignmentsResponse
+	if err := c.client.CallUnary(ctx, assignmentsServiceListCustomAssignmentsSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *assignmentsServiceClient) GetCustomAssignment(ctx context.Context, req *v1.GetCustomAssignmentRequest) (*v1.GetCustomAssignmentResponse, error) {
+	var res v1.GetCustomAssignmentResponse
+	if err := c.client.CallUnary(ctx, assignmentsServiceGetCustomAssignmentSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *assignmentsServiceClient) UpdateCustomAssignment(ctx context.Context, req *v1.UpdateCustomAssignmentRequest) (*v1.UpdateCustomAssignmentResponse, error) {
+	var res v1.UpdateCustomAssignmentResponse
+	if err := c.client.CallUnary(ctx, assignmentsServiceUpdateCustomAssignmentSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *assignmentsServiceClient) DeleteCustomAssignment(ctx context.Context, req *v1.DeleteCustomAssignmentRequest) (*v1.DeleteCustomAssignmentResponse, error) {
+	var res v1.DeleteCustomAssignmentResponse
+	if err := c.client.CallUnary(ctx, assignmentsServiceDeleteCustomAssignmentSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *assignmentsServiceClient) ListCustomAssignmentPatterns(ctx context.Context, req *v1.ListCustomAssignmentPatternsRequest) (*v1.ListCustomAssignmentPatternsResponse, error) {
+	var res v1.ListCustomAssignmentPatternsResponse
+	if err := c.client.CallUnary(ctx, assignmentsServiceListCustomAssignmentPatternsSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -704,6 +856,78 @@ func (h assignmentsServiceHandler) acceptRecommendation(ctx context.Context, _ c
 		return err
 	}
 	res, err := h.svc.AcceptRecommendation(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h assignmentsServiceHandler) createCustomAssignment(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.CreateCustomAssignmentRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.CreateCustomAssignment(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h assignmentsServiceHandler) listCustomAssignments(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.ListCustomAssignmentsRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.ListCustomAssignments(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h assignmentsServiceHandler) getCustomAssignment(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.GetCustomAssignmentRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.GetCustomAssignment(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h assignmentsServiceHandler) updateCustomAssignment(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.UpdateCustomAssignmentRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.UpdateCustomAssignment(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h assignmentsServiceHandler) deleteCustomAssignment(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.DeleteCustomAssignmentRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.DeleteCustomAssignment(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h assignmentsServiceHandler) listCustomAssignmentPatterns(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.ListCustomAssignmentPatternsRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.ListCustomAssignmentPatterns(ctx, &req)
 	if err != nil {
 		return err
 	}
