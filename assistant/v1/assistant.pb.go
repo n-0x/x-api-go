@@ -24,6 +24,55 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type ConversationOriginKind int32
+
+const (
+	ConversationOriginKind_CONVERSATION_ORIGIN_KIND_UNSPECIFIED           ConversationOriginKind = 0
+	ConversationOriginKind_CONVERSATION_ORIGIN_KIND_USER_CHAT             ConversationOriginKind = 1
+	ConversationOriginKind_CONVERSATION_ORIGIN_KIND_ASSIGNMENT_INITIATIVE ConversationOriginKind = 2
+)
+
+// Enum value maps for ConversationOriginKind.
+var (
+	ConversationOriginKind_name = map[int32]string{
+		0: "CONVERSATION_ORIGIN_KIND_UNSPECIFIED",
+		1: "CONVERSATION_ORIGIN_KIND_USER_CHAT",
+		2: "CONVERSATION_ORIGIN_KIND_ASSIGNMENT_INITIATIVE",
+	}
+	ConversationOriginKind_value = map[string]int32{
+		"CONVERSATION_ORIGIN_KIND_UNSPECIFIED":           0,
+		"CONVERSATION_ORIGIN_KIND_USER_CHAT":             1,
+		"CONVERSATION_ORIGIN_KIND_ASSIGNMENT_INITIATIVE": 2,
+	}
+)
+
+func (x ConversationOriginKind) Enum() *ConversationOriginKind {
+	p := new(ConversationOriginKind)
+	*p = x
+	return p
+}
+
+func (x ConversationOriginKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ConversationOriginKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_n0x_assistant_v1_assistant_proto_enumTypes[0].Descriptor()
+}
+
+func (ConversationOriginKind) Type() protoreflect.EnumType {
+	return &file_n0x_assistant_v1_assistant_proto_enumTypes[0]
+}
+
+func (x ConversationOriginKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ConversationOriginKind.Descriptor instead.
+func (ConversationOriginKind) EnumDescriptor() ([]byte, []int) {
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{0}
+}
+
 type AssistantTool int32
 
 const (
@@ -57,11 +106,11 @@ func (x AssistantTool) String() string {
 }
 
 func (AssistantTool) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assistant_v1_assistant_proto_enumTypes[0].Descriptor()
+	return file_n0x_assistant_v1_assistant_proto_enumTypes[1].Descriptor()
 }
 
 func (AssistantTool) Type() protoreflect.EnumType {
-	return &file_n0x_assistant_v1_assistant_proto_enumTypes[0]
+	return &file_n0x_assistant_v1_assistant_proto_enumTypes[1]
 }
 
 func (x AssistantTool) Number() protoreflect.EnumNumber {
@@ -70,7 +119,7 @@ func (x AssistantTool) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AssistantTool.Descriptor instead.
 func (AssistantTool) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{0}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{1}
 }
 
 type ToolOutcome int32
@@ -116,11 +165,11 @@ func (x ToolOutcome) String() string {
 }
 
 func (ToolOutcome) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assistant_v1_assistant_proto_enumTypes[1].Descriptor()
+	return file_n0x_assistant_v1_assistant_proto_enumTypes[2].Descriptor()
 }
 
 func (ToolOutcome) Type() protoreflect.EnumType {
-	return &file_n0x_assistant_v1_assistant_proto_enumTypes[1]
+	return &file_n0x_assistant_v1_assistant_proto_enumTypes[2]
 }
 
 func (x ToolOutcome) Number() protoreflect.EnumNumber {
@@ -129,7 +178,7 @@ func (x ToolOutcome) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ToolOutcome.Descriptor instead.
 func (ToolOutcome) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{1}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{2}
 }
 
 // Forma de spec_json para cada tipo. Los nombres de metric y range son los de
@@ -165,6 +214,8 @@ const (
 	CanvasArtifactKind_CANVAS_ARTIFACT_KIND_NOTE CanvasArtifactKind = 12
 	// {"viz":"timeseries|area|bar|horizontal_bar|donut|stat|table|sankey","queries":[{...DataQuery...}],"options":{...}}
 	CanvasArtifactKind_CANVAS_ARTIFACT_KIND_DATA_PANEL CanvasArtifactKind = 13
+	// {"initiative_id":"...","run_id":"...","simulation_revision_number":0}
+	CanvasArtifactKind_CANVAS_ARTIFACT_KIND_INITIATIVE_IMPACT CanvasArtifactKind = 14
 )
 
 // Enum value maps for CanvasArtifactKind.
@@ -184,6 +235,7 @@ var (
 		11: "CANVAS_ARTIFACT_KIND_QUERY_VIEW",
 		12: "CANVAS_ARTIFACT_KIND_NOTE",
 		13: "CANVAS_ARTIFACT_KIND_DATA_PANEL",
+		14: "CANVAS_ARTIFACT_KIND_INITIATIVE_IMPACT",
 	}
 	CanvasArtifactKind_value = map[string]int32{
 		"CANVAS_ARTIFACT_KIND_UNSPECIFIED":        0,
@@ -200,6 +252,7 @@ var (
 		"CANVAS_ARTIFACT_KIND_QUERY_VIEW":         11,
 		"CANVAS_ARTIFACT_KIND_NOTE":               12,
 		"CANVAS_ARTIFACT_KIND_DATA_PANEL":         13,
+		"CANVAS_ARTIFACT_KIND_INITIATIVE_IMPACT":  14,
 	}
 )
 
@@ -214,11 +267,11 @@ func (x CanvasArtifactKind) String() string {
 }
 
 func (CanvasArtifactKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assistant_v1_assistant_proto_enumTypes[2].Descriptor()
+	return file_n0x_assistant_v1_assistant_proto_enumTypes[3].Descriptor()
 }
 
 func (CanvasArtifactKind) Type() protoreflect.EnumType {
-	return &file_n0x_assistant_v1_assistant_proto_enumTypes[2]
+	return &file_n0x_assistant_v1_assistant_proto_enumTypes[3]
 }
 
 func (x CanvasArtifactKind) Number() protoreflect.EnumNumber {
@@ -227,7 +280,7 @@ func (x CanvasArtifactKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CanvasArtifactKind.Descriptor instead.
 func (CanvasArtifactKind) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{2}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{3}
 }
 
 type CanvasArtifactRole int32
@@ -269,11 +322,11 @@ func (x CanvasArtifactRole) String() string {
 }
 
 func (CanvasArtifactRole) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assistant_v1_assistant_proto_enumTypes[3].Descriptor()
+	return file_n0x_assistant_v1_assistant_proto_enumTypes[4].Descriptor()
 }
 
 func (CanvasArtifactRole) Type() protoreflect.EnumType {
-	return &file_n0x_assistant_v1_assistant_proto_enumTypes[3]
+	return &file_n0x_assistant_v1_assistant_proto_enumTypes[4]
 }
 
 func (x CanvasArtifactRole) Number() protoreflect.EnumNumber {
@@ -282,7 +335,7 @@ func (x CanvasArtifactRole) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CanvasArtifactRole.Descriptor instead.
 func (CanvasArtifactRole) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{3}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{4}
 }
 
 type ProposedChangeStatus int32
@@ -328,11 +381,11 @@ func (x ProposedChangeStatus) String() string {
 }
 
 func (ProposedChangeStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assistant_v1_assistant_proto_enumTypes[4].Descriptor()
+	return file_n0x_assistant_v1_assistant_proto_enumTypes[5].Descriptor()
 }
 
 func (ProposedChangeStatus) Type() protoreflect.EnumType {
-	return &file_n0x_assistant_v1_assistant_proto_enumTypes[4]
+	return &file_n0x_assistant_v1_assistant_proto_enumTypes[5]
 }
 
 func (x ProposedChangeStatus) Number() protoreflect.EnumNumber {
@@ -341,7 +394,7 @@ func (x ProposedChangeStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ProposedChangeStatus.Descriptor instead.
 func (ProposedChangeStatus) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{4}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{5}
 }
 
 type AutonomyMode int32
@@ -377,11 +430,11 @@ func (x AutonomyMode) String() string {
 }
 
 func (AutonomyMode) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assistant_v1_assistant_proto_enumTypes[5].Descriptor()
+	return file_n0x_assistant_v1_assistant_proto_enumTypes[6].Descriptor()
 }
 
 func (AutonomyMode) Type() protoreflect.EnumType {
-	return &file_n0x_assistant_v1_assistant_proto_enumTypes[5]
+	return &file_n0x_assistant_v1_assistant_proto_enumTypes[6]
 }
 
 func (x AutonomyMode) Number() protoreflect.EnumNumber {
@@ -390,7 +443,7 @@ func (x AutonomyMode) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AutonomyMode.Descriptor instead.
 func (AutonomyMode) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{5}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{6}
 }
 
 type VerificationCheckKind int32
@@ -435,11 +488,11 @@ func (x VerificationCheckKind) String() string {
 }
 
 func (VerificationCheckKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assistant_v1_assistant_proto_enumTypes[6].Descriptor()
+	return file_n0x_assistant_v1_assistant_proto_enumTypes[7].Descriptor()
 }
 
 func (VerificationCheckKind) Type() protoreflect.EnumType {
-	return &file_n0x_assistant_v1_assistant_proto_enumTypes[6]
+	return &file_n0x_assistant_v1_assistant_proto_enumTypes[7]
 }
 
 func (x VerificationCheckKind) Number() protoreflect.EnumNumber {
@@ -448,7 +501,7 @@ func (x VerificationCheckKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use VerificationCheckKind.Descriptor instead.
 func (VerificationCheckKind) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{6}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{7}
 }
 
 type VerificationExpectedVerdict int32
@@ -487,11 +540,11 @@ func (x VerificationExpectedVerdict) String() string {
 }
 
 func (VerificationExpectedVerdict) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assistant_v1_assistant_proto_enumTypes[7].Descriptor()
+	return file_n0x_assistant_v1_assistant_proto_enumTypes[8].Descriptor()
 }
 
 func (VerificationExpectedVerdict) Type() protoreflect.EnumType {
-	return &file_n0x_assistant_v1_assistant_proto_enumTypes[7]
+	return &file_n0x_assistant_v1_assistant_proto_enumTypes[8]
 }
 
 func (x VerificationExpectedVerdict) Number() protoreflect.EnumNumber {
@@ -500,7 +553,7 @@ func (x VerificationExpectedVerdict) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use VerificationExpectedVerdict.Descriptor instead.
 func (VerificationExpectedVerdict) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{7}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{8}
 }
 
 type VerificationStatus int32
@@ -542,11 +595,11 @@ func (x VerificationStatus) String() string {
 }
 
 func (VerificationStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assistant_v1_assistant_proto_enumTypes[8].Descriptor()
+	return file_n0x_assistant_v1_assistant_proto_enumTypes[9].Descriptor()
 }
 
 func (VerificationStatus) Type() protoreflect.EnumType {
-	return &file_n0x_assistant_v1_assistant_proto_enumTypes[8]
+	return &file_n0x_assistant_v1_assistant_proto_enumTypes[9]
 }
 
 func (x VerificationStatus) Number() protoreflect.EnumNumber {
@@ -555,7 +608,7 @@ func (x VerificationStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use VerificationStatus.Descriptor instead.
 func (VerificationStatus) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{8}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{9}
 }
 
 type Conversation struct {
@@ -580,6 +633,7 @@ type Conversation struct {
 	AutonomyMode    AutonomyMode          `protobuf:"varint,13,opt,name=autonomy_mode,json=autonomyMode,proto3,enum=n0x.assistant.v1.AutonomyMode" json:"autonomy_mode,omitempty"`
 	AutonomyGrantId string                `protobuf:"bytes,14,opt,name=autonomy_grant_id,json=autonomyGrantId,proto3" json:"autonomy_grant_id,omitempty"`
 	Verifications   []*VerificationRecord `protobuf:"bytes,15,rep,name=verifications,proto3" json:"verifications,omitempty"`
+	Origin          *ConversationOrigin   `protobuf:"bytes,16,opt,name=origin,proto3" json:"origin,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -719,6 +773,89 @@ func (x *Conversation) GetVerifications() []*VerificationRecord {
 	return nil
 }
 
+func (x *Conversation) GetOrigin() *ConversationOrigin {
+	if x != nil {
+		return x.Origin
+	}
+	return nil
+}
+
+type ConversationOrigin struct {
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	Kind                 ConversationOriginKind `protobuf:"varint,1,opt,name=kind,proto3,enum=n0x.assistant.v1.ConversationOriginKind" json:"kind,omitempty"`
+	AssignmentInstanceId string                 `protobuf:"bytes,2,opt,name=assignment_instance_id,json=assignmentInstanceId,proto3" json:"assignment_instance_id,omitempty"`
+	InitiativeId         string                 `protobuf:"bytes,3,opt,name=initiative_id,json=initiativeId,proto3" json:"initiative_id,omitempty"`
+	CharterId            string                 `protobuf:"bytes,4,opt,name=charter_id,json=charterId,proto3" json:"charter_id,omitempty"`
+	RunId                string                 `protobuf:"bytes,5,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *ConversationOrigin) Reset() {
+	*x = ConversationOrigin{}
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConversationOrigin) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConversationOrigin) ProtoMessage() {}
+
+func (x *ConversationOrigin) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConversationOrigin.ProtoReflect.Descriptor instead.
+func (*ConversationOrigin) Descriptor() ([]byte, []int) {
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ConversationOrigin) GetKind() ConversationOriginKind {
+	if x != nil {
+		return x.Kind
+	}
+	return ConversationOriginKind_CONVERSATION_ORIGIN_KIND_UNSPECIFIED
+}
+
+func (x *ConversationOrigin) GetAssignmentInstanceId() string {
+	if x != nil {
+		return x.AssignmentInstanceId
+	}
+	return ""
+}
+
+func (x *ConversationOrigin) GetInitiativeId() string {
+	if x != nil {
+		return x.InitiativeId
+	}
+	return ""
+}
+
+func (x *ConversationOrigin) GetCharterId() string {
+	if x != nil {
+		return x.CharterId
+	}
+	return ""
+}
+
+func (x *ConversationOrigin) GetRunId() string {
+	if x != nil {
+		return x.RunId
+	}
+	return ""
+}
+
 type Message struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	Id        string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -741,7 +878,7 @@ type Message struct {
 
 func (x *Message) Reset() {
 	*x = Message{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[1]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -753,7 +890,7 @@ func (x *Message) String() string {
 func (*Message) ProtoMessage() {}
 
 func (x *Message) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[1]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -766,7 +903,7 @@ func (x *Message) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Message.ProtoReflect.Descriptor instead.
 func (*Message) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{1}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *Message) GetId() string {
@@ -853,7 +990,7 @@ type Turn struct {
 
 func (x *Turn) Reset() {
 	*x = Turn{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[2]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -865,7 +1002,7 @@ func (x *Turn) String() string {
 func (*Turn) ProtoMessage() {}
 
 func (x *Turn) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[2]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -878,7 +1015,7 @@ func (x *Turn) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Turn.ProtoReflect.Descriptor instead.
 func (*Turn) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{2}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *Turn) GetId() string {
@@ -947,7 +1084,7 @@ type TurnMetrics struct {
 
 func (x *TurnMetrics) Reset() {
 	*x = TurnMetrics{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[3]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -959,7 +1096,7 @@ func (x *TurnMetrics) String() string {
 func (*TurnMetrics) ProtoMessage() {}
 
 func (x *TurnMetrics) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[3]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -972,7 +1109,7 @@ func (x *TurnMetrics) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TurnMetrics.ProtoReflect.Descriptor instead.
 func (*TurnMetrics) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{3}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *TurnMetrics) GetEffectiveModel() string {
@@ -1053,7 +1190,7 @@ type Proposal struct {
 
 func (x *Proposal) Reset() {
 	*x = Proposal{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[4]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1065,7 +1202,7 @@ func (x *Proposal) String() string {
 func (*Proposal) ProtoMessage() {}
 
 func (x *Proposal) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[4]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1078,7 +1215,7 @@ func (x *Proposal) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Proposal.ProtoReflect.Descriptor instead.
 func (*Proposal) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{4}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *Proposal) GetId() string {
@@ -1132,7 +1269,7 @@ type ProposalCommand struct {
 
 func (x *ProposalCommand) Reset() {
 	*x = ProposalCommand{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[5]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1144,7 +1281,7 @@ func (x *ProposalCommand) String() string {
 func (*ProposalCommand) ProtoMessage() {}
 
 func (x *ProposalCommand) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[5]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1157,7 +1294,7 @@ func (x *ProposalCommand) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProposalCommand.ProtoReflect.Descriptor instead.
 func (*ProposalCommand) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{5}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ProposalCommand) GetKind() string {
@@ -1191,8 +1328,8 @@ type ConversationContext struct {
 	View        string                 `protobuf:"bytes,3,opt,name=view,proto3" json:"view,omitempty"`
 	// Objeto abierto en la vista, si hay uno. Tipo estable en minusculas: node,
 	// workload, identity, group, permission, revision, assignment_instance,
-	// assignment_run, task, alert_rule, event, session. Ambos vacios o ambos
-	// presentes.
+	// assignment_run, assignment_initiative, task, alert_rule, event, session.
+	// Ambos vacios o ambos presentes.
 	ObjectType    string `protobuf:"bytes,4,opt,name=object_type,json=objectType,proto3" json:"object_type,omitempty"`
 	ObjectId      string `protobuf:"bytes,5,opt,name=object_id,json=objectId,proto3" json:"object_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -1201,7 +1338,7 @@ type ConversationContext struct {
 
 func (x *ConversationContext) Reset() {
 	*x = ConversationContext{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[6]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1213,7 +1350,7 @@ func (x *ConversationContext) String() string {
 func (*ConversationContext) ProtoMessage() {}
 
 func (x *ConversationContext) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[6]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1226,7 +1363,7 @@ func (x *ConversationContext) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConversationContext.ProtoReflect.Descriptor instead.
 func (*ConversationContext) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{6}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ConversationContext) GetTenantId() string {
@@ -1295,7 +1432,7 @@ type ToolActivity struct {
 
 func (x *ToolActivity) Reset() {
 	*x = ToolActivity{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[7]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1307,7 +1444,7 @@ func (x *ToolActivity) String() string {
 func (*ToolActivity) ProtoMessage() {}
 
 func (x *ToolActivity) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[7]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1320,7 +1457,7 @@ func (x *ToolActivity) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ToolActivity.ProtoReflect.Descriptor instead.
 func (*ToolActivity) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{7}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ToolActivity) GetTool() AssistantTool {
@@ -1406,7 +1543,7 @@ type CanvasArtifact struct {
 
 func (x *CanvasArtifact) Reset() {
 	*x = CanvasArtifact{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[8]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1418,7 +1555,7 @@ func (x *CanvasArtifact) String() string {
 func (*CanvasArtifact) ProtoMessage() {}
 
 func (x *CanvasArtifact) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[8]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1431,7 +1568,7 @@ func (x *CanvasArtifact) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CanvasArtifact.ProtoReflect.Descriptor instead.
 func (*CanvasArtifact) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{8}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *CanvasArtifact) GetArtifactId() string {
@@ -1535,7 +1672,7 @@ type ProposedChange struct {
 
 func (x *ProposedChange) Reset() {
 	*x = ProposedChange{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[9]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1547,7 +1684,7 @@ func (x *ProposedChange) String() string {
 func (*ProposedChange) ProtoMessage() {}
 
 func (x *ProposedChange) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[9]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1560,7 +1697,7 @@ func (x *ProposedChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProposedChange.ProtoReflect.Descriptor instead.
 func (*ProposedChange) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{9}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ProposedChange) GetChangeId() string {
@@ -1663,7 +1800,7 @@ type ProposedChangeOutcome struct {
 
 func (x *ProposedChangeOutcome) Reset() {
 	*x = ProposedChangeOutcome{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[10]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1675,7 +1812,7 @@ func (x *ProposedChangeOutcome) String() string {
 func (*ProposedChangeOutcome) ProtoMessage() {}
 
 func (x *ProposedChangeOutcome) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[10]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1688,7 +1825,7 @@ func (x *ProposedChangeOutcome) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProposedChangeOutcome.ProtoReflect.Descriptor instead.
 func (*ProposedChangeOutcome) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{10}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ProposedChangeOutcome) GetChangeId() string {
@@ -1731,7 +1868,7 @@ type CreateConversationRequest struct {
 
 func (x *CreateConversationRequest) Reset() {
 	*x = CreateConversationRequest{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[11]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1743,7 +1880,7 @@ func (x *CreateConversationRequest) String() string {
 func (*CreateConversationRequest) ProtoMessage() {}
 
 func (x *CreateConversationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[11]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1756,7 +1893,7 @@ func (x *CreateConversationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateConversationRequest.ProtoReflect.Descriptor instead.
 func (*CreateConversationRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{11}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *CreateConversationRequest) GetAccountId() string {
@@ -1796,7 +1933,7 @@ type CreateConversationResponse struct {
 
 func (x *CreateConversationResponse) Reset() {
 	*x = CreateConversationResponse{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[12]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1808,7 +1945,7 @@ func (x *CreateConversationResponse) String() string {
 func (*CreateConversationResponse) ProtoMessage() {}
 
 func (x *CreateConversationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[12]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1821,7 +1958,7 @@ func (x *CreateConversationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateConversationResponse.ProtoReflect.Descriptor instead.
 func (*CreateConversationResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{12}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *CreateConversationResponse) GetConversation() *Conversation {
@@ -1841,7 +1978,7 @@ type ListConversationsRequest struct {
 
 func (x *ListConversationsRequest) Reset() {
 	*x = ListConversationsRequest{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[13]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1853,7 +1990,7 @@ func (x *ListConversationsRequest) String() string {
 func (*ListConversationsRequest) ProtoMessage() {}
 
 func (x *ListConversationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[13]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1866,7 +2003,7 @@ func (x *ListConversationsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListConversationsRequest.ProtoReflect.Descriptor instead.
 func (*ListConversationsRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{13}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ListConversationsRequest) GetAccountId() string {
@@ -1892,7 +2029,7 @@ type ListConversationsResponse struct {
 
 func (x *ListConversationsResponse) Reset() {
 	*x = ListConversationsResponse{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[14]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1904,7 +2041,7 @@ func (x *ListConversationsResponse) String() string {
 func (*ListConversationsResponse) ProtoMessage() {}
 
 func (x *ListConversationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[14]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1917,7 +2054,7 @@ func (x *ListConversationsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListConversationsResponse.ProtoReflect.Descriptor instead.
 func (*ListConversationsResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{14}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ListConversationsResponse) GetConversations() []*Conversation {
@@ -1936,7 +2073,7 @@ type GetConversationRequest struct {
 
 func (x *GetConversationRequest) Reset() {
 	*x = GetConversationRequest{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[15]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1948,7 +2085,7 @@ func (x *GetConversationRequest) String() string {
 func (*GetConversationRequest) ProtoMessage() {}
 
 func (x *GetConversationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[15]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1961,7 +2098,7 @@ func (x *GetConversationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetConversationRequest.ProtoReflect.Descriptor instead.
 func (*GetConversationRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{15}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *GetConversationRequest) GetConversationId() string {
@@ -1980,7 +2117,7 @@ type GetConversationResponse struct {
 
 func (x *GetConversationResponse) Reset() {
 	*x = GetConversationResponse{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[16]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1992,7 +2129,7 @@ func (x *GetConversationResponse) String() string {
 func (*GetConversationResponse) ProtoMessage() {}
 
 func (x *GetConversationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[16]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2005,7 +2142,7 @@ func (x *GetConversationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetConversationResponse.ProtoReflect.Descriptor instead.
 func (*GetConversationResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{16}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *GetConversationResponse) GetConversation() *Conversation {
@@ -2029,7 +2166,7 @@ type SendMessageRequest struct {
 
 func (x *SendMessageRequest) Reset() {
 	*x = SendMessageRequest{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[17]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2041,7 +2178,7 @@ func (x *SendMessageRequest) String() string {
 func (*SendMessageRequest) ProtoMessage() {}
 
 func (x *SendMessageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[17]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2054,7 +2191,7 @@ func (x *SendMessageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendMessageRequest.ProtoReflect.Descriptor instead.
 func (*SendMessageRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{17}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *SendMessageRequest) GetConversationId() string {
@@ -2101,7 +2238,7 @@ type SendMessageResponse struct {
 
 func (x *SendMessageResponse) Reset() {
 	*x = SendMessageResponse{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[18]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2113,7 +2250,7 @@ func (x *SendMessageResponse) String() string {
 func (*SendMessageResponse) ProtoMessage() {}
 
 func (x *SendMessageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[18]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2126,7 +2263,7 @@ func (x *SendMessageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendMessageResponse.ProtoReflect.Descriptor instead.
 func (*SendMessageResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{18}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *SendMessageResponse) GetConversation() *Conversation {
@@ -2146,7 +2283,7 @@ type DeleteConversationRequest struct {
 
 func (x *DeleteConversationRequest) Reset() {
 	*x = DeleteConversationRequest{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[19]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2158,7 +2295,7 @@ func (x *DeleteConversationRequest) String() string {
 func (*DeleteConversationRequest) ProtoMessage() {}
 
 func (x *DeleteConversationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[19]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2171,7 +2308,7 @@ func (x *DeleteConversationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteConversationRequest.ProtoReflect.Descriptor instead.
 func (*DeleteConversationRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{19}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *DeleteConversationRequest) GetConversationId() string {
@@ -2196,7 +2333,7 @@ type DeleteConversationResponse struct {
 
 func (x *DeleteConversationResponse) Reset() {
 	*x = DeleteConversationResponse{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[20]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2208,7 +2345,7 @@ func (x *DeleteConversationResponse) String() string {
 func (*DeleteConversationResponse) ProtoMessage() {}
 
 func (x *DeleteConversationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[20]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2221,7 +2358,7 @@ func (x *DeleteConversationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteConversationResponse.ProtoReflect.Descriptor instead.
 func (*DeleteConversationResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{20}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{21}
 }
 
 type DismissProposalRequest struct {
@@ -2236,7 +2373,7 @@ type DismissProposalRequest struct {
 
 func (x *DismissProposalRequest) Reset() {
 	*x = DismissProposalRequest{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[21]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2248,7 +2385,7 @@ func (x *DismissProposalRequest) String() string {
 func (*DismissProposalRequest) ProtoMessage() {}
 
 func (x *DismissProposalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[21]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2261,7 +2398,7 @@ func (x *DismissProposalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DismissProposalRequest.ProtoReflect.Descriptor instead.
 func (*DismissProposalRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{21}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *DismissProposalRequest) GetConversationId() string {
@@ -2301,7 +2438,7 @@ type DismissProposalResponse struct {
 
 func (x *DismissProposalResponse) Reset() {
 	*x = DismissProposalResponse{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[22]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2313,7 +2450,7 @@ func (x *DismissProposalResponse) String() string {
 func (*DismissProposalResponse) ProtoMessage() {}
 
 func (x *DismissProposalResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[22]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2326,7 +2463,7 @@ func (x *DismissProposalResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DismissProposalResponse.ProtoReflect.Descriptor instead.
 func (*DismissProposalResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{22}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *DismissProposalResponse) GetConversation() *Conversation {
@@ -2352,7 +2489,7 @@ type ReportProposalOutcomeRequest struct {
 
 func (x *ReportProposalOutcomeRequest) Reset() {
 	*x = ReportProposalOutcomeRequest{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[23]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2364,7 +2501,7 @@ func (x *ReportProposalOutcomeRequest) String() string {
 func (*ReportProposalOutcomeRequest) ProtoMessage() {}
 
 func (x *ReportProposalOutcomeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[23]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2377,7 +2514,7 @@ func (x *ReportProposalOutcomeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportProposalOutcomeRequest.ProtoReflect.Descriptor instead.
 func (*ReportProposalOutcomeRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{23}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ReportProposalOutcomeRequest) GetConversationId() string {
@@ -2410,7 +2547,7 @@ type ReportProposalOutcomeResponse struct {
 
 func (x *ReportProposalOutcomeResponse) Reset() {
 	*x = ReportProposalOutcomeResponse{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[24]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2422,7 +2559,7 @@ func (x *ReportProposalOutcomeResponse) String() string {
 func (*ReportProposalOutcomeResponse) ProtoMessage() {}
 
 func (x *ReportProposalOutcomeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[24]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2435,7 +2572,7 @@ func (x *ReportProposalOutcomeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportProposalOutcomeResponse.ProtoReflect.Descriptor instead.
 func (*ReportProposalOutcomeResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{24}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ReportProposalOutcomeResponse) GetConversation() *Conversation {
@@ -2462,7 +2599,7 @@ type VerificationSpec struct {
 
 func (x *VerificationSpec) Reset() {
 	*x = VerificationSpec{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[25]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2474,7 +2611,7 @@ func (x *VerificationSpec) String() string {
 func (*VerificationSpec) ProtoMessage() {}
 
 func (x *VerificationSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[25]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2487,7 +2624,7 @@ func (x *VerificationSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerificationSpec.ProtoReflect.Descriptor instead.
 func (*VerificationSpec) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{25}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *VerificationSpec) GetSpecId() string {
@@ -2573,7 +2710,7 @@ type VerificationRecord struct {
 
 func (x *VerificationRecord) Reset() {
 	*x = VerificationRecord{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[26]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2585,7 +2722,7 @@ func (x *VerificationRecord) String() string {
 func (*VerificationRecord) ProtoMessage() {}
 
 func (x *VerificationRecord) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[26]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2598,7 +2735,7 @@ func (x *VerificationRecord) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerificationRecord.ProtoReflect.Descriptor instead.
 func (*VerificationRecord) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{26}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *VerificationRecord) GetVerificationId() string {
@@ -2698,7 +2835,7 @@ type SetAutonomyModeRequest struct {
 
 func (x *SetAutonomyModeRequest) Reset() {
 	*x = SetAutonomyModeRequest{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[27]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2710,7 +2847,7 @@ func (x *SetAutonomyModeRequest) String() string {
 func (*SetAutonomyModeRequest) ProtoMessage() {}
 
 func (x *SetAutonomyModeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[27]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2723,7 +2860,7 @@ func (x *SetAutonomyModeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetAutonomyModeRequest.ProtoReflect.Descriptor instead.
 func (*SetAutonomyModeRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{27}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *SetAutonomyModeRequest) GetConversationId() string {
@@ -2770,7 +2907,7 @@ type SetAutonomyModeResponse struct {
 
 func (x *SetAutonomyModeResponse) Reset() {
 	*x = SetAutonomyModeResponse{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[28]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2782,7 +2919,7 @@ func (x *SetAutonomyModeResponse) String() string {
 func (*SetAutonomyModeResponse) ProtoMessage() {}
 
 func (x *SetAutonomyModeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[28]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2795,7 +2932,7 @@ func (x *SetAutonomyModeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetAutonomyModeResponse.ProtoReflect.Descriptor instead.
 func (*SetAutonomyModeResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{28}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *SetAutonomyModeResponse) GetConversation() *Conversation {
@@ -2816,7 +2953,7 @@ type WatchConversationRequest struct {
 
 func (x *WatchConversationRequest) Reset() {
 	*x = WatchConversationRequest{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[29]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2828,7 +2965,7 @@ func (x *WatchConversationRequest) String() string {
 func (*WatchConversationRequest) ProtoMessage() {}
 
 func (x *WatchConversationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[29]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2841,7 +2978,7 @@ func (x *WatchConversationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchConversationRequest.ProtoReflect.Descriptor instead.
 func (*WatchConversationRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{29}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *WatchConversationRequest) GetConversationId() string {
@@ -2876,7 +3013,7 @@ type WatchConversationResponse struct {
 
 func (x *WatchConversationResponse) Reset() {
 	*x = WatchConversationResponse{}
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[30]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2888,7 +3025,7 @@ func (x *WatchConversationResponse) String() string {
 func (*WatchConversationResponse) ProtoMessage() {}
 
 func (x *WatchConversationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[30]
+	mi := &file_n0x_assistant_v1_assistant_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2901,7 +3038,7 @@ func (x *WatchConversationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchConversationResponse.ProtoReflect.Descriptor instead.
 func (*WatchConversationResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{30}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *WatchConversationResponse) GetConversation() *Conversation {
@@ -2929,7 +3066,7 @@ var File_n0x_assistant_v1_assistant_proto protoreflect.FileDescriptor
 
 const file_n0x_assistant_v1_assistant_proto_rawDesc = "" +
 	"\n" +
-	" n0x/assistant/v1/assistant.proto\x12\x10n0x.assistant.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cn0x/catalog/v1/catalog.proto\"\xad\x05\n" +
+	" n0x/assistant/v1/assistant.proto\x12\x10n0x.assistant.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cn0x/catalog/v1/catalog.proto\"\xeb\x05\n" +
 	"\fConversation\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
 	"\n" +
@@ -2949,7 +3086,15 @@ const file_n0x_assistant_v1_assistant_proto_rawDesc = "" +
 	"\achanges\x18\f \x03(\v2 .n0x.assistant.v1.ProposedChangeR\achanges\x12C\n" +
 	"\rautonomy_mode\x18\r \x01(\x0e2\x1e.n0x.assistant.v1.AutonomyModeR\fautonomyMode\x12*\n" +
 	"\x11autonomy_grant_id\x18\x0e \x01(\tR\x0fautonomyGrantId\x12J\n" +
-	"\rverifications\x18\x0f \x03(\v2$.n0x.assistant.v1.VerificationRecordR\rverifications\"\xcf\x02\n" +
+	"\rverifications\x18\x0f \x03(\v2$.n0x.assistant.v1.VerificationRecordR\rverifications\x12<\n" +
+	"\x06origin\x18\x10 \x01(\v2$.n0x.assistant.v1.ConversationOriginR\x06origin\"\xe3\x01\n" +
+	"\x12ConversationOrigin\x12<\n" +
+	"\x04kind\x18\x01 \x01(\x0e2(.n0x.assistant.v1.ConversationOriginKindR\x04kind\x124\n" +
+	"\x16assignment_instance_id\x18\x02 \x01(\tR\x14assignmentInstanceId\x12#\n" +
+	"\rinitiative_id\x18\x03 \x01(\tR\finitiativeId\x12\x1d\n" +
+	"\n" +
+	"charter_id\x18\x04 \x01(\tR\tcharterId\x12\x15\n" +
+	"\x06run_id\x18\x05 \x01(\tR\x05runId\"\xcf\x02\n" +
 	"\aMessage\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04role\x18\x02 \x01(\tR\x04role\x12\x12\n" +
@@ -3136,7 +3281,11 @@ const file_n0x_assistant_v1_assistant_proto_rawDesc = "" +
 	"\x19WatchConversationResponse\x12B\n" +
 	"\fconversation\x18\x01 \x01(\v2\x1e.n0x.assistant.v1.ConversationR\fconversation\x12\x16\n" +
 	"\x06cursor\x18\x02 \x01(\tR\x06cursor\x12?\n" +
-	"\rcheckpoint_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\fcheckpointAt*c\n" +
+	"\rcheckpoint_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\fcheckpointAt*\x9e\x01\n" +
+	"\x16ConversationOriginKind\x12(\n" +
+	"$CONVERSATION_ORIGIN_KIND_UNSPECIFIED\x10\x00\x12&\n" +
+	"\"CONVERSATION_ORIGIN_KIND_USER_CHAT\x10\x01\x122\n" +
+	".CONVERSATION_ORIGIN_KIND_ASSIGNMENT_INITIATIVE\x10\x02*c\n" +
 	"\rAssistantTool\x12\x1e\n" +
 	"\x1aASSISTANT_TOOL_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15ASSISTANT_TOOL_SEARCH\x10\x01\x12\x17\n" +
@@ -3146,7 +3295,7 @@ const file_n0x_assistant_v1_assistant_proto_rawDesc = "" +
 	"\x15TOOL_OUTCOME_EXECUTED\x10\x01\x12\x19\n" +
 	"\x15TOOL_OUTCOME_PROPOSED\x10\x02\x12%\n" +
 	"!TOOL_OUTCOME_PENDING_CONFIRMATION\x10\x03\x12\x19\n" +
-	"\x15TOOL_OUTCOME_REJECTED\x10\x04*\xac\x04\n" +
+	"\x15TOOL_OUTCOME_REJECTED\x10\x04*\xd8\x04\n" +
 	"\x12CanvasArtifactKind\x12$\n" +
 	" CANVAS_ARTIFACT_KIND_UNSPECIFIED\x10\x00\x12&\n" +
 	"\"CANVAS_ARTIFACT_KIND_METRIC_SERIES\x10\x01\x12*\n" +
@@ -3162,7 +3311,8 @@ const file_n0x_assistant_v1_assistant_proto_rawDesc = "" +
 	"\x12#\n" +
 	"\x1fCANVAS_ARTIFACT_KIND_QUERY_VIEW\x10\v\x12\x1d\n" +
 	"\x19CANVAS_ARTIFACT_KIND_NOTE\x10\f\x12#\n" +
-	"\x1fCANVAS_ARTIFACT_KIND_DATA_PANEL\x10\r*\xa2\x01\n" +
+	"\x1fCANVAS_ARTIFACT_KIND_DATA_PANEL\x10\r\x12*\n" +
+	"&CANVAS_ARTIFACT_KIND_INITIATIVE_IMPACT\x10\x0e*\xa2\x01\n" +
 	"\x12CanvasArtifactRole\x12$\n" +
 	" CANVAS_ARTIFACT_ROLE_UNSPECIFIED\x10\x00\x12\x1f\n" +
 	"\x1bCANVAS_ARTIFACT_ROLE_ANSWER\x10\x01\x12!\n" +
@@ -3219,127 +3369,131 @@ func file_n0x_assistant_v1_assistant_proto_rawDescGZIP() []byte {
 	return file_n0x_assistant_v1_assistant_proto_rawDescData
 }
 
-var file_n0x_assistant_v1_assistant_proto_enumTypes = make([]protoimpl.EnumInfo, 9)
-var file_n0x_assistant_v1_assistant_proto_msgTypes = make([]protoimpl.MessageInfo, 31)
+var file_n0x_assistant_v1_assistant_proto_enumTypes = make([]protoimpl.EnumInfo, 10)
+var file_n0x_assistant_v1_assistant_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
 var file_n0x_assistant_v1_assistant_proto_goTypes = []any{
-	(AssistantTool)(0),                    // 0: n0x.assistant.v1.AssistantTool
-	(ToolOutcome)(0),                      // 1: n0x.assistant.v1.ToolOutcome
-	(CanvasArtifactKind)(0),               // 2: n0x.assistant.v1.CanvasArtifactKind
-	(CanvasArtifactRole)(0),               // 3: n0x.assistant.v1.CanvasArtifactRole
-	(ProposedChangeStatus)(0),             // 4: n0x.assistant.v1.ProposedChangeStatus
-	(AutonomyMode)(0),                     // 5: n0x.assistant.v1.AutonomyMode
-	(VerificationCheckKind)(0),            // 6: n0x.assistant.v1.VerificationCheckKind
-	(VerificationExpectedVerdict)(0),      // 7: n0x.assistant.v1.VerificationExpectedVerdict
-	(VerificationStatus)(0),               // 8: n0x.assistant.v1.VerificationStatus
-	(*Conversation)(nil),                  // 9: n0x.assistant.v1.Conversation
-	(*Message)(nil),                       // 10: n0x.assistant.v1.Message
-	(*Turn)(nil),                          // 11: n0x.assistant.v1.Turn
-	(*TurnMetrics)(nil),                   // 12: n0x.assistant.v1.TurnMetrics
-	(*Proposal)(nil),                      // 13: n0x.assistant.v1.Proposal
-	(*ProposalCommand)(nil),               // 14: n0x.assistant.v1.ProposalCommand
-	(*ConversationContext)(nil),           // 15: n0x.assistant.v1.ConversationContext
-	(*ToolActivity)(nil),                  // 16: n0x.assistant.v1.ToolActivity
-	(*CanvasArtifact)(nil),                // 17: n0x.assistant.v1.CanvasArtifact
-	(*ProposedChange)(nil),                // 18: n0x.assistant.v1.ProposedChange
-	(*ProposedChangeOutcome)(nil),         // 19: n0x.assistant.v1.ProposedChangeOutcome
-	(*CreateConversationRequest)(nil),     // 20: n0x.assistant.v1.CreateConversationRequest
-	(*CreateConversationResponse)(nil),    // 21: n0x.assistant.v1.CreateConversationResponse
-	(*ListConversationsRequest)(nil),      // 22: n0x.assistant.v1.ListConversationsRequest
-	(*ListConversationsResponse)(nil),     // 23: n0x.assistant.v1.ListConversationsResponse
-	(*GetConversationRequest)(nil),        // 24: n0x.assistant.v1.GetConversationRequest
-	(*GetConversationResponse)(nil),       // 25: n0x.assistant.v1.GetConversationResponse
-	(*SendMessageRequest)(nil),            // 26: n0x.assistant.v1.SendMessageRequest
-	(*SendMessageResponse)(nil),           // 27: n0x.assistant.v1.SendMessageResponse
-	(*DeleteConversationRequest)(nil),     // 28: n0x.assistant.v1.DeleteConversationRequest
-	(*DeleteConversationResponse)(nil),    // 29: n0x.assistant.v1.DeleteConversationResponse
-	(*DismissProposalRequest)(nil),        // 30: n0x.assistant.v1.DismissProposalRequest
-	(*DismissProposalResponse)(nil),       // 31: n0x.assistant.v1.DismissProposalResponse
-	(*ReportProposalOutcomeRequest)(nil),  // 32: n0x.assistant.v1.ReportProposalOutcomeRequest
-	(*ReportProposalOutcomeResponse)(nil), // 33: n0x.assistant.v1.ReportProposalOutcomeResponse
-	(*VerificationSpec)(nil),              // 34: n0x.assistant.v1.VerificationSpec
-	(*VerificationRecord)(nil),            // 35: n0x.assistant.v1.VerificationRecord
-	(*SetAutonomyModeRequest)(nil),        // 36: n0x.assistant.v1.SetAutonomyModeRequest
-	(*SetAutonomyModeResponse)(nil),       // 37: n0x.assistant.v1.SetAutonomyModeResponse
-	(*WatchConversationRequest)(nil),      // 38: n0x.assistant.v1.WatchConversationRequest
-	(*WatchConversationResponse)(nil),     // 39: n0x.assistant.v1.WatchConversationResponse
-	(*timestamppb.Timestamp)(nil),         // 40: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),               // 41: google.protobuf.Struct
-	(v1.OperationKind)(0),                 // 42: n0x.catalog.v1.OperationKind
+	(ConversationOriginKind)(0),           // 0: n0x.assistant.v1.ConversationOriginKind
+	(AssistantTool)(0),                    // 1: n0x.assistant.v1.AssistantTool
+	(ToolOutcome)(0),                      // 2: n0x.assistant.v1.ToolOutcome
+	(CanvasArtifactKind)(0),               // 3: n0x.assistant.v1.CanvasArtifactKind
+	(CanvasArtifactRole)(0),               // 4: n0x.assistant.v1.CanvasArtifactRole
+	(ProposedChangeStatus)(0),             // 5: n0x.assistant.v1.ProposedChangeStatus
+	(AutonomyMode)(0),                     // 6: n0x.assistant.v1.AutonomyMode
+	(VerificationCheckKind)(0),            // 7: n0x.assistant.v1.VerificationCheckKind
+	(VerificationExpectedVerdict)(0),      // 8: n0x.assistant.v1.VerificationExpectedVerdict
+	(VerificationStatus)(0),               // 9: n0x.assistant.v1.VerificationStatus
+	(*Conversation)(nil),                  // 10: n0x.assistant.v1.Conversation
+	(*ConversationOrigin)(nil),            // 11: n0x.assistant.v1.ConversationOrigin
+	(*Message)(nil),                       // 12: n0x.assistant.v1.Message
+	(*Turn)(nil),                          // 13: n0x.assistant.v1.Turn
+	(*TurnMetrics)(nil),                   // 14: n0x.assistant.v1.TurnMetrics
+	(*Proposal)(nil),                      // 15: n0x.assistant.v1.Proposal
+	(*ProposalCommand)(nil),               // 16: n0x.assistant.v1.ProposalCommand
+	(*ConversationContext)(nil),           // 17: n0x.assistant.v1.ConversationContext
+	(*ToolActivity)(nil),                  // 18: n0x.assistant.v1.ToolActivity
+	(*CanvasArtifact)(nil),                // 19: n0x.assistant.v1.CanvasArtifact
+	(*ProposedChange)(nil),                // 20: n0x.assistant.v1.ProposedChange
+	(*ProposedChangeOutcome)(nil),         // 21: n0x.assistant.v1.ProposedChangeOutcome
+	(*CreateConversationRequest)(nil),     // 22: n0x.assistant.v1.CreateConversationRequest
+	(*CreateConversationResponse)(nil),    // 23: n0x.assistant.v1.CreateConversationResponse
+	(*ListConversationsRequest)(nil),      // 24: n0x.assistant.v1.ListConversationsRequest
+	(*ListConversationsResponse)(nil),     // 25: n0x.assistant.v1.ListConversationsResponse
+	(*GetConversationRequest)(nil),        // 26: n0x.assistant.v1.GetConversationRequest
+	(*GetConversationResponse)(nil),       // 27: n0x.assistant.v1.GetConversationResponse
+	(*SendMessageRequest)(nil),            // 28: n0x.assistant.v1.SendMessageRequest
+	(*SendMessageResponse)(nil),           // 29: n0x.assistant.v1.SendMessageResponse
+	(*DeleteConversationRequest)(nil),     // 30: n0x.assistant.v1.DeleteConversationRequest
+	(*DeleteConversationResponse)(nil),    // 31: n0x.assistant.v1.DeleteConversationResponse
+	(*DismissProposalRequest)(nil),        // 32: n0x.assistant.v1.DismissProposalRequest
+	(*DismissProposalResponse)(nil),       // 33: n0x.assistant.v1.DismissProposalResponse
+	(*ReportProposalOutcomeRequest)(nil),  // 34: n0x.assistant.v1.ReportProposalOutcomeRequest
+	(*ReportProposalOutcomeResponse)(nil), // 35: n0x.assistant.v1.ReportProposalOutcomeResponse
+	(*VerificationSpec)(nil),              // 36: n0x.assistant.v1.VerificationSpec
+	(*VerificationRecord)(nil),            // 37: n0x.assistant.v1.VerificationRecord
+	(*SetAutonomyModeRequest)(nil),        // 38: n0x.assistant.v1.SetAutonomyModeRequest
+	(*SetAutonomyModeResponse)(nil),       // 39: n0x.assistant.v1.SetAutonomyModeResponse
+	(*WatchConversationRequest)(nil),      // 40: n0x.assistant.v1.WatchConversationRequest
+	(*WatchConversationResponse)(nil),     // 41: n0x.assistant.v1.WatchConversationResponse
+	(*timestamppb.Timestamp)(nil),         // 42: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),               // 43: google.protobuf.Struct
+	(v1.OperationKind)(0),                 // 44: n0x.catalog.v1.OperationKind
 }
 var file_n0x_assistant_v1_assistant_proto_depIdxs = []int32{
-	10, // 0: n0x.assistant.v1.Conversation.messages:type_name -> n0x.assistant.v1.Message
-	11, // 1: n0x.assistant.v1.Conversation.turn:type_name -> n0x.assistant.v1.Turn
-	13, // 2: n0x.assistant.v1.Conversation.proposal:type_name -> n0x.assistant.v1.Proposal
-	40, // 3: n0x.assistant.v1.Conversation.created_at:type_name -> google.protobuf.Timestamp
-	40, // 4: n0x.assistant.v1.Conversation.updated_at:type_name -> google.protobuf.Timestamp
-	18, // 5: n0x.assistant.v1.Conversation.changes:type_name -> n0x.assistant.v1.ProposedChange
-	5,  // 6: n0x.assistant.v1.Conversation.autonomy_mode:type_name -> n0x.assistant.v1.AutonomyMode
-	35, // 7: n0x.assistant.v1.Conversation.verifications:type_name -> n0x.assistant.v1.VerificationRecord
-	40, // 8: n0x.assistant.v1.Message.at:type_name -> google.protobuf.Timestamp
-	16, // 9: n0x.assistant.v1.Message.activity:type_name -> n0x.assistant.v1.ToolActivity
-	17, // 10: n0x.assistant.v1.Message.canvas:type_name -> n0x.assistant.v1.CanvasArtifact
-	12, // 11: n0x.assistant.v1.Message.metrics:type_name -> n0x.assistant.v1.TurnMetrics
-	16, // 12: n0x.assistant.v1.Turn.activity:type_name -> n0x.assistant.v1.ToolActivity
-	17, // 13: n0x.assistant.v1.Turn.canvas:type_name -> n0x.assistant.v1.CanvasArtifact
-	12, // 14: n0x.assistant.v1.Turn.metrics:type_name -> n0x.assistant.v1.TurnMetrics
-	14, // 15: n0x.assistant.v1.Proposal.commands:type_name -> n0x.assistant.v1.ProposalCommand
-	41, // 16: n0x.assistant.v1.ProposalCommand.fields:type_name -> google.protobuf.Struct
-	0,  // 17: n0x.assistant.v1.ToolActivity.tool:type_name -> n0x.assistant.v1.AssistantTool
-	42, // 18: n0x.assistant.v1.ToolActivity.kind:type_name -> n0x.catalog.v1.OperationKind
-	1,  // 19: n0x.assistant.v1.ToolActivity.outcome:type_name -> n0x.assistant.v1.ToolOutcome
-	40, // 20: n0x.assistant.v1.ToolActivity.occurred_at:type_name -> google.protobuf.Timestamp
-	2,  // 21: n0x.assistant.v1.CanvasArtifact.kind:type_name -> n0x.assistant.v1.CanvasArtifactKind
-	3,  // 22: n0x.assistant.v1.CanvasArtifact.role:type_name -> n0x.assistant.v1.CanvasArtifactRole
-	40, // 23: n0x.assistant.v1.CanvasArtifact.created_at:type_name -> google.protobuf.Timestamp
-	42, // 24: n0x.assistant.v1.ProposedChange.kind:type_name -> n0x.catalog.v1.OperationKind
-	4,  // 25: n0x.assistant.v1.ProposedChange.status:type_name -> n0x.assistant.v1.ProposedChangeStatus
-	40, // 26: n0x.assistant.v1.ProposedChange.proposed_at:type_name -> google.protobuf.Timestamp
-	40, // 27: n0x.assistant.v1.ProposedChange.applied_at:type_name -> google.protobuf.Timestamp
-	4,  // 28: n0x.assistant.v1.ProposedChangeOutcome.status:type_name -> n0x.assistant.v1.ProposedChangeStatus
-	9,  // 29: n0x.assistant.v1.CreateConversationResponse.conversation:type_name -> n0x.assistant.v1.Conversation
-	9,  // 30: n0x.assistant.v1.ListConversationsResponse.conversations:type_name -> n0x.assistant.v1.Conversation
-	9,  // 31: n0x.assistant.v1.GetConversationResponse.conversation:type_name -> n0x.assistant.v1.Conversation
-	15, // 32: n0x.assistant.v1.SendMessageRequest.context:type_name -> n0x.assistant.v1.ConversationContext
-	9,  // 33: n0x.assistant.v1.SendMessageResponse.conversation:type_name -> n0x.assistant.v1.Conversation
-	9,  // 34: n0x.assistant.v1.DismissProposalResponse.conversation:type_name -> n0x.assistant.v1.Conversation
-	19, // 35: n0x.assistant.v1.ReportProposalOutcomeRequest.outcomes:type_name -> n0x.assistant.v1.ProposedChangeOutcome
-	9,  // 36: n0x.assistant.v1.ReportProposalOutcomeResponse.conversation:type_name -> n0x.assistant.v1.Conversation
-	7,  // 37: n0x.assistant.v1.VerificationSpec.expected_verdict:type_name -> n0x.assistant.v1.VerificationExpectedVerdict
-	6,  // 38: n0x.assistant.v1.VerificationSpec.checks:type_name -> n0x.assistant.v1.VerificationCheckKind
-	8,  // 39: n0x.assistant.v1.VerificationRecord.status:type_name -> n0x.assistant.v1.VerificationStatus
-	7,  // 40: n0x.assistant.v1.VerificationRecord.expected_verdict:type_name -> n0x.assistant.v1.VerificationExpectedVerdict
-	8,  // 41: n0x.assistant.v1.VerificationRecord.convergence_status:type_name -> n0x.assistant.v1.VerificationStatus
-	8,  // 42: n0x.assistant.v1.VerificationRecord.probe_status:type_name -> n0x.assistant.v1.VerificationStatus
-	8,  // 43: n0x.assistant.v1.VerificationRecord.flow_status:type_name -> n0x.assistant.v1.VerificationStatus
-	40, // 44: n0x.assistant.v1.VerificationRecord.verified_at:type_name -> google.protobuf.Timestamp
-	34, // 45: n0x.assistant.v1.VerificationRecord.spec:type_name -> n0x.assistant.v1.VerificationSpec
-	5,  // 46: n0x.assistant.v1.SetAutonomyModeRequest.mode:type_name -> n0x.assistant.v1.AutonomyMode
-	9,  // 47: n0x.assistant.v1.SetAutonomyModeResponse.conversation:type_name -> n0x.assistant.v1.Conversation
-	9,  // 48: n0x.assistant.v1.WatchConversationResponse.conversation:type_name -> n0x.assistant.v1.Conversation
-	40, // 49: n0x.assistant.v1.WatchConversationResponse.checkpoint_at:type_name -> google.protobuf.Timestamp
-	20, // 50: n0x.assistant.v1.AssistantService.CreateConversation:input_type -> n0x.assistant.v1.CreateConversationRequest
-	22, // 51: n0x.assistant.v1.AssistantService.ListConversations:input_type -> n0x.assistant.v1.ListConversationsRequest
-	24, // 52: n0x.assistant.v1.AssistantService.GetConversation:input_type -> n0x.assistant.v1.GetConversationRequest
-	26, // 53: n0x.assistant.v1.AssistantService.SendMessage:input_type -> n0x.assistant.v1.SendMessageRequest
-	30, // 54: n0x.assistant.v1.AssistantService.DismissProposal:input_type -> n0x.assistant.v1.DismissProposalRequest
-	28, // 55: n0x.assistant.v1.AssistantService.DeleteConversation:input_type -> n0x.assistant.v1.DeleteConversationRequest
-	32, // 56: n0x.assistant.v1.AssistantService.ReportProposalOutcome:input_type -> n0x.assistant.v1.ReportProposalOutcomeRequest
-	36, // 57: n0x.assistant.v1.AssistantService.SetAutonomyMode:input_type -> n0x.assistant.v1.SetAutonomyModeRequest
-	38, // 58: n0x.assistant.v1.AssistantService.WatchConversation:input_type -> n0x.assistant.v1.WatchConversationRequest
-	21, // 59: n0x.assistant.v1.AssistantService.CreateConversation:output_type -> n0x.assistant.v1.CreateConversationResponse
-	23, // 60: n0x.assistant.v1.AssistantService.ListConversations:output_type -> n0x.assistant.v1.ListConversationsResponse
-	25, // 61: n0x.assistant.v1.AssistantService.GetConversation:output_type -> n0x.assistant.v1.GetConversationResponse
-	27, // 62: n0x.assistant.v1.AssistantService.SendMessage:output_type -> n0x.assistant.v1.SendMessageResponse
-	31, // 63: n0x.assistant.v1.AssistantService.DismissProposal:output_type -> n0x.assistant.v1.DismissProposalResponse
-	29, // 64: n0x.assistant.v1.AssistantService.DeleteConversation:output_type -> n0x.assistant.v1.DeleteConversationResponse
-	33, // 65: n0x.assistant.v1.AssistantService.ReportProposalOutcome:output_type -> n0x.assistant.v1.ReportProposalOutcomeResponse
-	37, // 66: n0x.assistant.v1.AssistantService.SetAutonomyMode:output_type -> n0x.assistant.v1.SetAutonomyModeResponse
-	39, // 67: n0x.assistant.v1.AssistantService.WatchConversation:output_type -> n0x.assistant.v1.WatchConversationResponse
-	59, // [59:68] is the sub-list for method output_type
-	50, // [50:59] is the sub-list for method input_type
-	50, // [50:50] is the sub-list for extension type_name
-	50, // [50:50] is the sub-list for extension extendee
-	0,  // [0:50] is the sub-list for field type_name
+	12, // 0: n0x.assistant.v1.Conversation.messages:type_name -> n0x.assistant.v1.Message
+	13, // 1: n0x.assistant.v1.Conversation.turn:type_name -> n0x.assistant.v1.Turn
+	15, // 2: n0x.assistant.v1.Conversation.proposal:type_name -> n0x.assistant.v1.Proposal
+	42, // 3: n0x.assistant.v1.Conversation.created_at:type_name -> google.protobuf.Timestamp
+	42, // 4: n0x.assistant.v1.Conversation.updated_at:type_name -> google.protobuf.Timestamp
+	20, // 5: n0x.assistant.v1.Conversation.changes:type_name -> n0x.assistant.v1.ProposedChange
+	6,  // 6: n0x.assistant.v1.Conversation.autonomy_mode:type_name -> n0x.assistant.v1.AutonomyMode
+	37, // 7: n0x.assistant.v1.Conversation.verifications:type_name -> n0x.assistant.v1.VerificationRecord
+	11, // 8: n0x.assistant.v1.Conversation.origin:type_name -> n0x.assistant.v1.ConversationOrigin
+	0,  // 9: n0x.assistant.v1.ConversationOrigin.kind:type_name -> n0x.assistant.v1.ConversationOriginKind
+	42, // 10: n0x.assistant.v1.Message.at:type_name -> google.protobuf.Timestamp
+	18, // 11: n0x.assistant.v1.Message.activity:type_name -> n0x.assistant.v1.ToolActivity
+	19, // 12: n0x.assistant.v1.Message.canvas:type_name -> n0x.assistant.v1.CanvasArtifact
+	14, // 13: n0x.assistant.v1.Message.metrics:type_name -> n0x.assistant.v1.TurnMetrics
+	18, // 14: n0x.assistant.v1.Turn.activity:type_name -> n0x.assistant.v1.ToolActivity
+	19, // 15: n0x.assistant.v1.Turn.canvas:type_name -> n0x.assistant.v1.CanvasArtifact
+	14, // 16: n0x.assistant.v1.Turn.metrics:type_name -> n0x.assistant.v1.TurnMetrics
+	16, // 17: n0x.assistant.v1.Proposal.commands:type_name -> n0x.assistant.v1.ProposalCommand
+	43, // 18: n0x.assistant.v1.ProposalCommand.fields:type_name -> google.protobuf.Struct
+	1,  // 19: n0x.assistant.v1.ToolActivity.tool:type_name -> n0x.assistant.v1.AssistantTool
+	44, // 20: n0x.assistant.v1.ToolActivity.kind:type_name -> n0x.catalog.v1.OperationKind
+	2,  // 21: n0x.assistant.v1.ToolActivity.outcome:type_name -> n0x.assistant.v1.ToolOutcome
+	42, // 22: n0x.assistant.v1.ToolActivity.occurred_at:type_name -> google.protobuf.Timestamp
+	3,  // 23: n0x.assistant.v1.CanvasArtifact.kind:type_name -> n0x.assistant.v1.CanvasArtifactKind
+	4,  // 24: n0x.assistant.v1.CanvasArtifact.role:type_name -> n0x.assistant.v1.CanvasArtifactRole
+	42, // 25: n0x.assistant.v1.CanvasArtifact.created_at:type_name -> google.protobuf.Timestamp
+	44, // 26: n0x.assistant.v1.ProposedChange.kind:type_name -> n0x.catalog.v1.OperationKind
+	5,  // 27: n0x.assistant.v1.ProposedChange.status:type_name -> n0x.assistant.v1.ProposedChangeStatus
+	42, // 28: n0x.assistant.v1.ProposedChange.proposed_at:type_name -> google.protobuf.Timestamp
+	42, // 29: n0x.assistant.v1.ProposedChange.applied_at:type_name -> google.protobuf.Timestamp
+	5,  // 30: n0x.assistant.v1.ProposedChangeOutcome.status:type_name -> n0x.assistant.v1.ProposedChangeStatus
+	10, // 31: n0x.assistant.v1.CreateConversationResponse.conversation:type_name -> n0x.assistant.v1.Conversation
+	10, // 32: n0x.assistant.v1.ListConversationsResponse.conversations:type_name -> n0x.assistant.v1.Conversation
+	10, // 33: n0x.assistant.v1.GetConversationResponse.conversation:type_name -> n0x.assistant.v1.Conversation
+	17, // 34: n0x.assistant.v1.SendMessageRequest.context:type_name -> n0x.assistant.v1.ConversationContext
+	10, // 35: n0x.assistant.v1.SendMessageResponse.conversation:type_name -> n0x.assistant.v1.Conversation
+	10, // 36: n0x.assistant.v1.DismissProposalResponse.conversation:type_name -> n0x.assistant.v1.Conversation
+	21, // 37: n0x.assistant.v1.ReportProposalOutcomeRequest.outcomes:type_name -> n0x.assistant.v1.ProposedChangeOutcome
+	10, // 38: n0x.assistant.v1.ReportProposalOutcomeResponse.conversation:type_name -> n0x.assistant.v1.Conversation
+	8,  // 39: n0x.assistant.v1.VerificationSpec.expected_verdict:type_name -> n0x.assistant.v1.VerificationExpectedVerdict
+	7,  // 40: n0x.assistant.v1.VerificationSpec.checks:type_name -> n0x.assistant.v1.VerificationCheckKind
+	9,  // 41: n0x.assistant.v1.VerificationRecord.status:type_name -> n0x.assistant.v1.VerificationStatus
+	8,  // 42: n0x.assistant.v1.VerificationRecord.expected_verdict:type_name -> n0x.assistant.v1.VerificationExpectedVerdict
+	9,  // 43: n0x.assistant.v1.VerificationRecord.convergence_status:type_name -> n0x.assistant.v1.VerificationStatus
+	9,  // 44: n0x.assistant.v1.VerificationRecord.probe_status:type_name -> n0x.assistant.v1.VerificationStatus
+	9,  // 45: n0x.assistant.v1.VerificationRecord.flow_status:type_name -> n0x.assistant.v1.VerificationStatus
+	42, // 46: n0x.assistant.v1.VerificationRecord.verified_at:type_name -> google.protobuf.Timestamp
+	36, // 47: n0x.assistant.v1.VerificationRecord.spec:type_name -> n0x.assistant.v1.VerificationSpec
+	6,  // 48: n0x.assistant.v1.SetAutonomyModeRequest.mode:type_name -> n0x.assistant.v1.AutonomyMode
+	10, // 49: n0x.assistant.v1.SetAutonomyModeResponse.conversation:type_name -> n0x.assistant.v1.Conversation
+	10, // 50: n0x.assistant.v1.WatchConversationResponse.conversation:type_name -> n0x.assistant.v1.Conversation
+	42, // 51: n0x.assistant.v1.WatchConversationResponse.checkpoint_at:type_name -> google.protobuf.Timestamp
+	22, // 52: n0x.assistant.v1.AssistantService.CreateConversation:input_type -> n0x.assistant.v1.CreateConversationRequest
+	24, // 53: n0x.assistant.v1.AssistantService.ListConversations:input_type -> n0x.assistant.v1.ListConversationsRequest
+	26, // 54: n0x.assistant.v1.AssistantService.GetConversation:input_type -> n0x.assistant.v1.GetConversationRequest
+	28, // 55: n0x.assistant.v1.AssistantService.SendMessage:input_type -> n0x.assistant.v1.SendMessageRequest
+	32, // 56: n0x.assistant.v1.AssistantService.DismissProposal:input_type -> n0x.assistant.v1.DismissProposalRequest
+	30, // 57: n0x.assistant.v1.AssistantService.DeleteConversation:input_type -> n0x.assistant.v1.DeleteConversationRequest
+	34, // 58: n0x.assistant.v1.AssistantService.ReportProposalOutcome:input_type -> n0x.assistant.v1.ReportProposalOutcomeRequest
+	38, // 59: n0x.assistant.v1.AssistantService.SetAutonomyMode:input_type -> n0x.assistant.v1.SetAutonomyModeRequest
+	40, // 60: n0x.assistant.v1.AssistantService.WatchConversation:input_type -> n0x.assistant.v1.WatchConversationRequest
+	23, // 61: n0x.assistant.v1.AssistantService.CreateConversation:output_type -> n0x.assistant.v1.CreateConversationResponse
+	25, // 62: n0x.assistant.v1.AssistantService.ListConversations:output_type -> n0x.assistant.v1.ListConversationsResponse
+	27, // 63: n0x.assistant.v1.AssistantService.GetConversation:output_type -> n0x.assistant.v1.GetConversationResponse
+	29, // 64: n0x.assistant.v1.AssistantService.SendMessage:output_type -> n0x.assistant.v1.SendMessageResponse
+	33, // 65: n0x.assistant.v1.AssistantService.DismissProposal:output_type -> n0x.assistant.v1.DismissProposalResponse
+	31, // 66: n0x.assistant.v1.AssistantService.DeleteConversation:output_type -> n0x.assistant.v1.DeleteConversationResponse
+	35, // 67: n0x.assistant.v1.AssistantService.ReportProposalOutcome:output_type -> n0x.assistant.v1.ReportProposalOutcomeResponse
+	39, // 68: n0x.assistant.v1.AssistantService.SetAutonomyMode:output_type -> n0x.assistant.v1.SetAutonomyModeResponse
+	41, // 69: n0x.assistant.v1.AssistantService.WatchConversation:output_type -> n0x.assistant.v1.WatchConversationResponse
+	61, // [61:70] is the sub-list for method output_type
+	52, // [52:61] is the sub-list for method input_type
+	52, // [52:52] is the sub-list for extension type_name
+	52, // [52:52] is the sub-list for extension extendee
+	0,  // [0:52] is the sub-list for field type_name
 }
 
 func init() { file_n0x_assistant_v1_assistant_proto_init() }
@@ -3347,17 +3501,17 @@ func file_n0x_assistant_v1_assistant_proto_init() {
 	if File_n0x_assistant_v1_assistant_proto != nil {
 		return
 	}
-	file_n0x_assistant_v1_assistant_proto_msgTypes[9].OneofWrappers = []any{}
 	file_n0x_assistant_v1_assistant_proto_msgTypes[10].OneofWrappers = []any{}
-	file_n0x_assistant_v1_assistant_proto_msgTypes[26].OneofWrappers = []any{}
+	file_n0x_assistant_v1_assistant_proto_msgTypes[11].OneofWrappers = []any{}
 	file_n0x_assistant_v1_assistant_proto_msgTypes[27].OneofWrappers = []any{}
+	file_n0x_assistant_v1_assistant_proto_msgTypes[28].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_assistant_v1_assistant_proto_rawDesc), len(file_n0x_assistant_v1_assistant_proto_rawDesc)),
-			NumEnums:      9,
-			NumMessages:   31,
+			NumEnums:      10,
+			NumMessages:   32,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
