@@ -168,10 +168,11 @@ type NodeView struct {
 	OwnerEpoch        string                 `protobuf:"bytes,19,opt,name=owner_epoch,json=ownerEpoch,proto3" json:"owner_epoch,omitempty"`
 	OwnerRuntimeId    string                 `protobuf:"bytes,20,opt,name=owner_runtime_id,json=ownerRuntimeId,proto3" json:"owner_runtime_id,omitempty"`
 	Fresh             bool                   `protobuf:"varint,21,opt,name=fresh,proto3" json:"fresh,omitempty"`
-	Tags              []string               `protobuf:"bytes,22,rep,name=tags,proto3" json:"tags,omitempty"`
-	Telemetry         *v1.FlowTelemetry      `protobuf:"bytes,50,opt,name=telemetry,proto3" json:"telemetry,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	// Deprecated: Marked as deprecated in n0x/authority/v1/authority.proto.
+	Tags          []string          `protobuf:"bytes,22,rep,name=tags,proto3" json:"tags,omitempty"`
+	Telemetry     *v1.FlowTelemetry `protobuf:"bytes,50,opt,name=telemetry,proto3" json:"telemetry,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *NodeView) Reset() {
@@ -351,6 +352,7 @@ func (x *NodeView) GetFresh() bool {
 	return false
 }
 
+// Deprecated: Marked as deprecated in n0x/authority/v1/authority.proto.
 func (x *NodeView) GetTags() []string {
 	if x != nil {
 		return x.Tags
@@ -896,7 +898,8 @@ type Node struct {
 	Phase         string                 `protobuf:"bytes,7,opt,name=phase,proto3" json:"phase,omitempty"`
 	Resources     *NodeResources         `protobuf:"bytes,8,opt,name=resources,proto3" json:"resources,omitempty"`
 	OperationId   string                 `protobuf:"bytes,9,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
-	Tags          []string               `protobuf:"bytes,10,rep,name=tags,proto3" json:"tags,omitempty"`
+	// Deprecated: Marked as deprecated in n0x/authority/v1/authority.proto.
+	Tags          []string `protobuf:"bytes,10,rep,name=tags,proto3" json:"tags,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -994,6 +997,7 @@ func (x *Node) GetOperationId() string {
 	return ""
 }
 
+// Deprecated: Marked as deprecated in n0x/authority/v1/authority.proto.
 func (x *Node) GetTags() []string {
 	if x != nil {
 		return x.Tags
@@ -1956,6 +1960,8 @@ type ExecuteCommandRequest struct {
 	// rejected (a repeated field could not tell the two apart).
 	Policy *RuleSet `protobuf:"bytes,13,opt,name=policy,proto3" json:"policy,omitempty"`
 	// Present only for node.tags.set; an empty set clears tags.
+	//
+	// Deprecated: Marked as deprecated in n0x/authority/v1/authority.proto.
 	Tags          *TagSet `protobuf:"bytes,14,opt,name=tags,proto3" json:"tags,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2075,6 +2081,7 @@ func (x *ExecuteCommandRequest) GetPolicy() *RuleSet {
 	return nil
 }
 
+// Deprecated: Marked as deprecated in n0x/authority/v1/authority.proto.
 func (x *ExecuteCommandRequest) GetTags() *TagSet {
 	if x != nil {
 		return x.Tags
@@ -3233,9 +3240,10 @@ type CreateExternalNodeRequest struct {
 	Name             string                 `protobuf:"bytes,6,opt,name=name,proto3" json:"name,omitempty"`
 	Endpoint         string                 `protobuf:"bytes,7,opt,name=endpoint,proto3" json:"endpoint,omitempty"`
 	Advertised       bool                   `protobuf:"varint,8,opt,name=advertised,proto3" json:"advertised,omitempty"`
-	Tags             []string               `protobuf:"bytes,9,rep,name=tags,proto3" json:"tags,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// Deprecated: Marked as deprecated in n0x/authority/v1/authority.proto.
+	Tags          []string `protobuf:"bytes,9,rep,name=tags,proto3" json:"tags,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreateExternalNodeRequest) Reset() {
@@ -3324,6 +3332,7 @@ func (x *CreateExternalNodeRequest) GetAdvertised() bool {
 	return false
 }
 
+// Deprecated: Marked as deprecated in n0x/authority/v1/authority.proto.
 func (x *CreateExternalNodeRequest) GetTags() []string {
 	if x != nil {
 		return x.Tags
@@ -5147,6 +5156,8 @@ type ExecuteAdminCommandRequest struct {
 	// rejected (a repeated field could not tell the two apart).
 	Policy *RuleSet `protobuf:"bytes,13,opt,name=policy,proto3" json:"policy,omitempty"`
 	// Present only for node.tags.set; an empty set clears tags.
+	//
+	// Deprecated: Marked as deprecated in n0x/authority/v1/authority.proto.
 	Tags          *TagSet `protobuf:"bytes,14,opt,name=tags,proto3" json:"tags,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -5266,6 +5277,7 @@ func (x *ExecuteAdminCommandRequest) GetPolicy() *RuleSet {
 	return nil
 }
 
+// Deprecated: Marked as deprecated in n0x/authority/v1/authority.proto.
 func (x *ExecuteAdminCommandRequest) GetTags() *TagSet {
 	if x != nil {
 		return x.Tags
@@ -6018,7 +6030,7 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"\x10RetirementStatus\x12\x18\n" +
 	"\ahorizon\x18\x01 \x01(\x01R\ahorizon\x12'\n" +
 	"\x0fspire_confirmed\x18\x02 \x01(\bR\x0espireConfirmed\x12-\n" +
-	"\x12provider_confirmed\x18\x03 \x01(\bR\x11providerConfirmed\"\x94\x06\n" +
+	"\x12provider_confirmed\x18\x03 \x01(\bR\x11providerConfirmed\"\x98\x06\n" +
 	"\bNodeView\x12%\n" +
 	"\x0eincarnation_id\x18\x01 \x01(\tR\rincarnationId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x0e\n" +
@@ -6047,8 +6059,8 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"\vowner_epoch\x18\x13 \x01(\tR\n" +
 	"ownerEpoch\x12(\n" +
 	"\x10owner_runtime_id\x18\x14 \x01(\tR\x0eownerRuntimeId\x12\x14\n" +
-	"\x05fresh\x18\x15 \x01(\bR\x05fresh\x12\x12\n" +
-	"\x04tags\x18\x16 \x03(\tR\x04tags\x12;\n" +
+	"\x05fresh\x18\x15 \x01(\bR\x05fresh\x12\x16\n" +
+	"\x04tags\x18\x16 \x03(\tB\x02\x18\x01R\x04tags\x12;\n" +
 	"\ttelemetry\x182 \x01(\v2\x1d.n0x.control.v1.FlowTelemetryR\ttelemetry\"l\n" +
 	"\x0eOperationActor\x12\x12\n" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x1d\n" +
@@ -6101,7 +6113,7 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"\rpolicy_volume\x18\x04 \x01(\tR\fpolicyVolume\x12*\n" +
 	"\x11agent_data_volume\x18\x05 \x01(\tR\x0fagentDataVolume\x12)\n" +
 	"\x10bootstrap_volume\x18\x06 \x01(\tR\x0fbootstrapVolume\x12)\n" +
-	"\x10registration_ids\x18\a \x03(\tR\x0fregistrationIds\"\xc5\x02\n" +
+	"\x10registration_ids\x18\a \x03(\tR\x0fregistrationIds\"\xc9\x02\n" +
 	"\x04Node\x12%\n" +
 	"\x0eincarnation_id\x18\x01 \x01(\tR\rincarnationId\x12-\n" +
 	"\x05scope\x18\x02 \x01(\v2\x17.n0x.authority.v1.ScopeR\x05scope\x12\x12\n" +
@@ -6111,9 +6123,9 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"\bendpoint\x18\x06 \x01(\tR\bendpoint\x12\x14\n" +
 	"\x05phase\x18\a \x01(\tR\x05phase\x12=\n" +
 	"\tresources\x18\b \x01(\v2\x1f.n0x.authority.v1.NodeResourcesR\tresources\x12!\n" +
-	"\foperation_id\x18\t \x01(\tR\voperationId\x12\x12\n" +
+	"\foperation_id\x18\t \x01(\tR\voperationId\x12\x16\n" +
 	"\x04tags\x18\n" +
-	" \x03(\tR\x04tags\"\xdd\x02\n" +
+	" \x03(\tB\x02\x18\x01R\x04tags\"\xdd\x02\n" +
 	"\n" +
 	"Retirement\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12-\n" +
@@ -6204,7 +6216,7 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"\aRuleSet\x12)\n" +
 	"\x05rules\x18\x01 \x03(\v2\x13.n0x.signed.v1.RuleR\x05rules\"\x1c\n" +
 	"\x06TagSet\x12\x12\n" +
-	"\x04tags\x18\x01 \x03(\tR\x04tags\"\xe7\x03\n" +
+	"\x04tags\x18\x01 \x03(\tR\x04tags\"\xeb\x03\n" +
 	"\x15ExecuteCommandRequest\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
@@ -6224,8 +6236,8 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"\n" +
 	"advertised\x18\v \x01(\bR\n" +
 	"advertised\x121\n" +
-	"\x06policy\x18\r \x01(\v2\x19.n0x.authority.v1.RuleSetR\x06policy\x12,\n" +
-	"\x04tags\x18\x0e \x01(\v2\x18.n0x.authority.v1.TagSetR\x04tagsJ\x04\b\f\x10\rR\x05rules\"S\n" +
+	"\x06policy\x18\r \x01(\v2\x19.n0x.authority.v1.RuleSetR\x06policy\x120\n" +
+	"\x04tags\x18\x0e \x01(\v2\x18.n0x.authority.v1.TagSetB\x02\x18\x01R\x04tagsJ\x04\b\f\x10\rR\x05rules\"S\n" +
 	"\x16ExecuteCommandResponse\x129\n" +
 	"\toperation\x18\x01 \x01(\v2\x1b.n0x.authority.v1.OperationR\toperation\"\xc9\x01\n" +
 	"\x0fGetStateRequest\x128\n" +
@@ -6323,7 +6335,7 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"request_id\x18\x05 \x01(\tR\trequestId\x12%\n" +
 	"\x0eincarnation_id\x18\x06 \x01(\tR\rincarnationId\"O\n" +
 	"\x12RetireNodeResponse\x129\n" +
-	"\toperation\x18\x01 \x01(\v2\x1b.n0x.authority.v1.OperationR\toperation\"\xb6\x02\n" +
+	"\toperation\x18\x01 \x01(\v2\x1b.n0x.authority.v1.OperationR\toperation\"\xba\x02\n" +
 	"\x19CreateExternalNodeRequest\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
@@ -6336,8 +6348,8 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"\bendpoint\x18\a \x01(\tR\bendpoint\x12\x1e\n" +
 	"\n" +
 	"advertised\x18\b \x01(\bR\n" +
-	"advertised\x12\x12\n" +
-	"\x04tags\x18\t \x03(\tR\x04tags\"W\n" +
+	"advertised\x12\x16\n" +
+	"\x04tags\x18\t \x03(\tB\x02\x18\x01R\x04tags\"W\n" +
 	"\x1aCreateExternalNodeResponse\x129\n" +
 	"\toperation\x18\x01 \x01(\v2\x1b.n0x.authority.v1.OperationR\toperation\"3\n" +
 	"\x12ListTenantsRequest\x12\x1d\n" +
@@ -6464,7 +6476,7 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"\x15MigratePrimaryRequest\x12\x12\n" +
 	"\x04cidr\x18\x01 \x01(\tR\x04cidr\x12D\n" +
 	"\vmemberships\x18\x02 \x03(\v2\".n0x.authority.v1.MembershipUpdateR\vmemberships\"\x18\n" +
-	"\x16MigratePrimaryResponse\"\xec\x03\n" +
+	"\x16MigratePrimaryResponse\"\xf0\x03\n" +
 	"\x1aExecuteAdminCommandRequest\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
@@ -6484,8 +6496,8 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"\n" +
 	"advertised\x18\v \x01(\bR\n" +
 	"advertised\x121\n" +
-	"\x06policy\x18\r \x01(\v2\x19.n0x.authority.v1.RuleSetR\x06policy\x12,\n" +
-	"\x04tags\x18\x0e \x01(\v2\x18.n0x.authority.v1.TagSetR\x04tagsJ\x04\b\f\x10\rR\x05rules\"X\n" +
+	"\x06policy\x18\r \x01(\v2\x19.n0x.authority.v1.RuleSetR\x06policy\x120\n" +
+	"\x04tags\x18\x0e \x01(\v2\x18.n0x.authority.v1.TagSetB\x02\x18\x01R\x04tagsJ\x04\b\f\x10\rR\x05rules\"X\n" +
 	"\x1bExecuteAdminCommandResponse\x129\n" +
 	"\toperation\x18\x01 \x01(\v2\x1b.n0x.authority.v1.OperationR\toperation\"\x94\x01\n" +
 	"\x14GetAdminStateRequest\x12\x1d\n" +
@@ -6545,7 +6557,7 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"\x05scope\x18\x03 \x01(\v2\x17.n0x.authority.v1.ScopeR\x05scope\x12%\n" +
 	"\x0eincarnation_id\x18\x04 \x01(\tR\rincarnationId\"n\n" +
 	"!CreateAdminEnrollmentCodeResponse\x12I\n" +
-	"\x0fenrollment_code\x18\x01 \x01(\v2 .n0x.authority.v1.EnrollmentCodeR\x0eenrollmentCode2\xb9\x0e\n" +
+	"\x0fenrollment_code\x18\x01 \x01(\v2 .n0x.authority.v1.EnrollmentCodeR\x0eenrollmentCode2\xbc\x0e\n" +
 	"\x0fResourceService\x12k\n" +
 	"\x0eExecuteCommand\x12'.n0x.authority.v1.ExecuteCommandRequest\x1a(.n0x.authority.v1.ExecuteCommandResponse\"\x06\xb2\xe1\x18\x02\b\x05\x12\xc2\x01\n" +
 	"\bGetState\x12!.n0x.authority.v1.GetStateRequest\x1a\".n0x.authority.v1.GetStateResponse\"o\xb2\xe1\x18k\b\x01\x12\n" +
@@ -6557,8 +6569,8 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"state.read\x1aXGet the progress of a node operation, such as creation or retirement, by its request id.\x12\x9c\x01\n" +
 	"\rGetRetirement\x12&.n0x.authority.v1.GetRetirementRequest\x1a'.n0x.authority.v1.GetRetirementResponse\":\xb2\xe1\x186\b\x01\x12\n" +
 	"state.read\x1a&Get the progress of a node retirement.\x12\x8b\x01\n" +
-	"\x14CreateEnrollmentCode\x12-.n0x.authority.v1.CreateEnrollmentCodeRequest\x1a..n0x.authority.v1.CreateEnrollmentCodeResponse\"\x14\xb2\xe1\x18\x10\b\x04\x12\fnodes.enroll\x12\x95\x01\n" +
-	"\vSetNodeTags\x12$.n0x.authority.v1.SetNodeTagsRequest\x1a%.n0x.authority.v1.SetNodeTagsResponse\"9\xb2\xe1\x185\b\x03\x12\vnodes.write\x1a$Replace the tags assigned to a node.\x12\xa5\x01\n" +
+	"\x14CreateEnrollmentCode\x12-.n0x.authority.v1.CreateEnrollmentCodeRequest\x1a..n0x.authority.v1.CreateEnrollmentCodeResponse\"\x14\xb2\xe1\x18\x10\b\x04\x12\fnodes.enroll\x12\x98\x01\n" +
+	"\vSetNodeTags\x12$.n0x.authority.v1.SetNodeTagsRequest\x1a%.n0x.authority.v1.SetNodeTagsResponse\"<\xb2\xe1\x185\b\x03\x12\vnodes.write\x1a$Replace the tags assigned to a node.\x88\x02\x01\x12\xa5\x01\n" +
 	"\fSetNodeRoute\x12%.n0x.authority.v1.SetNodeRouteRequest\x1a&.n0x.authority.v1.SetNodeRouteResponse\"F\xb2\xe1\x18B\b\x03\x12\vnodes.write\x1a1Enable or disable route advertisement for a node.\x12\xa1\x01\n" +
 	"\n" +
 	"RetireNode\x12#.n0x.authority.v1.RetireNodeRequest\x1a$.n0x.authority.v1.RetireNodeResponse\"H\xb2\xe1\x18D\b\x03\x12\vnodes.write\x1a3Retire a node and decommission it from the network.\x12\xbe\x01\n" +

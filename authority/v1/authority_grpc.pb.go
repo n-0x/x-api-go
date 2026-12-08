@@ -43,6 +43,7 @@ type ResourceServiceClient interface {
 	GetOperation(ctx context.Context, in *GetOperationRequest, opts ...grpc.CallOption) (*GetOperationResponse, error)
 	GetRetirement(ctx context.Context, in *GetRetirementRequest, opts ...grpc.CallOption) (*GetRetirementResponse, error)
 	CreateEnrollmentCode(ctx context.Context, in *CreateEnrollmentCodeRequest, opts ...grpc.CallOption) (*CreateEnrollmentCodeResponse, error)
+	// Deprecated: Do not use.
 	SetNodeTags(ctx context.Context, in *SetNodeTagsRequest, opts ...grpc.CallOption) (*SetNodeTagsResponse, error)
 	SetNodeRoute(ctx context.Context, in *SetNodeRouteRequest, opts ...grpc.CallOption) (*SetNodeRouteResponse, error)
 	RetireNode(ctx context.Context, in *RetireNodeRequest, opts ...grpc.CallOption) (*RetireNodeResponse, error)
@@ -127,6 +128,7 @@ func (c *resourceServiceClient) CreateEnrollmentCode(ctx context.Context, in *Cr
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *resourceServiceClient) SetNodeTags(ctx context.Context, in *SetNodeTagsRequest, opts ...grpc.CallOption) (*SetNodeTagsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SetNodeTagsResponse)
@@ -178,6 +180,7 @@ type ResourceServiceServer interface {
 	GetOperation(context.Context, *GetOperationRequest) (*GetOperationResponse, error)
 	GetRetirement(context.Context, *GetRetirementRequest) (*GetRetirementResponse, error)
 	CreateEnrollmentCode(context.Context, *CreateEnrollmentCodeRequest) (*CreateEnrollmentCodeResponse, error)
+	// Deprecated: Do not use.
 	SetNodeTags(context.Context, *SetNodeTagsRequest) (*SetNodeTagsResponse, error)
 	SetNodeRoute(context.Context, *SetNodeRouteRequest) (*SetNodeRouteResponse, error)
 	RetireNode(context.Context, *RetireNodeRequest) (*RetireNodeResponse, error)

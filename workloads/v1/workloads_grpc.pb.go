@@ -27,6 +27,7 @@ const (
 	WorkloadsService_RetireWorkload_FullMethodName           = "/n0x.workloads.v1.WorkloadsService/RetireWorkload"
 	WorkloadsService_SetWorkloadProtection_FullMethodName    = "/n0x.workloads.v1.WorkloadsService/SetWorkloadProtection"
 	WorkloadsService_SetWorkloadLabels_FullMethodName        = "/n0x.workloads.v1.WorkloadsService/SetWorkloadLabels"
+	WorkloadsService_SetWorkloadTags_FullMethodName          = "/n0x.workloads.v1.WorkloadsService/SetWorkloadTags"
 	WorkloadsService_ListListeningPorts_FullMethodName       = "/n0x.workloads.v1.WorkloadsService/ListListeningPorts"
 	WorkloadsService_ListSessions_FullMethodName             = "/n0x.workloads.v1.WorkloadsService/ListSessions"
 	WorkloadsService_GetSession_FullMethodName               = "/n0x.workloads.v1.WorkloadsService/GetSession"
@@ -48,10 +49,12 @@ type WorkloadsServiceClient interface {
 	RemoveWorkloadNode(ctx context.Context, in *RemoveWorkloadNodeRequest, opts ...grpc.CallOption) (*RemoveWorkloadNodeResponse, error)
 	RetireWorkload(ctx context.Context, in *RetireWorkloadRequest, opts ...grpc.CallOption) (*RetireWorkloadResponse, error)
 	SetWorkloadProtection(ctx context.Context, in *SetWorkloadProtectionRequest, opts ...grpc.CallOption) (*SetWorkloadProtectionResponse, error)
-	// Requires nodes.write on the target. Also requires policies.write in the
-	// tenant when the change alters any policy selector match. Check against
-	// active and applicable draft policies in the mutation transaction.
+	// Requires nodes.write on the target. Labels are organizational metadata only
+	// and do not alter policy selectors or trigger policy recompilation.
 	SetWorkloadLabels(ctx context.Context, in *SetWorkloadLabelsRequest, opts ...grpc.CallOption) (*SetWorkloadLabelsResponse, error)
+	// Requires policies.write on the tenant. Replaces governed policy tags and
+	// reconciles network policies against the active PolicyTestSuite gate.
+	SetWorkloadTags(ctx context.Context, in *SetWorkloadTagsRequest, opts ...grpc.CallOption) (*SetWorkloadTagsResponse, error)
 	ListListeningPorts(ctx context.Context, in *ListListeningPortsRequest, opts ...grpc.CallOption) (*ListListeningPortsResponse, error)
 	ListSessions(ctx context.Context, in *ListSessionsRequest, opts ...grpc.CallOption) (*ListSessionsResponse, error)
 	GetSession(ctx context.Context, in *GetSessionRequest, opts ...grpc.CallOption) (*GetSessionResponse, error)
@@ -145,6 +148,16 @@ func (c *workloadsServiceClient) SetWorkloadLabels(ctx context.Context, in *SetW
 	return out, nil
 }
 
+func (c *workloadsServiceClient) SetWorkloadTags(ctx context.Context, in *SetWorkloadTagsRequest, opts ...grpc.CallOption) (*SetWorkloadTagsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetWorkloadTagsResponse)
+	err := c.cc.Invoke(ctx, WorkloadsService_SetWorkloadTags_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *workloadsServiceClient) ListListeningPorts(ctx context.Context, in *ListListeningPortsRequest, opts ...grpc.CallOption) (*ListListeningPortsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListListeningPortsResponse)
@@ -191,10 +204,12 @@ type WorkloadsServiceServer interface {
 	RemoveWorkloadNode(context.Context, *RemoveWorkloadNodeRequest) (*RemoveWorkloadNodeResponse, error)
 	RetireWorkload(context.Context, *RetireWorkloadRequest) (*RetireWorkloadResponse, error)
 	SetWorkloadProtection(context.Context, *SetWorkloadProtectionRequest) (*SetWorkloadProtectionResponse, error)
-	// Requires nodes.write on the target. Also requires policies.write in the
-	// tenant when the change alters any policy selector match. Check against
-	// active and applicable draft policies in the mutation transaction.
+	// Requires nodes.write on the target. Labels are organizational metadata only
+	// and do not alter policy selectors or trigger policy recompilation.
 	SetWorkloadLabels(context.Context, *SetWorkloadLabelsRequest) (*SetWorkloadLabelsResponse, error)
+	// Requires policies.write on the tenant. Replaces governed policy tags and
+	// reconciles network policies against the active PolicyTestSuite gate.
+	SetWorkloadTags(context.Context, *SetWorkloadTagsRequest) (*SetWorkloadTagsResponse, error)
 	ListListeningPorts(context.Context, *ListListeningPortsRequest) (*ListListeningPortsResponse, error)
 	ListSessions(context.Context, *ListSessionsRequest) (*ListSessionsResponse, error)
 	GetSession(context.Context, *GetSessionRequest) (*GetSessionResponse, error)
@@ -231,6 +246,9 @@ func (UnimplementedWorkloadsServiceServer) SetWorkloadProtection(context.Context
 }
 func (UnimplementedWorkloadsServiceServer) SetWorkloadLabels(context.Context, *SetWorkloadLabelsRequest) (*SetWorkloadLabelsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetWorkloadLabels not implemented")
+}
+func (UnimplementedWorkloadsServiceServer) SetWorkloadTags(context.Context, *SetWorkloadTagsRequest) (*SetWorkloadTagsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetWorkloadTags not implemented")
 }
 func (UnimplementedWorkloadsServiceServer) ListListeningPorts(context.Context, *ListListeningPortsRequest) (*ListListeningPortsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListListeningPorts not implemented")
@@ -406,6 +424,24 @@ func _WorkloadsService_SetWorkloadLabels_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _WorkloadsService_SetWorkloadTags_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetWorkloadTagsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkloadsServiceServer).SetWorkloadTags(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkloadsService_SetWorkloadTags_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkloadsServiceServer).SetWorkloadTags(ctx, req.(*SetWorkloadTagsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _WorkloadsService_ListListeningPorts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListListeningPortsRequest)
 	if err := dec(in); err != nil {
@@ -498,6 +534,10 @@ var WorkloadsService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SetWorkloadLabels",
 			Handler:    _WorkloadsService_SetWorkloadLabels_Handler,
+		},
+		{
+			MethodName: "SetWorkloadTags",
+			Handler:    _WorkloadsService_SetWorkloadTags_Handler,
 		},
 		{
 			MethodName: "ListListeningPorts",

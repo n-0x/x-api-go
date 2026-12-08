@@ -210,6 +210,7 @@ type ResourceServiceClient interface {
 	GetOperation(context.Context, *v1.GetOperationRequest) (*v1.GetOperationResponse, error)
 	GetRetirement(context.Context, *v1.GetRetirementRequest) (*v1.GetRetirementResponse, error)
 	CreateEnrollmentCode(context.Context, *v1.CreateEnrollmentCodeRequest) (*v1.CreateEnrollmentCodeResponse, error)
+	// Deprecated: do not use.
 	SetNodeTags(context.Context, *v1.SetNodeTagsRequest) (*v1.SetNodeTagsResponse, error)
 	SetNodeRoute(context.Context, *v1.SetNodeRouteRequest) (*v1.SetNodeRouteResponse, error)
 	RetireNode(context.Context, *v1.RetireNodeRequest) (*v1.RetireNodeResponse, error)
@@ -231,6 +232,7 @@ type ResourceServiceHandler interface {
 	GetOperation(context.Context, *v1.GetOperationRequest) (*v1.GetOperationResponse, error)
 	GetRetirement(context.Context, *v1.GetRetirementRequest) (*v1.GetRetirementResponse, error)
 	CreateEnrollmentCode(context.Context, *v1.CreateEnrollmentCodeRequest) (*v1.CreateEnrollmentCodeResponse, error)
+	// Deprecated: do not use.
 	SetNodeTags(context.Context, *v1.SetNodeTagsRequest) (*v1.SetNodeTagsResponse, error)
 	SetNodeRoute(context.Context, *v1.SetNodeRouteRequest) (*v1.SetNodeRouteResponse, error)
 	RetireNode(context.Context, *v1.RetireNodeRequest) (*v1.RetireNodeResponse, error)

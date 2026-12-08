@@ -29,6 +29,7 @@ const (
 	IdentitiesService_ReissueBootstrapSecret_FullMethodName    = "/n0x.identities.v1.IdentitiesService/ReissueBootstrapSecret"
 	IdentitiesService_UpdateIdentity_FullMethodName            = "/n0x.identities.v1.IdentitiesService/UpdateIdentity"
 	IdentitiesService_SetIdentityLabels_FullMethodName         = "/n0x.identities.v1.IdentitiesService/SetIdentityLabels"
+	IdentitiesService_SetIdentityTags_FullMethodName           = "/n0x.identities.v1.IdentitiesService/SetIdentityTags"
 	IdentitiesService_SetIdentityProtection_FullMethodName     = "/n0x.identities.v1.IdentitiesService/SetIdentityProtection"
 	IdentitiesService_QuarantineIdentity_FullMethodName        = "/n0x.identities.v1.IdentitiesService/QuarantineIdentity"
 	IdentitiesService_ReleaseIdentityQuarantine_FullMethodName = "/n0x.identities.v1.IdentitiesService/ReleaseIdentityQuarantine"
@@ -68,10 +69,12 @@ type IdentitiesServiceClient interface {
 	// fallback credential operation is audited, not a revision.
 	ReissueBootstrapSecret(ctx context.Context, in *ReissueBootstrapSecretRequest, opts ...grpc.CallOption) (*ReissueBootstrapSecretResponse, error)
 	UpdateIdentity(ctx context.Context, in *UpdateIdentityRequest, opts ...grpc.CallOption) (*UpdateIdentityResponse, error)
-	// Requires iam.write on the target. Also requires policies.write in the
-	// tenant when the change alters any policy selector match. Check against
-	// active and applicable draft policies in the mutation transaction.
+	// Requires iam.write on the target. Labels are organizational metadata only
+	// and do not alter policy selectors or trigger policy recompilation.
 	SetIdentityLabels(ctx context.Context, in *SetIdentityLabelsRequest, opts ...grpc.CallOption) (*SetIdentityLabelsResponse, error)
+	// Requires policies.write on the tenant. Replaces governed policy tags and
+	// reconciles network policies against the active PolicyTestSuite gate.
+	SetIdentityTags(ctx context.Context, in *SetIdentityTagsRequest, opts ...grpc.CallOption) (*SetIdentityTagsResponse, error)
 	SetIdentityProtection(ctx context.Context, in *SetIdentityProtectionRequest, opts ...grpc.CallOption) (*SetIdentityProtectionResponse, error)
 	// Requires identities.quarantine; automatic assignment actions are future work.
 	QuarantineIdentity(ctx context.Context, in *QuarantineIdentityRequest, opts ...grpc.CallOption) (*QuarantineIdentityResponse, error)
@@ -189,6 +192,16 @@ func (c *identitiesServiceClient) SetIdentityLabels(ctx context.Context, in *Set
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SetIdentityLabelsResponse)
 	err := c.cc.Invoke(ctx, IdentitiesService_SetIdentityLabels_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *identitiesServiceClient) SetIdentityTags(ctx context.Context, in *SetIdentityTagsRequest, opts ...grpc.CallOption) (*SetIdentityTagsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetIdentityTagsResponse)
+	err := c.cc.Invoke(ctx, IdentitiesService_SetIdentityTags_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -322,10 +335,12 @@ type IdentitiesServiceServer interface {
 	// fallback credential operation is audited, not a revision.
 	ReissueBootstrapSecret(context.Context, *ReissueBootstrapSecretRequest) (*ReissueBootstrapSecretResponse, error)
 	UpdateIdentity(context.Context, *UpdateIdentityRequest) (*UpdateIdentityResponse, error)
-	// Requires iam.write on the target. Also requires policies.write in the
-	// tenant when the change alters any policy selector match. Check against
-	// active and applicable draft policies in the mutation transaction.
+	// Requires iam.write on the target. Labels are organizational metadata only
+	// and do not alter policy selectors or trigger policy recompilation.
 	SetIdentityLabels(context.Context, *SetIdentityLabelsRequest) (*SetIdentityLabelsResponse, error)
+	// Requires policies.write on the tenant. Replaces governed policy tags and
+	// reconciles network policies against the active PolicyTestSuite gate.
+	SetIdentityTags(context.Context, *SetIdentityTagsRequest) (*SetIdentityTagsResponse, error)
 	SetIdentityProtection(context.Context, *SetIdentityProtectionRequest) (*SetIdentityProtectionResponse, error)
 	// Requires identities.quarantine; automatic assignment actions are future work.
 	QuarantineIdentity(context.Context, *QuarantineIdentityRequest) (*QuarantineIdentityResponse, error)
@@ -378,6 +393,9 @@ func (UnimplementedIdentitiesServiceServer) UpdateIdentity(context.Context, *Upd
 }
 func (UnimplementedIdentitiesServiceServer) SetIdentityLabels(context.Context, *SetIdentityLabelsRequest) (*SetIdentityLabelsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetIdentityLabels not implemented")
+}
+func (UnimplementedIdentitiesServiceServer) SetIdentityTags(context.Context, *SetIdentityTagsRequest) (*SetIdentityTagsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetIdentityTags not implemented")
 }
 func (UnimplementedIdentitiesServiceServer) SetIdentityProtection(context.Context, *SetIdentityProtectionRequest) (*SetIdentityProtectionResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetIdentityProtection not implemented")
@@ -610,6 +628,24 @@ func _IdentitiesService_SetIdentityLabels_Handler(srv interface{}, ctx context.C
 	return interceptor(ctx, in, info, handler)
 }
 
+func _IdentitiesService_SetIdentityTags_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetIdentityTagsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IdentitiesServiceServer).SetIdentityTags(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IdentitiesService_SetIdentityTags_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IdentitiesServiceServer).SetIdentityTags(ctx, req.(*SetIdentityTagsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _IdentitiesService_SetIdentityProtection_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(SetIdentityProtectionRequest)
 	if err := dec(in); err != nil {
@@ -836,6 +872,10 @@ var IdentitiesService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SetIdentityLabels",
 			Handler:    _IdentitiesService_SetIdentityLabels_Handler,
+		},
+		{
+			MethodName: "SetIdentityTags",
+			Handler:    _IdentitiesService_SetIdentityTags_Handler,
 		},
 		{
 			MethodName: "SetIdentityProtection",

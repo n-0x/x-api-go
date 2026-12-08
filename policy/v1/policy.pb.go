@@ -628,10 +628,12 @@ func (AccessMechanism) EnumDescriptor() ([]byte, []int) {
 type AccessMissingReason int32
 
 const (
-	AccessMissingReason_ACCESS_MISSING_REASON_UNSPECIFIED                AccessMissingReason = 0
-	AccessMissingReason_ACCESS_MISSING_REASON_NO_POLICY                  AccessMissingReason = 1
-	AccessMissingReason_ACCESS_MISSING_REASON_DENIED_BY_GUARDRAIL        AccessMissingReason = 2
-	AccessMissingReason_ACCESS_MISSING_REASON_NOT_IN_GROUP               AccessMissingReason = 3
+	AccessMissingReason_ACCESS_MISSING_REASON_UNSPECIFIED         AccessMissingReason = 0
+	AccessMissingReason_ACCESS_MISSING_REASON_NO_POLICY           AccessMissingReason = 1
+	AccessMissingReason_ACCESS_MISSING_REASON_DENIED_BY_GUARDRAIL AccessMissingReason = 2
+	// Deprecated: Marked as deprecated in n0x/policy/v1/policy.proto.
+	AccessMissingReason_ACCESS_MISSING_REASON_NOT_IN_GROUP AccessMissingReason = 3
+	// Deprecated: Marked as deprecated in n0x/policy/v1/policy.proto.
 	AccessMissingReason_ACCESS_MISSING_REASON_LABEL_MISMATCH             AccessMissingReason = 4
 	AccessMissingReason_ACCESS_MISSING_REASON_POLICY_EXPIRED             AccessMissingReason = 5
 	AccessMissingReason_ACCESS_MISSING_REASON_POLICY_DISABLED            AccessMissingReason = 6
@@ -642,6 +644,7 @@ const (
 	AccessMissingReason_ACCESS_MISSING_REASON_NODE_NO_INCARNATION        AccessMissingReason = 11
 	AccessMissingReason_ACCESS_MISSING_REASON_HTTP_METHOD_DENIED         AccessMissingReason = 12
 	AccessMissingReason_ACCESS_MISSING_REASON_HTTP_PATH_DENIED           AccessMissingReason = 13
+	AccessMissingReason_ACCESS_MISSING_REASON_TAG_MISMATCH               AccessMissingReason = 14
 )
 
 // Enum value maps for AccessMissingReason.
@@ -661,6 +664,7 @@ var (
 		11: "ACCESS_MISSING_REASON_NODE_NO_INCARNATION",
 		12: "ACCESS_MISSING_REASON_HTTP_METHOD_DENIED",
 		13: "ACCESS_MISSING_REASON_HTTP_PATH_DENIED",
+		14: "ACCESS_MISSING_REASON_TAG_MISMATCH",
 	}
 	AccessMissingReason_value = map[string]int32{
 		"ACCESS_MISSING_REASON_UNSPECIFIED":                0,
@@ -677,6 +681,7 @@ var (
 		"ACCESS_MISSING_REASON_NODE_NO_INCARNATION":        11,
 		"ACCESS_MISSING_REASON_HTTP_METHOD_DENIED":         12,
 		"ACCESS_MISSING_REASON_HTTP_PATH_DENIED":           13,
+		"ACCESS_MISSING_REASON_TAG_MISMATCH":               14,
 	}
 )
 
@@ -1260,12 +1265,16 @@ func (x *IdentityExclusion) GetMatchLabels() map[string]string {
 }
 
 type IdentitySelector struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	IdentityIds   []string               `protobuf:"bytes,1,rep,name=identity_ids,json=identityIds,proto3" json:"identity_ids,omitempty"`
-	GroupIds      []string               `protobuf:"bytes,2,rep,name=group_ids,json=groupIds,proto3" json:"group_ids,omitempty"`
-	MatchLabels   map[string]string      `protobuf:"bytes,3,rep,name=match_labels,json=matchLabels,proto3" json:"match_labels,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	Any           bool                   `protobuf:"varint,4,opt,name=any,proto3" json:"any,omitempty"`
-	Except        *IdentityExclusion     `protobuf:"bytes,5,opt,name=except,proto3" json:"except,omitempty"`
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	IdentityIds []string               `protobuf:"bytes,1,rep,name=identity_ids,json=identityIds,proto3" json:"identity_ids,omitempty"`
+	// Deprecated: Marked as deprecated in n0x/policy/v1/policy.proto.
+	GroupIds []string `protobuf:"bytes,2,rep,name=group_ids,json=groupIds,proto3" json:"group_ids,omitempty"`
+	// Deprecated: Marked as deprecated in n0x/policy/v1/policy.proto.
+	MatchLabels map[string]string `protobuf:"bytes,3,rep,name=match_labels,json=matchLabels,proto3" json:"match_labels,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Any         bool              `protobuf:"varint,4,opt,name=any,proto3" json:"any,omitempty"`
+	// Deprecated: Marked as deprecated in n0x/policy/v1/policy.proto.
+	Except        *IdentityExclusion `protobuf:"bytes,5,opt,name=except,proto3" json:"except,omitempty"`
+	Tags          []string           `protobuf:"bytes,6,rep,name=tags,proto3" json:"tags,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1307,6 +1316,7 @@ func (x *IdentitySelector) GetIdentityIds() []string {
 	return nil
 }
 
+// Deprecated: Marked as deprecated in n0x/policy/v1/policy.proto.
 func (x *IdentitySelector) GetGroupIds() []string {
 	if x != nil {
 		return x.GroupIds
@@ -1314,6 +1324,7 @@ func (x *IdentitySelector) GetGroupIds() []string {
 	return nil
 }
 
+// Deprecated: Marked as deprecated in n0x/policy/v1/policy.proto.
 func (x *IdentitySelector) GetMatchLabels() map[string]string {
 	if x != nil {
 		return x.MatchLabels
@@ -1328,9 +1339,17 @@ func (x *IdentitySelector) GetAny() bool {
 	return false
 }
 
+// Deprecated: Marked as deprecated in n0x/policy/v1/policy.proto.
 func (x *IdentitySelector) GetExcept() *IdentityExclusion {
 	if x != nil {
 		return x.Except
+	}
+	return nil
+}
+
+func (x *IdentitySelector) GetTags() []string {
+	if x != nil {
+		return x.Tags
 	}
 	return nil
 }
@@ -1388,11 +1407,14 @@ func (x *WorkloadExclusion) GetMatchLabels() map[string]string {
 }
 
 type WorkloadSelector struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	WorkloadIds   []string               `protobuf:"bytes,1,rep,name=workload_ids,json=workloadIds,proto3" json:"workload_ids,omitempty"`
-	MatchLabels   map[string]string      `protobuf:"bytes,2,rep,name=match_labels,json=matchLabels,proto3" json:"match_labels,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	Any           bool                   `protobuf:"varint,3,opt,name=any,proto3" json:"any,omitempty"`
-	Except        *WorkloadExclusion     `protobuf:"bytes,4,opt,name=except,proto3" json:"except,omitempty"`
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	WorkloadIds []string               `protobuf:"bytes,1,rep,name=workload_ids,json=workloadIds,proto3" json:"workload_ids,omitempty"`
+	// Deprecated: Marked as deprecated in n0x/policy/v1/policy.proto.
+	MatchLabels map[string]string `protobuf:"bytes,2,rep,name=match_labels,json=matchLabels,proto3" json:"match_labels,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Any         bool              `protobuf:"varint,3,opt,name=any,proto3" json:"any,omitempty"`
+	// Deprecated: Marked as deprecated in n0x/policy/v1/policy.proto.
+	Except        *WorkloadExclusion `protobuf:"bytes,4,opt,name=except,proto3" json:"except,omitempty"`
+	Tags          []string           `protobuf:"bytes,5,rep,name=tags,proto3" json:"tags,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1434,6 +1456,7 @@ func (x *WorkloadSelector) GetWorkloadIds() []string {
 	return nil
 }
 
+// Deprecated: Marked as deprecated in n0x/policy/v1/policy.proto.
 func (x *WorkloadSelector) GetMatchLabels() map[string]string {
 	if x != nil {
 		return x.MatchLabels
@@ -1448,9 +1471,17 @@ func (x *WorkloadSelector) GetAny() bool {
 	return false
 }
 
+// Deprecated: Marked as deprecated in n0x/policy/v1/policy.proto.
 func (x *WorkloadSelector) GetExcept() *WorkloadExclusion {
 	if x != nil {
 		return x.Except
+	}
+	return nil
+}
+
+func (x *WorkloadSelector) GetTags() []string {
+	if x != nil {
+		return x.Tags
 	}
 	return nil
 }
@@ -1627,9 +1658,11 @@ type PolicyRule struct {
 	//
 	//	*PolicyRule_Node
 	//	*PolicyRule_Workload
-	Destination   isPolicyRule_Destination `protobuf_oneof:"destination"`
-	Layer         AccessLayer              `protobuf:"varint,5,opt,name=layer,proto3,enum=n0x.policy.v1.AccessLayer" json:"layer,omitempty"`
-	Conditions    *PolicyConditions        `protobuf:"bytes,6,opt,name=conditions,proto3" json:"conditions,omitempty"`
+	Destination isPolicyRule_Destination `protobuf_oneof:"destination"`
+	// Deprecated: Marked as deprecated in n0x/policy/v1/policy.proto.
+	Layer AccessLayer `protobuf:"varint,5,opt,name=layer,proto3,enum=n0x.policy.v1.AccessLayer" json:"layer,omitempty"`
+	// Deprecated: Marked as deprecated in n0x/policy/v1/policy.proto.
+	Conditions    *PolicyConditions `protobuf:"bytes,6,opt,name=conditions,proto3" json:"conditions,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1703,6 +1736,7 @@ func (x *PolicyRule) GetWorkload() *WorkloadDestination {
 	return nil
 }
 
+// Deprecated: Marked as deprecated in n0x/policy/v1/policy.proto.
 func (x *PolicyRule) GetLayer() AccessLayer {
 	if x != nil {
 		return x.Layer
@@ -1710,6 +1744,7 @@ func (x *PolicyRule) GetLayer() AccessLayer {
 	return AccessLayer_ACCESS_LAYER_UNSPECIFIED
 }
 
+// Deprecated: Marked as deprecated in n0x/policy/v1/policy.proto.
 func (x *PolicyRule) GetConditions() *PolicyConditions {
 	if x != nil {
 		return x.Conditions
@@ -6872,13 +6907,14 @@ const file_n0x_policy_v1_policy_proto_rawDesc = "" +
 	"\fmatch_labels\x18\x03 \x03(\v21.n0x.policy.v1.IdentityExclusion.MatchLabelsEntryR\vmatchLabels\x1a>\n" +
 	"\x10MatchLabelsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xb3\x02\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xd3\x02\n" +
 	"\x10IdentitySelector\x12!\n" +
-	"\fidentity_ids\x18\x01 \x03(\tR\videntityIds\x12\x1b\n" +
-	"\tgroup_ids\x18\x02 \x03(\tR\bgroupIds\x12S\n" +
-	"\fmatch_labels\x18\x03 \x03(\v20.n0x.policy.v1.IdentitySelector.MatchLabelsEntryR\vmatchLabels\x12\x10\n" +
-	"\x03any\x18\x04 \x01(\bR\x03any\x128\n" +
-	"\x06except\x18\x05 \x01(\v2 .n0x.policy.v1.IdentityExclusionR\x06except\x1a>\n" +
+	"\fidentity_ids\x18\x01 \x03(\tR\videntityIds\x12\x1f\n" +
+	"\tgroup_ids\x18\x02 \x03(\tB\x02\x18\x01R\bgroupIds\x12W\n" +
+	"\fmatch_labels\x18\x03 \x03(\v20.n0x.policy.v1.IdentitySelector.MatchLabelsEntryB\x02\x18\x01R\vmatchLabels\x12\x10\n" +
+	"\x03any\x18\x04 \x01(\bR\x03any\x12<\n" +
+	"\x06except\x18\x05 \x01(\v2 .n0x.policy.v1.IdentityExclusionB\x02\x18\x01R\x06except\x12\x12\n" +
+	"\x04tags\x18\x06 \x03(\tR\x04tags\x1a>\n" +
 	"\x10MatchLabelsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xcc\x01\n" +
@@ -6887,12 +6923,13 @@ const file_n0x_policy_v1_policy_proto_rawDesc = "" +
 	"\fmatch_labels\x18\x02 \x03(\v21.n0x.policy.v1.WorkloadExclusion.MatchLabelsEntryR\vmatchLabels\x1a>\n" +
 	"\x10MatchLabelsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x96\x02\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xb2\x02\n" +
 	"\x10WorkloadSelector\x12!\n" +
-	"\fworkload_ids\x18\x01 \x03(\tR\vworkloadIds\x12S\n" +
-	"\fmatch_labels\x18\x02 \x03(\v20.n0x.policy.v1.WorkloadSelector.MatchLabelsEntryR\vmatchLabels\x12\x10\n" +
-	"\x03any\x18\x03 \x01(\bR\x03any\x128\n" +
-	"\x06except\x18\x04 \x01(\v2 .n0x.policy.v1.WorkloadExclusionR\x06except\x1a>\n" +
+	"\fworkload_ids\x18\x01 \x03(\tR\vworkloadIds\x12W\n" +
+	"\fmatch_labels\x18\x02 \x03(\v20.n0x.policy.v1.WorkloadSelector.MatchLabelsEntryB\x02\x18\x01R\vmatchLabels\x12\x10\n" +
+	"\x03any\x18\x03 \x01(\bR\x03any\x12<\n" +
+	"\x06except\x18\x04 \x01(\v2 .n0x.policy.v1.WorkloadExclusionB\x02\x18\x01R\x06except\x12\x12\n" +
+	"\x04tags\x18\x05 \x03(\tR\x04tags\x1a>\n" +
 	"\x10MatchLabelsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x87\x01\n" +
@@ -6908,16 +6945,16 @@ const file_n0x_policy_v1_policy_proto_rawDesc = "" +
 	"\vrequire_mfa\x18\x01 \x01(\bR\n" +
 	"requireMfa\x129\n" +
 	"\n" +
-	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\xda\x02\n" +
+	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\xe2\x02\n" +
 	"\n" +
 	"PolicyRule\x12\x17\n" +
 	"\arule_id\x18\x01 \x01(\tR\x06ruleId\x129\n" +
 	"\asources\x18\x02 \x01(\v2\x1f.n0x.policy.v1.IdentitySelectorR\asources\x124\n" +
 	"\x04node\x18\x03 \x01(\v2\x1e.n0x.policy.v1.NodeDestinationH\x00R\x04node\x12@\n" +
-	"\bworkload\x18\x04 \x01(\v2\".n0x.policy.v1.WorkloadDestinationH\x00R\bworkload\x120\n" +
-	"\x05layer\x18\x05 \x01(\x0e2\x1a.n0x.policy.v1.AccessLayerR\x05layer\x12?\n" +
+	"\bworkload\x18\x04 \x01(\v2\".n0x.policy.v1.WorkloadDestinationH\x00R\bworkload\x124\n" +
+	"\x05layer\x18\x05 \x01(\x0e2\x1a.n0x.policy.v1.AccessLayerB\x02\x18\x01R\x05layer\x12C\n" +
 	"\n" +
-	"conditions\x18\x06 \x01(\v2\x1f.n0x.policy.v1.PolicyConditionsR\n" +
+	"conditions\x18\x06 \x01(\v2\x1f.n0x.policy.v1.PolicyConditionsB\x02\x18\x01R\n" +
 	"conditionsB\r\n" +
 	"\vdestination\"\xd1\x03\n" +
 	"\rNetworkPolicy\x12\x1b\n" +
@@ -7463,13 +7500,13 @@ const file_n0x_policy_v1_policy_proto_rawDesc = "" +
 	"#ACCESS_MECHANISM_PERSON_HTTPS_LOGIN\x10\x02\x120\n" +
 	",ACCESS_MECHANISM_PERSON_SHORT_SSH_CREDENTIAL\x10\x03\x125\n" +
 	"1ACCESS_MECHANISM_SERVICE_ACCOUNT_SHORT_CREDENTIAL\x10\x04\x12*\n" +
-	"&ACCESS_MECHANISM_NODE_SHORT_CREDENTIAL\x10\x05*\xf2\x04\n" +
+	"&ACCESS_MECHANISM_NODE_SHORT_CREDENTIAL\x10\x05*\xa2\x05\n" +
 	"\x13AccessMissingReason\x12%\n" +
 	"!ACCESS_MISSING_REASON_UNSPECIFIED\x10\x00\x12#\n" +
 	"\x1fACCESS_MISSING_REASON_NO_POLICY\x10\x01\x12-\n" +
-	")ACCESS_MISSING_REASON_DENIED_BY_GUARDRAIL\x10\x02\x12&\n" +
-	"\"ACCESS_MISSING_REASON_NOT_IN_GROUP\x10\x03\x12(\n" +
-	"$ACCESS_MISSING_REASON_LABEL_MISMATCH\x10\x04\x12(\n" +
+	")ACCESS_MISSING_REASON_DENIED_BY_GUARDRAIL\x10\x02\x12*\n" +
+	"\"ACCESS_MISSING_REASON_NOT_IN_GROUP\x10\x03\x1a\x02\b\x01\x12,\n" +
+	"$ACCESS_MISSING_REASON_LABEL_MISMATCH\x10\x04\x1a\x02\b\x01\x12(\n" +
 	"$ACCESS_MISSING_REASON_POLICY_EXPIRED\x10\x05\x12)\n" +
 	"%ACCESS_MISSING_REASON_POLICY_DISABLED\x10\x06\x12%\n" +
 	"!ACCESS_MISSING_REASON_QUARANTINED\x10\a\x12&\n" +
@@ -7479,7 +7516,8 @@ const file_n0x_policy_v1_policy_proto_rawDesc = "" +
 	"\x12-\n" +
 	")ACCESS_MISSING_REASON_NODE_NO_INCARNATION\x10\v\x12,\n" +
 	"(ACCESS_MISSING_REASON_HTTP_METHOD_DENIED\x10\f\x12*\n" +
-	"&ACCESS_MISSING_REASON_HTTP_PATH_DENIED\x10\r*j\n" +
+	"&ACCESS_MISSING_REASON_HTTP_PATH_DENIED\x10\r\x12&\n" +
+	"\"ACCESS_MISSING_REASON_TAG_MISMATCH\x10\x0e*j\n" +
 	"\x0fExpectedVerdict\x12 \n" +
 	"\x1cEXPECTED_VERDICT_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16EXPECTED_VERDICT_ALLOW\x10\x01\x12\x19\n" +

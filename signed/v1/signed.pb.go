@@ -88,7 +88,8 @@ type Member struct {
 	Ip            string                 `protobuf:"bytes,3,opt,name=ip,proto3" json:"ip,omitempty"`
 	State         string                 `protobuf:"bytes,4,opt,name=state,proto3" json:"state,omitempty"`
 	Endpoints     []string               `protobuf:"bytes,5,rep,name=endpoints,proto3" json:"endpoints,omitempty"`
-	Tags          []string               `protobuf:"bytes,6,rep,name=tags,proto3" json:"tags,omitempty"`
+	// Deprecated: Marked as deprecated in n0x/signed/v1/signed.proto.
+	Tags          []string `protobuf:"bytes,6,rep,name=tags,proto3" json:"tags,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -158,6 +159,7 @@ func (x *Member) GetEndpoints() []string {
 	return nil
 }
 
+// Deprecated: Marked as deprecated in n0x/signed/v1/signed.proto.
 func (x *Member) GetTags() []string {
 	if x != nil {
 		return x.Tags
@@ -224,8 +226,10 @@ type Rule struct {
 	Protocol    string                 `protobuf:"bytes,3,opt,name=protocol,proto3" json:"protocol,omitempty"`
 	Port        uint32                 `protobuf:"varint,4,opt,name=port,proto3" json:"port,omitempty"`
 	// Inclusive end of a TCP/UDP port range; zero means a single port.
-	PortEnd        uint32 `protobuf:"varint,5,opt,name=port_end,json=portEnd,proto3" json:"port_end,omitempty"`
-	SourceTag      string `protobuf:"bytes,6,opt,name=source_tag,json=sourceTag,proto3" json:"source_tag,omitempty"`
+	PortEnd uint32 `protobuf:"varint,5,opt,name=port_end,json=portEnd,proto3" json:"port_end,omitempty"`
+	// Deprecated: Marked as deprecated in n0x/signed/v1/signed.proto.
+	SourceTag string `protobuf:"bytes,6,opt,name=source_tag,json=sourceTag,proto3" json:"source_tag,omitempty"`
+	// Deprecated: Marked as deprecated in n0x/signed/v1/signed.proto.
 	DestinationTag string `protobuf:"bytes,7,opt,name=destination_tag,json=destinationTag,proto3" json:"destination_tag,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
@@ -296,6 +300,7 @@ func (x *Rule) GetPortEnd() uint32 {
 	return 0
 }
 
+// Deprecated: Marked as deprecated in n0x/signed/v1/signed.proto.
 func (x *Rule) GetSourceTag() string {
 	if x != nil {
 		return x.SourceTag
@@ -303,6 +308,7 @@ func (x *Rule) GetSourceTag() string {
 	return ""
 }
 
+// Deprecated: Marked as deprecated in n0x/signed/v1/signed.proto.
 func (x *Rule) GetDestinationTag() string {
 	if x != nil {
 		return x.DestinationTag
@@ -2189,26 +2195,26 @@ const file_n0x_signed_v1_signed_proto_rawDesc = "" +
 	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x12\x1d\n" +
 	"\n" +
 	"network_id\x18\x02 \x01(\tR\tnetworkId\x12!\n" +
-	"\fpartition_id\x18\x03 \x01(\tR\vpartitionId\"\xa4\x01\n" +
+	"\fpartition_id\x18\x03 \x01(\tR\vpartitionId\"\xa8\x01\n" +
 	"\x06Member\x12%\n" +
 	"\x0eincarnation_id\x18\x01 \x01(\tR\rincarnationId\x12\x1b\n" +
 	"\tspiffe_id\x18\x02 \x01(\tR\bspiffeId\x12\x0e\n" +
 	"\x02ip\x18\x03 \x01(\tR\x02ip\x12\x14\n" +
 	"\x05state\x18\x04 \x01(\tR\x05state\x12\x1c\n" +
-	"\tendpoints\x18\x05 \x03(\tR\tendpoints\x12\x12\n" +
-	"\x04tags\x18\x06 \x03(\tR\x04tags\"5\n" +
+	"\tendpoints\x18\x05 \x03(\tR\tendpoints\x12\x16\n" +
+	"\x04tags\x18\x06 \x03(\tB\x02\x18\x01R\x04tags\"5\n" +
 	"\x05Route\x12\x16\n" +
 	"\x06prefix\x18\x01 \x01(\tR\x06prefix\x12\x14\n" +
-	"\x05owner\x18\x02 \x01(\tR\x05owner\"\xd3\x01\n" +
+	"\x05owner\x18\x02 \x01(\tR\x05owner\"\xdb\x01\n" +
 	"\x04Rule\x12\x16\n" +
 	"\x06source\x18\x01 \x01(\tR\x06source\x12 \n" +
 	"\vdestination\x18\x02 \x01(\tR\vdestination\x12\x1a\n" +
 	"\bprotocol\x18\x03 \x01(\tR\bprotocol\x12\x12\n" +
 	"\x04port\x18\x04 \x01(\rR\x04port\x12\x19\n" +
-	"\bport_end\x18\x05 \x01(\rR\aportEnd\x12\x1d\n" +
+	"\bport_end\x18\x05 \x01(\rR\aportEnd\x12!\n" +
 	"\n" +
-	"source_tag\x18\x06 \x01(\tR\tsourceTag\x12'\n" +
-	"\x0fdestination_tag\x18\a \x01(\tR\x0edestinationTag\"\x96\x02\n" +
+	"source_tag\x18\x06 \x01(\tB\x02\x18\x01R\tsourceTag\x12+\n" +
+	"\x0fdestination_tag\x18\a \x01(\tB\x02\x18\x01R\x0edestinationTag\"\x96\x02\n" +
 	"\x0eConfigDocument\x12%\n" +
 	"\x0eschema_version\x18\x01 \x01(\x05R\rschemaVersion\x12*\n" +
 	"\x05scope\x18\x02 \x01(\v2\x14.n0x.signed.v1.ScopeR\x05scope\x12'\n" +

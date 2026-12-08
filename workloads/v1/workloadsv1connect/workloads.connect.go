@@ -48,6 +48,9 @@ const (
 	// WorkloadsServiceSetWorkloadLabelsProcedure is the procedure name of the WorkloadsService's
 	// SetWorkloadLabels RPC.
 	WorkloadsServiceSetWorkloadLabelsProcedure = "/n0x.workloads.v1.WorkloadsService/SetWorkloadLabels"
+	// WorkloadsServiceSetWorkloadTagsProcedure is the procedure name of the WorkloadsService's
+	// SetWorkloadTags RPC.
+	WorkloadsServiceSetWorkloadTagsProcedure = "/n0x.workloads.v1.WorkloadsService/SetWorkloadTags"
 	// WorkloadsServiceListListeningPortsProcedure is the procedure name of the WorkloadsService's
 	// ListListeningPorts RPC.
 	WorkloadsServiceListListeningPortsProcedure = "/n0x.workloads.v1.WorkloadsService/ListListeningPorts"
@@ -116,6 +119,13 @@ var (
 			Procedure:  WorkloadsServiceSetWorkloadLabelsProcedure,
 		}
 	})
+	workloadsServiceSetWorkloadTagsSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_workloads_v1_workloads_proto.Services().ByName("WorkloadsService").Methods().ByName("SetWorkloadTags"),
+			Procedure:  WorkloadsServiceSetWorkloadTagsProcedure,
+		}
+	})
 	workloadsServiceListListeningPortsSpec = sync.OnceValue(func() connect.Spec {
 		return connect.Spec{
 			StreamType: connect.StreamTypeUnary,
@@ -148,10 +158,12 @@ type WorkloadsServiceClient interface {
 	RemoveWorkloadNode(context.Context, *v1.RemoveWorkloadNodeRequest) (*v1.RemoveWorkloadNodeResponse, error)
 	RetireWorkload(context.Context, *v1.RetireWorkloadRequest) (*v1.RetireWorkloadResponse, error)
 	SetWorkloadProtection(context.Context, *v1.SetWorkloadProtectionRequest) (*v1.SetWorkloadProtectionResponse, error)
-	// Requires nodes.write on the target. Also requires policies.write in the
-	// tenant when the change alters any policy selector match. Check against
-	// active and applicable draft policies in the mutation transaction.
+	// Requires nodes.write on the target. Labels are organizational metadata only
+	// and do not alter policy selectors or trigger policy recompilation.
 	SetWorkloadLabels(context.Context, *v1.SetWorkloadLabelsRequest) (*v1.SetWorkloadLabelsResponse, error)
+	// Requires policies.write on the tenant. Replaces governed policy tags and
+	// reconciles network policies against the active PolicyTestSuite gate.
+	SetWorkloadTags(context.Context, *v1.SetWorkloadTagsRequest) (*v1.SetWorkloadTagsResponse, error)
 	ListListeningPorts(context.Context, *v1.ListListeningPortsRequest) (*v1.ListListeningPortsResponse, error)
 	ListSessions(context.Context, *v1.ListSessionsRequest) (*v1.ListSessionsResponse, error)
 	GetSession(context.Context, *v1.GetSessionRequest) (*v1.GetSessionResponse, error)
@@ -172,10 +184,12 @@ type WorkloadsServiceHandler interface {
 	RemoveWorkloadNode(context.Context, *v1.RemoveWorkloadNodeRequest) (*v1.RemoveWorkloadNodeResponse, error)
 	RetireWorkload(context.Context, *v1.RetireWorkloadRequest) (*v1.RetireWorkloadResponse, error)
 	SetWorkloadProtection(context.Context, *v1.SetWorkloadProtectionRequest) (*v1.SetWorkloadProtectionResponse, error)
-	// Requires nodes.write on the target. Also requires policies.write in the
-	// tenant when the change alters any policy selector match. Check against
-	// active and applicable draft policies in the mutation transaction.
+	// Requires nodes.write on the target. Labels are organizational metadata only
+	// and do not alter policy selectors or trigger policy recompilation.
 	SetWorkloadLabels(context.Context, *v1.SetWorkloadLabelsRequest) (*v1.SetWorkloadLabelsResponse, error)
+	// Requires policies.write on the tenant. Replaces governed policy tags and
+	// reconciles network policies against the active PolicyTestSuite gate.
+	SetWorkloadTags(context.Context, *v1.SetWorkloadTagsRequest) (*v1.SetWorkloadTagsResponse, error)
 	ListListeningPorts(context.Context, *v1.ListListeningPortsRequest) (*v1.ListListeningPortsResponse, error)
 	ListSessions(context.Context, *v1.ListSessionsRequest) (*v1.ListSessionsResponse, error)
 	GetSession(context.Context, *v1.GetSessionRequest) (*v1.GetSessionResponse, error)
@@ -194,6 +208,7 @@ func RegisterWorkloadsServiceHandler(server *connect.Server, svc WorkloadsServic
 		connect.Method{Spec: workloadsServiceRetireWorkloadSpec(), Handler: adapter.retireWorkload},
 		connect.Method{Spec: workloadsServiceSetWorkloadProtectionSpec(), Handler: adapter.setWorkloadProtection},
 		connect.Method{Spec: workloadsServiceSetWorkloadLabelsSpec(), Handler: adapter.setWorkloadLabels},
+		connect.Method{Spec: workloadsServiceSetWorkloadTagsSpec(), Handler: adapter.setWorkloadTags},
 		connect.Method{Spec: workloadsServiceListListeningPortsSpec(), Handler: adapter.listListeningPorts},
 		connect.Method{Spec: workloadsServiceListSessionsSpec(), Handler: adapter.listSessions},
 		connect.Method{Spec: workloadsServiceGetSessionSpec(), Handler: adapter.getSession},
@@ -233,6 +248,10 @@ func (UnimplementedWorkloadsServiceHandler) SetWorkloadProtection(context.Contex
 
 func (UnimplementedWorkloadsServiceHandler) SetWorkloadLabels(context.Context, *v1.SetWorkloadLabelsRequest) (*v1.SetWorkloadLabelsResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.workloads.v1.WorkloadsService.SetWorkloadLabels is not implemented")
+}
+
+func (UnimplementedWorkloadsServiceHandler) SetWorkloadTags(context.Context, *v1.SetWorkloadTagsRequest) (*v1.SetWorkloadTagsResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.workloads.v1.WorkloadsService.SetWorkloadTags is not implemented")
 }
 
 func (UnimplementedWorkloadsServiceHandler) ListListeningPorts(context.Context, *v1.ListListeningPortsRequest) (*v1.ListListeningPortsResponse, error) {
@@ -310,6 +329,14 @@ func (c *workloadsServiceClient) SetWorkloadProtection(ctx context.Context, req 
 func (c *workloadsServiceClient) SetWorkloadLabels(ctx context.Context, req *v1.SetWorkloadLabelsRequest) (*v1.SetWorkloadLabelsResponse, error) {
 	var res v1.SetWorkloadLabelsResponse
 	if err := c.client.CallUnary(ctx, workloadsServiceSetWorkloadLabelsSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *workloadsServiceClient) SetWorkloadTags(ctx context.Context, req *v1.SetWorkloadTagsRequest) (*v1.SetWorkloadTagsResponse, error) {
+	var res v1.SetWorkloadTagsResponse
+	if err := c.client.CallUnary(ctx, workloadsServiceSetWorkloadTagsSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -431,6 +458,18 @@ func (h workloadsServiceHandler) setWorkloadLabels(ctx context.Context, _ connec
 		return err
 	}
 	res, err := h.svc.SetWorkloadLabels(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h workloadsServiceHandler) setWorkloadTags(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.SetWorkloadTagsRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.SetWorkloadTags(ctx, &req)
 	if err != nil {
 		return err
 	}
