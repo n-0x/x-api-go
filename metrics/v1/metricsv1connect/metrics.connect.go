@@ -26,6 +26,9 @@ const (
 const (
 	// MetricsServiceGetSeriesProcedure is the procedure name of the MetricsService's GetSeries RPC.
 	MetricsServiceGetSeriesProcedure = "/n0x.metrics.v1.MetricsService/GetSeries"
+	// MetricsServiceIssueReadGrantProcedure is the procedure name of the MetricsService's
+	// IssueReadGrant RPC.
+	MetricsServiceIssueReadGrantProcedure = "/n0x.metrics.v1.MetricsService/IssueReadGrant"
 )
 
 var (
@@ -36,6 +39,13 @@ var (
 			Procedure:  MetricsServiceGetSeriesProcedure,
 		}
 	})
+	metricsServiceIssueReadGrantSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_metrics_v1_metrics_proto.Services().ByName("MetricsService").Methods().ByName("IssueReadGrant"),
+			Procedure:  MetricsServiceIssueReadGrantProcedure,
+		}
+	})
 )
 
 // MetricsServiceClient is a client for the n0x.metrics.v1.MetricsService service.
@@ -44,6 +54,9 @@ type MetricsServiceClient interface {
 	// y cargas. Una metrica no soportada por el sujeto devuelve InvalidArgument.
 	// Sin datos se devuelve Series con buckets sin value; nunca se inventa cero.
 	GetSeries(context.Context, *v1.GetSeriesRequest) (*v1.GetSeriesResponse, error)
+	// Mints a short-lived Ed25519 read grant for browser/console access to
+	// Cloudflare Edge R2 trailing-window metrics blocks (ADR 0047 D3).
+	IssueReadGrant(context.Context, *v1.IssueReadGrantRequest) (*v1.IssueReadGrantResponse, error)
 }
 
 // NewMetricsServiceClient constructs a client for the n0x.metrics.v1.MetricsService service.
@@ -58,6 +71,9 @@ type MetricsServiceHandler interface {
 	// y cargas. Una metrica no soportada por el sujeto devuelve InvalidArgument.
 	// Sin datos se devuelve Series con buckets sin value; nunca se inventa cero.
 	GetSeries(context.Context, *v1.GetSeriesRequest) (*v1.GetSeriesResponse, error)
+	// Mints a short-lived Ed25519 read grant for browser/console access to
+	// Cloudflare Edge R2 trailing-window metrics blocks (ADR 0047 D3).
+	IssueReadGrant(context.Context, *v1.IssueReadGrantRequest) (*v1.IssueReadGrantResponse, error)
 }
 
 // RegisterMetricsServiceHandler registers svc as the n0x.metrics.v1.MetricsService implementation
@@ -66,6 +82,7 @@ func RegisterMetricsServiceHandler(server *connect.Server, svc MetricsServiceHan
 	adapter := metricsServiceHandler{svc: svc}
 	server.Register(
 		connect.Method{Spec: metricsServiceGetSeriesSpec(), Handler: adapter.getSeries},
+		connect.Method{Spec: metricsServiceIssueReadGrantSpec(), Handler: adapter.issueReadGrant},
 	)
 }
 
@@ -74,6 +91,10 @@ type UnimplementedMetricsServiceHandler struct{}
 
 func (UnimplementedMetricsServiceHandler) GetSeries(context.Context, *v1.GetSeriesRequest) (*v1.GetSeriesResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.metrics.v1.MetricsService.GetSeries is not implemented")
+}
+
+func (UnimplementedMetricsServiceHandler) IssueReadGrant(context.Context, *v1.IssueReadGrantRequest) (*v1.IssueReadGrantResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.metrics.v1.MetricsService.IssueReadGrant is not implemented")
 }
 
 type metricsServiceClient struct {
@@ -88,6 +109,14 @@ func (c *metricsServiceClient) GetSeries(ctx context.Context, req *v1.GetSeriesR
 	return &res, nil
 }
 
+func (c *metricsServiceClient) IssueReadGrant(ctx context.Context, req *v1.IssueReadGrantRequest) (*v1.IssueReadGrantResponse, error) {
+	var res v1.IssueReadGrantResponse
+	if err := c.client.CallUnary(ctx, metricsServiceIssueReadGrantSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
 type metricsServiceHandler struct{ svc MetricsServiceHandler }
 
 func (h metricsServiceHandler) getSeries(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
@@ -96,6 +125,18 @@ func (h metricsServiceHandler) getSeries(ctx context.Context, _ connect.Spec, st
 		return err
 	}
 	res, err := h.svc.GetSeries(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h metricsServiceHandler) issueReadGrant(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.IssueReadGrantRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.IssueReadGrant(ctx, &req)
 	if err != nil {
 		return err
 	}

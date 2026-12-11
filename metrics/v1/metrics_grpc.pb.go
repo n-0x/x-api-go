@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	MetricsService_GetSeries_FullMethodName = "/n0x.metrics.v1.MetricsService/GetSeries"
+	MetricsService_GetSeries_FullMethodName      = "/n0x.metrics.v1.MetricsService/GetSeries"
+	MetricsService_IssueReadGrant_FullMethodName = "/n0x.metrics.v1.MetricsService/IssueReadGrant"
 )
 
 // MetricsServiceClient is the client API for MetricsService service.
@@ -34,6 +35,9 @@ type MetricsServiceClient interface {
 	// y cargas. Una metrica no soportada por el sujeto devuelve InvalidArgument.
 	// Sin datos se devuelve Series con buckets sin value; nunca se inventa cero.
 	GetSeries(ctx context.Context, in *GetSeriesRequest, opts ...grpc.CallOption) (*GetSeriesResponse, error)
+	// Mints a short-lived Ed25519 read grant for browser/console access to
+	// Cloudflare Edge R2 trailing-window metrics blocks (ADR 0047 D3).
+	IssueReadGrant(ctx context.Context, in *IssueReadGrantRequest, opts ...grpc.CallOption) (*IssueReadGrantResponse, error)
 }
 
 type metricsServiceClient struct {
@@ -54,6 +58,16 @@ func (c *metricsServiceClient) GetSeries(ctx context.Context, in *GetSeriesReque
 	return out, nil
 }
 
+func (c *metricsServiceClient) IssueReadGrant(ctx context.Context, in *IssueReadGrantRequest, opts ...grpc.CallOption) (*IssueReadGrantResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IssueReadGrantResponse)
+	err := c.cc.Invoke(ctx, MetricsService_IssueReadGrant_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // MetricsServiceServer is the server API for MetricsService service.
 // All implementations must embed UnimplementedMetricsServiceServer
 // for forward compatibility.
@@ -66,6 +80,9 @@ type MetricsServiceServer interface {
 	// y cargas. Una metrica no soportada por el sujeto devuelve InvalidArgument.
 	// Sin datos se devuelve Series con buckets sin value; nunca se inventa cero.
 	GetSeries(context.Context, *GetSeriesRequest) (*GetSeriesResponse, error)
+	// Mints a short-lived Ed25519 read grant for browser/console access to
+	// Cloudflare Edge R2 trailing-window metrics blocks (ADR 0047 D3).
+	IssueReadGrant(context.Context, *IssueReadGrantRequest) (*IssueReadGrantResponse, error)
 	mustEmbedUnimplementedMetricsServiceServer()
 }
 
@@ -78,6 +95,9 @@ type UnimplementedMetricsServiceServer struct{}
 
 func (UnimplementedMetricsServiceServer) GetSeries(context.Context, *GetSeriesRequest) (*GetSeriesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetSeries not implemented")
+}
+func (UnimplementedMetricsServiceServer) IssueReadGrant(context.Context, *IssueReadGrantRequest) (*IssueReadGrantResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method IssueReadGrant not implemented")
 }
 func (UnimplementedMetricsServiceServer) mustEmbedUnimplementedMetricsServiceServer() {}
 func (UnimplementedMetricsServiceServer) testEmbeddedByValue()                        {}
@@ -118,6 +138,24 @@ func _MetricsService_GetSeries_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _MetricsService_IssueReadGrant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IssueReadGrantRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MetricsServiceServer).IssueReadGrant(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MetricsService_IssueReadGrant_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MetricsServiceServer).IssueReadGrant(ctx, req.(*IssueReadGrantRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // MetricsService_ServiceDesc is the grpc.ServiceDesc for MetricsService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -128,6 +166,10 @@ var MetricsService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetSeries",
 			Handler:    _MetricsService_GetSeries_Handler,
+		},
+		{
+			MethodName: "IssueReadGrant",
+			Handler:    _MetricsService_IssueReadGrant_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

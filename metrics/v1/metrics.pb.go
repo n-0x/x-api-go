@@ -8,6 +8,7 @@ package metricsv1
 
 import (
 	_ "github.com/n-0x/x-api-go/catalog/v1"
+	v1 "github.com/n-0x/x-api-go/control/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -409,6 +410,184 @@ func (Unit) EnumDescriptor() ([]byte, []int) {
 	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{3}
 }
 
+type WindowTier int32
+
+const (
+	WindowTier_WINDOW_TIER_UNSPECIFIED WindowTier = 0
+	WindowTier_WINDOW_TIER_HOURLY      WindowTier = 1
+	WindowTier_WINDOW_TIER_DAILY       WindowTier = 2
+)
+
+// Enum value maps for WindowTier.
+var (
+	WindowTier_name = map[int32]string{
+		0: "WINDOW_TIER_UNSPECIFIED",
+		1: "WINDOW_TIER_HOURLY",
+		2: "WINDOW_TIER_DAILY",
+	}
+	WindowTier_value = map[string]int32{
+		"WINDOW_TIER_UNSPECIFIED": 0,
+		"WINDOW_TIER_HOURLY":      1,
+		"WINDOW_TIER_DAILY":       2,
+	}
+)
+
+func (x WindowTier) Enum() *WindowTier {
+	p := new(WindowTier)
+	*p = x
+	return p
+}
+
+func (x WindowTier) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (WindowTier) Descriptor() protoreflect.EnumDescriptor {
+	return file_n0x_metrics_v1_metrics_proto_enumTypes[4].Descriptor()
+}
+
+func (WindowTier) Type() protoreflect.EnumType {
+	return &file_n0x_metrics_v1_metrics_proto_enumTypes[4]
+}
+
+func (x WindowTier) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use WindowTier.Descriptor instead.
+func (WindowTier) EnumDescriptor() ([]byte, []int) {
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{4}
+}
+
+type IssueReadGrantRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     *string                `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3,oneof" json:"account_id,omitempty"`
+	TenantId      *string                `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3,oneof" json:"tenant_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IssueReadGrantRequest) Reset() {
+	*x = IssueReadGrantRequest{}
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IssueReadGrantRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IssueReadGrantRequest) ProtoMessage() {}
+
+func (x *IssueReadGrantRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IssueReadGrantRequest.ProtoReflect.Descriptor instead.
+func (*IssueReadGrantRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *IssueReadGrantRequest) GetAccountId() string {
+	if x != nil && x.AccountId != nil {
+		return *x.AccountId
+	}
+	return ""
+}
+
+func (x *IssueReadGrantRequest) GetTenantId() string {
+	if x != nil && x.TenantId != nil {
+		return *x.TenantId
+	}
+	return ""
+}
+
+type IssueReadGrantResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Compact JWS/Ed25519 token.
+	Grant                 string                 `protobuf:"bytes,1,opt,name=grant,proto3" json:"grant,omitempty"`
+	Kid                   string                 `protobuf:"bytes,2,opt,name=kid,proto3" json:"kid,omitempty"`
+	ExpiresAt             *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	EdgeBaseUrl           string                 `protobuf:"bytes,4,opt,name=edge_base_url,json=edgeBaseUrl,proto3" json:"edge_base_url,omitempty"`
+	AllowedIncarnationIds []string               `protobuf:"bytes,5,rep,name=allowed_incarnation_ids,json=allowedIncarnationIds,proto3" json:"allowed_incarnation_ids,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *IssueReadGrantResponse) Reset() {
+	*x = IssueReadGrantResponse{}
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IssueReadGrantResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IssueReadGrantResponse) ProtoMessage() {}
+
+func (x *IssueReadGrantResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IssueReadGrantResponse.ProtoReflect.Descriptor instead.
+func (*IssueReadGrantResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *IssueReadGrantResponse) GetGrant() string {
+	if x != nil {
+		return x.Grant
+	}
+	return ""
+}
+
+func (x *IssueReadGrantResponse) GetKid() string {
+	if x != nil {
+		return x.Kid
+	}
+	return ""
+}
+
+func (x *IssueReadGrantResponse) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+func (x *IssueReadGrantResponse) GetEdgeBaseUrl() string {
+	if x != nil {
+		return x.EdgeBaseUrl
+	}
+	return ""
+}
+
+func (x *IssueReadGrantResponse) GetAllowedIncarnationIds() []string {
+	if x != nil {
+		return x.AllowedIncarnationIds
+	}
+	return nil
+}
+
 type GetSeriesRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	AccountId *string                `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3,oneof" json:"account_id,omitempty"`
@@ -430,7 +609,7 @@ type GetSeriesRequest struct {
 
 func (x *GetSeriesRequest) Reset() {
 	*x = GetSeriesRequest{}
-	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[0]
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -442,7 +621,7 @@ func (x *GetSeriesRequest) String() string {
 func (*GetSeriesRequest) ProtoMessage() {}
 
 func (x *GetSeriesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[0]
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -455,7 +634,7 @@ func (x *GetSeriesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSeriesRequest.ProtoReflect.Descriptor instead.
 func (*GetSeriesRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{0}
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *GetSeriesRequest) GetAccountId() string {
@@ -567,7 +746,7 @@ type GetSeriesResponse struct {
 
 func (x *GetSeriesResponse) Reset() {
 	*x = GetSeriesResponse{}
-	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[1]
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -579,7 +758,7 @@ func (x *GetSeriesResponse) String() string {
 func (*GetSeriesResponse) ProtoMessage() {}
 
 func (x *GetSeriesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[1]
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -592,7 +771,7 @@ func (x *GetSeriesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSeriesResponse.ProtoReflect.Descriptor instead.
 func (*GetSeriesResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{1}
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *GetSeriesResponse) GetStart() *timestamppb.Timestamp {
@@ -653,7 +832,7 @@ type Series struct {
 
 func (x *Series) Reset() {
 	*x = Series{}
-	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[2]
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -665,7 +844,7 @@ func (x *Series) String() string {
 func (*Series) ProtoMessage() {}
 
 func (x *Series) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[2]
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -678,7 +857,7 @@ func (x *Series) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Series.ProtoReflect.Descriptor instead.
 func (*Series) Descriptor() ([]byte, []int) {
-	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{2}
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *Series) GetMetric() Metric {
@@ -734,7 +913,7 @@ type Bucket struct {
 
 func (x *Bucket) Reset() {
 	*x = Bucket{}
-	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[3]
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -746,7 +925,7 @@ func (x *Bucket) String() string {
 func (*Bucket) ProtoMessage() {}
 
 func (x *Bucket) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[3]
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -759,7 +938,7 @@ func (x *Bucket) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Bucket.ProtoReflect.Descriptor instead.
 func (*Bucket) Descriptor() ([]byte, []int) {
-	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{3}
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *Bucket) GetStart() *timestamppb.Timestamp {
@@ -776,11 +955,256 @@ func (x *Bucket) GetValue() float64 {
 	return 0
 }
 
+type SubjectMetricsDocuments struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// "node" for host-level metrics, or "w:<workload_id>" for workload metrics.
+	SubjectKey    string                `protobuf:"bytes,1,opt,name=subject_key,json=subjectKey,proto3" json:"subject_key,omitempty"`
+	Documents     []*v1.MetricsDocument `protobuf:"bytes,2,rep,name=documents,proto3" json:"documents,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SubjectMetricsDocuments) Reset() {
+	*x = SubjectMetricsDocuments{}
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubjectMetricsDocuments) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubjectMetricsDocuments) ProtoMessage() {}
+
+func (x *SubjectMetricsDocuments) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubjectMetricsDocuments.ProtoReflect.Descriptor instead.
+func (*SubjectMetricsDocuments) Descriptor() ([]byte, []int) {
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *SubjectMetricsDocuments) GetSubjectKey() string {
+	if x != nil {
+		return x.SubjectKey
+	}
+	return ""
+}
+
+func (x *SubjectMetricsDocuments) GetDocuments() []*v1.MetricsDocument {
+	if x != nil {
+		return x.Documents
+	}
+	return nil
+}
+
+type TrailingWindow struct {
+	state            protoimpl.MessageState     `protogen:"open.v1"`
+	Range            Range                      `protobuf:"varint,1,opt,name=range,proto3,enum=n0x.metrics.v1.Range" json:"range,omitempty"`
+	BucketSeconds    uint32                     `protobuf:"varint,2,opt,name=bucket_seconds,json=bucketSeconds,proto3" json:"bucket_seconds,omitempty"`
+	StartUnix        int64                      `protobuf:"varint,3,opt,name=start_unix,json=startUnix,proto3" json:"start_unix,omitempty"`
+	EndUnix          int64                      `protobuf:"varint,4,opt,name=end_unix,json=endUnix,proto3" json:"end_unix,omitempty"`
+	CompletenessMask []byte                     `protobuf:"bytes,5,opt,name=completeness_mask,json=completenessMask,proto3" json:"completeness_mask,omitempty"`
+	SubjectDocuments []*SubjectMetricsDocuments `protobuf:"bytes,6,rep,name=subject_documents,json=subjectDocuments,proto3" json:"subject_documents,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *TrailingWindow) Reset() {
+	*x = TrailingWindow{}
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrailingWindow) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrailingWindow) ProtoMessage() {}
+
+func (x *TrailingWindow) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrailingWindow.ProtoReflect.Descriptor instead.
+func (*TrailingWindow) Descriptor() ([]byte, []int) {
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *TrailingWindow) GetRange() Range {
+	if x != nil {
+		return x.Range
+	}
+	return Range_RANGE_UNSPECIFIED
+}
+
+func (x *TrailingWindow) GetBucketSeconds() uint32 {
+	if x != nil {
+		return x.BucketSeconds
+	}
+	return 0
+}
+
+func (x *TrailingWindow) GetStartUnix() int64 {
+	if x != nil {
+		return x.StartUnix
+	}
+	return 0
+}
+
+func (x *TrailingWindow) GetEndUnix() int64 {
+	if x != nil {
+		return x.EndUnix
+	}
+	return 0
+}
+
+func (x *TrailingWindow) GetCompletenessMask() []byte {
+	if x != nil {
+		return x.CompletenessMask
+	}
+	return nil
+}
+
+func (x *TrailingWindow) GetSubjectDocuments() []*SubjectMetricsDocuments {
+	if x != nil {
+		return x.SubjectDocuments
+	}
+	return nil
+}
+
+type MetricsBlock struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	SchemaVersion    uint32                 `protobuf:"varint,1,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
+	WindowTier       WindowTier             `protobuf:"varint,2,opt,name=window_tier,json=windowTier,proto3,enum=n0x.metrics.v1.WindowTier" json:"window_tier,omitempty"`
+	EpochStartUnix   int64                  `protobuf:"varint,3,opt,name=epoch_start_unix,json=epochStartUnix,proto3" json:"epoch_start_unix,omitempty"`
+	BucketSeconds    uint32                 `protobuf:"varint,4,opt,name=bucket_seconds,json=bucketSeconds,proto3" json:"bucket_seconds,omitempty"`
+	CompletenessMask []byte                 `protobuf:"bytes,5,opt,name=completeness_mask,json=completenessMask,proto3" json:"completeness_mask,omitempty"`
+	// Primary closed hour @ 1m (WINDOW_TIER_HOURLY) or closed day @ 15m (WINDOW_TIER_DAILY).
+	SubjectDocuments []*SubjectMetricsDocuments `protobuf:"bytes,6,rep,name=subject_documents,json=subjectDocuments,proto3" json:"subject_documents,omitempty"`
+	// Pre-rolled trailing windows: {6h @ 5m, 24h @ 15m} for HOURLY; {7d @ 1h, 30d @ 4h} for DAILY.
+	TrailingWindows []*TrailingWindow `protobuf:"bytes,7,rep,name=trailing_windows,json=trailingWindows,proto3" json:"trailing_windows,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *MetricsBlock) Reset() {
+	*x = MetricsBlock{}
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MetricsBlock) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MetricsBlock) ProtoMessage() {}
+
+func (x *MetricsBlock) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MetricsBlock.ProtoReflect.Descriptor instead.
+func (*MetricsBlock) Descriptor() ([]byte, []int) {
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *MetricsBlock) GetSchemaVersion() uint32 {
+	if x != nil {
+		return x.SchemaVersion
+	}
+	return 0
+}
+
+func (x *MetricsBlock) GetWindowTier() WindowTier {
+	if x != nil {
+		return x.WindowTier
+	}
+	return WindowTier_WINDOW_TIER_UNSPECIFIED
+}
+
+func (x *MetricsBlock) GetEpochStartUnix() int64 {
+	if x != nil {
+		return x.EpochStartUnix
+	}
+	return 0
+}
+
+func (x *MetricsBlock) GetBucketSeconds() uint32 {
+	if x != nil {
+		return x.BucketSeconds
+	}
+	return 0
+}
+
+func (x *MetricsBlock) GetCompletenessMask() []byte {
+	if x != nil {
+		return x.CompletenessMask
+	}
+	return nil
+}
+
+func (x *MetricsBlock) GetSubjectDocuments() []*SubjectMetricsDocuments {
+	if x != nil {
+		return x.SubjectDocuments
+	}
+	return nil
+}
+
+func (x *MetricsBlock) GetTrailingWindows() []*TrailingWindow {
+	if x != nil {
+		return x.TrailingWindows
+	}
+	return nil
+}
+
 var File_n0x_metrics_v1_metrics_proto protoreflect.FileDescriptor
 
 const file_n0x_metrics_v1_metrics_proto_rawDesc = "" +
 	"\n" +
-	"\x1cn0x/metrics/v1/metrics.proto\x12\x0en0x.metrics.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cn0x/catalog/v1/catalog.proto\"\xe2\x02\n" +
+	"\x1cn0x/metrics/v1/metrics.proto\x12\x0en0x.metrics.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cn0x/catalog/v1/catalog.proto\x1a\x1cn0x/control/v1/control.proto\"z\n" +
+	"\x15IssueReadGrantRequest\x12\"\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tH\x00R\taccountId\x88\x01\x01\x12 \n" +
+	"\ttenant_id\x18\x02 \x01(\tH\x01R\btenantId\x88\x01\x01B\r\n" +
+	"\v_account_idB\f\n" +
+	"\n" +
+	"_tenant_id\"\xd7\x01\n" +
+	"\x16IssueReadGrantResponse\x12\x14\n" +
+	"\x05grant\x18\x01 \x01(\tR\x05grant\x12\x10\n" +
+	"\x03kid\x18\x02 \x01(\tR\x03kid\x129\n" +
+	"\n" +
+	"expires_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12\"\n" +
+	"\redge_base_url\x18\x04 \x01(\tR\vedgeBaseUrl\x126\n" +
+	"\x17allowed_incarnation_ids\x18\x05 \x03(\tR\x15allowedIncarnationIds\"\xe2\x02\n" +
 	"\x10GetSeriesRequest\x12\"\n" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tH\x01R\taccountId\x88\x01\x01\x12 \n" +
@@ -815,7 +1239,28 @@ const file_n0x_metrics_v1_metrics_proto_rawDesc = "" +
 	"\x06Bucket\x120\n" +
 	"\x05start\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x05start\x12\x19\n" +
 	"\x05value\x18\x02 \x01(\x01H\x00R\x05value\x88\x01\x01B\b\n" +
-	"\x06_value*f\n" +
+	"\x06_value\"y\n" +
+	"\x17SubjectMetricsDocuments\x12\x1f\n" +
+	"\vsubject_key\x18\x01 \x01(\tR\n" +
+	"subjectKey\x12=\n" +
+	"\tdocuments\x18\x02 \x03(\v2\x1f.n0x.control.v1.MetricsDocumentR\tdocuments\"\xa1\x02\n" +
+	"\x0eTrailingWindow\x12+\n" +
+	"\x05range\x18\x01 \x01(\x0e2\x15.n0x.metrics.v1.RangeR\x05range\x12%\n" +
+	"\x0ebucket_seconds\x18\x02 \x01(\rR\rbucketSeconds\x12\x1d\n" +
+	"\n" +
+	"start_unix\x18\x03 \x01(\x03R\tstartUnix\x12\x19\n" +
+	"\bend_unix\x18\x04 \x01(\x03R\aendUnix\x12+\n" +
+	"\x11completeness_mask\x18\x05 \x01(\fR\x10completenessMask\x12T\n" +
+	"\x11subject_documents\x18\x06 \x03(\v2'.n0x.metrics.v1.SubjectMetricsDocumentsR\x10subjectDocuments\"\x91\x03\n" +
+	"\fMetricsBlock\x12%\n" +
+	"\x0eschema_version\x18\x01 \x01(\rR\rschemaVersion\x12;\n" +
+	"\vwindow_tier\x18\x02 \x01(\x0e2\x1a.n0x.metrics.v1.WindowTierR\n" +
+	"windowTier\x12(\n" +
+	"\x10epoch_start_unix\x18\x03 \x01(\x03R\x0eepochStartUnix\x12%\n" +
+	"\x0ebucket_seconds\x18\x04 \x01(\rR\rbucketSeconds\x12+\n" +
+	"\x11completeness_mask\x18\x05 \x01(\fR\x10completenessMask\x12T\n" +
+	"\x11subject_documents\x18\x06 \x03(\v2'.n0x.metrics.v1.SubjectMetricsDocumentsR\x10subjectDocuments\x12I\n" +
+	"\x10trailing_windows\x18\a \x03(\v2\x1e.n0x.metrics.v1.TrailingWindowR\x0ftrailingWindows*f\n" +
 	"\x05Range\x12\x15\n" +
 	"\x11RANGE_UNSPECIFIED\x10\x00\x12\f\n" +
 	"\bRANGE_1H\x10\x01\x12\f\n" +
@@ -872,10 +1317,17 @@ const file_n0x_metrics_v1_metrics_proto_rawDesc = "" +
 	"\n" +
 	"UNIT_RATIO\x10\x04\x12\x15\n" +
 	"\x11UNIT_MILLISECONDS\x10\x05\x12\r\n" +
-	"\tUNIT_LOAD\x10\x062\x92\x02\n" +
+	"\tUNIT_LOAD\x10\x06*X\n" +
+	"\n" +
+	"WindowTier\x12\x1b\n" +
+	"\x17WINDOW_TIER_UNSPECIFIED\x10\x00\x12\x16\n" +
+	"\x12WINDOW_TIER_HOURLY\x10\x01\x12\x15\n" +
+	"\x11WINDOW_TIER_DAILY\x10\x022\x87\x03\n" +
 	"\x0eMetricsService\x12\xff\x01\n" +
 	"\tGetSeries\x12 .n0x.metrics.v1.GetSeriesRequest\x1a!.n0x.metrics.v1.GetSeriesResponse\"\xac\x01\xb2\xe1\x18\xa7\x01\b\x01\x12\n" +
-	"nodes.read\x1a\x96\x01Get usage history for a node, workload or the tenant, fetched on demand from the nodes: CPU, memory, traffic, flows and latency, last hour to 30 days.B/Z-github.com/n-0x/x-api-go/metrics/v1;metricsv1b\x06proto3"
+	"nodes.read\x1a\x96\x01Get usage history for a node, workload or the tenant, fetched on demand from the nodes: CPU, memory, traffic, flows and latency, last hour to 30 days.\x12s\n" +
+	"\x0eIssueReadGrant\x12%.n0x.metrics.v1.IssueReadGrantRequest\x1a&.n0x.metrics.v1.IssueReadGrantResponse\"\x12\xb2\xe1\x18\x0e\b\x04\x12\n" +
+	"nodes.readB/Z-github.com/n-0x/x-api-go/metrics/v1;metricsv1b\x06proto3"
 
 var (
 	file_n0x_metrics_v1_metrics_proto_rawDescOnce sync.Once
@@ -889,38 +1341,54 @@ func file_n0x_metrics_v1_metrics_proto_rawDescGZIP() []byte {
 	return file_n0x_metrics_v1_metrics_proto_rawDescData
 }
 
-var file_n0x_metrics_v1_metrics_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_n0x_metrics_v1_metrics_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_n0x_metrics_v1_metrics_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
+var file_n0x_metrics_v1_metrics_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_n0x_metrics_v1_metrics_proto_goTypes = []any{
-	(Range)(0),                    // 0: n0x.metrics.v1.Range
-	(Metric)(0),                   // 1: n0x.metrics.v1.Metric
-	(Availability)(0),             // 2: n0x.metrics.v1.Availability
-	(Unit)(0),                     // 3: n0x.metrics.v1.Unit
-	(*GetSeriesRequest)(nil),      // 4: n0x.metrics.v1.GetSeriesRequest
-	(*GetSeriesResponse)(nil),     // 5: n0x.metrics.v1.GetSeriesResponse
-	(*Series)(nil),                // 6: n0x.metrics.v1.Series
-	(*Bucket)(nil),                // 7: n0x.metrics.v1.Bucket
-	(*timestamppb.Timestamp)(nil), // 8: google.protobuf.Timestamp
+	(Range)(0),                      // 0: n0x.metrics.v1.Range
+	(Metric)(0),                     // 1: n0x.metrics.v1.Metric
+	(Availability)(0),               // 2: n0x.metrics.v1.Availability
+	(Unit)(0),                       // 3: n0x.metrics.v1.Unit
+	(WindowTier)(0),                 // 4: n0x.metrics.v1.WindowTier
+	(*IssueReadGrantRequest)(nil),   // 5: n0x.metrics.v1.IssueReadGrantRequest
+	(*IssueReadGrantResponse)(nil),  // 6: n0x.metrics.v1.IssueReadGrantResponse
+	(*GetSeriesRequest)(nil),        // 7: n0x.metrics.v1.GetSeriesRequest
+	(*GetSeriesResponse)(nil),       // 8: n0x.metrics.v1.GetSeriesResponse
+	(*Series)(nil),                  // 9: n0x.metrics.v1.Series
+	(*Bucket)(nil),                  // 10: n0x.metrics.v1.Bucket
+	(*SubjectMetricsDocuments)(nil), // 11: n0x.metrics.v1.SubjectMetricsDocuments
+	(*TrailingWindow)(nil),          // 12: n0x.metrics.v1.TrailingWindow
+	(*MetricsBlock)(nil),            // 13: n0x.metrics.v1.MetricsBlock
+	(*timestamppb.Timestamp)(nil),   // 14: google.protobuf.Timestamp
+	(*v1.MetricsDocument)(nil),      // 15: n0x.control.v1.MetricsDocument
 }
 var file_n0x_metrics_v1_metrics_proto_depIdxs = []int32{
-	1,  // 0: n0x.metrics.v1.GetSeriesRequest.metrics:type_name -> n0x.metrics.v1.Metric
-	0,  // 1: n0x.metrics.v1.GetSeriesRequest.range:type_name -> n0x.metrics.v1.Range
-	8,  // 2: n0x.metrics.v1.GetSeriesResponse.start:type_name -> google.protobuf.Timestamp
-	8,  // 3: n0x.metrics.v1.GetSeriesResponse.end:type_name -> google.protobuf.Timestamp
-	6,  // 4: n0x.metrics.v1.GetSeriesResponse.series:type_name -> n0x.metrics.v1.Series
-	2,  // 5: n0x.metrics.v1.GetSeriesResponse.availability:type_name -> n0x.metrics.v1.Availability
-	1,  // 6: n0x.metrics.v1.Series.metric:type_name -> n0x.metrics.v1.Metric
-	3,  // 7: n0x.metrics.v1.Series.unit:type_name -> n0x.metrics.v1.Unit
-	7,  // 8: n0x.metrics.v1.Series.current:type_name -> n0x.metrics.v1.Bucket
-	7,  // 9: n0x.metrics.v1.Series.previous:type_name -> n0x.metrics.v1.Bucket
-	8,  // 10: n0x.metrics.v1.Bucket.start:type_name -> google.protobuf.Timestamp
-	4,  // 11: n0x.metrics.v1.MetricsService.GetSeries:input_type -> n0x.metrics.v1.GetSeriesRequest
-	5,  // 12: n0x.metrics.v1.MetricsService.GetSeries:output_type -> n0x.metrics.v1.GetSeriesResponse
-	12, // [12:13] is the sub-list for method output_type
-	11, // [11:12] is the sub-list for method input_type
-	11, // [11:11] is the sub-list for extension type_name
-	11, // [11:11] is the sub-list for extension extendee
-	0,  // [0:11] is the sub-list for field type_name
+	14, // 0: n0x.metrics.v1.IssueReadGrantResponse.expires_at:type_name -> google.protobuf.Timestamp
+	1,  // 1: n0x.metrics.v1.GetSeriesRequest.metrics:type_name -> n0x.metrics.v1.Metric
+	0,  // 2: n0x.metrics.v1.GetSeriesRequest.range:type_name -> n0x.metrics.v1.Range
+	14, // 3: n0x.metrics.v1.GetSeriesResponse.start:type_name -> google.protobuf.Timestamp
+	14, // 4: n0x.metrics.v1.GetSeriesResponse.end:type_name -> google.protobuf.Timestamp
+	9,  // 5: n0x.metrics.v1.GetSeriesResponse.series:type_name -> n0x.metrics.v1.Series
+	2,  // 6: n0x.metrics.v1.GetSeriesResponse.availability:type_name -> n0x.metrics.v1.Availability
+	1,  // 7: n0x.metrics.v1.Series.metric:type_name -> n0x.metrics.v1.Metric
+	3,  // 8: n0x.metrics.v1.Series.unit:type_name -> n0x.metrics.v1.Unit
+	10, // 9: n0x.metrics.v1.Series.current:type_name -> n0x.metrics.v1.Bucket
+	10, // 10: n0x.metrics.v1.Series.previous:type_name -> n0x.metrics.v1.Bucket
+	14, // 11: n0x.metrics.v1.Bucket.start:type_name -> google.protobuf.Timestamp
+	15, // 12: n0x.metrics.v1.SubjectMetricsDocuments.documents:type_name -> n0x.control.v1.MetricsDocument
+	0,  // 13: n0x.metrics.v1.TrailingWindow.range:type_name -> n0x.metrics.v1.Range
+	11, // 14: n0x.metrics.v1.TrailingWindow.subject_documents:type_name -> n0x.metrics.v1.SubjectMetricsDocuments
+	4,  // 15: n0x.metrics.v1.MetricsBlock.window_tier:type_name -> n0x.metrics.v1.WindowTier
+	11, // 16: n0x.metrics.v1.MetricsBlock.subject_documents:type_name -> n0x.metrics.v1.SubjectMetricsDocuments
+	12, // 17: n0x.metrics.v1.MetricsBlock.trailing_windows:type_name -> n0x.metrics.v1.TrailingWindow
+	7,  // 18: n0x.metrics.v1.MetricsService.GetSeries:input_type -> n0x.metrics.v1.GetSeriesRequest
+	5,  // 19: n0x.metrics.v1.MetricsService.IssueReadGrant:input_type -> n0x.metrics.v1.IssueReadGrantRequest
+	8,  // 20: n0x.metrics.v1.MetricsService.GetSeries:output_type -> n0x.metrics.v1.GetSeriesResponse
+	6,  // 21: n0x.metrics.v1.MetricsService.IssueReadGrant:output_type -> n0x.metrics.v1.IssueReadGrantResponse
+	20, // [20:22] is the sub-list for method output_type
+	18, // [18:20] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_n0x_metrics_v1_metrics_proto_init() }
@@ -928,20 +1396,21 @@ func file_n0x_metrics_v1_metrics_proto_init() {
 	if File_n0x_metrics_v1_metrics_proto != nil {
 		return
 	}
-	file_n0x_metrics_v1_metrics_proto_msgTypes[0].OneofWrappers = []any{
+	file_n0x_metrics_v1_metrics_proto_msgTypes[0].OneofWrappers = []any{}
+	file_n0x_metrics_v1_metrics_proto_msgTypes[2].OneofWrappers = []any{
 		(*GetSeriesRequest_NodeId)(nil),
 		(*GetSeriesRequest_WorkloadId)(nil),
 		(*GetSeriesRequest_Tenant)(nil),
 	}
-	file_n0x_metrics_v1_metrics_proto_msgTypes[2].OneofWrappers = []any{}
-	file_n0x_metrics_v1_metrics_proto_msgTypes[3].OneofWrappers = []any{}
+	file_n0x_metrics_v1_metrics_proto_msgTypes[4].OneofWrappers = []any{}
+	file_n0x_metrics_v1_metrics_proto_msgTypes[5].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_metrics_v1_metrics_proto_rawDesc), len(file_n0x_metrics_v1_metrics_proto_rawDesc)),
-			NumEnums:      4,
-			NumMessages:   4,
+			NumEnums:      5,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -1923,16 +1923,86 @@ func (x *RenewLeaseRequest) GetClientNonce() string {
 	return ""
 }
 
-type RenewLeaseResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Jws           []byte                 `protobuf:"bytes,1,opt,name=jws,proto3" json:"jws,omitempty"`
+type MetricsUploadGrant struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Grant string                 `protobuf:"bytes,1,opt,name=grant,proto3" json:"grant,omitempty"`
+	Kid   string                 `protobuf:"bytes,2,opt,name=kid,proto3" json:"kid,omitempty"`
+	// Unix seconds when the Ed25519 upload grant expires.
+	ExpiresAt     int64  `protobuf:"varint,3,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	IngestUrl     string `protobuf:"bytes,4,opt,name=ingest_url,json=ingestUrl,proto3" json:"ingest_url,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
+func (x *MetricsUploadGrant) Reset() {
+	*x = MetricsUploadGrant{}
+	mi := &file_n0x_control_v1_control_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MetricsUploadGrant) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MetricsUploadGrant) ProtoMessage() {}
+
+func (x *MetricsUploadGrant) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_control_v1_control_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MetricsUploadGrant.ProtoReflect.Descriptor instead.
+func (*MetricsUploadGrant) Descriptor() ([]byte, []int) {
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *MetricsUploadGrant) GetGrant() string {
+	if x != nil {
+		return x.Grant
+	}
+	return ""
+}
+
+func (x *MetricsUploadGrant) GetKid() string {
+	if x != nil {
+		return x.Kid
+	}
+	return ""
+}
+
+func (x *MetricsUploadGrant) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+func (x *MetricsUploadGrant) GetIngestUrl() string {
+	if x != nil {
+		return x.IngestUrl
+	}
+	return ""
+}
+
+type RenewLeaseResponse struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Jws                []byte                 `protobuf:"bytes,1,opt,name=jws,proto3" json:"jws,omitempty"`
+	MetricsUploadGrant *MetricsUploadGrant    `protobuf:"bytes,2,opt,name=metrics_upload_grant,json=metricsUploadGrant,proto3" json:"metrics_upload_grant,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
 func (x *RenewLeaseResponse) Reset() {
 	*x = RenewLeaseResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[22]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1944,7 +2014,7 @@ func (x *RenewLeaseResponse) String() string {
 func (*RenewLeaseResponse) ProtoMessage() {}
 
 func (x *RenewLeaseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[22]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1957,12 +2027,19 @@ func (x *RenewLeaseResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RenewLeaseResponse.ProtoReflect.Descriptor instead.
 func (*RenewLeaseResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{22}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *RenewLeaseResponse) GetJws() []byte {
 	if x != nil {
 		return x.Jws
+	}
+	return nil
+}
+
+func (x *RenewLeaseResponse) GetMetricsUploadGrant() *MetricsUploadGrant {
+	if x != nil {
+		return x.MetricsUploadGrant
 	}
 	return nil
 }
@@ -1976,7 +2053,7 @@ type ReportStateRequest struct {
 
 func (x *ReportStateRequest) Reset() {
 	*x = ReportStateRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[23]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1988,7 +2065,7 @@ func (x *ReportStateRequest) String() string {
 func (*ReportStateRequest) ProtoMessage() {}
 
 func (x *ReportStateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[23]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2001,7 +2078,7 @@ func (x *ReportStateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportStateRequest.ProtoReflect.Descriptor instead.
 func (*ReportStateRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{23}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ReportStateRequest) GetReportJws() []byte {
@@ -2019,7 +2096,7 @@ type ReportStateResponse struct {
 
 func (x *ReportStateResponse) Reset() {
 	*x = ReportStateResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[24]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2031,7 +2108,7 @@ func (x *ReportStateResponse) String() string {
 func (*ReportStateResponse) ProtoMessage() {}
 
 func (x *ReportStateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[24]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2044,7 +2121,7 @@ func (x *ReportStateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportStateResponse.ProtoReflect.Descriptor instead.
 func (*ReportStateResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{24}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{25}
 }
 
 // Original admission tuple; counters are accepted IPv4 wire packets/bytes.
@@ -2070,7 +2147,7 @@ type FlowRecord struct {
 
 func (x *FlowRecord) Reset() {
 	*x = FlowRecord{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[25]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2082,7 +2159,7 @@ func (x *FlowRecord) String() string {
 func (*FlowRecord) ProtoMessage() {}
 
 func (x *FlowRecord) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[25]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2095,7 +2172,7 @@ func (x *FlowRecord) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FlowRecord.ProtoReflect.Descriptor instead.
 func (*FlowRecord) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{25}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *FlowRecord) GetSourceId() string {
@@ -2208,7 +2285,7 @@ type FlowEvent struct {
 
 func (x *FlowEvent) Reset() {
 	*x = FlowEvent{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[26]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2220,7 +2297,7 @@ func (x *FlowEvent) String() string {
 func (*FlowEvent) ProtoMessage() {}
 
 func (x *FlowEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[26]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2233,7 +2310,7 @@ func (x *FlowEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FlowEvent.ProtoReflect.Descriptor instead.
 func (*FlowEvent) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{26}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *FlowEvent) GetFlow() *FlowRecord {
@@ -2294,7 +2371,7 @@ type HostTelemetry struct {
 
 func (x *HostTelemetry) Reset() {
 	*x = HostTelemetry{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[27]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2306,7 +2383,7 @@ func (x *HostTelemetry) String() string {
 func (*HostTelemetry) ProtoMessage() {}
 
 func (x *HostTelemetry) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[27]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2319,7 +2396,7 @@ func (x *HostTelemetry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HostTelemetry.ProtoReflect.Descriptor instead.
 func (*HostTelemetry) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{27}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *HostTelemetry) GetCpuPercent() float64 {
@@ -2441,7 +2518,7 @@ type ListeningPortsObservation struct {
 
 func (x *ListeningPortsObservation) Reset() {
 	*x = ListeningPortsObservation{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[28]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2453,7 +2530,7 @@ func (x *ListeningPortsObservation) String() string {
 func (*ListeningPortsObservation) ProtoMessage() {}
 
 func (x *ListeningPortsObservation) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[28]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2466,7 +2543,7 @@ func (x *ListeningPortsObservation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListeningPortsObservation.ProtoReflect.Descriptor instead.
 func (*ListeningPortsObservation) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{28}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ListeningPortsObservation) GetListeningPorts() []*v11.ListeningPort {
@@ -2503,7 +2580,7 @@ type FlowTelemetry struct {
 
 func (x *FlowTelemetry) Reset() {
 	*x = FlowTelemetry{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[29]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2515,7 +2592,7 @@ func (x *FlowTelemetry) String() string {
 func (*FlowTelemetry) ProtoMessage() {}
 
 func (x *FlowTelemetry) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[29]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2528,7 +2605,7 @@ func (x *FlowTelemetry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FlowTelemetry.ProtoReflect.Descriptor instead.
 func (*FlowTelemetry) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{29}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *FlowTelemetry) GetFlows() []*FlowRecord {
@@ -2640,7 +2717,7 @@ type FlowCounters struct {
 
 func (x *FlowCounters) Reset() {
 	*x = FlowCounters{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[30]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2652,7 +2729,7 @@ func (x *FlowCounters) String() string {
 func (*FlowCounters) ProtoMessage() {}
 
 func (x *FlowCounters) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[30]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2665,7 +2742,7 @@ func (x *FlowCounters) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FlowCounters.ProtoReflect.Descriptor instead.
 func (*FlowCounters) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{30}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *FlowCounters) GetAllowedTotal() uint64 {
@@ -2773,7 +2850,7 @@ type ReportFlowsRequest struct {
 
 func (x *ReportFlowsRequest) Reset() {
 	*x = ReportFlowsRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[31]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2785,7 +2862,7 @@ func (x *ReportFlowsRequest) String() string {
 func (*ReportFlowsRequest) ProtoMessage() {}
 
 func (x *ReportFlowsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[31]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2798,7 +2875,7 @@ func (x *ReportFlowsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportFlowsRequest.ProtoReflect.Descriptor instead.
 func (*ReportFlowsRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{31}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ReportFlowsRequest) GetScope() *Scope {
@@ -2851,7 +2928,7 @@ type ReportFlowsResponse struct {
 
 func (x *ReportFlowsResponse) Reset() {
 	*x = ReportFlowsResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[32]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2863,7 +2940,7 @@ func (x *ReportFlowsResponse) String() string {
 func (*ReportFlowsResponse) ProtoMessage() {}
 
 func (x *ReportFlowsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[32]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2876,7 +2953,7 @@ func (x *ReportFlowsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportFlowsResponse.ProtoReflect.Descriptor instead.
 func (*ReportFlowsResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{32}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{33}
 }
 
 // Agregado de un bucket guardado en el nodo (ADR 0028). Sin IPs, puertos ni
@@ -2898,7 +2975,7 @@ type MetricsDocument struct {
 
 func (x *MetricsDocument) Reset() {
 	*x = MetricsDocument{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[33]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2910,7 +2987,7 @@ func (x *MetricsDocument) String() string {
 func (*MetricsDocument) ProtoMessage() {}
 
 func (x *MetricsDocument) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[33]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2923,7 +3000,7 @@ func (x *MetricsDocument) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetricsDocument.ProtoReflect.Descriptor instead.
 func (*MetricsDocument) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{33}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *MetricsDocument) GetT() int64 {
@@ -2966,7 +3043,7 @@ type GaugeAggregate struct {
 
 func (x *GaugeAggregate) Reset() {
 	*x = GaugeAggregate{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[34]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2978,7 +3055,7 @@ func (x *GaugeAggregate) String() string {
 func (*GaugeAggregate) ProtoMessage() {}
 
 func (x *GaugeAggregate) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[34]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2991,7 +3068,7 @@ func (x *GaugeAggregate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GaugeAggregate.ProtoReflect.Descriptor instead.
 func (*GaugeAggregate) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{34}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *GaugeAggregate) GetSum() float64 {
@@ -3031,7 +3108,7 @@ type LatencyHistogram struct {
 
 func (x *LatencyHistogram) Reset() {
 	*x = LatencyHistogram{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[35]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3043,7 +3120,7 @@ func (x *LatencyHistogram) String() string {
 func (*LatencyHistogram) ProtoMessage() {}
 
 func (x *LatencyHistogram) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[35]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3056,7 +3133,7 @@ func (x *LatencyHistogram) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LatencyHistogram.ProtoReflect.Descriptor instead.
 func (*LatencyHistogram) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{35}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *LatencyHistogram) GetBoundsMs() []float64 {
@@ -3106,7 +3183,7 @@ type AnswerNodeQueryRequest struct {
 
 func (x *AnswerNodeQueryRequest) Reset() {
 	*x = AnswerNodeQueryRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[36]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3118,7 +3195,7 @@ func (x *AnswerNodeQueryRequest) String() string {
 func (*AnswerNodeQueryRequest) ProtoMessage() {}
 
 func (x *AnswerNodeQueryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[36]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3131,7 +3208,7 @@ func (x *AnswerNodeQueryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnswerNodeQueryRequest.ProtoReflect.Descriptor instead.
 func (*AnswerNodeQueryRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{36}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *AnswerNodeQueryRequest) GetSession() *RenewLeaseRequest {
@@ -3272,7 +3349,7 @@ type AnswerNodeQueryResponse struct {
 
 func (x *AnswerNodeQueryResponse) Reset() {
 	*x = AnswerNodeQueryResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[37]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3284,7 +3361,7 @@ func (x *AnswerNodeQueryResponse) String() string {
 func (*AnswerNodeQueryResponse) ProtoMessage() {}
 
 func (x *AnswerNodeQueryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[37]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3297,7 +3374,7 @@ func (x *AnswerNodeQueryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnswerNodeQueryResponse.ProtoReflect.Descriptor instead.
 func (*AnswerNodeQueryResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{37}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{38}
 }
 
 // Documentos alineados a step_seconds dentro de [start, end); un bucket sin
@@ -3311,7 +3388,7 @@ type NodeMetricsAnswer struct {
 
 func (x *NodeMetricsAnswer) Reset() {
 	*x = NodeMetricsAnswer{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[38]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3323,7 +3400,7 @@ func (x *NodeMetricsAnswer) String() string {
 func (*NodeMetricsAnswer) ProtoMessage() {}
 
 func (x *NodeMetricsAnswer) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[38]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3336,7 +3413,7 @@ func (x *NodeMetricsAnswer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeMetricsAnswer.ProtoReflect.Descriptor instead.
 func (*NodeMetricsAnswer) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{38}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *NodeMetricsAnswer) GetDocuments() []*MetricsDocument {
@@ -3355,7 +3432,7 @@ type NodeQueryError struct {
 
 func (x *NodeQueryError) Reset() {
 	*x = NodeQueryError{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[39]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3367,7 +3444,7 @@ func (x *NodeQueryError) String() string {
 func (*NodeQueryError) ProtoMessage() {}
 
 func (x *NodeQueryError) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[39]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3380,7 +3457,7 @@ func (x *NodeQueryError) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeQueryError.ProtoReflect.Descriptor instead.
 func (*NodeQueryError) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{39}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *NodeQueryError) GetCode() NodeQueryErrorCode {
@@ -3401,7 +3478,7 @@ type PublishConfigurationRequest struct {
 
 func (x *PublishConfigurationRequest) Reset() {
 	*x = PublishConfigurationRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[40]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3413,7 +3490,7 @@ func (x *PublishConfigurationRequest) String() string {
 func (*PublishConfigurationRequest) ProtoMessage() {}
 
 func (x *PublishConfigurationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[40]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3426,7 +3503,7 @@ func (x *PublishConfigurationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishConfigurationRequest.ProtoReflect.Descriptor instead.
 func (*PublishConfigurationRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{40}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *PublishConfigurationRequest) GetConfigDocument() []byte {
@@ -3461,7 +3538,7 @@ type PublishConfigurationResponse struct {
 
 func (x *PublishConfigurationResponse) Reset() {
 	*x = PublishConfigurationResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[41]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3473,7 +3550,7 @@ func (x *PublishConfigurationResponse) String() string {
 func (*PublishConfigurationResponse) ProtoMessage() {}
 
 func (x *PublishConfigurationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[41]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3486,7 +3563,7 @@ func (x *PublishConfigurationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishConfigurationResponse.ProtoReflect.Descriptor instead.
 func (*PublishConfigurationResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{41}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *PublishConfigurationResponse) GetRevision() string {
@@ -3525,7 +3602,7 @@ type AcquireAuthorityGrantRequest struct {
 
 func (x *AcquireAuthorityGrantRequest) Reset() {
 	*x = AcquireAuthorityGrantRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[42]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3537,7 +3614,7 @@ func (x *AcquireAuthorityGrantRequest) String() string {
 func (*AcquireAuthorityGrantRequest) ProtoMessage() {}
 
 func (x *AcquireAuthorityGrantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[42]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3550,7 +3627,7 @@ func (x *AcquireAuthorityGrantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AcquireAuthorityGrantRequest.ProtoReflect.Descriptor instead.
 func (*AcquireAuthorityGrantRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{42}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *AcquireAuthorityGrantRequest) GetScope() *Scope {
@@ -3611,7 +3688,7 @@ type AcquireAuthorityGrantResponse struct {
 
 func (x *AcquireAuthorityGrantResponse) Reset() {
 	*x = AcquireAuthorityGrantResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[43]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3623,7 +3700,7 @@ func (x *AcquireAuthorityGrantResponse) String() string {
 func (*AcquireAuthorityGrantResponse) ProtoMessage() {}
 
 func (x *AcquireAuthorityGrantResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[43]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3636,7 +3713,7 @@ func (x *AcquireAuthorityGrantResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AcquireAuthorityGrantResponse.ProtoReflect.Descriptor instead.
 func (*AcquireAuthorityGrantResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{43}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *AcquireAuthorityGrantResponse) GetJws() []byte {
@@ -3656,7 +3733,7 @@ type CommitRecoveryRequest struct {
 
 func (x *CommitRecoveryRequest) Reset() {
 	*x = CommitRecoveryRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[44]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3668,7 +3745,7 @@ func (x *CommitRecoveryRequest) String() string {
 func (*CommitRecoveryRequest) ProtoMessage() {}
 
 func (x *CommitRecoveryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[44]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3681,7 +3758,7 @@ func (x *CommitRecoveryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommitRecoveryRequest.ProtoReflect.Descriptor instead.
 func (*CommitRecoveryRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{44}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *CommitRecoveryRequest) GetRequest() *RecoveryCommit {
@@ -3708,7 +3785,7 @@ type CommitRecoveryResponse struct {
 
 func (x *CommitRecoveryResponse) Reset() {
 	*x = CommitRecoveryResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[45]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3720,7 +3797,7 @@ func (x *CommitRecoveryResponse) String() string {
 func (*CommitRecoveryResponse) ProtoMessage() {}
 
 func (x *CommitRecoveryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[45]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3733,7 +3810,7 @@ func (x *CommitRecoveryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommitRecoveryResponse.ProtoReflect.Descriptor instead.
 func (*CommitRecoveryResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{45}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *CommitRecoveryResponse) GetActivation() *Activation {
@@ -3760,7 +3837,7 @@ type MarkEmissionDeliveredRequest struct {
 
 func (x *MarkEmissionDeliveredRequest) Reset() {
 	*x = MarkEmissionDeliveredRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[46]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3772,7 +3849,7 @@ func (x *MarkEmissionDeliveredRequest) String() string {
 func (*MarkEmissionDeliveredRequest) ProtoMessage() {}
 
 func (x *MarkEmissionDeliveredRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[46]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3785,7 +3862,7 @@ func (x *MarkEmissionDeliveredRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkEmissionDeliveredRequest.ProtoReflect.Descriptor instead.
 func (*MarkEmissionDeliveredRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{46}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *MarkEmissionDeliveredRequest) GetScope() *Scope {
@@ -3810,7 +3887,7 @@ type MarkEmissionDeliveredResponse struct {
 
 func (x *MarkEmissionDeliveredResponse) Reset() {
 	*x = MarkEmissionDeliveredResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[47]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3822,7 +3899,7 @@ func (x *MarkEmissionDeliveredResponse) String() string {
 func (*MarkEmissionDeliveredResponse) ProtoMessage() {}
 
 func (x *MarkEmissionDeliveredResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[47]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3835,7 +3912,7 @@ func (x *MarkEmissionDeliveredResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkEmissionDeliveredResponse.ProtoReflect.Descriptor instead.
 func (*MarkEmissionDeliveredResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{47}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{48}
 }
 
 type ReadEmissionRequest struct {
@@ -3848,7 +3925,7 @@ type ReadEmissionRequest struct {
 
 func (x *ReadEmissionRequest) Reset() {
 	*x = ReadEmissionRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[48]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3860,7 +3937,7 @@ func (x *ReadEmissionRequest) String() string {
 func (*ReadEmissionRequest) ProtoMessage() {}
 
 func (x *ReadEmissionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[48]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3873,7 +3950,7 @@ func (x *ReadEmissionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadEmissionRequest.ProtoReflect.Descriptor instead.
 func (*ReadEmissionRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{48}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *ReadEmissionRequest) GetScope() *Scope {
@@ -3900,7 +3977,7 @@ type ReadEmissionResponse struct {
 
 func (x *ReadEmissionResponse) Reset() {
 	*x = ReadEmissionResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[49]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3912,7 +3989,7 @@ func (x *ReadEmissionResponse) String() string {
 func (*ReadEmissionResponse) ProtoMessage() {}
 
 func (x *ReadEmissionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[49]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3925,7 +4002,7 @@ func (x *ReadEmissionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadEmissionResponse.ProtoReflect.Descriptor instead.
 func (*ReadEmissionResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{49}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *ReadEmissionResponse) GetEmission() *Emission {
@@ -3951,7 +4028,7 @@ type CommitEmissionRequest struct {
 
 func (x *CommitEmissionRequest) Reset() {
 	*x = CommitEmissionRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[50]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3963,7 +4040,7 @@ func (x *CommitEmissionRequest) String() string {
 func (*CommitEmissionRequest) ProtoMessage() {}
 
 func (x *CommitEmissionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[50]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3976,7 +4053,7 @@ func (x *CommitEmissionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommitEmissionRequest.ProtoReflect.Descriptor instead.
 func (*CommitEmissionRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{50}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *CommitEmissionRequest) GetEmission() *Emission {
@@ -3994,7 +4071,7 @@ type CommitEmissionResponse struct {
 
 func (x *CommitEmissionResponse) Reset() {
 	*x = CommitEmissionResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[51]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4006,7 +4083,7 @@ func (x *CommitEmissionResponse) String() string {
 func (*CommitEmissionResponse) ProtoMessage() {}
 
 func (x *CommitEmissionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[51]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4019,7 +4096,7 @@ func (x *CommitEmissionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommitEmissionResponse.ProtoReflect.Descriptor instead.
 func (*CommitEmissionResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{51}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{52}
 }
 
 type CommitAckRequest struct {
@@ -4031,7 +4108,7 @@ type CommitAckRequest struct {
 
 func (x *CommitAckRequest) Reset() {
 	*x = CommitAckRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[52]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4043,7 +4120,7 @@ func (x *CommitAckRequest) String() string {
 func (*CommitAckRequest) ProtoMessage() {}
 
 func (x *CommitAckRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[52]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4056,7 +4133,7 @@ func (x *CommitAckRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommitAckRequest.ProtoReflect.Descriptor instead.
 func (*CommitAckRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{52}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *CommitAckRequest) GetRequest() *AckRequest {
@@ -4074,7 +4151,7 @@ type CommitAckResponse struct {
 
 func (x *CommitAckResponse) Reset() {
 	*x = CommitAckResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[53]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4086,7 +4163,7 @@ func (x *CommitAckResponse) String() string {
 func (*CommitAckResponse) ProtoMessage() {}
 
 func (x *CommitAckResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[53]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4099,7 +4176,7 @@ func (x *CommitAckResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommitAckResponse.ProtoReflect.Descriptor instead.
 func (*CommitAckResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{53}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{54}
 }
 
 type ReadScopeRequest struct {
@@ -4111,7 +4188,7 @@ type ReadScopeRequest struct {
 
 func (x *ReadScopeRequest) Reset() {
 	*x = ReadScopeRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[54]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4123,7 +4200,7 @@ func (x *ReadScopeRequest) String() string {
 func (*ReadScopeRequest) ProtoMessage() {}
 
 func (x *ReadScopeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[54]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4136,7 +4213,7 @@ func (x *ReadScopeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadScopeRequest.ProtoReflect.Descriptor instead.
 func (*ReadScopeRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{54}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ReadScopeRequest) GetScope() *Scope {
@@ -4156,7 +4233,7 @@ type ReadScopeResponse struct {
 
 func (x *ReadScopeResponse) Reset() {
 	*x = ReadScopeResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[55]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4168,7 +4245,7 @@ func (x *ReadScopeResponse) String() string {
 func (*ReadScopeResponse) ProtoMessage() {}
 
 func (x *ReadScopeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[55]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4181,7 +4258,7 @@ func (x *ReadScopeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadScopeResponse.ProtoReflect.Descriptor instead.
 func (*ReadScopeResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{55}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *ReadScopeResponse) GetState() *ScopeState {
@@ -4209,7 +4286,7 @@ type ReadConfigurationRequest struct {
 
 func (x *ReadConfigurationRequest) Reset() {
 	*x = ReadConfigurationRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[56]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4221,7 +4298,7 @@ func (x *ReadConfigurationRequest) String() string {
 func (*ReadConfigurationRequest) ProtoMessage() {}
 
 func (x *ReadConfigurationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[56]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4234,7 +4311,7 @@ func (x *ReadConfigurationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadConfigurationRequest.ProtoReflect.Descriptor instead.
 func (*ReadConfigurationRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{56}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *ReadConfigurationRequest) GetScope() *Scope {
@@ -4268,7 +4345,7 @@ type ReadConfigurationResponse struct {
 
 func (x *ReadConfigurationResponse) Reset() {
 	*x = ReadConfigurationResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[57]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4280,7 +4357,7 @@ func (x *ReadConfigurationResponse) String() string {
 func (*ReadConfigurationResponse) ProtoMessage() {}
 
 func (x *ReadConfigurationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[57]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4293,7 +4370,7 @@ func (x *ReadConfigurationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadConfigurationResponse.ProtoReflect.Descriptor instead.
 func (*ReadConfigurationResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{57}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *ReadConfigurationResponse) GetDocument() []byte {
@@ -4320,7 +4397,7 @@ type ReadActivationRequest struct {
 
 func (x *ReadActivationRequest) Reset() {
 	*x = ReadActivationRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[58]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4332,7 +4409,7 @@ func (x *ReadActivationRequest) String() string {
 func (*ReadActivationRequest) ProtoMessage() {}
 
 func (x *ReadActivationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[58]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4345,7 +4422,7 @@ func (x *ReadActivationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadActivationRequest.ProtoReflect.Descriptor instead.
 func (*ReadActivationRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{58}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *ReadActivationRequest) GetScope() *Scope {
@@ -4372,7 +4449,7 @@ type ReadActivationResponse struct {
 
 func (x *ReadActivationResponse) Reset() {
 	*x = ReadActivationResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[59]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4384,7 +4461,7 @@ func (x *ReadActivationResponse) String() string {
 func (*ReadActivationResponse) ProtoMessage() {}
 
 func (x *ReadActivationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[59]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4397,7 +4474,7 @@ func (x *ReadActivationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadActivationResponse.ProtoReflect.Descriptor instead.
 func (*ReadActivationResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{59}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *ReadActivationResponse) GetActivation() *Activation {
@@ -4432,7 +4509,7 @@ type CommitActivationRequest struct {
 
 func (x *CommitActivationRequest) Reset() {
 	*x = CommitActivationRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[60]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4444,7 +4521,7 @@ func (x *CommitActivationRequest) String() string {
 func (*CommitActivationRequest) ProtoMessage() {}
 
 func (x *CommitActivationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[60]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4457,7 +4534,7 @@ func (x *CommitActivationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommitActivationRequest.ProtoReflect.Descriptor instead.
 func (*CommitActivationRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{60}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *CommitActivationRequest) GetScope() *Scope {
@@ -4540,7 +4617,7 @@ type CommitActivationResponse struct {
 
 func (x *CommitActivationResponse) Reset() {
 	*x = CommitActivationResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[61]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4552,7 +4629,7 @@ func (x *CommitActivationResponse) String() string {
 func (*CommitActivationResponse) ProtoMessage() {}
 
 func (x *CommitActivationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[61]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4565,7 +4642,7 @@ func (x *CommitActivationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommitActivationResponse.ProtoReflect.Descriptor instead.
 func (*CommitActivationResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{61}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *CommitActivationResponse) GetActivation() *Activation {
@@ -4593,7 +4670,7 @@ type ReadBrokerConfigurationRequest struct {
 
 func (x *ReadBrokerConfigurationRequest) Reset() {
 	*x = ReadBrokerConfigurationRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[62]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4605,7 +4682,7 @@ func (x *ReadBrokerConfigurationRequest) String() string {
 func (*ReadBrokerConfigurationRequest) ProtoMessage() {}
 
 func (x *ReadBrokerConfigurationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[62]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4618,7 +4695,7 @@ func (x *ReadBrokerConfigurationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadBrokerConfigurationRequest.ProtoReflect.Descriptor instead.
 func (*ReadBrokerConfigurationRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{62}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *ReadBrokerConfigurationRequest) GetScope() *Scope {
@@ -4652,7 +4729,7 @@ type ReadBrokerConfigurationResponse struct {
 
 func (x *ReadBrokerConfigurationResponse) Reset() {
 	*x = ReadBrokerConfigurationResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[63]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4664,7 +4741,7 @@ func (x *ReadBrokerConfigurationResponse) String() string {
 func (*ReadBrokerConfigurationResponse) ProtoMessage() {}
 
 func (x *ReadBrokerConfigurationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[63]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4677,7 +4754,7 @@ func (x *ReadBrokerConfigurationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadBrokerConfigurationResponse.ProtoReflect.Descriptor instead.
 func (*ReadBrokerConfigurationResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{63}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *ReadBrokerConfigurationResponse) GetDocument() []byte {
@@ -4703,7 +4780,7 @@ type ReadBrokerScopeRequest struct {
 
 func (x *ReadBrokerScopeRequest) Reset() {
 	*x = ReadBrokerScopeRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[64]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4715,7 +4792,7 @@ func (x *ReadBrokerScopeRequest) String() string {
 func (*ReadBrokerScopeRequest) ProtoMessage() {}
 
 func (x *ReadBrokerScopeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[64]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4728,7 +4805,7 @@ func (x *ReadBrokerScopeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadBrokerScopeRequest.ProtoReflect.Descriptor instead.
 func (*ReadBrokerScopeRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{64}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *ReadBrokerScopeRequest) GetScope() *Scope {
@@ -4748,7 +4825,7 @@ type ReadBrokerScopeResponse struct {
 
 func (x *ReadBrokerScopeResponse) Reset() {
 	*x = ReadBrokerScopeResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[65]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4760,7 +4837,7 @@ func (x *ReadBrokerScopeResponse) String() string {
 func (*ReadBrokerScopeResponse) ProtoMessage() {}
 
 func (x *ReadBrokerScopeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[65]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4773,7 +4850,7 @@ func (x *ReadBrokerScopeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadBrokerScopeResponse.ProtoReflect.Descriptor instead.
 func (*ReadBrokerScopeResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{65}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *ReadBrokerScopeResponse) GetState() *ScopeState {
@@ -4800,7 +4877,7 @@ type ReadBrokerActivationRequest struct {
 
 func (x *ReadBrokerActivationRequest) Reset() {
 	*x = ReadBrokerActivationRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[66]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4812,7 +4889,7 @@ func (x *ReadBrokerActivationRequest) String() string {
 func (*ReadBrokerActivationRequest) ProtoMessage() {}
 
 func (x *ReadBrokerActivationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[66]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4825,7 +4902,7 @@ func (x *ReadBrokerActivationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadBrokerActivationRequest.ProtoReflect.Descriptor instead.
 func (*ReadBrokerActivationRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{66}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *ReadBrokerActivationRequest) GetScope() *Scope {
@@ -4852,7 +4929,7 @@ type ReadBrokerActivationResponse struct {
 
 func (x *ReadBrokerActivationResponse) Reset() {
 	*x = ReadBrokerActivationResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[67]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4864,7 +4941,7 @@ func (x *ReadBrokerActivationResponse) String() string {
 func (*ReadBrokerActivationResponse) ProtoMessage() {}
 
 func (x *ReadBrokerActivationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[67]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4877,7 +4954,7 @@ func (x *ReadBrokerActivationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadBrokerActivationResponse.ProtoReflect.Descriptor instead.
 func (*ReadBrokerActivationResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{67}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *ReadBrokerActivationResponse) GetActivation() *Activation {
@@ -4902,7 +4979,7 @@ type GetCandidateRequest struct {
 
 func (x *GetCandidateRequest) Reset() {
 	*x = GetCandidateRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[68]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4914,7 +4991,7 @@ func (x *GetCandidateRequest) String() string {
 func (*GetCandidateRequest) ProtoMessage() {}
 
 func (x *GetCandidateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[68]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4927,7 +5004,7 @@ func (x *GetCandidateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCandidateRequest.ProtoReflect.Descriptor instead.
 func (*GetCandidateRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{68}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{69}
 }
 
 type GetCandidateResponse struct {
@@ -4939,7 +5016,7 @@ type GetCandidateResponse struct {
 
 func (x *GetCandidateResponse) Reset() {
 	*x = GetCandidateResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[69]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4951,7 +5028,7 @@ func (x *GetCandidateResponse) String() string {
 func (*GetCandidateResponse) ProtoMessage() {}
 
 func (x *GetCandidateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[69]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4964,7 +5041,7 @@ func (x *GetCandidateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCandidateResponse.ProtoReflect.Descriptor instead.
 func (*GetCandidateResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{69}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *GetCandidateResponse) GetCandidate() *OwnerCandidate {
@@ -4987,7 +5064,7 @@ type ChangeOwnerRequest struct {
 
 func (x *ChangeOwnerRequest) Reset() {
 	*x = ChangeOwnerRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[70]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4999,7 +5076,7 @@ func (x *ChangeOwnerRequest) String() string {
 func (*ChangeOwnerRequest) ProtoMessage() {}
 
 func (x *ChangeOwnerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[70]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5012,7 +5089,7 @@ func (x *ChangeOwnerRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeOwnerRequest.ProtoReflect.Descriptor instead.
 func (*ChangeOwnerRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{70}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *ChangeOwnerRequest) GetScope() *Scope {
@@ -5060,7 +5137,7 @@ type ChangeOwnerResponse struct {
 
 func (x *ChangeOwnerResponse) Reset() {
 	*x = ChangeOwnerResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[71]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5072,7 +5149,7 @@ func (x *ChangeOwnerResponse) String() string {
 func (*ChangeOwnerResponse) ProtoMessage() {}
 
 func (x *ChangeOwnerResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[71]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5085,7 +5162,7 @@ func (x *ChangeOwnerResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeOwnerResponse.ProtoReflect.Descriptor instead.
 func (*ChangeOwnerResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{71}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *ChangeOwnerResponse) GetState() *ScopeState {
@@ -5113,7 +5190,7 @@ type ReadProjectionRequest struct {
 
 func (x *ReadProjectionRequest) Reset() {
 	*x = ReadProjectionRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[72]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5125,7 +5202,7 @@ func (x *ReadProjectionRequest) String() string {
 func (*ReadProjectionRequest) ProtoMessage() {}
 
 func (x *ReadProjectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[72]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5138,7 +5215,7 @@ func (x *ReadProjectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadProjectionRequest.ProtoReflect.Descriptor instead.
 func (*ReadProjectionRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{72}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *ReadProjectionRequest) GetTelemetryIncarnationId() string {
@@ -5172,7 +5249,7 @@ type ReadProjectionResponse struct {
 
 func (x *ReadProjectionResponse) Reset() {
 	*x = ReadProjectionResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[73]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5184,7 +5261,7 @@ func (x *ReadProjectionResponse) String() string {
 func (*ReadProjectionResponse) ProtoMessage() {}
 
 func (x *ReadProjectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[73]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5197,7 +5274,7 @@ func (x *ReadProjectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadProjectionResponse.ProtoReflect.Descriptor instead.
 func (*ReadProjectionResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{73}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *ReadProjectionResponse) GetSnapshot() *ProjectionSnapshot {
@@ -5226,7 +5303,7 @@ type QueryNodeMetricsRequest struct {
 
 func (x *QueryNodeMetricsRequest) Reset() {
 	*x = QueryNodeMetricsRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[74]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5238,7 +5315,7 @@ func (x *QueryNodeMetricsRequest) String() string {
 func (*QueryNodeMetricsRequest) ProtoMessage() {}
 
 func (x *QueryNodeMetricsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[74]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5251,7 +5328,7 @@ func (x *QueryNodeMetricsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryNodeMetricsRequest.ProtoReflect.Descriptor instead.
 func (*QueryNodeMetricsRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{74}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *QueryNodeMetricsRequest) GetScope() *Scope {
@@ -5288,7 +5365,7 @@ type QueryNodeMetricsResponse struct {
 
 func (x *QueryNodeMetricsResponse) Reset() {
 	*x = QueryNodeMetricsResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[75]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5300,7 +5377,7 @@ func (x *QueryNodeMetricsResponse) String() string {
 func (*QueryNodeMetricsResponse) ProtoMessage() {}
 
 func (x *QueryNodeMetricsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[75]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5313,7 +5390,7 @@ func (x *QueryNodeMetricsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryNodeMetricsResponse.ProtoReflect.Descriptor instead.
 func (*QueryNodeMetricsResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{75}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *QueryNodeMetricsResponse) GetStatus() NodeQueryStatus {
@@ -5353,7 +5430,7 @@ type ClaimOwnerRequest struct {
 
 func (x *ClaimOwnerRequest) Reset() {
 	*x = ClaimOwnerRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[76]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5365,7 +5442,7 @@ func (x *ClaimOwnerRequest) String() string {
 func (*ClaimOwnerRequest) ProtoMessage() {}
 
 func (x *ClaimOwnerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[76]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5378,7 +5455,7 @@ func (x *ClaimOwnerRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClaimOwnerRequest.ProtoReflect.Descriptor instead.
 func (*ClaimOwnerRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{76}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *ClaimOwnerRequest) GetScope() *Scope {
@@ -5447,7 +5524,7 @@ type ClaimOwnerResponse struct {
 
 func (x *ClaimOwnerResponse) Reset() {
 	*x = ClaimOwnerResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[77]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5459,7 +5536,7 @@ func (x *ClaimOwnerResponse) String() string {
 func (*ClaimOwnerResponse) ProtoMessage() {}
 
 func (x *ClaimOwnerResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[77]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5472,7 +5549,7 @@ func (x *ClaimOwnerResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClaimOwnerResponse.ProtoReflect.Descriptor instead.
 func (*ClaimOwnerResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{77}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *ClaimOwnerResponse) GetState() *ScopeState {
@@ -5498,7 +5575,7 @@ type ClaimableScopesRequest struct {
 
 func (x *ClaimableScopesRequest) Reset() {
 	*x = ClaimableScopesRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[78]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5510,7 +5587,7 @@ func (x *ClaimableScopesRequest) String() string {
 func (*ClaimableScopesRequest) ProtoMessage() {}
 
 func (x *ClaimableScopesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[78]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5523,7 +5600,7 @@ func (x *ClaimableScopesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClaimableScopesRequest.ProtoReflect.Descriptor instead.
 func (*ClaimableScopesRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{78}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *ClaimableScopesRequest) GetInstanceId() string {
@@ -5543,7 +5620,7 @@ type ClaimableScopesResponse struct {
 
 func (x *ClaimableScopesResponse) Reset() {
 	*x = ClaimableScopesResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[79]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5555,7 +5632,7 @@ func (x *ClaimableScopesResponse) String() string {
 func (*ClaimableScopesResponse) ProtoMessage() {}
 
 func (x *ClaimableScopesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[79]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5568,7 +5645,7 @@ func (x *ClaimableScopesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClaimableScopesResponse.ProtoReflect.Descriptor instead.
 func (*ClaimableScopesResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{79}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *ClaimableScopesResponse) GetSnapshot() *ClaimableSnapshot {
@@ -5601,7 +5678,7 @@ type HandoffRequest struct {
 
 func (x *HandoffRequest) Reset() {
 	*x = HandoffRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[80]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5613,7 +5690,7 @@ func (x *HandoffRequest) String() string {
 func (*HandoffRequest) ProtoMessage() {}
 
 func (x *HandoffRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[80]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5626,7 +5703,7 @@ func (x *HandoffRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HandoffRequest.ProtoReflect.Descriptor instead.
 func (*HandoffRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{80}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *HandoffRequest) GetScope() *Scope {
@@ -5695,7 +5772,7 @@ type HandoffResponse struct {
 
 func (x *HandoffResponse) Reset() {
 	*x = HandoffResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[81]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5707,7 +5784,7 @@ func (x *HandoffResponse) String() string {
 func (*HandoffResponse) ProtoMessage() {}
 
 func (x *HandoffResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[81]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5720,7 +5797,7 @@ func (x *HandoffResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HandoffResponse.ProtoReflect.Descriptor instead.
 func (*HandoffResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{81}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *HandoffResponse) GetState() *ScopeState {
@@ -5747,7 +5824,7 @@ type DrainRequest struct {
 
 func (x *DrainRequest) Reset() {
 	*x = DrainRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[82]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5759,7 +5836,7 @@ func (x *DrainRequest) String() string {
 func (*DrainRequest) ProtoMessage() {}
 
 func (x *DrainRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[82]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5772,7 +5849,7 @@ func (x *DrainRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DrainRequest.ProtoReflect.Descriptor instead.
 func (*DrainRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{82}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *DrainRequest) GetInstanceId() string {
@@ -5799,7 +5876,7 @@ type DrainResponse struct {
 
 func (x *DrainResponse) Reset() {
 	*x = DrainResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[83]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5811,7 +5888,7 @@ func (x *DrainResponse) String() string {
 func (*DrainResponse) ProtoMessage() {}
 
 func (x *DrainResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[83]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5824,7 +5901,7 @@ func (x *DrainResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DrainResponse.ProtoReflect.Descriptor instead.
 func (*DrainResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{83}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *DrainResponse) GetResult() *DrainResult {
@@ -5850,7 +5927,7 @@ type GetRouteCandidateRequest struct {
 
 func (x *GetRouteCandidateRequest) Reset() {
 	*x = GetRouteCandidateRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[84]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5862,7 +5939,7 @@ func (x *GetRouteCandidateRequest) String() string {
 func (*GetRouteCandidateRequest) ProtoMessage() {}
 
 func (x *GetRouteCandidateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[84]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5875,7 +5952,7 @@ func (x *GetRouteCandidateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRouteCandidateRequest.ProtoReflect.Descriptor instead.
 func (*GetRouteCandidateRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{84}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *GetRouteCandidateRequest) GetScope() *Scope {
@@ -5895,7 +5972,7 @@ type GetRouteCandidateResponse struct {
 
 func (x *GetRouteCandidateResponse) Reset() {
 	*x = GetRouteCandidateResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[85]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5907,7 +5984,7 @@ func (x *GetRouteCandidateResponse) String() string {
 func (*GetRouteCandidateResponse) ProtoMessage() {}
 
 func (x *GetRouteCandidateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[85]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5920,7 +5997,7 @@ func (x *GetRouteCandidateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRouteCandidateResponse.ProtoReflect.Descriptor instead.
 func (*GetRouteCandidateResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{85}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *GetRouteCandidateResponse) GetScope() *Scope {
@@ -5946,7 +6023,7 @@ type ReadRouteRequest struct {
 
 func (x *ReadRouteRequest) Reset() {
 	*x = ReadRouteRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[86]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5958,7 +6035,7 @@ func (x *ReadRouteRequest) String() string {
 func (*ReadRouteRequest) ProtoMessage() {}
 
 func (x *ReadRouteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[86]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5971,7 +6048,7 @@ func (x *ReadRouteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadRouteRequest.ProtoReflect.Descriptor instead.
 func (*ReadRouteRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{86}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *ReadRouteRequest) GetScope() *Scope {
@@ -5991,7 +6068,7 @@ type ReadRouteResponse struct {
 
 func (x *ReadRouteResponse) Reset() {
 	*x = ReadRouteResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[87]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6003,7 +6080,7 @@ func (x *ReadRouteResponse) String() string {
 func (*ReadRouteResponse) ProtoMessage() {}
 
 func (x *ReadRouteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[87]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6016,7 +6093,7 @@ func (x *ReadRouteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadRouteResponse.ProtoReflect.Descriptor instead.
 func (*ReadRouteResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{87}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *ReadRouteResponse) GetRoute() *Route {
@@ -6047,7 +6124,7 @@ type AdmitRequest struct {
 
 func (x *AdmitRequest) Reset() {
 	*x = AdmitRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[88]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6059,7 +6136,7 @@ func (x *AdmitRequest) String() string {
 func (*AdmitRequest) ProtoMessage() {}
 
 func (x *AdmitRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[88]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6072,7 +6149,7 @@ func (x *AdmitRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdmitRequest.ProtoReflect.Descriptor instead.
 func (*AdmitRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{88}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *AdmitRequest) GetSession() *RenewLeaseRequest {
@@ -6126,7 +6203,7 @@ type AdmitResponse struct {
 
 func (x *AdmitResponse) Reset() {
 	*x = AdmitResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[89]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6138,7 +6215,7 @@ func (x *AdmitResponse) String() string {
 func (*AdmitResponse) ProtoMessage() {}
 
 func (x *AdmitResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[89]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6151,7 +6228,7 @@ func (x *AdmitResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdmitResponse.ProtoReflect.Descriptor instead.
 func (*AdmitResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{89}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *AdmitResponse) GetResult() *v12.AdmitResult {
@@ -6171,7 +6248,7 @@ type LocateScopeRequest struct {
 
 func (x *LocateScopeRequest) Reset() {
 	*x = LocateScopeRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[90]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6183,7 +6260,7 @@ func (x *LocateScopeRequest) String() string {
 func (*LocateScopeRequest) ProtoMessage() {}
 
 func (x *LocateScopeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[90]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6196,7 +6273,7 @@ func (x *LocateScopeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LocateScopeRequest.ProtoReflect.Descriptor instead.
 func (*LocateScopeRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{90}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *LocateScopeRequest) GetScope() *Scope {
@@ -6224,7 +6301,7 @@ type LocateScopeResponse struct {
 
 func (x *LocateScopeResponse) Reset() {
 	*x = LocateScopeResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[91]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6236,7 +6313,7 @@ func (x *LocateScopeResponse) String() string {
 func (*LocateScopeResponse) ProtoMessage() {}
 
 func (x *LocateScopeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[91]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6249,7 +6326,7 @@ func (x *LocateScopeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LocateScopeResponse.ProtoReflect.Descriptor instead.
 func (*LocateScopeResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{91}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *LocateScopeResponse) GetControlAddress() string {
@@ -6285,7 +6362,7 @@ type ListAlertRulesRequest struct {
 
 func (x *ListAlertRulesRequest) Reset() {
 	*x = ListAlertRulesRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[92]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6297,7 +6374,7 @@ func (x *ListAlertRulesRequest) String() string {
 func (*ListAlertRulesRequest) ProtoMessage() {}
 
 func (x *ListAlertRulesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[92]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6310,7 +6387,7 @@ func (x *ListAlertRulesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAlertRulesRequest.ProtoReflect.Descriptor instead.
 func (*ListAlertRulesRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{92}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *ListAlertRulesRequest) GetScope() *Scope {
@@ -6344,7 +6421,7 @@ type ListAlertRulesResponse struct {
 
 func (x *ListAlertRulesResponse) Reset() {
 	*x = ListAlertRulesResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[93]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6356,7 +6433,7 @@ func (x *ListAlertRulesResponse) String() string {
 func (*ListAlertRulesResponse) ProtoMessage() {}
 
 func (x *ListAlertRulesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[93]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6369,7 +6446,7 @@ func (x *ListAlertRulesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAlertRulesResponse.ProtoReflect.Descriptor instead.
 func (*ListAlertRulesResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{93}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *ListAlertRulesResponse) GetRules() []*v13.Rule {
@@ -6401,7 +6478,7 @@ type AlertTransition struct {
 
 func (x *AlertTransition) Reset() {
 	*x = AlertTransition{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[94]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6413,7 +6490,7 @@ func (x *AlertTransition) String() string {
 func (*AlertTransition) ProtoMessage() {}
 
 func (x *AlertTransition) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[94]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6426,7 +6503,7 @@ func (x *AlertTransition) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AlertTransition.ProtoReflect.Descriptor instead.
 func (*AlertTransition) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{94}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *AlertTransition) GetRuleId() string {
@@ -6490,7 +6567,7 @@ type RecordAlertTransitionsRequest struct {
 
 func (x *RecordAlertTransitionsRequest) Reset() {
 	*x = RecordAlertTransitionsRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[95]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6502,7 +6579,7 @@ func (x *RecordAlertTransitionsRequest) String() string {
 func (*RecordAlertTransitionsRequest) ProtoMessage() {}
 
 func (x *RecordAlertTransitionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[95]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6515,7 +6592,7 @@ func (x *RecordAlertTransitionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordAlertTransitionsRequest.ProtoReflect.Descriptor instead.
 func (*RecordAlertTransitionsRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{95}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *RecordAlertTransitionsRequest) GetScope() *Scope {
@@ -6554,7 +6631,7 @@ type RecordAlertTransitionsResponse struct {
 
 func (x *RecordAlertTransitionsResponse) Reset() {
 	*x = RecordAlertTransitionsResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[96]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6566,7 +6643,7 @@ func (x *RecordAlertTransitionsResponse) String() string {
 func (*RecordAlertTransitionsResponse) ProtoMessage() {}
 
 func (x *RecordAlertTransitionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[96]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6579,7 +6656,7 @@ func (x *RecordAlertTransitionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordAlertTransitionsResponse.ProtoReflect.Descriptor instead.
 func (*RecordAlertTransitionsResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{96}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{97}
 }
 
 type AdmitWorkloadOfferRequest struct {
@@ -6592,7 +6669,7 @@ type AdmitWorkloadOfferRequest struct {
 
 func (x *AdmitWorkloadOfferRequest) Reset() {
 	*x = AdmitWorkloadOfferRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[97]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6604,7 +6681,7 @@ func (x *AdmitWorkloadOfferRequest) String() string {
 func (*AdmitWorkloadOfferRequest) ProtoMessage() {}
 
 func (x *AdmitWorkloadOfferRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[97]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6617,7 +6694,7 @@ func (x *AdmitWorkloadOfferRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdmitWorkloadOfferRequest.ProtoReflect.Descriptor instead.
 func (*AdmitWorkloadOfferRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{97}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *AdmitWorkloadOfferRequest) GetSession() *RenewLeaseRequest {
@@ -6644,7 +6721,7 @@ type RenewWorkloadOfferRequest struct {
 
 func (x *RenewWorkloadOfferRequest) Reset() {
 	*x = RenewWorkloadOfferRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[98]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6656,7 +6733,7 @@ func (x *RenewWorkloadOfferRequest) String() string {
 func (*RenewWorkloadOfferRequest) ProtoMessage() {}
 
 func (x *RenewWorkloadOfferRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[98]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6669,7 +6746,7 @@ func (x *RenewWorkloadOfferRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RenewWorkloadOfferRequest.ProtoReflect.Descriptor instead.
 func (*RenewWorkloadOfferRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{98}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *RenewWorkloadOfferRequest) GetSession() *RenewLeaseRequest {
@@ -6696,7 +6773,7 @@ type RegisterWorkloadFromHostRequest struct {
 
 func (x *RegisterWorkloadFromHostRequest) Reset() {
 	*x = RegisterWorkloadFromHostRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[99]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6708,7 +6785,7 @@ func (x *RegisterWorkloadFromHostRequest) String() string {
 func (*RegisterWorkloadFromHostRequest) ProtoMessage() {}
 
 func (x *RegisterWorkloadFromHostRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[99]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6721,7 +6798,7 @@ func (x *RegisterWorkloadFromHostRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterWorkloadFromHostRequest.ProtoReflect.Descriptor instead.
 func (*RegisterWorkloadFromHostRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{99}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *RegisterWorkloadFromHostRequest) GetSession() *RenewLeaseRequest {
@@ -6755,7 +6832,7 @@ type RegisterNodeWorkloadRequest struct {
 
 func (x *RegisterNodeWorkloadRequest) Reset() {
 	*x = RegisterNodeWorkloadRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[100]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6767,7 +6844,7 @@ func (x *RegisterNodeWorkloadRequest) String() string {
 func (*RegisterNodeWorkloadRequest) ProtoMessage() {}
 
 func (x *RegisterNodeWorkloadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[100]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6780,7 +6857,7 @@ func (x *RegisterNodeWorkloadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterNodeWorkloadRequest.ProtoReflect.Descriptor instead.
 func (*RegisterNodeWorkloadRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{100}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *RegisterNodeWorkloadRequest) GetScope() *Scope {
@@ -6813,7 +6890,7 @@ type RegisterNodeWorkloadResponse struct {
 
 func (x *RegisterNodeWorkloadResponse) Reset() {
 	*x = RegisterNodeWorkloadResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[101]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6825,7 +6902,7 @@ func (x *RegisterNodeWorkloadResponse) String() string {
 func (*RegisterNodeWorkloadResponse) ProtoMessage() {}
 
 func (x *RegisterNodeWorkloadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[101]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6838,7 +6915,7 @@ func (x *RegisterNodeWorkloadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterNodeWorkloadResponse.ProtoReflect.Descriptor instead.
 func (*RegisterNodeWorkloadResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{101}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *RegisterNodeWorkloadResponse) GetResponse() *v11.RegisterWorkloadFromHostResponse {
@@ -6864,7 +6941,7 @@ type ReadFlowEventsRequest struct {
 
 func (x *ReadFlowEventsRequest) Reset() {
 	*x = ReadFlowEventsRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[102]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6876,7 +6953,7 @@ func (x *ReadFlowEventsRequest) String() string {
 func (*ReadFlowEventsRequest) ProtoMessage() {}
 
 func (x *ReadFlowEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[102]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6889,7 +6966,7 @@ func (x *ReadFlowEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadFlowEventsRequest.ProtoReflect.Descriptor instead.
 func (*ReadFlowEventsRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{102}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *ReadFlowEventsRequest) GetScope() *Scope {
@@ -6926,7 +7003,7 @@ type FlowEventEntry struct {
 
 func (x *FlowEventEntry) Reset() {
 	*x = FlowEventEntry{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[103]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6938,7 +7015,7 @@ func (x *FlowEventEntry) String() string {
 func (*FlowEventEntry) ProtoMessage() {}
 
 func (x *FlowEventEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[103]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6951,7 +7028,7 @@ func (x *FlowEventEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FlowEventEntry.ProtoReflect.Descriptor instead.
 func (*FlowEventEntry) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{103}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *FlowEventEntry) GetIncarnationId() string {
@@ -6993,7 +7070,7 @@ type ReadFlowEventsResponse struct {
 
 func (x *ReadFlowEventsResponse) Reset() {
 	*x = ReadFlowEventsResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[104]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7005,7 +7082,7 @@ func (x *ReadFlowEventsResponse) String() string {
 func (*ReadFlowEventsResponse) ProtoMessage() {}
 
 func (x *ReadFlowEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[104]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7018,7 +7095,7 @@ func (x *ReadFlowEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadFlowEventsResponse.ProtoReflect.Descriptor instead.
 func (*ReadFlowEventsResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{104}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *ReadFlowEventsResponse) GetEntries() []*FlowEventEntry {
@@ -7059,7 +7136,7 @@ type AdmitWorkloadOfferResponse struct {
 
 func (x *AdmitWorkloadOfferResponse) Reset() {
 	*x = AdmitWorkloadOfferResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[105]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7071,7 +7148,7 @@ func (x *AdmitWorkloadOfferResponse) String() string {
 func (*AdmitWorkloadOfferResponse) ProtoMessage() {}
 
 func (x *AdmitWorkloadOfferResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[105]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7084,7 +7161,7 @@ func (x *AdmitWorkloadOfferResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdmitWorkloadOfferResponse.ProtoReflect.Descriptor instead.
 func (*AdmitWorkloadOfferResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{105}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *AdmitWorkloadOfferResponse) GetResponse() *v12.AdmitWorkloadOfferResponse {
@@ -7103,7 +7180,7 @@ type RenewWorkloadOfferResponse struct {
 
 func (x *RenewWorkloadOfferResponse) Reset() {
 	*x = RenewWorkloadOfferResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[106]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7115,7 +7192,7 @@ func (x *RenewWorkloadOfferResponse) String() string {
 func (*RenewWorkloadOfferResponse) ProtoMessage() {}
 
 func (x *RenewWorkloadOfferResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[106]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7128,7 +7205,7 @@ func (x *RenewWorkloadOfferResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RenewWorkloadOfferResponse.ProtoReflect.Descriptor instead.
 func (*RenewWorkloadOfferResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{106}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *RenewWorkloadOfferResponse) GetResponse() *v12.RenewWorkloadOfferResponse {
@@ -7147,7 +7224,7 @@ type RegisterWorkloadFromHostResponse struct {
 
 func (x *RegisterWorkloadFromHostResponse) Reset() {
 	*x = RegisterWorkloadFromHostResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[107]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7159,7 +7236,7 @@ func (x *RegisterWorkloadFromHostResponse) String() string {
 func (*RegisterWorkloadFromHostResponse) ProtoMessage() {}
 
 func (x *RegisterWorkloadFromHostResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[107]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7172,7 +7249,7 @@ func (x *RegisterWorkloadFromHostResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterWorkloadFromHostResponse.ProtoReflect.Descriptor instead.
 func (*RegisterWorkloadFromHostResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{107}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *RegisterWorkloadFromHostResponse) GetResponse() *v11.RegisterWorkloadFromHostResponse {
@@ -7197,7 +7274,7 @@ type NodeProbeAnswer struct {
 
 func (x *NodeProbeAnswer) Reset() {
 	*x = NodeProbeAnswer{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[108]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7209,7 +7286,7 @@ func (x *NodeProbeAnswer) String() string {
 func (*NodeProbeAnswer) ProtoMessage() {}
 
 func (x *NodeProbeAnswer) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[108]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7222,7 +7299,7 @@ func (x *NodeProbeAnswer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeProbeAnswer.ProtoReflect.Descriptor instead.
 func (*NodeProbeAnswer) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{108}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *NodeProbeAnswer) GetProbeId() string {
@@ -7286,7 +7363,7 @@ type PairFlowSample struct {
 
 func (x *PairFlowSample) Reset() {
 	*x = PairFlowSample{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[109]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7298,7 +7375,7 @@ func (x *PairFlowSample) String() string {
 func (*PairFlowSample) ProtoMessage() {}
 
 func (x *PairFlowSample) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[109]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7311,7 +7388,7 @@ func (x *PairFlowSample) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PairFlowSample.ProtoReflect.Descriptor instead.
 func (*PairFlowSample) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{109}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *PairFlowSample) GetObservedAtUnixMs() int64 {
@@ -7352,7 +7429,7 @@ type NodeFlowTapAnswer struct {
 
 func (x *NodeFlowTapAnswer) Reset() {
 	*x = NodeFlowTapAnswer{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[110]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7364,7 +7441,7 @@ func (x *NodeFlowTapAnswer) String() string {
 func (*NodeFlowTapAnswer) ProtoMessage() {}
 
 func (x *NodeFlowTapAnswer) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[110]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7377,7 +7454,7 @@ func (x *NodeFlowTapAnswer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeFlowTapAnswer.ProtoReflect.Descriptor instead.
 func (*NodeFlowTapAnswer) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{110}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *NodeFlowTapAnswer) GetSamples() []*PairFlowSample {
@@ -7405,7 +7482,7 @@ type QueryNodeProbeRequest struct {
 
 func (x *QueryNodeProbeRequest) Reset() {
 	*x = QueryNodeProbeRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[111]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7417,7 +7494,7 @@ func (x *QueryNodeProbeRequest) String() string {
 func (*QueryNodeProbeRequest) ProtoMessage() {}
 
 func (x *QueryNodeProbeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[111]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7430,7 +7507,7 @@ func (x *QueryNodeProbeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryNodeProbeRequest.ProtoReflect.Descriptor instead.
 func (*QueryNodeProbeRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{111}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *QueryNodeProbeRequest) GetScope() *Scope {
@@ -7465,7 +7542,7 @@ type QueryNodeProbeResponse struct {
 
 func (x *QueryNodeProbeResponse) Reset() {
 	*x = QueryNodeProbeResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[112]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7477,7 +7554,7 @@ func (x *QueryNodeProbeResponse) String() string {
 func (*QueryNodeProbeResponse) ProtoMessage() {}
 
 func (x *QueryNodeProbeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[112]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7490,7 +7567,7 @@ func (x *QueryNodeProbeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryNodeProbeResponse.ProtoReflect.Descriptor instead.
 func (*QueryNodeProbeResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{112}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *QueryNodeProbeResponse) GetStatus() NodeQueryStatus {
@@ -7525,7 +7602,7 @@ type QueryNodeFlowTapRequest struct {
 
 func (x *QueryNodeFlowTapRequest) Reset() {
 	*x = QueryNodeFlowTapRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[113]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7537,7 +7614,7 @@ func (x *QueryNodeFlowTapRequest) String() string {
 func (*QueryNodeFlowTapRequest) ProtoMessage() {}
 
 func (x *QueryNodeFlowTapRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[113]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7550,7 +7627,7 @@ func (x *QueryNodeFlowTapRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryNodeFlowTapRequest.ProtoReflect.Descriptor instead.
 func (*QueryNodeFlowTapRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{113}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *QueryNodeFlowTapRequest) GetScope() *Scope {
@@ -7585,7 +7662,7 @@ type QueryNodeFlowTapResponse struct {
 
 func (x *QueryNodeFlowTapResponse) Reset() {
 	*x = QueryNodeFlowTapResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[114]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7597,7 +7674,7 @@ func (x *QueryNodeFlowTapResponse) String() string {
 func (*QueryNodeFlowTapResponse) ProtoMessage() {}
 
 func (x *QueryNodeFlowTapResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[114]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7610,7 +7687,7 @@ func (x *QueryNodeFlowTapResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryNodeFlowTapResponse.ProtoReflect.Descriptor instead.
 func (*QueryNodeFlowTapResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{114}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *QueryNodeFlowTapResponse) GetStatus() NodeQueryStatus {
@@ -7648,7 +7725,7 @@ type MemoryDetail struct {
 
 func (x *MemoryDetail) Reset() {
 	*x = MemoryDetail{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[115]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7660,7 +7737,7 @@ func (x *MemoryDetail) String() string {
 func (*MemoryDetail) ProtoMessage() {}
 
 func (x *MemoryDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[115]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7673,7 +7750,7 @@ func (x *MemoryDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MemoryDetail.ProtoReflect.Descriptor instead.
 func (*MemoryDetail) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{115}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *MemoryDetail) GetTotalBytes() uint64 {
@@ -7734,7 +7811,7 @@ type ProcessInfo struct {
 
 func (x *ProcessInfo) Reset() {
 	*x = ProcessInfo{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[116]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7746,7 +7823,7 @@ func (x *ProcessInfo) String() string {
 func (*ProcessInfo) ProtoMessage() {}
 
 func (x *ProcessInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[116]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7759,7 +7836,7 @@ func (x *ProcessInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProcessInfo.ProtoReflect.Descriptor instead.
 func (*ProcessInfo) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{116}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *ProcessInfo) GetPid() uint32 {
@@ -7833,7 +7910,7 @@ type MountInfo struct {
 
 func (x *MountInfo) Reset() {
 	*x = MountInfo{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[117]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7845,7 +7922,7 @@ func (x *MountInfo) String() string {
 func (*MountInfo) ProtoMessage() {}
 
 func (x *MountInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[117]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7858,7 +7935,7 @@ func (x *MountInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MountInfo.ProtoReflect.Descriptor instead.
 func (*MountInfo) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{117}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *MountInfo) GetDevice() string {
@@ -7924,7 +8001,7 @@ type SocketSummary struct {
 
 func (x *SocketSummary) Reset() {
 	*x = SocketSummary{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[118]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7936,7 +8013,7 @@ func (x *SocketSummary) String() string {
 func (*SocketSummary) ProtoMessage() {}
 
 func (x *SocketSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[118]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7949,7 +8026,7 @@ func (x *SocketSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SocketSummary.ProtoReflect.Descriptor instead.
 func (*SocketSummary) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{118}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *SocketSummary) GetTcpEstablished() uint32 {
@@ -8010,7 +8087,7 @@ type PeerHealth struct {
 
 func (x *PeerHealth) Reset() {
 	*x = PeerHealth{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[119]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8022,7 +8099,7 @@ func (x *PeerHealth) String() string {
 func (*PeerHealth) ProtoMessage() {}
 
 func (x *PeerHealth) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[119]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8035,7 +8112,7 @@ func (x *PeerHealth) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PeerHealth.ProtoReflect.Descriptor instead.
 func (*PeerHealth) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{119}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *PeerHealth) GetPeerId() string {
@@ -8107,7 +8184,7 @@ type TopPortCounter struct {
 
 func (x *TopPortCounter) Reset() {
 	*x = TopPortCounter{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[120]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8119,7 +8196,7 @@ func (x *TopPortCounter) String() string {
 func (*TopPortCounter) ProtoMessage() {}
 
 func (x *TopPortCounter) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[120]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8132,7 +8209,7 @@ func (x *TopPortCounter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TopPortCounter.ProtoReflect.Descriptor instead.
 func (*TopPortCounter) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{120}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *TopPortCounter) GetProtocol() string {
@@ -8190,7 +8267,7 @@ type NodeDiagnosticsAnswer struct {
 
 func (x *NodeDiagnosticsAnswer) Reset() {
 	*x = NodeDiagnosticsAnswer{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[121]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8202,7 +8279,7 @@ func (x *NodeDiagnosticsAnswer) String() string {
 func (*NodeDiagnosticsAnswer) ProtoMessage() {}
 
 func (x *NodeDiagnosticsAnswer) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[121]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8215,7 +8292,7 @@ func (x *NodeDiagnosticsAnswer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeDiagnosticsAnswer.ProtoReflect.Descriptor instead.
 func (*NodeDiagnosticsAnswer) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{121}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *NodeDiagnosticsAnswer) GetObservedAtMs() int64 {
@@ -8316,7 +8393,7 @@ type NodeLogEntry struct {
 
 func (x *NodeLogEntry) Reset() {
 	*x = NodeLogEntry{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[122]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8328,7 +8405,7 @@ func (x *NodeLogEntry) String() string {
 func (*NodeLogEntry) ProtoMessage() {}
 
 func (x *NodeLogEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[122]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8341,7 +8418,7 @@ func (x *NodeLogEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeLogEntry.ProtoReflect.Descriptor instead.
 func (*NodeLogEntry) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{122}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *NodeLogEntry) GetTimestampUnixMs() int64 {
@@ -8398,7 +8475,7 @@ type NodeLogsAnswer struct {
 
 func (x *NodeLogsAnswer) Reset() {
 	*x = NodeLogsAnswer{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[123]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8410,7 +8487,7 @@ func (x *NodeLogsAnswer) String() string {
 func (*NodeLogsAnswer) ProtoMessage() {}
 
 func (x *NodeLogsAnswer) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[123]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8423,7 +8500,7 @@ func (x *NodeLogsAnswer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeLogsAnswer.ProtoReflect.Descriptor instead.
 func (*NodeLogsAnswer) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{123}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *NodeLogsAnswer) GetEntries() []*NodeLogEntry {
@@ -8465,7 +8542,7 @@ type QueryNodeDiagnosticsRequest struct {
 
 func (x *QueryNodeDiagnosticsRequest) Reset() {
 	*x = QueryNodeDiagnosticsRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[124]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8477,7 +8554,7 @@ func (x *QueryNodeDiagnosticsRequest) String() string {
 func (*QueryNodeDiagnosticsRequest) ProtoMessage() {}
 
 func (x *QueryNodeDiagnosticsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[124]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8490,7 +8567,7 @@ func (x *QueryNodeDiagnosticsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryNodeDiagnosticsRequest.ProtoReflect.Descriptor instead.
 func (*QueryNodeDiagnosticsRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{124}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *QueryNodeDiagnosticsRequest) GetScope() *Scope {
@@ -8525,7 +8602,7 @@ type QueryNodeDiagnosticsResponse struct {
 
 func (x *QueryNodeDiagnosticsResponse) Reset() {
 	*x = QueryNodeDiagnosticsResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[125]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8537,7 +8614,7 @@ func (x *QueryNodeDiagnosticsResponse) String() string {
 func (*QueryNodeDiagnosticsResponse) ProtoMessage() {}
 
 func (x *QueryNodeDiagnosticsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[125]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8550,7 +8627,7 @@ func (x *QueryNodeDiagnosticsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryNodeDiagnosticsResponse.ProtoReflect.Descriptor instead.
 func (*QueryNodeDiagnosticsResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{125}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *QueryNodeDiagnosticsResponse) GetStatus() NodeQueryStatus {
@@ -8585,7 +8662,7 @@ type QueryNodeLogsRequest struct {
 
 func (x *QueryNodeLogsRequest) Reset() {
 	*x = QueryNodeLogsRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[126]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8597,7 +8674,7 @@ func (x *QueryNodeLogsRequest) String() string {
 func (*QueryNodeLogsRequest) ProtoMessage() {}
 
 func (x *QueryNodeLogsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[126]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8610,7 +8687,7 @@ func (x *QueryNodeLogsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryNodeLogsRequest.ProtoReflect.Descriptor instead.
 func (*QueryNodeLogsRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{126}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *QueryNodeLogsRequest) GetScope() *Scope {
@@ -8645,7 +8722,7 @@ type QueryNodeLogsResponse struct {
 
 func (x *QueryNodeLogsResponse) Reset() {
 	*x = QueryNodeLogsResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[127]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8657,7 +8734,7 @@ func (x *QueryNodeLogsResponse) String() string {
 func (*QueryNodeLogsResponse) ProtoMessage() {}
 
 func (x *QueryNodeLogsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[127]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8670,7 +8747,7 @@ func (x *QueryNodeLogsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryNodeLogsResponse.ProtoReflect.Descriptor instead.
 func (*QueryNodeLogsResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{127}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *QueryNodeLogsResponse) GetStatus() NodeQueryStatus {
@@ -8727,7 +8804,7 @@ type TrafficFlowRecord struct {
 
 func (x *TrafficFlowRecord) Reset() {
 	*x = TrafficFlowRecord{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[128]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8739,7 +8816,7 @@ func (x *TrafficFlowRecord) String() string {
 func (*TrafficFlowRecord) ProtoMessage() {}
 
 func (x *TrafficFlowRecord) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[128]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8752,7 +8829,7 @@ func (x *TrafficFlowRecord) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrafficFlowRecord.ProtoReflect.Descriptor instead.
 func (*TrafficFlowRecord) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{128}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *TrafficFlowRecord) GetObservedAtUnixMs() int64 {
@@ -8944,7 +9021,7 @@ type NodeFlowsAnswer struct {
 
 func (x *NodeFlowsAnswer) Reset() {
 	*x = NodeFlowsAnswer{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[129]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8956,7 +9033,7 @@ func (x *NodeFlowsAnswer) String() string {
 func (*NodeFlowsAnswer) ProtoMessage() {}
 
 func (x *NodeFlowsAnswer) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[129]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8969,7 +9046,7 @@ func (x *NodeFlowsAnswer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeFlowsAnswer.ProtoReflect.Descriptor instead.
 func (*NodeFlowsAnswer) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{129}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *NodeFlowsAnswer) GetFlows() []*TrafficFlowRecord {
@@ -9025,7 +9102,7 @@ type QueryNodeFlowsRequest struct {
 
 func (x *QueryNodeFlowsRequest) Reset() {
 	*x = QueryNodeFlowsRequest{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[130]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9037,7 +9114,7 @@ func (x *QueryNodeFlowsRequest) String() string {
 func (*QueryNodeFlowsRequest) ProtoMessage() {}
 
 func (x *QueryNodeFlowsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[130]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9050,7 +9127,7 @@ func (x *QueryNodeFlowsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryNodeFlowsRequest.ProtoReflect.Descriptor instead.
 func (*QueryNodeFlowsRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{130}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *QueryNodeFlowsRequest) GetScope() *Scope {
@@ -9085,7 +9162,7 @@ type QueryNodeFlowsResponse struct {
 
 func (x *QueryNodeFlowsResponse) Reset() {
 	*x = QueryNodeFlowsResponse{}
-	mi := &file_n0x_control_v1_control_proto_msgTypes[131]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9097,7 +9174,7 @@ func (x *QueryNodeFlowsResponse) String() string {
 func (*QueryNodeFlowsResponse) ProtoMessage() {}
 
 func (x *QueryNodeFlowsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_control_v1_control_proto_msgTypes[131]
+	mi := &file_n0x_control_v1_control_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9110,7 +9187,7 @@ func (x *QueryNodeFlowsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryNodeFlowsResponse.ProtoReflect.Descriptor instead.
 func (*QueryNodeFlowsResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{131}
+	return file_n0x_control_v1_control_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *QueryNodeFlowsResponse) GetStatus() NodeQueryStatus {
@@ -9305,9 +9382,17 @@ const file_n0x_control_v1_control_proto_rawDesc = "" +
 	"configHash\x12\x1d\n" +
 	"\n" +
 	"request_id\x18\b \x01(\tR\trequestId\x12!\n" +
-	"\fclient_nonce\x18\t \x01(\tR\vclientNonce\"&\n" +
+	"\fclient_nonce\x18\t \x01(\tR\vclientNonce\"z\n" +
+	"\x12MetricsUploadGrant\x12\x14\n" +
+	"\x05grant\x18\x01 \x01(\tR\x05grant\x12\x10\n" +
+	"\x03kid\x18\x02 \x01(\tR\x03kid\x12\x1d\n" +
+	"\n" +
+	"expires_at\x18\x03 \x01(\x03R\texpiresAt\x12\x1d\n" +
+	"\n" +
+	"ingest_url\x18\x04 \x01(\tR\tingestUrl\"|\n" +
 	"\x12RenewLeaseResponse\x12\x10\n" +
-	"\x03jws\x18\x01 \x01(\fR\x03jws\"3\n" +
+	"\x03jws\x18\x01 \x01(\fR\x03jws\x12T\n" +
+	"\x14metrics_upload_grant\x18\x02 \x01(\v2\".n0x.control.v1.MetricsUploadGrantR\x12metricsUploadGrant\"3\n" +
 	"\x12ReportStateRequest\x12\x1d\n" +
 	"\n" +
 	"report_jws\x18\x01 \x01(\fR\treportJws\"\x15\n" +
@@ -10020,7 +10105,7 @@ func file_n0x_control_v1_control_proto_rawDescGZIP() []byte {
 }
 
 var file_n0x_control_v1_control_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_n0x_control_v1_control_proto_msgTypes = make([]protoimpl.MessageInfo, 139)
+var file_n0x_control_v1_control_proto_msgTypes = make([]protoimpl.MessageInfo, 140)
 var file_n0x_control_v1_control_proto_goTypes = []any{
 	(NodeQueryErrorCode)(0),                      // 0: n0x.control.v1.NodeQueryErrorCode
 	(NodeQueryStatus)(0),                         // 1: n0x.control.v1.NodeQueryStatus
@@ -10047,149 +10132,150 @@ var file_n0x_control_v1_control_proto_goTypes = []any{
 	(*GetSnapshotRequest)(nil),                   // 22: n0x.control.v1.GetSnapshotRequest
 	(*GetSnapshotResponse)(nil),                  // 23: n0x.control.v1.GetSnapshotResponse
 	(*RenewLeaseRequest)(nil),                    // 24: n0x.control.v1.RenewLeaseRequest
-	(*RenewLeaseResponse)(nil),                   // 25: n0x.control.v1.RenewLeaseResponse
-	(*ReportStateRequest)(nil),                   // 26: n0x.control.v1.ReportStateRequest
-	(*ReportStateResponse)(nil),                  // 27: n0x.control.v1.ReportStateResponse
-	(*FlowRecord)(nil),                           // 28: n0x.control.v1.FlowRecord
-	(*FlowEvent)(nil),                            // 29: n0x.control.v1.FlowEvent
-	(*HostTelemetry)(nil),                        // 30: n0x.control.v1.HostTelemetry
-	(*ListeningPortsObservation)(nil),            // 31: n0x.control.v1.ListeningPortsObservation
-	(*FlowTelemetry)(nil),                        // 32: n0x.control.v1.FlowTelemetry
-	(*FlowCounters)(nil),                         // 33: n0x.control.v1.FlowCounters
-	(*ReportFlowsRequest)(nil),                   // 34: n0x.control.v1.ReportFlowsRequest
-	(*ReportFlowsResponse)(nil),                  // 35: n0x.control.v1.ReportFlowsResponse
-	(*MetricsDocument)(nil),                      // 36: n0x.control.v1.MetricsDocument
-	(*GaugeAggregate)(nil),                       // 37: n0x.control.v1.GaugeAggregate
-	(*LatencyHistogram)(nil),                     // 38: n0x.control.v1.LatencyHistogram
-	(*AnswerNodeQueryRequest)(nil),               // 39: n0x.control.v1.AnswerNodeQueryRequest
-	(*AnswerNodeQueryResponse)(nil),              // 40: n0x.control.v1.AnswerNodeQueryResponse
-	(*NodeMetricsAnswer)(nil),                    // 41: n0x.control.v1.NodeMetricsAnswer
-	(*NodeQueryError)(nil),                       // 42: n0x.control.v1.NodeQueryError
-	(*PublishConfigurationRequest)(nil),          // 43: n0x.control.v1.PublishConfigurationRequest
-	(*PublishConfigurationResponse)(nil),         // 44: n0x.control.v1.PublishConfigurationResponse
-	(*AcquireAuthorityGrantRequest)(nil),         // 45: n0x.control.v1.AcquireAuthorityGrantRequest
-	(*AcquireAuthorityGrantResponse)(nil),        // 46: n0x.control.v1.AcquireAuthorityGrantResponse
-	(*CommitRecoveryRequest)(nil),                // 47: n0x.control.v1.CommitRecoveryRequest
-	(*CommitRecoveryResponse)(nil),               // 48: n0x.control.v1.CommitRecoveryResponse
-	(*MarkEmissionDeliveredRequest)(nil),         // 49: n0x.control.v1.MarkEmissionDeliveredRequest
-	(*MarkEmissionDeliveredResponse)(nil),        // 50: n0x.control.v1.MarkEmissionDeliveredResponse
-	(*ReadEmissionRequest)(nil),                  // 51: n0x.control.v1.ReadEmissionRequest
-	(*ReadEmissionResponse)(nil),                 // 52: n0x.control.v1.ReadEmissionResponse
-	(*CommitEmissionRequest)(nil),                // 53: n0x.control.v1.CommitEmissionRequest
-	(*CommitEmissionResponse)(nil),               // 54: n0x.control.v1.CommitEmissionResponse
-	(*CommitAckRequest)(nil),                     // 55: n0x.control.v1.CommitAckRequest
-	(*CommitAckResponse)(nil),                    // 56: n0x.control.v1.CommitAckResponse
-	(*ReadScopeRequest)(nil),                     // 57: n0x.control.v1.ReadScopeRequest
-	(*ReadScopeResponse)(nil),                    // 58: n0x.control.v1.ReadScopeResponse
-	(*ReadConfigurationRequest)(nil),             // 59: n0x.control.v1.ReadConfigurationRequest
-	(*ReadConfigurationResponse)(nil),            // 60: n0x.control.v1.ReadConfigurationResponse
-	(*ReadActivationRequest)(nil),                // 61: n0x.control.v1.ReadActivationRequest
-	(*ReadActivationResponse)(nil),               // 62: n0x.control.v1.ReadActivationResponse
-	(*CommitActivationRequest)(nil),              // 63: n0x.control.v1.CommitActivationRequest
-	(*CommitActivationResponse)(nil),             // 64: n0x.control.v1.CommitActivationResponse
-	(*ReadBrokerConfigurationRequest)(nil),       // 65: n0x.control.v1.ReadBrokerConfigurationRequest
-	(*ReadBrokerConfigurationResponse)(nil),      // 66: n0x.control.v1.ReadBrokerConfigurationResponse
-	(*ReadBrokerScopeRequest)(nil),               // 67: n0x.control.v1.ReadBrokerScopeRequest
-	(*ReadBrokerScopeResponse)(nil),              // 68: n0x.control.v1.ReadBrokerScopeResponse
-	(*ReadBrokerActivationRequest)(nil),          // 69: n0x.control.v1.ReadBrokerActivationRequest
-	(*ReadBrokerActivationResponse)(nil),         // 70: n0x.control.v1.ReadBrokerActivationResponse
-	(*GetCandidateRequest)(nil),                  // 71: n0x.control.v1.GetCandidateRequest
-	(*GetCandidateResponse)(nil),                 // 72: n0x.control.v1.GetCandidateResponse
-	(*ChangeOwnerRequest)(nil),                   // 73: n0x.control.v1.ChangeOwnerRequest
-	(*ChangeOwnerResponse)(nil),                  // 74: n0x.control.v1.ChangeOwnerResponse
-	(*ReadProjectionRequest)(nil),                // 75: n0x.control.v1.ReadProjectionRequest
-	(*ReadProjectionResponse)(nil),               // 76: n0x.control.v1.ReadProjectionResponse
-	(*QueryNodeMetricsRequest)(nil),              // 77: n0x.control.v1.QueryNodeMetricsRequest
-	(*QueryNodeMetricsResponse)(nil),             // 78: n0x.control.v1.QueryNodeMetricsResponse
-	(*ClaimOwnerRequest)(nil),                    // 79: n0x.control.v1.ClaimOwnerRequest
-	(*ClaimOwnerResponse)(nil),                   // 80: n0x.control.v1.ClaimOwnerResponse
-	(*ClaimableScopesRequest)(nil),               // 81: n0x.control.v1.ClaimableScopesRequest
-	(*ClaimableScopesResponse)(nil),              // 82: n0x.control.v1.ClaimableScopesResponse
-	(*HandoffRequest)(nil),                       // 83: n0x.control.v1.HandoffRequest
-	(*HandoffResponse)(nil),                      // 84: n0x.control.v1.HandoffResponse
-	(*DrainRequest)(nil),                         // 85: n0x.control.v1.DrainRequest
-	(*DrainResponse)(nil),                        // 86: n0x.control.v1.DrainResponse
-	(*GetRouteCandidateRequest)(nil),             // 87: n0x.control.v1.GetRouteCandidateRequest
-	(*GetRouteCandidateResponse)(nil),            // 88: n0x.control.v1.GetRouteCandidateResponse
-	(*ReadRouteRequest)(nil),                     // 89: n0x.control.v1.ReadRouteRequest
-	(*ReadRouteResponse)(nil),                    // 90: n0x.control.v1.ReadRouteResponse
-	(*AdmitRequest)(nil),                         // 91: n0x.control.v1.AdmitRequest
-	(*AdmitResponse)(nil),                        // 92: n0x.control.v1.AdmitResponse
-	(*LocateScopeRequest)(nil),                   // 93: n0x.control.v1.LocateScopeRequest
-	(*LocateScopeResponse)(nil),                  // 94: n0x.control.v1.LocateScopeResponse
-	(*ListAlertRulesRequest)(nil),                // 95: n0x.control.v1.ListAlertRulesRequest
-	(*ListAlertRulesResponse)(nil),               // 96: n0x.control.v1.ListAlertRulesResponse
-	(*AlertTransition)(nil),                      // 97: n0x.control.v1.AlertTransition
-	(*RecordAlertTransitionsRequest)(nil),        // 98: n0x.control.v1.RecordAlertTransitionsRequest
-	(*RecordAlertTransitionsResponse)(nil),       // 99: n0x.control.v1.RecordAlertTransitionsResponse
-	(*AdmitWorkloadOfferRequest)(nil),            // 100: n0x.control.v1.AdmitWorkloadOfferRequest
-	(*RenewWorkloadOfferRequest)(nil),            // 101: n0x.control.v1.RenewWorkloadOfferRequest
-	(*RegisterWorkloadFromHostRequest)(nil),      // 102: n0x.control.v1.RegisterWorkloadFromHostRequest
-	(*RegisterNodeWorkloadRequest)(nil),          // 103: n0x.control.v1.RegisterNodeWorkloadRequest
-	(*RegisterNodeWorkloadResponse)(nil),         // 104: n0x.control.v1.RegisterNodeWorkloadResponse
-	(*ReadFlowEventsRequest)(nil),                // 105: n0x.control.v1.ReadFlowEventsRequest
-	(*FlowEventEntry)(nil),                       // 106: n0x.control.v1.FlowEventEntry
-	(*ReadFlowEventsResponse)(nil),               // 107: n0x.control.v1.ReadFlowEventsResponse
-	(*AdmitWorkloadOfferResponse)(nil),           // 108: n0x.control.v1.AdmitWorkloadOfferResponse
-	(*RenewWorkloadOfferResponse)(nil),           // 109: n0x.control.v1.RenewWorkloadOfferResponse
-	(*RegisterWorkloadFromHostResponse)(nil),     // 110: n0x.control.v1.RegisterWorkloadFromHostResponse
-	(*NodeProbeAnswer)(nil),                      // 111: n0x.control.v1.NodeProbeAnswer
-	(*PairFlowSample)(nil),                       // 112: n0x.control.v1.PairFlowSample
-	(*NodeFlowTapAnswer)(nil),                    // 113: n0x.control.v1.NodeFlowTapAnswer
-	(*QueryNodeProbeRequest)(nil),                // 114: n0x.control.v1.QueryNodeProbeRequest
-	(*QueryNodeProbeResponse)(nil),               // 115: n0x.control.v1.QueryNodeProbeResponse
-	(*QueryNodeFlowTapRequest)(nil),              // 116: n0x.control.v1.QueryNodeFlowTapRequest
-	(*QueryNodeFlowTapResponse)(nil),             // 117: n0x.control.v1.QueryNodeFlowTapResponse
-	(*MemoryDetail)(nil),                         // 118: n0x.control.v1.MemoryDetail
-	(*ProcessInfo)(nil),                          // 119: n0x.control.v1.ProcessInfo
-	(*MountInfo)(nil),                            // 120: n0x.control.v1.MountInfo
-	(*SocketSummary)(nil),                        // 121: n0x.control.v1.SocketSummary
-	(*PeerHealth)(nil),                           // 122: n0x.control.v1.PeerHealth
-	(*TopPortCounter)(nil),                       // 123: n0x.control.v1.TopPortCounter
-	(*NodeDiagnosticsAnswer)(nil),                // 124: n0x.control.v1.NodeDiagnosticsAnswer
-	(*NodeLogEntry)(nil),                         // 125: n0x.control.v1.NodeLogEntry
-	(*NodeLogsAnswer)(nil),                       // 126: n0x.control.v1.NodeLogsAnswer
-	(*QueryNodeDiagnosticsRequest)(nil),          // 127: n0x.control.v1.QueryNodeDiagnosticsRequest
-	(*QueryNodeDiagnosticsResponse)(nil),         // 128: n0x.control.v1.QueryNodeDiagnosticsResponse
-	(*QueryNodeLogsRequest)(nil),                 // 129: n0x.control.v1.QueryNodeLogsRequest
-	(*QueryNodeLogsResponse)(nil),                // 130: n0x.control.v1.QueryNodeLogsResponse
-	(*TrafficFlowRecord)(nil),                    // 131: n0x.control.v1.TrafficFlowRecord
-	(*NodeFlowsAnswer)(nil),                      // 132: n0x.control.v1.NodeFlowsAnswer
-	(*QueryNodeFlowsRequest)(nil),                // 133: n0x.control.v1.QueryNodeFlowsRequest
-	(*QueryNodeFlowsResponse)(nil),               // 134: n0x.control.v1.QueryNodeFlowsResponse
-	nil,                                          // 135: n0x.control.v1.MetricsDocument.GaugesEntry
-	nil,                                          // 136: n0x.control.v1.MetricsDocument.CountersEntry
-	nil,                                          // 137: n0x.control.v1.NodeLogEntry.FieldsEntry
-	nil,                                          // 138: n0x.control.v1.NodeLogsAnswer.LevelCountsEntry
-	nil,                                          // 139: n0x.control.v1.NodeFlowsAnswer.BytesByAppProtoEntry
-	nil,                                          // 140: n0x.control.v1.NodeFlowsAnswer.CountsByAppProtoEntry
-	nil,                                          // 141: n0x.control.v1.NodeFlowsAnswer.BytesByPortEntry
-	(*v1.NodeReport)(nil),                        // 142: n0x.signed.v1.NodeReport
-	(*v11.ListeningPort)(nil),                    // 143: n0x.workloads.v1.ListeningPort
-	(*v1.NodeMetricsQuery)(nil),                  // 144: n0x.signed.v1.NodeMetricsQuery
-	(*v12.AdmitResult)(nil),                      // 145: n0x.connectivity.v1.AdmitResult
-	(*v13.Rule)(nil),                             // 146: n0x.alerts.v1.Rule
-	(*v13.Alert)(nil),                            // 147: n0x.alerts.v1.Alert
-	(*v12.AdmitWorkloadOfferRequest)(nil),        // 148: n0x.connectivity.v1.AdmitWorkloadOfferRequest
-	(*v12.RenewWorkloadOfferRequest)(nil),        // 149: n0x.connectivity.v1.RenewWorkloadOfferRequest
-	(*v11.RegisterWorkloadFromHostRequest)(nil),  // 150: n0x.workloads.v1.RegisterWorkloadFromHostRequest
-	(*v11.RegisterWorkloadFromHostResponse)(nil), // 151: n0x.workloads.v1.RegisterWorkloadFromHostResponse
-	(*v12.AdmitWorkloadOfferResponse)(nil),       // 152: n0x.connectivity.v1.AdmitWorkloadOfferResponse
-	(*v12.RenewWorkloadOfferResponse)(nil),       // 153: n0x.connectivity.v1.RenewWorkloadOfferResponse
-	(*v1.NodeProbeQuery)(nil),                    // 154: n0x.signed.v1.NodeProbeQuery
-	(*v1.NodeFlowTapQuery)(nil),                  // 155: n0x.signed.v1.NodeFlowTapQuery
-	(*v1.NodeDiagnosticsQuery)(nil),              // 156: n0x.signed.v1.NodeDiagnosticsQuery
-	(*v1.NodeLogsQuery)(nil),                     // 157: n0x.signed.v1.NodeLogsQuery
-	(*v1.NodeFlowsQuery)(nil),                    // 158: n0x.signed.v1.NodeFlowsQuery
+	(*MetricsUploadGrant)(nil),                   // 25: n0x.control.v1.MetricsUploadGrant
+	(*RenewLeaseResponse)(nil),                   // 26: n0x.control.v1.RenewLeaseResponse
+	(*ReportStateRequest)(nil),                   // 27: n0x.control.v1.ReportStateRequest
+	(*ReportStateResponse)(nil),                  // 28: n0x.control.v1.ReportStateResponse
+	(*FlowRecord)(nil),                           // 29: n0x.control.v1.FlowRecord
+	(*FlowEvent)(nil),                            // 30: n0x.control.v1.FlowEvent
+	(*HostTelemetry)(nil),                        // 31: n0x.control.v1.HostTelemetry
+	(*ListeningPortsObservation)(nil),            // 32: n0x.control.v1.ListeningPortsObservation
+	(*FlowTelemetry)(nil),                        // 33: n0x.control.v1.FlowTelemetry
+	(*FlowCounters)(nil),                         // 34: n0x.control.v1.FlowCounters
+	(*ReportFlowsRequest)(nil),                   // 35: n0x.control.v1.ReportFlowsRequest
+	(*ReportFlowsResponse)(nil),                  // 36: n0x.control.v1.ReportFlowsResponse
+	(*MetricsDocument)(nil),                      // 37: n0x.control.v1.MetricsDocument
+	(*GaugeAggregate)(nil),                       // 38: n0x.control.v1.GaugeAggregate
+	(*LatencyHistogram)(nil),                     // 39: n0x.control.v1.LatencyHistogram
+	(*AnswerNodeQueryRequest)(nil),               // 40: n0x.control.v1.AnswerNodeQueryRequest
+	(*AnswerNodeQueryResponse)(nil),              // 41: n0x.control.v1.AnswerNodeQueryResponse
+	(*NodeMetricsAnswer)(nil),                    // 42: n0x.control.v1.NodeMetricsAnswer
+	(*NodeQueryError)(nil),                       // 43: n0x.control.v1.NodeQueryError
+	(*PublishConfigurationRequest)(nil),          // 44: n0x.control.v1.PublishConfigurationRequest
+	(*PublishConfigurationResponse)(nil),         // 45: n0x.control.v1.PublishConfigurationResponse
+	(*AcquireAuthorityGrantRequest)(nil),         // 46: n0x.control.v1.AcquireAuthorityGrantRequest
+	(*AcquireAuthorityGrantResponse)(nil),        // 47: n0x.control.v1.AcquireAuthorityGrantResponse
+	(*CommitRecoveryRequest)(nil),                // 48: n0x.control.v1.CommitRecoveryRequest
+	(*CommitRecoveryResponse)(nil),               // 49: n0x.control.v1.CommitRecoveryResponse
+	(*MarkEmissionDeliveredRequest)(nil),         // 50: n0x.control.v1.MarkEmissionDeliveredRequest
+	(*MarkEmissionDeliveredResponse)(nil),        // 51: n0x.control.v1.MarkEmissionDeliveredResponse
+	(*ReadEmissionRequest)(nil),                  // 52: n0x.control.v1.ReadEmissionRequest
+	(*ReadEmissionResponse)(nil),                 // 53: n0x.control.v1.ReadEmissionResponse
+	(*CommitEmissionRequest)(nil),                // 54: n0x.control.v1.CommitEmissionRequest
+	(*CommitEmissionResponse)(nil),               // 55: n0x.control.v1.CommitEmissionResponse
+	(*CommitAckRequest)(nil),                     // 56: n0x.control.v1.CommitAckRequest
+	(*CommitAckResponse)(nil),                    // 57: n0x.control.v1.CommitAckResponse
+	(*ReadScopeRequest)(nil),                     // 58: n0x.control.v1.ReadScopeRequest
+	(*ReadScopeResponse)(nil),                    // 59: n0x.control.v1.ReadScopeResponse
+	(*ReadConfigurationRequest)(nil),             // 60: n0x.control.v1.ReadConfigurationRequest
+	(*ReadConfigurationResponse)(nil),            // 61: n0x.control.v1.ReadConfigurationResponse
+	(*ReadActivationRequest)(nil),                // 62: n0x.control.v1.ReadActivationRequest
+	(*ReadActivationResponse)(nil),               // 63: n0x.control.v1.ReadActivationResponse
+	(*CommitActivationRequest)(nil),              // 64: n0x.control.v1.CommitActivationRequest
+	(*CommitActivationResponse)(nil),             // 65: n0x.control.v1.CommitActivationResponse
+	(*ReadBrokerConfigurationRequest)(nil),       // 66: n0x.control.v1.ReadBrokerConfigurationRequest
+	(*ReadBrokerConfigurationResponse)(nil),      // 67: n0x.control.v1.ReadBrokerConfigurationResponse
+	(*ReadBrokerScopeRequest)(nil),               // 68: n0x.control.v1.ReadBrokerScopeRequest
+	(*ReadBrokerScopeResponse)(nil),              // 69: n0x.control.v1.ReadBrokerScopeResponse
+	(*ReadBrokerActivationRequest)(nil),          // 70: n0x.control.v1.ReadBrokerActivationRequest
+	(*ReadBrokerActivationResponse)(nil),         // 71: n0x.control.v1.ReadBrokerActivationResponse
+	(*GetCandidateRequest)(nil),                  // 72: n0x.control.v1.GetCandidateRequest
+	(*GetCandidateResponse)(nil),                 // 73: n0x.control.v1.GetCandidateResponse
+	(*ChangeOwnerRequest)(nil),                   // 74: n0x.control.v1.ChangeOwnerRequest
+	(*ChangeOwnerResponse)(nil),                  // 75: n0x.control.v1.ChangeOwnerResponse
+	(*ReadProjectionRequest)(nil),                // 76: n0x.control.v1.ReadProjectionRequest
+	(*ReadProjectionResponse)(nil),               // 77: n0x.control.v1.ReadProjectionResponse
+	(*QueryNodeMetricsRequest)(nil),              // 78: n0x.control.v1.QueryNodeMetricsRequest
+	(*QueryNodeMetricsResponse)(nil),             // 79: n0x.control.v1.QueryNodeMetricsResponse
+	(*ClaimOwnerRequest)(nil),                    // 80: n0x.control.v1.ClaimOwnerRequest
+	(*ClaimOwnerResponse)(nil),                   // 81: n0x.control.v1.ClaimOwnerResponse
+	(*ClaimableScopesRequest)(nil),               // 82: n0x.control.v1.ClaimableScopesRequest
+	(*ClaimableScopesResponse)(nil),              // 83: n0x.control.v1.ClaimableScopesResponse
+	(*HandoffRequest)(nil),                       // 84: n0x.control.v1.HandoffRequest
+	(*HandoffResponse)(nil),                      // 85: n0x.control.v1.HandoffResponse
+	(*DrainRequest)(nil),                         // 86: n0x.control.v1.DrainRequest
+	(*DrainResponse)(nil),                        // 87: n0x.control.v1.DrainResponse
+	(*GetRouteCandidateRequest)(nil),             // 88: n0x.control.v1.GetRouteCandidateRequest
+	(*GetRouteCandidateResponse)(nil),            // 89: n0x.control.v1.GetRouteCandidateResponse
+	(*ReadRouteRequest)(nil),                     // 90: n0x.control.v1.ReadRouteRequest
+	(*ReadRouteResponse)(nil),                    // 91: n0x.control.v1.ReadRouteResponse
+	(*AdmitRequest)(nil),                         // 92: n0x.control.v1.AdmitRequest
+	(*AdmitResponse)(nil),                        // 93: n0x.control.v1.AdmitResponse
+	(*LocateScopeRequest)(nil),                   // 94: n0x.control.v1.LocateScopeRequest
+	(*LocateScopeResponse)(nil),                  // 95: n0x.control.v1.LocateScopeResponse
+	(*ListAlertRulesRequest)(nil),                // 96: n0x.control.v1.ListAlertRulesRequest
+	(*ListAlertRulesResponse)(nil),               // 97: n0x.control.v1.ListAlertRulesResponse
+	(*AlertTransition)(nil),                      // 98: n0x.control.v1.AlertTransition
+	(*RecordAlertTransitionsRequest)(nil),        // 99: n0x.control.v1.RecordAlertTransitionsRequest
+	(*RecordAlertTransitionsResponse)(nil),       // 100: n0x.control.v1.RecordAlertTransitionsResponse
+	(*AdmitWorkloadOfferRequest)(nil),            // 101: n0x.control.v1.AdmitWorkloadOfferRequest
+	(*RenewWorkloadOfferRequest)(nil),            // 102: n0x.control.v1.RenewWorkloadOfferRequest
+	(*RegisterWorkloadFromHostRequest)(nil),      // 103: n0x.control.v1.RegisterWorkloadFromHostRequest
+	(*RegisterNodeWorkloadRequest)(nil),          // 104: n0x.control.v1.RegisterNodeWorkloadRequest
+	(*RegisterNodeWorkloadResponse)(nil),         // 105: n0x.control.v1.RegisterNodeWorkloadResponse
+	(*ReadFlowEventsRequest)(nil),                // 106: n0x.control.v1.ReadFlowEventsRequest
+	(*FlowEventEntry)(nil),                       // 107: n0x.control.v1.FlowEventEntry
+	(*ReadFlowEventsResponse)(nil),               // 108: n0x.control.v1.ReadFlowEventsResponse
+	(*AdmitWorkloadOfferResponse)(nil),           // 109: n0x.control.v1.AdmitWorkloadOfferResponse
+	(*RenewWorkloadOfferResponse)(nil),           // 110: n0x.control.v1.RenewWorkloadOfferResponse
+	(*RegisterWorkloadFromHostResponse)(nil),     // 111: n0x.control.v1.RegisterWorkloadFromHostResponse
+	(*NodeProbeAnswer)(nil),                      // 112: n0x.control.v1.NodeProbeAnswer
+	(*PairFlowSample)(nil),                       // 113: n0x.control.v1.PairFlowSample
+	(*NodeFlowTapAnswer)(nil),                    // 114: n0x.control.v1.NodeFlowTapAnswer
+	(*QueryNodeProbeRequest)(nil),                // 115: n0x.control.v1.QueryNodeProbeRequest
+	(*QueryNodeProbeResponse)(nil),               // 116: n0x.control.v1.QueryNodeProbeResponse
+	(*QueryNodeFlowTapRequest)(nil),              // 117: n0x.control.v1.QueryNodeFlowTapRequest
+	(*QueryNodeFlowTapResponse)(nil),             // 118: n0x.control.v1.QueryNodeFlowTapResponse
+	(*MemoryDetail)(nil),                         // 119: n0x.control.v1.MemoryDetail
+	(*ProcessInfo)(nil),                          // 120: n0x.control.v1.ProcessInfo
+	(*MountInfo)(nil),                            // 121: n0x.control.v1.MountInfo
+	(*SocketSummary)(nil),                        // 122: n0x.control.v1.SocketSummary
+	(*PeerHealth)(nil),                           // 123: n0x.control.v1.PeerHealth
+	(*TopPortCounter)(nil),                       // 124: n0x.control.v1.TopPortCounter
+	(*NodeDiagnosticsAnswer)(nil),                // 125: n0x.control.v1.NodeDiagnosticsAnswer
+	(*NodeLogEntry)(nil),                         // 126: n0x.control.v1.NodeLogEntry
+	(*NodeLogsAnswer)(nil),                       // 127: n0x.control.v1.NodeLogsAnswer
+	(*QueryNodeDiagnosticsRequest)(nil),          // 128: n0x.control.v1.QueryNodeDiagnosticsRequest
+	(*QueryNodeDiagnosticsResponse)(nil),         // 129: n0x.control.v1.QueryNodeDiagnosticsResponse
+	(*QueryNodeLogsRequest)(nil),                 // 130: n0x.control.v1.QueryNodeLogsRequest
+	(*QueryNodeLogsResponse)(nil),                // 131: n0x.control.v1.QueryNodeLogsResponse
+	(*TrafficFlowRecord)(nil),                    // 132: n0x.control.v1.TrafficFlowRecord
+	(*NodeFlowsAnswer)(nil),                      // 133: n0x.control.v1.NodeFlowsAnswer
+	(*QueryNodeFlowsRequest)(nil),                // 134: n0x.control.v1.QueryNodeFlowsRequest
+	(*QueryNodeFlowsResponse)(nil),               // 135: n0x.control.v1.QueryNodeFlowsResponse
+	nil,                                          // 136: n0x.control.v1.MetricsDocument.GaugesEntry
+	nil,                                          // 137: n0x.control.v1.MetricsDocument.CountersEntry
+	nil,                                          // 138: n0x.control.v1.NodeLogEntry.FieldsEntry
+	nil,                                          // 139: n0x.control.v1.NodeLogsAnswer.LevelCountsEntry
+	nil,                                          // 140: n0x.control.v1.NodeFlowsAnswer.BytesByAppProtoEntry
+	nil,                                          // 141: n0x.control.v1.NodeFlowsAnswer.CountsByAppProtoEntry
+	nil,                                          // 142: n0x.control.v1.NodeFlowsAnswer.BytesByPortEntry
+	(*v1.NodeReport)(nil),                        // 143: n0x.signed.v1.NodeReport
+	(*v11.ListeningPort)(nil),                    // 144: n0x.workloads.v1.ListeningPort
+	(*v1.NodeMetricsQuery)(nil),                  // 145: n0x.signed.v1.NodeMetricsQuery
+	(*v12.AdmitResult)(nil),                      // 146: n0x.connectivity.v1.AdmitResult
+	(*v13.Rule)(nil),                             // 147: n0x.alerts.v1.Rule
+	(*v13.Alert)(nil),                            // 148: n0x.alerts.v1.Alert
+	(*v12.AdmitWorkloadOfferRequest)(nil),        // 149: n0x.connectivity.v1.AdmitWorkloadOfferRequest
+	(*v12.RenewWorkloadOfferRequest)(nil),        // 150: n0x.connectivity.v1.RenewWorkloadOfferRequest
+	(*v11.RegisterWorkloadFromHostRequest)(nil),  // 151: n0x.workloads.v1.RegisterWorkloadFromHostRequest
+	(*v11.RegisterWorkloadFromHostResponse)(nil), // 152: n0x.workloads.v1.RegisterWorkloadFromHostResponse
+	(*v12.AdmitWorkloadOfferResponse)(nil),       // 153: n0x.connectivity.v1.AdmitWorkloadOfferResponse
+	(*v12.RenewWorkloadOfferResponse)(nil),       // 154: n0x.connectivity.v1.RenewWorkloadOfferResponse
+	(*v1.NodeProbeQuery)(nil),                    // 155: n0x.signed.v1.NodeProbeQuery
+	(*v1.NodeFlowTapQuery)(nil),                  // 156: n0x.signed.v1.NodeFlowTapQuery
+	(*v1.NodeDiagnosticsQuery)(nil),              // 157: n0x.signed.v1.NodeDiagnosticsQuery
+	(*v1.NodeLogsQuery)(nil),                     // 158: n0x.signed.v1.NodeLogsQuery
+	(*v1.NodeFlowsQuery)(nil),                    // 159: n0x.signed.v1.NodeFlowsQuery
 }
 var file_n0x_control_v1_control_proto_depIdxs = []int32{
 	3,   // 0: n0x.control.v1.ScopeState.ha_policy:type_name -> n0x.control.v1.HaPolicy
 	10,  // 1: n0x.control.v1.ScopeState.scope:type_name -> n0x.control.v1.Scope
 	10,  // 2: n0x.control.v1.Activation.scope:type_name -> n0x.control.v1.Scope
 	10,  // 3: n0x.control.v1.Emission.scope:type_name -> n0x.control.v1.Scope
-	142, // 4: n0x.control.v1.AckRequest.report:type_name -> n0x.signed.v1.NodeReport
+	143, // 4: n0x.control.v1.AckRequest.report:type_name -> n0x.signed.v1.NodeReport
 	10,  // 5: n0x.control.v1.RecoveryCommit.scope:type_name -> n0x.control.v1.Scope
-	32,  // 6: n0x.control.v1.ObservationView.telemetry:type_name -> n0x.control.v1.FlowTelemetry
+	33,  // 6: n0x.control.v1.ObservationView.telemetry:type_name -> n0x.control.v1.FlowTelemetry
 	10,  // 7: n0x.control.v1.Route.scope:type_name -> n0x.control.v1.Scope
 	9,   // 8: n0x.control.v1.ProjectionSnapshot.views:type_name -> n0x.control.v1.ObservationView
 	4,   // 9: n0x.control.v1.ClaimableSnapshot.scopes:type_name -> n0x.control.v1.ScopeState
@@ -10200,231 +10286,232 @@ var file_n0x_control_v1_control_proto_depIdxs = []int32{
 	24,  // 14: n0x.control.v1.RecoverSessionRequest.session:type_name -> n0x.control.v1.RenewLeaseRequest
 	10,  // 15: n0x.control.v1.GetSnapshotRequest.scope:type_name -> n0x.control.v1.Scope
 	10,  // 16: n0x.control.v1.RenewLeaseRequest.scope:type_name -> n0x.control.v1.Scope
-	28,  // 17: n0x.control.v1.FlowEvent.flow:type_name -> n0x.control.v1.FlowRecord
-	143, // 18: n0x.control.v1.ListeningPortsObservation.listening_ports:type_name -> n0x.workloads.v1.ListeningPort
-	28,  // 19: n0x.control.v1.FlowTelemetry.flows:type_name -> n0x.control.v1.FlowRecord
-	29,  // 20: n0x.control.v1.FlowTelemetry.events:type_name -> n0x.control.v1.FlowEvent
-	30,  // 21: n0x.control.v1.FlowTelemetry.host:type_name -> n0x.control.v1.HostTelemetry
-	31,  // 22: n0x.control.v1.FlowTelemetry.listening_ports:type_name -> n0x.control.v1.ListeningPortsObservation
-	33,  // 23: n0x.control.v1.FlowTelemetry.counters:type_name -> n0x.control.v1.FlowCounters
-	131, // 24: n0x.control.v1.FlowTelemetry.traffic_flows:type_name -> n0x.control.v1.TrafficFlowRecord
-	10,  // 25: n0x.control.v1.ReportFlowsRequest.scope:type_name -> n0x.control.v1.Scope
-	32,  // 26: n0x.control.v1.ReportFlowsRequest.telemetry:type_name -> n0x.control.v1.FlowTelemetry
-	135, // 27: n0x.control.v1.MetricsDocument.gauges:type_name -> n0x.control.v1.MetricsDocument.GaugesEntry
-	136, // 28: n0x.control.v1.MetricsDocument.counters:type_name -> n0x.control.v1.MetricsDocument.CountersEntry
-	38,  // 29: n0x.control.v1.MetricsDocument.latency:type_name -> n0x.control.v1.LatencyHistogram
-	24,  // 30: n0x.control.v1.AnswerNodeQueryRequest.session:type_name -> n0x.control.v1.RenewLeaseRequest
-	41,  // 31: n0x.control.v1.AnswerNodeQueryRequest.metrics:type_name -> n0x.control.v1.NodeMetricsAnswer
-	42,  // 32: n0x.control.v1.AnswerNodeQueryRequest.error:type_name -> n0x.control.v1.NodeQueryError
-	111, // 33: n0x.control.v1.AnswerNodeQueryRequest.probe:type_name -> n0x.control.v1.NodeProbeAnswer
-	113, // 34: n0x.control.v1.AnswerNodeQueryRequest.flow_tap:type_name -> n0x.control.v1.NodeFlowTapAnswer
-	124, // 35: n0x.control.v1.AnswerNodeQueryRequest.diagnostics:type_name -> n0x.control.v1.NodeDiagnosticsAnswer
-	126, // 36: n0x.control.v1.AnswerNodeQueryRequest.logs:type_name -> n0x.control.v1.NodeLogsAnswer
-	132, // 37: n0x.control.v1.AnswerNodeQueryRequest.flows:type_name -> n0x.control.v1.NodeFlowsAnswer
-	36,  // 38: n0x.control.v1.NodeMetricsAnswer.documents:type_name -> n0x.control.v1.MetricsDocument
-	0,   // 39: n0x.control.v1.NodeQueryError.code:type_name -> n0x.control.v1.NodeQueryErrorCode
-	10,  // 40: n0x.control.v1.AcquireAuthorityGrantRequest.scope:type_name -> n0x.control.v1.Scope
-	8,   // 41: n0x.control.v1.CommitRecoveryRequest.request:type_name -> n0x.control.v1.RecoveryCommit
-	5,   // 42: n0x.control.v1.CommitRecoveryResponse.activation:type_name -> n0x.control.v1.Activation
-	10,  // 43: n0x.control.v1.MarkEmissionDeliveredRequest.scope:type_name -> n0x.control.v1.Scope
-	10,  // 44: n0x.control.v1.ReadEmissionRequest.scope:type_name -> n0x.control.v1.Scope
-	6,   // 45: n0x.control.v1.ReadEmissionResponse.emission:type_name -> n0x.control.v1.Emission
-	6,   // 46: n0x.control.v1.CommitEmissionRequest.emission:type_name -> n0x.control.v1.Emission
-	7,   // 47: n0x.control.v1.CommitAckRequest.request:type_name -> n0x.control.v1.AckRequest
-	10,  // 48: n0x.control.v1.ReadScopeRequest.scope:type_name -> n0x.control.v1.Scope
-	4,   // 49: n0x.control.v1.ReadScopeResponse.state:type_name -> n0x.control.v1.ScopeState
-	10,  // 50: n0x.control.v1.ReadConfigurationRequest.scope:type_name -> n0x.control.v1.Scope
-	10,  // 51: n0x.control.v1.ReadActivationRequest.scope:type_name -> n0x.control.v1.Scope
-	5,   // 52: n0x.control.v1.ReadActivationResponse.activation:type_name -> n0x.control.v1.Activation
-	10,  // 53: n0x.control.v1.CommitActivationRequest.scope:type_name -> n0x.control.v1.Scope
-	5,   // 54: n0x.control.v1.CommitActivationResponse.activation:type_name -> n0x.control.v1.Activation
-	10,  // 55: n0x.control.v1.ReadBrokerConfigurationRequest.scope:type_name -> n0x.control.v1.Scope
-	10,  // 56: n0x.control.v1.ReadBrokerScopeRequest.scope:type_name -> n0x.control.v1.Scope
-	4,   // 57: n0x.control.v1.ReadBrokerScopeResponse.state:type_name -> n0x.control.v1.ScopeState
-	10,  // 58: n0x.control.v1.ReadBrokerActivationRequest.scope:type_name -> n0x.control.v1.Scope
-	5,   // 59: n0x.control.v1.ReadBrokerActivationResponse.activation:type_name -> n0x.control.v1.Activation
-	15,  // 60: n0x.control.v1.GetCandidateResponse.candidate:type_name -> n0x.control.v1.OwnerCandidate
-	10,  // 61: n0x.control.v1.ChangeOwnerRequest.scope:type_name -> n0x.control.v1.Scope
-	15,  // 62: n0x.control.v1.ChangeOwnerRequest.candidate:type_name -> n0x.control.v1.OwnerCandidate
-	4,   // 63: n0x.control.v1.ChangeOwnerResponse.state:type_name -> n0x.control.v1.ScopeState
-	10,  // 64: n0x.control.v1.ReadProjectionRequest.scope:type_name -> n0x.control.v1.Scope
-	12,  // 65: n0x.control.v1.ReadProjectionResponse.snapshot:type_name -> n0x.control.v1.ProjectionSnapshot
-	10,  // 66: n0x.control.v1.QueryNodeMetricsRequest.scope:type_name -> n0x.control.v1.Scope
-	144, // 67: n0x.control.v1.QueryNodeMetricsRequest.query:type_name -> n0x.signed.v1.NodeMetricsQuery
-	1,   // 68: n0x.control.v1.QueryNodeMetricsResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
-	36,  // 69: n0x.control.v1.QueryNodeMetricsResponse.documents:type_name -> n0x.control.v1.MetricsDocument
-	0,   // 70: n0x.control.v1.QueryNodeMetricsResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
-	10,  // 71: n0x.control.v1.ClaimOwnerRequest.scope:type_name -> n0x.control.v1.Scope
-	4,   // 72: n0x.control.v1.ClaimOwnerResponse.state:type_name -> n0x.control.v1.ScopeState
-	13,  // 73: n0x.control.v1.ClaimableScopesResponse.snapshot:type_name -> n0x.control.v1.ClaimableSnapshot
-	10,  // 74: n0x.control.v1.HandoffRequest.scope:type_name -> n0x.control.v1.Scope
-	4,   // 75: n0x.control.v1.HandoffResponse.state:type_name -> n0x.control.v1.ScopeState
-	14,  // 76: n0x.control.v1.DrainResponse.result:type_name -> n0x.control.v1.DrainResult
-	10,  // 77: n0x.control.v1.GetRouteCandidateRequest.scope:type_name -> n0x.control.v1.Scope
-	10,  // 78: n0x.control.v1.GetRouteCandidateResponse.scope:type_name -> n0x.control.v1.Scope
-	10,  // 79: n0x.control.v1.ReadRouteRequest.scope:type_name -> n0x.control.v1.Scope
-	11,  // 80: n0x.control.v1.ReadRouteResponse.route:type_name -> n0x.control.v1.Route
-	24,  // 81: n0x.control.v1.AdmitRequest.session:type_name -> n0x.control.v1.RenewLeaseRequest
-	145, // 82: n0x.control.v1.AdmitResponse.result:type_name -> n0x.connectivity.v1.AdmitResult
-	10,  // 83: n0x.control.v1.LocateScopeRequest.scope:type_name -> n0x.control.v1.Scope
-	10,  // 84: n0x.control.v1.ListAlertRulesRequest.scope:type_name -> n0x.control.v1.Scope
-	146, // 85: n0x.control.v1.ListAlertRulesResponse.rules:type_name -> n0x.alerts.v1.Rule
-	147, // 86: n0x.control.v1.ListAlertRulesResponse.firing:type_name -> n0x.alerts.v1.Alert
-	10,  // 87: n0x.control.v1.RecordAlertTransitionsRequest.scope:type_name -> n0x.control.v1.Scope
-	97,  // 88: n0x.control.v1.RecordAlertTransitionsRequest.transitions:type_name -> n0x.control.v1.AlertTransition
-	24,  // 89: n0x.control.v1.AdmitWorkloadOfferRequest.session:type_name -> n0x.control.v1.RenewLeaseRequest
-	148, // 90: n0x.control.v1.AdmitWorkloadOfferRequest.request:type_name -> n0x.connectivity.v1.AdmitWorkloadOfferRequest
-	24,  // 91: n0x.control.v1.RenewWorkloadOfferRequest.session:type_name -> n0x.control.v1.RenewLeaseRequest
-	149, // 92: n0x.control.v1.RenewWorkloadOfferRequest.request:type_name -> n0x.connectivity.v1.RenewWorkloadOfferRequest
-	24,  // 93: n0x.control.v1.RegisterWorkloadFromHostRequest.session:type_name -> n0x.control.v1.RenewLeaseRequest
-	150, // 94: n0x.control.v1.RegisterWorkloadFromHostRequest.request:type_name -> n0x.workloads.v1.RegisterWorkloadFromHostRequest
-	10,  // 95: n0x.control.v1.RegisterNodeWorkloadRequest.scope:type_name -> n0x.control.v1.Scope
-	150, // 96: n0x.control.v1.RegisterNodeWorkloadRequest.request:type_name -> n0x.workloads.v1.RegisterWorkloadFromHostRequest
-	151, // 97: n0x.control.v1.RegisterNodeWorkloadResponse.response:type_name -> n0x.workloads.v1.RegisterWorkloadFromHostResponse
-	10,  // 98: n0x.control.v1.ReadFlowEventsRequest.scope:type_name -> n0x.control.v1.Scope
-	29,  // 99: n0x.control.v1.FlowEventEntry.event:type_name -> n0x.control.v1.FlowEvent
-	106, // 100: n0x.control.v1.ReadFlowEventsResponse.entries:type_name -> n0x.control.v1.FlowEventEntry
-	152, // 101: n0x.control.v1.AdmitWorkloadOfferResponse.response:type_name -> n0x.connectivity.v1.AdmitWorkloadOfferResponse
-	153, // 102: n0x.control.v1.RenewWorkloadOfferResponse.response:type_name -> n0x.connectivity.v1.RenewWorkloadOfferResponse
-	151, // 103: n0x.control.v1.RegisterWorkloadFromHostResponse.response:type_name -> n0x.workloads.v1.RegisterWorkloadFromHostResponse
-	2,   // 104: n0x.control.v1.NodeProbeAnswer.verdict:type_name -> n0x.control.v1.NodeProbeVerdict
-	112, // 105: n0x.control.v1.NodeFlowTapAnswer.samples:type_name -> n0x.control.v1.PairFlowSample
-	10,  // 106: n0x.control.v1.QueryNodeProbeRequest.scope:type_name -> n0x.control.v1.Scope
-	154, // 107: n0x.control.v1.QueryNodeProbeRequest.query:type_name -> n0x.signed.v1.NodeProbeQuery
-	1,   // 108: n0x.control.v1.QueryNodeProbeResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
-	111, // 109: n0x.control.v1.QueryNodeProbeResponse.answer:type_name -> n0x.control.v1.NodeProbeAnswer
-	0,   // 110: n0x.control.v1.QueryNodeProbeResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
-	10,  // 111: n0x.control.v1.QueryNodeFlowTapRequest.scope:type_name -> n0x.control.v1.Scope
-	155, // 112: n0x.control.v1.QueryNodeFlowTapRequest.query:type_name -> n0x.signed.v1.NodeFlowTapQuery
-	1,   // 113: n0x.control.v1.QueryNodeFlowTapResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
-	113, // 114: n0x.control.v1.QueryNodeFlowTapResponse.answer:type_name -> n0x.control.v1.NodeFlowTapAnswer
-	0,   // 115: n0x.control.v1.QueryNodeFlowTapResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
-	118, // 116: n0x.control.v1.NodeDiagnosticsAnswer.memory:type_name -> n0x.control.v1.MemoryDetail
-	119, // 117: n0x.control.v1.NodeDiagnosticsAnswer.processes:type_name -> n0x.control.v1.ProcessInfo
-	120, // 118: n0x.control.v1.NodeDiagnosticsAnswer.mounts:type_name -> n0x.control.v1.MountInfo
-	121, // 119: n0x.control.v1.NodeDiagnosticsAnswer.sockets:type_name -> n0x.control.v1.SocketSummary
-	122, // 120: n0x.control.v1.NodeDiagnosticsAnswer.peers:type_name -> n0x.control.v1.PeerHealth
-	123, // 121: n0x.control.v1.NodeDiagnosticsAnswer.top_ports:type_name -> n0x.control.v1.TopPortCounter
-	137, // 122: n0x.control.v1.NodeLogEntry.fields:type_name -> n0x.control.v1.NodeLogEntry.FieldsEntry
-	125, // 123: n0x.control.v1.NodeLogsAnswer.entries:type_name -> n0x.control.v1.NodeLogEntry
-	138, // 124: n0x.control.v1.NodeLogsAnswer.level_counts:type_name -> n0x.control.v1.NodeLogsAnswer.LevelCountsEntry
-	10,  // 125: n0x.control.v1.QueryNodeDiagnosticsRequest.scope:type_name -> n0x.control.v1.Scope
-	156, // 126: n0x.control.v1.QueryNodeDiagnosticsRequest.query:type_name -> n0x.signed.v1.NodeDiagnosticsQuery
-	1,   // 127: n0x.control.v1.QueryNodeDiagnosticsResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
-	124, // 128: n0x.control.v1.QueryNodeDiagnosticsResponse.answer:type_name -> n0x.control.v1.NodeDiagnosticsAnswer
-	0,   // 129: n0x.control.v1.QueryNodeDiagnosticsResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
-	10,  // 130: n0x.control.v1.QueryNodeLogsRequest.scope:type_name -> n0x.control.v1.Scope
-	157, // 131: n0x.control.v1.QueryNodeLogsRequest.query:type_name -> n0x.signed.v1.NodeLogsQuery
-	1,   // 132: n0x.control.v1.QueryNodeLogsResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
-	126, // 133: n0x.control.v1.QueryNodeLogsResponse.answer:type_name -> n0x.control.v1.NodeLogsAnswer
-	0,   // 134: n0x.control.v1.QueryNodeLogsResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
-	131, // 135: n0x.control.v1.NodeFlowsAnswer.flows:type_name -> n0x.control.v1.TrafficFlowRecord
-	139, // 136: n0x.control.v1.NodeFlowsAnswer.bytes_by_app_proto:type_name -> n0x.control.v1.NodeFlowsAnswer.BytesByAppProtoEntry
-	140, // 137: n0x.control.v1.NodeFlowsAnswer.counts_by_app_proto:type_name -> n0x.control.v1.NodeFlowsAnswer.CountsByAppProtoEntry
-	141, // 138: n0x.control.v1.NodeFlowsAnswer.bytes_by_port:type_name -> n0x.control.v1.NodeFlowsAnswer.BytesByPortEntry
-	10,  // 139: n0x.control.v1.QueryNodeFlowsRequest.scope:type_name -> n0x.control.v1.Scope
-	158, // 140: n0x.control.v1.QueryNodeFlowsRequest.query:type_name -> n0x.signed.v1.NodeFlowsQuery
-	1,   // 141: n0x.control.v1.QueryNodeFlowsResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
-	132, // 142: n0x.control.v1.QueryNodeFlowsResponse.answer:type_name -> n0x.control.v1.NodeFlowsAnswer
-	0,   // 143: n0x.control.v1.QueryNodeFlowsResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
-	37,  // 144: n0x.control.v1.MetricsDocument.GaugesEntry.value:type_name -> n0x.control.v1.GaugeAggregate
-	16,  // 145: n0x.control.v1.NodeControlService.BeginActivation:input_type -> n0x.control.v1.BeginActivationRequest
-	18,  // 146: n0x.control.v1.NodeControlService.ActivateNode:input_type -> n0x.control.v1.ActivateNodeRequest
-	20,  // 147: n0x.control.v1.NodeControlService.RecoverSession:input_type -> n0x.control.v1.RecoverSessionRequest
-	22,  // 148: n0x.control.v1.NodeControlService.GetSnapshot:input_type -> n0x.control.v1.GetSnapshotRequest
-	24,  // 149: n0x.control.v1.NodeControlService.RenewLease:input_type -> n0x.control.v1.RenewLeaseRequest
-	26,  // 150: n0x.control.v1.NodeControlService.ReportState:input_type -> n0x.control.v1.ReportStateRequest
-	34,  // 151: n0x.control.v1.NodeControlService.ReportFlows:input_type -> n0x.control.v1.ReportFlowsRequest
-	102, // 152: n0x.control.v1.NodeControlService.RegisterWorkloadFromHost:input_type -> n0x.control.v1.RegisterWorkloadFromHostRequest
-	39,  // 153: n0x.control.v1.NodeControlService.AnswerNodeQuery:input_type -> n0x.control.v1.AnswerNodeQueryRequest
-	43,  // 154: n0x.control.v1.AuthorityControlService.PublishConfiguration:input_type -> n0x.control.v1.PublishConfigurationRequest
-	45,  // 155: n0x.control.v1.AuthorityControlService.AcquireAuthorityGrant:input_type -> n0x.control.v1.AcquireAuthorityGrantRequest
-	47,  // 156: n0x.control.v1.AuthorityStoreService.CommitRecovery:input_type -> n0x.control.v1.CommitRecoveryRequest
-	49,  // 157: n0x.control.v1.AuthorityStoreService.MarkEmissionDelivered:input_type -> n0x.control.v1.MarkEmissionDeliveredRequest
-	51,  // 158: n0x.control.v1.AuthorityStoreService.ReadEmission:input_type -> n0x.control.v1.ReadEmissionRequest
-	53,  // 159: n0x.control.v1.AuthorityStoreService.CommitEmission:input_type -> n0x.control.v1.CommitEmissionRequest
-	55,  // 160: n0x.control.v1.AuthorityStoreService.CommitAck:input_type -> n0x.control.v1.CommitAckRequest
-	57,  // 161: n0x.control.v1.AuthorityStoreService.ReadScope:input_type -> n0x.control.v1.ReadScopeRequest
-	59,  // 162: n0x.control.v1.AuthorityStoreService.ReadConfiguration:input_type -> n0x.control.v1.ReadConfigurationRequest
-	61,  // 163: n0x.control.v1.AuthorityStoreService.ReadActivation:input_type -> n0x.control.v1.ReadActivationRequest
-	63,  // 164: n0x.control.v1.AuthorityStoreService.CommitActivation:input_type -> n0x.control.v1.CommitActivationRequest
-	65,  // 165: n0x.control.v1.BrokerStoreService.ReadBrokerConfiguration:input_type -> n0x.control.v1.ReadBrokerConfigurationRequest
-	67,  // 166: n0x.control.v1.BrokerStoreService.ReadBrokerScope:input_type -> n0x.control.v1.ReadBrokerScopeRequest
-	69,  // 167: n0x.control.v1.BrokerStoreService.ReadBrokerActivation:input_type -> n0x.control.v1.ReadBrokerActivationRequest
-	71,  // 168: n0x.control.v1.OwnershipCandidateService.GetCandidate:input_type -> n0x.control.v1.GetCandidateRequest
-	73,  // 169: n0x.control.v1.OwnershipAdminService.ChangeOwner:input_type -> n0x.control.v1.ChangeOwnerRequest
-	75,  // 170: n0x.control.v1.ControlObservationsService.ReadProjection:input_type -> n0x.control.v1.ReadProjectionRequest
-	105, // 171: n0x.control.v1.ControlObservationsService.ReadFlowEvents:input_type -> n0x.control.v1.ReadFlowEventsRequest
-	77,  // 172: n0x.control.v1.ControlObservationsService.QueryNodeMetrics:input_type -> n0x.control.v1.QueryNodeMetricsRequest
-	114, // 173: n0x.control.v1.ControlObservationsService.QueryNodeProbe:input_type -> n0x.control.v1.QueryNodeProbeRequest
-	116, // 174: n0x.control.v1.ControlObservationsService.QueryNodeFlowTap:input_type -> n0x.control.v1.QueryNodeFlowTapRequest
-	127, // 175: n0x.control.v1.ControlObservationsService.QueryNodeDiagnostics:input_type -> n0x.control.v1.QueryNodeDiagnosticsRequest
-	129, // 176: n0x.control.v1.ControlObservationsService.QueryNodeLogs:input_type -> n0x.control.v1.QueryNodeLogsRequest
-	133, // 177: n0x.control.v1.ControlObservationsService.QueryNodeFlows:input_type -> n0x.control.v1.QueryNodeFlowsRequest
-	79,  // 178: n0x.control.v1.OwnershipAutomaticService.ClaimOwner:input_type -> n0x.control.v1.ClaimOwnerRequest
-	81,  // 179: n0x.control.v1.OwnershipAutomaticService.ClaimableScopes:input_type -> n0x.control.v1.ClaimableScopesRequest
-	83,  // 180: n0x.control.v1.OwnershipAutomaticService.Handoff:input_type -> n0x.control.v1.HandoffRequest
-	85,  // 181: n0x.control.v1.ControllerDrainService.Drain:input_type -> n0x.control.v1.DrainRequest
-	87,  // 182: n0x.control.v1.OwnerRouteCandidateService.GetRouteCandidate:input_type -> n0x.control.v1.GetRouteCandidateRequest
-	89,  // 183: n0x.control.v1.OwnerRoutesService.ReadRoute:input_type -> n0x.control.v1.ReadRouteRequest
-	91,  // 184: n0x.control.v1.ConnectivityControlService.Admit:input_type -> n0x.control.v1.AdmitRequest
-	100, // 185: n0x.control.v1.ConnectivityControlService.AdmitWorkloadOffer:input_type -> n0x.control.v1.AdmitWorkloadOfferRequest
-	101, // 186: n0x.control.v1.ConnectivityControlService.RenewWorkloadOffer:input_type -> n0x.control.v1.RenewWorkloadOfferRequest
-	93,  // 187: n0x.control.v1.NodeDiscoveryService.LocateScope:input_type -> n0x.control.v1.LocateScopeRequest
-	95,  // 188: n0x.control.v1.AlertEvaluationService.ListAlertRules:input_type -> n0x.control.v1.ListAlertRulesRequest
-	98,  // 189: n0x.control.v1.AlertEvaluationService.RecordAlertTransitions:input_type -> n0x.control.v1.RecordAlertTransitionsRequest
-	103, // 190: n0x.control.v1.NodeWorkloadRegistrationService.RegisterNodeWorkload:input_type -> n0x.control.v1.RegisterNodeWorkloadRequest
-	17,  // 191: n0x.control.v1.NodeControlService.BeginActivation:output_type -> n0x.control.v1.BeginActivationResponse
-	19,  // 192: n0x.control.v1.NodeControlService.ActivateNode:output_type -> n0x.control.v1.ActivateNodeResponse
-	21,  // 193: n0x.control.v1.NodeControlService.RecoverSession:output_type -> n0x.control.v1.RecoverSessionResponse
-	23,  // 194: n0x.control.v1.NodeControlService.GetSnapshot:output_type -> n0x.control.v1.GetSnapshotResponse
-	25,  // 195: n0x.control.v1.NodeControlService.RenewLease:output_type -> n0x.control.v1.RenewLeaseResponse
-	27,  // 196: n0x.control.v1.NodeControlService.ReportState:output_type -> n0x.control.v1.ReportStateResponse
-	35,  // 197: n0x.control.v1.NodeControlService.ReportFlows:output_type -> n0x.control.v1.ReportFlowsResponse
-	110, // 198: n0x.control.v1.NodeControlService.RegisterWorkloadFromHost:output_type -> n0x.control.v1.RegisterWorkloadFromHostResponse
-	40,  // 199: n0x.control.v1.NodeControlService.AnswerNodeQuery:output_type -> n0x.control.v1.AnswerNodeQueryResponse
-	44,  // 200: n0x.control.v1.AuthorityControlService.PublishConfiguration:output_type -> n0x.control.v1.PublishConfigurationResponse
-	46,  // 201: n0x.control.v1.AuthorityControlService.AcquireAuthorityGrant:output_type -> n0x.control.v1.AcquireAuthorityGrantResponse
-	48,  // 202: n0x.control.v1.AuthorityStoreService.CommitRecovery:output_type -> n0x.control.v1.CommitRecoveryResponse
-	50,  // 203: n0x.control.v1.AuthorityStoreService.MarkEmissionDelivered:output_type -> n0x.control.v1.MarkEmissionDeliveredResponse
-	52,  // 204: n0x.control.v1.AuthorityStoreService.ReadEmission:output_type -> n0x.control.v1.ReadEmissionResponse
-	54,  // 205: n0x.control.v1.AuthorityStoreService.CommitEmission:output_type -> n0x.control.v1.CommitEmissionResponse
-	56,  // 206: n0x.control.v1.AuthorityStoreService.CommitAck:output_type -> n0x.control.v1.CommitAckResponse
-	58,  // 207: n0x.control.v1.AuthorityStoreService.ReadScope:output_type -> n0x.control.v1.ReadScopeResponse
-	60,  // 208: n0x.control.v1.AuthorityStoreService.ReadConfiguration:output_type -> n0x.control.v1.ReadConfigurationResponse
-	62,  // 209: n0x.control.v1.AuthorityStoreService.ReadActivation:output_type -> n0x.control.v1.ReadActivationResponse
-	64,  // 210: n0x.control.v1.AuthorityStoreService.CommitActivation:output_type -> n0x.control.v1.CommitActivationResponse
-	66,  // 211: n0x.control.v1.BrokerStoreService.ReadBrokerConfiguration:output_type -> n0x.control.v1.ReadBrokerConfigurationResponse
-	68,  // 212: n0x.control.v1.BrokerStoreService.ReadBrokerScope:output_type -> n0x.control.v1.ReadBrokerScopeResponse
-	70,  // 213: n0x.control.v1.BrokerStoreService.ReadBrokerActivation:output_type -> n0x.control.v1.ReadBrokerActivationResponse
-	72,  // 214: n0x.control.v1.OwnershipCandidateService.GetCandidate:output_type -> n0x.control.v1.GetCandidateResponse
-	74,  // 215: n0x.control.v1.OwnershipAdminService.ChangeOwner:output_type -> n0x.control.v1.ChangeOwnerResponse
-	76,  // 216: n0x.control.v1.ControlObservationsService.ReadProjection:output_type -> n0x.control.v1.ReadProjectionResponse
-	107, // 217: n0x.control.v1.ControlObservationsService.ReadFlowEvents:output_type -> n0x.control.v1.ReadFlowEventsResponse
-	78,  // 218: n0x.control.v1.ControlObservationsService.QueryNodeMetrics:output_type -> n0x.control.v1.QueryNodeMetricsResponse
-	115, // 219: n0x.control.v1.ControlObservationsService.QueryNodeProbe:output_type -> n0x.control.v1.QueryNodeProbeResponse
-	117, // 220: n0x.control.v1.ControlObservationsService.QueryNodeFlowTap:output_type -> n0x.control.v1.QueryNodeFlowTapResponse
-	128, // 221: n0x.control.v1.ControlObservationsService.QueryNodeDiagnostics:output_type -> n0x.control.v1.QueryNodeDiagnosticsResponse
-	130, // 222: n0x.control.v1.ControlObservationsService.QueryNodeLogs:output_type -> n0x.control.v1.QueryNodeLogsResponse
-	134, // 223: n0x.control.v1.ControlObservationsService.QueryNodeFlows:output_type -> n0x.control.v1.QueryNodeFlowsResponse
-	80,  // 224: n0x.control.v1.OwnershipAutomaticService.ClaimOwner:output_type -> n0x.control.v1.ClaimOwnerResponse
-	82,  // 225: n0x.control.v1.OwnershipAutomaticService.ClaimableScopes:output_type -> n0x.control.v1.ClaimableScopesResponse
-	84,  // 226: n0x.control.v1.OwnershipAutomaticService.Handoff:output_type -> n0x.control.v1.HandoffResponse
-	86,  // 227: n0x.control.v1.ControllerDrainService.Drain:output_type -> n0x.control.v1.DrainResponse
-	88,  // 228: n0x.control.v1.OwnerRouteCandidateService.GetRouteCandidate:output_type -> n0x.control.v1.GetRouteCandidateResponse
-	90,  // 229: n0x.control.v1.OwnerRoutesService.ReadRoute:output_type -> n0x.control.v1.ReadRouteResponse
-	92,  // 230: n0x.control.v1.ConnectivityControlService.Admit:output_type -> n0x.control.v1.AdmitResponse
-	108, // 231: n0x.control.v1.ConnectivityControlService.AdmitWorkloadOffer:output_type -> n0x.control.v1.AdmitWorkloadOfferResponse
-	109, // 232: n0x.control.v1.ConnectivityControlService.RenewWorkloadOffer:output_type -> n0x.control.v1.RenewWorkloadOfferResponse
-	94,  // 233: n0x.control.v1.NodeDiscoveryService.LocateScope:output_type -> n0x.control.v1.LocateScopeResponse
-	96,  // 234: n0x.control.v1.AlertEvaluationService.ListAlertRules:output_type -> n0x.control.v1.ListAlertRulesResponse
-	99,  // 235: n0x.control.v1.AlertEvaluationService.RecordAlertTransitions:output_type -> n0x.control.v1.RecordAlertTransitionsResponse
-	104, // 236: n0x.control.v1.NodeWorkloadRegistrationService.RegisterNodeWorkload:output_type -> n0x.control.v1.RegisterNodeWorkloadResponse
-	191, // [191:237] is the sub-list for method output_type
-	145, // [145:191] is the sub-list for method input_type
-	145, // [145:145] is the sub-list for extension type_name
-	145, // [145:145] is the sub-list for extension extendee
-	0,   // [0:145] is the sub-list for field type_name
+	25,  // 17: n0x.control.v1.RenewLeaseResponse.metrics_upload_grant:type_name -> n0x.control.v1.MetricsUploadGrant
+	29,  // 18: n0x.control.v1.FlowEvent.flow:type_name -> n0x.control.v1.FlowRecord
+	144, // 19: n0x.control.v1.ListeningPortsObservation.listening_ports:type_name -> n0x.workloads.v1.ListeningPort
+	29,  // 20: n0x.control.v1.FlowTelemetry.flows:type_name -> n0x.control.v1.FlowRecord
+	30,  // 21: n0x.control.v1.FlowTelemetry.events:type_name -> n0x.control.v1.FlowEvent
+	31,  // 22: n0x.control.v1.FlowTelemetry.host:type_name -> n0x.control.v1.HostTelemetry
+	32,  // 23: n0x.control.v1.FlowTelemetry.listening_ports:type_name -> n0x.control.v1.ListeningPortsObservation
+	34,  // 24: n0x.control.v1.FlowTelemetry.counters:type_name -> n0x.control.v1.FlowCounters
+	132, // 25: n0x.control.v1.FlowTelemetry.traffic_flows:type_name -> n0x.control.v1.TrafficFlowRecord
+	10,  // 26: n0x.control.v1.ReportFlowsRequest.scope:type_name -> n0x.control.v1.Scope
+	33,  // 27: n0x.control.v1.ReportFlowsRequest.telemetry:type_name -> n0x.control.v1.FlowTelemetry
+	136, // 28: n0x.control.v1.MetricsDocument.gauges:type_name -> n0x.control.v1.MetricsDocument.GaugesEntry
+	137, // 29: n0x.control.v1.MetricsDocument.counters:type_name -> n0x.control.v1.MetricsDocument.CountersEntry
+	39,  // 30: n0x.control.v1.MetricsDocument.latency:type_name -> n0x.control.v1.LatencyHistogram
+	24,  // 31: n0x.control.v1.AnswerNodeQueryRequest.session:type_name -> n0x.control.v1.RenewLeaseRequest
+	42,  // 32: n0x.control.v1.AnswerNodeQueryRequest.metrics:type_name -> n0x.control.v1.NodeMetricsAnswer
+	43,  // 33: n0x.control.v1.AnswerNodeQueryRequest.error:type_name -> n0x.control.v1.NodeQueryError
+	112, // 34: n0x.control.v1.AnswerNodeQueryRequest.probe:type_name -> n0x.control.v1.NodeProbeAnswer
+	114, // 35: n0x.control.v1.AnswerNodeQueryRequest.flow_tap:type_name -> n0x.control.v1.NodeFlowTapAnswer
+	125, // 36: n0x.control.v1.AnswerNodeQueryRequest.diagnostics:type_name -> n0x.control.v1.NodeDiagnosticsAnswer
+	127, // 37: n0x.control.v1.AnswerNodeQueryRequest.logs:type_name -> n0x.control.v1.NodeLogsAnswer
+	133, // 38: n0x.control.v1.AnswerNodeQueryRequest.flows:type_name -> n0x.control.v1.NodeFlowsAnswer
+	37,  // 39: n0x.control.v1.NodeMetricsAnswer.documents:type_name -> n0x.control.v1.MetricsDocument
+	0,   // 40: n0x.control.v1.NodeQueryError.code:type_name -> n0x.control.v1.NodeQueryErrorCode
+	10,  // 41: n0x.control.v1.AcquireAuthorityGrantRequest.scope:type_name -> n0x.control.v1.Scope
+	8,   // 42: n0x.control.v1.CommitRecoveryRequest.request:type_name -> n0x.control.v1.RecoveryCommit
+	5,   // 43: n0x.control.v1.CommitRecoveryResponse.activation:type_name -> n0x.control.v1.Activation
+	10,  // 44: n0x.control.v1.MarkEmissionDeliveredRequest.scope:type_name -> n0x.control.v1.Scope
+	10,  // 45: n0x.control.v1.ReadEmissionRequest.scope:type_name -> n0x.control.v1.Scope
+	6,   // 46: n0x.control.v1.ReadEmissionResponse.emission:type_name -> n0x.control.v1.Emission
+	6,   // 47: n0x.control.v1.CommitEmissionRequest.emission:type_name -> n0x.control.v1.Emission
+	7,   // 48: n0x.control.v1.CommitAckRequest.request:type_name -> n0x.control.v1.AckRequest
+	10,  // 49: n0x.control.v1.ReadScopeRequest.scope:type_name -> n0x.control.v1.Scope
+	4,   // 50: n0x.control.v1.ReadScopeResponse.state:type_name -> n0x.control.v1.ScopeState
+	10,  // 51: n0x.control.v1.ReadConfigurationRequest.scope:type_name -> n0x.control.v1.Scope
+	10,  // 52: n0x.control.v1.ReadActivationRequest.scope:type_name -> n0x.control.v1.Scope
+	5,   // 53: n0x.control.v1.ReadActivationResponse.activation:type_name -> n0x.control.v1.Activation
+	10,  // 54: n0x.control.v1.CommitActivationRequest.scope:type_name -> n0x.control.v1.Scope
+	5,   // 55: n0x.control.v1.CommitActivationResponse.activation:type_name -> n0x.control.v1.Activation
+	10,  // 56: n0x.control.v1.ReadBrokerConfigurationRequest.scope:type_name -> n0x.control.v1.Scope
+	10,  // 57: n0x.control.v1.ReadBrokerScopeRequest.scope:type_name -> n0x.control.v1.Scope
+	4,   // 58: n0x.control.v1.ReadBrokerScopeResponse.state:type_name -> n0x.control.v1.ScopeState
+	10,  // 59: n0x.control.v1.ReadBrokerActivationRequest.scope:type_name -> n0x.control.v1.Scope
+	5,   // 60: n0x.control.v1.ReadBrokerActivationResponse.activation:type_name -> n0x.control.v1.Activation
+	15,  // 61: n0x.control.v1.GetCandidateResponse.candidate:type_name -> n0x.control.v1.OwnerCandidate
+	10,  // 62: n0x.control.v1.ChangeOwnerRequest.scope:type_name -> n0x.control.v1.Scope
+	15,  // 63: n0x.control.v1.ChangeOwnerRequest.candidate:type_name -> n0x.control.v1.OwnerCandidate
+	4,   // 64: n0x.control.v1.ChangeOwnerResponse.state:type_name -> n0x.control.v1.ScopeState
+	10,  // 65: n0x.control.v1.ReadProjectionRequest.scope:type_name -> n0x.control.v1.Scope
+	12,  // 66: n0x.control.v1.ReadProjectionResponse.snapshot:type_name -> n0x.control.v1.ProjectionSnapshot
+	10,  // 67: n0x.control.v1.QueryNodeMetricsRequest.scope:type_name -> n0x.control.v1.Scope
+	145, // 68: n0x.control.v1.QueryNodeMetricsRequest.query:type_name -> n0x.signed.v1.NodeMetricsQuery
+	1,   // 69: n0x.control.v1.QueryNodeMetricsResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
+	37,  // 70: n0x.control.v1.QueryNodeMetricsResponse.documents:type_name -> n0x.control.v1.MetricsDocument
+	0,   // 71: n0x.control.v1.QueryNodeMetricsResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
+	10,  // 72: n0x.control.v1.ClaimOwnerRequest.scope:type_name -> n0x.control.v1.Scope
+	4,   // 73: n0x.control.v1.ClaimOwnerResponse.state:type_name -> n0x.control.v1.ScopeState
+	13,  // 74: n0x.control.v1.ClaimableScopesResponse.snapshot:type_name -> n0x.control.v1.ClaimableSnapshot
+	10,  // 75: n0x.control.v1.HandoffRequest.scope:type_name -> n0x.control.v1.Scope
+	4,   // 76: n0x.control.v1.HandoffResponse.state:type_name -> n0x.control.v1.ScopeState
+	14,  // 77: n0x.control.v1.DrainResponse.result:type_name -> n0x.control.v1.DrainResult
+	10,  // 78: n0x.control.v1.GetRouteCandidateRequest.scope:type_name -> n0x.control.v1.Scope
+	10,  // 79: n0x.control.v1.GetRouteCandidateResponse.scope:type_name -> n0x.control.v1.Scope
+	10,  // 80: n0x.control.v1.ReadRouteRequest.scope:type_name -> n0x.control.v1.Scope
+	11,  // 81: n0x.control.v1.ReadRouteResponse.route:type_name -> n0x.control.v1.Route
+	24,  // 82: n0x.control.v1.AdmitRequest.session:type_name -> n0x.control.v1.RenewLeaseRequest
+	146, // 83: n0x.control.v1.AdmitResponse.result:type_name -> n0x.connectivity.v1.AdmitResult
+	10,  // 84: n0x.control.v1.LocateScopeRequest.scope:type_name -> n0x.control.v1.Scope
+	10,  // 85: n0x.control.v1.ListAlertRulesRequest.scope:type_name -> n0x.control.v1.Scope
+	147, // 86: n0x.control.v1.ListAlertRulesResponse.rules:type_name -> n0x.alerts.v1.Rule
+	148, // 87: n0x.control.v1.ListAlertRulesResponse.firing:type_name -> n0x.alerts.v1.Alert
+	10,  // 88: n0x.control.v1.RecordAlertTransitionsRequest.scope:type_name -> n0x.control.v1.Scope
+	98,  // 89: n0x.control.v1.RecordAlertTransitionsRequest.transitions:type_name -> n0x.control.v1.AlertTransition
+	24,  // 90: n0x.control.v1.AdmitWorkloadOfferRequest.session:type_name -> n0x.control.v1.RenewLeaseRequest
+	149, // 91: n0x.control.v1.AdmitWorkloadOfferRequest.request:type_name -> n0x.connectivity.v1.AdmitWorkloadOfferRequest
+	24,  // 92: n0x.control.v1.RenewWorkloadOfferRequest.session:type_name -> n0x.control.v1.RenewLeaseRequest
+	150, // 93: n0x.control.v1.RenewWorkloadOfferRequest.request:type_name -> n0x.connectivity.v1.RenewWorkloadOfferRequest
+	24,  // 94: n0x.control.v1.RegisterWorkloadFromHostRequest.session:type_name -> n0x.control.v1.RenewLeaseRequest
+	151, // 95: n0x.control.v1.RegisterWorkloadFromHostRequest.request:type_name -> n0x.workloads.v1.RegisterWorkloadFromHostRequest
+	10,  // 96: n0x.control.v1.RegisterNodeWorkloadRequest.scope:type_name -> n0x.control.v1.Scope
+	151, // 97: n0x.control.v1.RegisterNodeWorkloadRequest.request:type_name -> n0x.workloads.v1.RegisterWorkloadFromHostRequest
+	152, // 98: n0x.control.v1.RegisterNodeWorkloadResponse.response:type_name -> n0x.workloads.v1.RegisterWorkloadFromHostResponse
+	10,  // 99: n0x.control.v1.ReadFlowEventsRequest.scope:type_name -> n0x.control.v1.Scope
+	30,  // 100: n0x.control.v1.FlowEventEntry.event:type_name -> n0x.control.v1.FlowEvent
+	107, // 101: n0x.control.v1.ReadFlowEventsResponse.entries:type_name -> n0x.control.v1.FlowEventEntry
+	153, // 102: n0x.control.v1.AdmitWorkloadOfferResponse.response:type_name -> n0x.connectivity.v1.AdmitWorkloadOfferResponse
+	154, // 103: n0x.control.v1.RenewWorkloadOfferResponse.response:type_name -> n0x.connectivity.v1.RenewWorkloadOfferResponse
+	152, // 104: n0x.control.v1.RegisterWorkloadFromHostResponse.response:type_name -> n0x.workloads.v1.RegisterWorkloadFromHostResponse
+	2,   // 105: n0x.control.v1.NodeProbeAnswer.verdict:type_name -> n0x.control.v1.NodeProbeVerdict
+	113, // 106: n0x.control.v1.NodeFlowTapAnswer.samples:type_name -> n0x.control.v1.PairFlowSample
+	10,  // 107: n0x.control.v1.QueryNodeProbeRequest.scope:type_name -> n0x.control.v1.Scope
+	155, // 108: n0x.control.v1.QueryNodeProbeRequest.query:type_name -> n0x.signed.v1.NodeProbeQuery
+	1,   // 109: n0x.control.v1.QueryNodeProbeResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
+	112, // 110: n0x.control.v1.QueryNodeProbeResponse.answer:type_name -> n0x.control.v1.NodeProbeAnswer
+	0,   // 111: n0x.control.v1.QueryNodeProbeResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
+	10,  // 112: n0x.control.v1.QueryNodeFlowTapRequest.scope:type_name -> n0x.control.v1.Scope
+	156, // 113: n0x.control.v1.QueryNodeFlowTapRequest.query:type_name -> n0x.signed.v1.NodeFlowTapQuery
+	1,   // 114: n0x.control.v1.QueryNodeFlowTapResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
+	114, // 115: n0x.control.v1.QueryNodeFlowTapResponse.answer:type_name -> n0x.control.v1.NodeFlowTapAnswer
+	0,   // 116: n0x.control.v1.QueryNodeFlowTapResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
+	119, // 117: n0x.control.v1.NodeDiagnosticsAnswer.memory:type_name -> n0x.control.v1.MemoryDetail
+	120, // 118: n0x.control.v1.NodeDiagnosticsAnswer.processes:type_name -> n0x.control.v1.ProcessInfo
+	121, // 119: n0x.control.v1.NodeDiagnosticsAnswer.mounts:type_name -> n0x.control.v1.MountInfo
+	122, // 120: n0x.control.v1.NodeDiagnosticsAnswer.sockets:type_name -> n0x.control.v1.SocketSummary
+	123, // 121: n0x.control.v1.NodeDiagnosticsAnswer.peers:type_name -> n0x.control.v1.PeerHealth
+	124, // 122: n0x.control.v1.NodeDiagnosticsAnswer.top_ports:type_name -> n0x.control.v1.TopPortCounter
+	138, // 123: n0x.control.v1.NodeLogEntry.fields:type_name -> n0x.control.v1.NodeLogEntry.FieldsEntry
+	126, // 124: n0x.control.v1.NodeLogsAnswer.entries:type_name -> n0x.control.v1.NodeLogEntry
+	139, // 125: n0x.control.v1.NodeLogsAnswer.level_counts:type_name -> n0x.control.v1.NodeLogsAnswer.LevelCountsEntry
+	10,  // 126: n0x.control.v1.QueryNodeDiagnosticsRequest.scope:type_name -> n0x.control.v1.Scope
+	157, // 127: n0x.control.v1.QueryNodeDiagnosticsRequest.query:type_name -> n0x.signed.v1.NodeDiagnosticsQuery
+	1,   // 128: n0x.control.v1.QueryNodeDiagnosticsResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
+	125, // 129: n0x.control.v1.QueryNodeDiagnosticsResponse.answer:type_name -> n0x.control.v1.NodeDiagnosticsAnswer
+	0,   // 130: n0x.control.v1.QueryNodeDiagnosticsResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
+	10,  // 131: n0x.control.v1.QueryNodeLogsRequest.scope:type_name -> n0x.control.v1.Scope
+	158, // 132: n0x.control.v1.QueryNodeLogsRequest.query:type_name -> n0x.signed.v1.NodeLogsQuery
+	1,   // 133: n0x.control.v1.QueryNodeLogsResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
+	127, // 134: n0x.control.v1.QueryNodeLogsResponse.answer:type_name -> n0x.control.v1.NodeLogsAnswer
+	0,   // 135: n0x.control.v1.QueryNodeLogsResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
+	132, // 136: n0x.control.v1.NodeFlowsAnswer.flows:type_name -> n0x.control.v1.TrafficFlowRecord
+	140, // 137: n0x.control.v1.NodeFlowsAnswer.bytes_by_app_proto:type_name -> n0x.control.v1.NodeFlowsAnswer.BytesByAppProtoEntry
+	141, // 138: n0x.control.v1.NodeFlowsAnswer.counts_by_app_proto:type_name -> n0x.control.v1.NodeFlowsAnswer.CountsByAppProtoEntry
+	142, // 139: n0x.control.v1.NodeFlowsAnswer.bytes_by_port:type_name -> n0x.control.v1.NodeFlowsAnswer.BytesByPortEntry
+	10,  // 140: n0x.control.v1.QueryNodeFlowsRequest.scope:type_name -> n0x.control.v1.Scope
+	159, // 141: n0x.control.v1.QueryNodeFlowsRequest.query:type_name -> n0x.signed.v1.NodeFlowsQuery
+	1,   // 142: n0x.control.v1.QueryNodeFlowsResponse.status:type_name -> n0x.control.v1.NodeQueryStatus
+	133, // 143: n0x.control.v1.QueryNodeFlowsResponse.answer:type_name -> n0x.control.v1.NodeFlowsAnswer
+	0,   // 144: n0x.control.v1.QueryNodeFlowsResponse.error:type_name -> n0x.control.v1.NodeQueryErrorCode
+	38,  // 145: n0x.control.v1.MetricsDocument.GaugesEntry.value:type_name -> n0x.control.v1.GaugeAggregate
+	16,  // 146: n0x.control.v1.NodeControlService.BeginActivation:input_type -> n0x.control.v1.BeginActivationRequest
+	18,  // 147: n0x.control.v1.NodeControlService.ActivateNode:input_type -> n0x.control.v1.ActivateNodeRequest
+	20,  // 148: n0x.control.v1.NodeControlService.RecoverSession:input_type -> n0x.control.v1.RecoverSessionRequest
+	22,  // 149: n0x.control.v1.NodeControlService.GetSnapshot:input_type -> n0x.control.v1.GetSnapshotRequest
+	24,  // 150: n0x.control.v1.NodeControlService.RenewLease:input_type -> n0x.control.v1.RenewLeaseRequest
+	27,  // 151: n0x.control.v1.NodeControlService.ReportState:input_type -> n0x.control.v1.ReportStateRequest
+	35,  // 152: n0x.control.v1.NodeControlService.ReportFlows:input_type -> n0x.control.v1.ReportFlowsRequest
+	103, // 153: n0x.control.v1.NodeControlService.RegisterWorkloadFromHost:input_type -> n0x.control.v1.RegisterWorkloadFromHostRequest
+	40,  // 154: n0x.control.v1.NodeControlService.AnswerNodeQuery:input_type -> n0x.control.v1.AnswerNodeQueryRequest
+	44,  // 155: n0x.control.v1.AuthorityControlService.PublishConfiguration:input_type -> n0x.control.v1.PublishConfigurationRequest
+	46,  // 156: n0x.control.v1.AuthorityControlService.AcquireAuthorityGrant:input_type -> n0x.control.v1.AcquireAuthorityGrantRequest
+	48,  // 157: n0x.control.v1.AuthorityStoreService.CommitRecovery:input_type -> n0x.control.v1.CommitRecoveryRequest
+	50,  // 158: n0x.control.v1.AuthorityStoreService.MarkEmissionDelivered:input_type -> n0x.control.v1.MarkEmissionDeliveredRequest
+	52,  // 159: n0x.control.v1.AuthorityStoreService.ReadEmission:input_type -> n0x.control.v1.ReadEmissionRequest
+	54,  // 160: n0x.control.v1.AuthorityStoreService.CommitEmission:input_type -> n0x.control.v1.CommitEmissionRequest
+	56,  // 161: n0x.control.v1.AuthorityStoreService.CommitAck:input_type -> n0x.control.v1.CommitAckRequest
+	58,  // 162: n0x.control.v1.AuthorityStoreService.ReadScope:input_type -> n0x.control.v1.ReadScopeRequest
+	60,  // 163: n0x.control.v1.AuthorityStoreService.ReadConfiguration:input_type -> n0x.control.v1.ReadConfigurationRequest
+	62,  // 164: n0x.control.v1.AuthorityStoreService.ReadActivation:input_type -> n0x.control.v1.ReadActivationRequest
+	64,  // 165: n0x.control.v1.AuthorityStoreService.CommitActivation:input_type -> n0x.control.v1.CommitActivationRequest
+	66,  // 166: n0x.control.v1.BrokerStoreService.ReadBrokerConfiguration:input_type -> n0x.control.v1.ReadBrokerConfigurationRequest
+	68,  // 167: n0x.control.v1.BrokerStoreService.ReadBrokerScope:input_type -> n0x.control.v1.ReadBrokerScopeRequest
+	70,  // 168: n0x.control.v1.BrokerStoreService.ReadBrokerActivation:input_type -> n0x.control.v1.ReadBrokerActivationRequest
+	72,  // 169: n0x.control.v1.OwnershipCandidateService.GetCandidate:input_type -> n0x.control.v1.GetCandidateRequest
+	74,  // 170: n0x.control.v1.OwnershipAdminService.ChangeOwner:input_type -> n0x.control.v1.ChangeOwnerRequest
+	76,  // 171: n0x.control.v1.ControlObservationsService.ReadProjection:input_type -> n0x.control.v1.ReadProjectionRequest
+	106, // 172: n0x.control.v1.ControlObservationsService.ReadFlowEvents:input_type -> n0x.control.v1.ReadFlowEventsRequest
+	78,  // 173: n0x.control.v1.ControlObservationsService.QueryNodeMetrics:input_type -> n0x.control.v1.QueryNodeMetricsRequest
+	115, // 174: n0x.control.v1.ControlObservationsService.QueryNodeProbe:input_type -> n0x.control.v1.QueryNodeProbeRequest
+	117, // 175: n0x.control.v1.ControlObservationsService.QueryNodeFlowTap:input_type -> n0x.control.v1.QueryNodeFlowTapRequest
+	128, // 176: n0x.control.v1.ControlObservationsService.QueryNodeDiagnostics:input_type -> n0x.control.v1.QueryNodeDiagnosticsRequest
+	130, // 177: n0x.control.v1.ControlObservationsService.QueryNodeLogs:input_type -> n0x.control.v1.QueryNodeLogsRequest
+	134, // 178: n0x.control.v1.ControlObservationsService.QueryNodeFlows:input_type -> n0x.control.v1.QueryNodeFlowsRequest
+	80,  // 179: n0x.control.v1.OwnershipAutomaticService.ClaimOwner:input_type -> n0x.control.v1.ClaimOwnerRequest
+	82,  // 180: n0x.control.v1.OwnershipAutomaticService.ClaimableScopes:input_type -> n0x.control.v1.ClaimableScopesRequest
+	84,  // 181: n0x.control.v1.OwnershipAutomaticService.Handoff:input_type -> n0x.control.v1.HandoffRequest
+	86,  // 182: n0x.control.v1.ControllerDrainService.Drain:input_type -> n0x.control.v1.DrainRequest
+	88,  // 183: n0x.control.v1.OwnerRouteCandidateService.GetRouteCandidate:input_type -> n0x.control.v1.GetRouteCandidateRequest
+	90,  // 184: n0x.control.v1.OwnerRoutesService.ReadRoute:input_type -> n0x.control.v1.ReadRouteRequest
+	92,  // 185: n0x.control.v1.ConnectivityControlService.Admit:input_type -> n0x.control.v1.AdmitRequest
+	101, // 186: n0x.control.v1.ConnectivityControlService.AdmitWorkloadOffer:input_type -> n0x.control.v1.AdmitWorkloadOfferRequest
+	102, // 187: n0x.control.v1.ConnectivityControlService.RenewWorkloadOffer:input_type -> n0x.control.v1.RenewWorkloadOfferRequest
+	94,  // 188: n0x.control.v1.NodeDiscoveryService.LocateScope:input_type -> n0x.control.v1.LocateScopeRequest
+	96,  // 189: n0x.control.v1.AlertEvaluationService.ListAlertRules:input_type -> n0x.control.v1.ListAlertRulesRequest
+	99,  // 190: n0x.control.v1.AlertEvaluationService.RecordAlertTransitions:input_type -> n0x.control.v1.RecordAlertTransitionsRequest
+	104, // 191: n0x.control.v1.NodeWorkloadRegistrationService.RegisterNodeWorkload:input_type -> n0x.control.v1.RegisterNodeWorkloadRequest
+	17,  // 192: n0x.control.v1.NodeControlService.BeginActivation:output_type -> n0x.control.v1.BeginActivationResponse
+	19,  // 193: n0x.control.v1.NodeControlService.ActivateNode:output_type -> n0x.control.v1.ActivateNodeResponse
+	21,  // 194: n0x.control.v1.NodeControlService.RecoverSession:output_type -> n0x.control.v1.RecoverSessionResponse
+	23,  // 195: n0x.control.v1.NodeControlService.GetSnapshot:output_type -> n0x.control.v1.GetSnapshotResponse
+	26,  // 196: n0x.control.v1.NodeControlService.RenewLease:output_type -> n0x.control.v1.RenewLeaseResponse
+	28,  // 197: n0x.control.v1.NodeControlService.ReportState:output_type -> n0x.control.v1.ReportStateResponse
+	36,  // 198: n0x.control.v1.NodeControlService.ReportFlows:output_type -> n0x.control.v1.ReportFlowsResponse
+	111, // 199: n0x.control.v1.NodeControlService.RegisterWorkloadFromHost:output_type -> n0x.control.v1.RegisterWorkloadFromHostResponse
+	41,  // 200: n0x.control.v1.NodeControlService.AnswerNodeQuery:output_type -> n0x.control.v1.AnswerNodeQueryResponse
+	45,  // 201: n0x.control.v1.AuthorityControlService.PublishConfiguration:output_type -> n0x.control.v1.PublishConfigurationResponse
+	47,  // 202: n0x.control.v1.AuthorityControlService.AcquireAuthorityGrant:output_type -> n0x.control.v1.AcquireAuthorityGrantResponse
+	49,  // 203: n0x.control.v1.AuthorityStoreService.CommitRecovery:output_type -> n0x.control.v1.CommitRecoveryResponse
+	51,  // 204: n0x.control.v1.AuthorityStoreService.MarkEmissionDelivered:output_type -> n0x.control.v1.MarkEmissionDeliveredResponse
+	53,  // 205: n0x.control.v1.AuthorityStoreService.ReadEmission:output_type -> n0x.control.v1.ReadEmissionResponse
+	55,  // 206: n0x.control.v1.AuthorityStoreService.CommitEmission:output_type -> n0x.control.v1.CommitEmissionResponse
+	57,  // 207: n0x.control.v1.AuthorityStoreService.CommitAck:output_type -> n0x.control.v1.CommitAckResponse
+	59,  // 208: n0x.control.v1.AuthorityStoreService.ReadScope:output_type -> n0x.control.v1.ReadScopeResponse
+	61,  // 209: n0x.control.v1.AuthorityStoreService.ReadConfiguration:output_type -> n0x.control.v1.ReadConfigurationResponse
+	63,  // 210: n0x.control.v1.AuthorityStoreService.ReadActivation:output_type -> n0x.control.v1.ReadActivationResponse
+	65,  // 211: n0x.control.v1.AuthorityStoreService.CommitActivation:output_type -> n0x.control.v1.CommitActivationResponse
+	67,  // 212: n0x.control.v1.BrokerStoreService.ReadBrokerConfiguration:output_type -> n0x.control.v1.ReadBrokerConfigurationResponse
+	69,  // 213: n0x.control.v1.BrokerStoreService.ReadBrokerScope:output_type -> n0x.control.v1.ReadBrokerScopeResponse
+	71,  // 214: n0x.control.v1.BrokerStoreService.ReadBrokerActivation:output_type -> n0x.control.v1.ReadBrokerActivationResponse
+	73,  // 215: n0x.control.v1.OwnershipCandidateService.GetCandidate:output_type -> n0x.control.v1.GetCandidateResponse
+	75,  // 216: n0x.control.v1.OwnershipAdminService.ChangeOwner:output_type -> n0x.control.v1.ChangeOwnerResponse
+	77,  // 217: n0x.control.v1.ControlObservationsService.ReadProjection:output_type -> n0x.control.v1.ReadProjectionResponse
+	108, // 218: n0x.control.v1.ControlObservationsService.ReadFlowEvents:output_type -> n0x.control.v1.ReadFlowEventsResponse
+	79,  // 219: n0x.control.v1.ControlObservationsService.QueryNodeMetrics:output_type -> n0x.control.v1.QueryNodeMetricsResponse
+	116, // 220: n0x.control.v1.ControlObservationsService.QueryNodeProbe:output_type -> n0x.control.v1.QueryNodeProbeResponse
+	118, // 221: n0x.control.v1.ControlObservationsService.QueryNodeFlowTap:output_type -> n0x.control.v1.QueryNodeFlowTapResponse
+	129, // 222: n0x.control.v1.ControlObservationsService.QueryNodeDiagnostics:output_type -> n0x.control.v1.QueryNodeDiagnosticsResponse
+	131, // 223: n0x.control.v1.ControlObservationsService.QueryNodeLogs:output_type -> n0x.control.v1.QueryNodeLogsResponse
+	135, // 224: n0x.control.v1.ControlObservationsService.QueryNodeFlows:output_type -> n0x.control.v1.QueryNodeFlowsResponse
+	81,  // 225: n0x.control.v1.OwnershipAutomaticService.ClaimOwner:output_type -> n0x.control.v1.ClaimOwnerResponse
+	83,  // 226: n0x.control.v1.OwnershipAutomaticService.ClaimableScopes:output_type -> n0x.control.v1.ClaimableScopesResponse
+	85,  // 227: n0x.control.v1.OwnershipAutomaticService.Handoff:output_type -> n0x.control.v1.HandoffResponse
+	87,  // 228: n0x.control.v1.ControllerDrainService.Drain:output_type -> n0x.control.v1.DrainResponse
+	89,  // 229: n0x.control.v1.OwnerRouteCandidateService.GetRouteCandidate:output_type -> n0x.control.v1.GetRouteCandidateResponse
+	91,  // 230: n0x.control.v1.OwnerRoutesService.ReadRoute:output_type -> n0x.control.v1.ReadRouteResponse
+	93,  // 231: n0x.control.v1.ConnectivityControlService.Admit:output_type -> n0x.control.v1.AdmitResponse
+	109, // 232: n0x.control.v1.ConnectivityControlService.AdmitWorkloadOffer:output_type -> n0x.control.v1.AdmitWorkloadOfferResponse
+	110, // 233: n0x.control.v1.ConnectivityControlService.RenewWorkloadOffer:output_type -> n0x.control.v1.RenewWorkloadOfferResponse
+	95,  // 234: n0x.control.v1.NodeDiscoveryService.LocateScope:output_type -> n0x.control.v1.LocateScopeResponse
+	97,  // 235: n0x.control.v1.AlertEvaluationService.ListAlertRules:output_type -> n0x.control.v1.ListAlertRulesResponse
+	100, // 236: n0x.control.v1.AlertEvaluationService.RecordAlertTransitions:output_type -> n0x.control.v1.RecordAlertTransitionsResponse
+	105, // 237: n0x.control.v1.NodeWorkloadRegistrationService.RegisterNodeWorkload:output_type -> n0x.control.v1.RegisterNodeWorkloadResponse
+	192, // [192:238] is the sub-list for method output_type
+	146, // [146:192] is the sub-list for method input_type
+	146, // [146:146] is the sub-list for extension type_name
+	146, // [146:146] is the sub-list for extension extendee
+	0,   // [0:146] is the sub-list for field type_name
 }
 
 func init() { file_n0x_control_v1_control_proto_init() }
@@ -10432,10 +10519,10 @@ func file_n0x_control_v1_control_proto_init() {
 	if File_n0x_control_v1_control_proto != nil {
 		return
 	}
-	file_n0x_control_v1_control_proto_msgTypes[27].OneofWrappers = []any{}
-	file_n0x_control_v1_control_proto_msgTypes[30].OneofWrappers = []any{}
-	file_n0x_control_v1_control_proto_msgTypes[35].OneofWrappers = []any{}
-	file_n0x_control_v1_control_proto_msgTypes[36].OneofWrappers = []any{
+	file_n0x_control_v1_control_proto_msgTypes[28].OneofWrappers = []any{}
+	file_n0x_control_v1_control_proto_msgTypes[31].OneofWrappers = []any{}
+	file_n0x_control_v1_control_proto_msgTypes[36].OneofWrappers = []any{}
+	file_n0x_control_v1_control_proto_msgTypes[37].OneofWrappers = []any{
 		(*AnswerNodeQueryRequest_Metrics)(nil),
 		(*AnswerNodeQueryRequest_Error)(nil),
 		(*AnswerNodeQueryRequest_Probe)(nil),
@@ -10444,18 +10531,18 @@ func file_n0x_control_v1_control_proto_init() {
 		(*AnswerNodeQueryRequest_Logs)(nil),
 		(*AnswerNodeQueryRequest_Flows)(nil),
 	}
-	file_n0x_control_v1_control_proto_msgTypes[100].OneofWrappers = []any{}
-	file_n0x_control_v1_control_proto_msgTypes[102].OneofWrappers = []any{}
+	file_n0x_control_v1_control_proto_msgTypes[101].OneofWrappers = []any{}
 	file_n0x_control_v1_control_proto_msgTypes[103].OneofWrappers = []any{}
 	file_n0x_control_v1_control_proto_msgTypes[104].OneofWrappers = []any{}
-	file_n0x_control_v1_control_proto_msgTypes[119].OneofWrappers = []any{}
+	file_n0x_control_v1_control_proto_msgTypes[105].OneofWrappers = []any{}
+	file_n0x_control_v1_control_proto_msgTypes[120].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_control_v1_control_proto_rawDesc), len(file_n0x_control_v1_control_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   139,
+			NumMessages:   140,
 			NumExtensions: 0,
 			NumServices:   15,
 		},
