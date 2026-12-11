@@ -8,6 +8,7 @@ package assignmentsv1
 
 import (
 	_ "github.com/n-0x/x-api-go/catalog/v1"
+	v1 "github.com/n-0x/x-api-go/policy/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	durationpb "google.golang.org/protobuf/types/known/durationpb"
@@ -4216,8 +4217,12 @@ type AcceptRecommendationRequest struct {
 	// If present, append to the human's existing draft instead of creating one.
 	DraftRevisionNumber *uint64 `protobuf:"varint,6,opt,name=draft_revision_number,json=draftRevisionNumber,proto3,oneof" json:"draft_revision_number,omitempty"`
 	RequestId           string  `protobuf:"bytes,7,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// APPLY_MODE_DIRECT publishes directly (subject to tenant PolicyWorkflowMode
+	// and active policy tests); APPLY_MODE_STAGE_DRAFT or UNSPECIFIED stages in a draft.
+	ApplyMode     v1.ApplyMode `protobuf:"varint,8,opt,name=apply_mode,json=applyMode,proto3,enum=n0x.policy.v1.ApplyMode" json:"apply_mode,omitempty"`
+	ValidateOnly  bool         `protobuf:"varint,9,opt,name=validate_only,json=validateOnly,proto3" json:"validate_only,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AcceptRecommendationRequest) Reset() {
@@ -4299,15 +4304,31 @@ func (x *AcceptRecommendationRequest) GetRequestId() string {
 	return ""
 }
 
+func (x *AcceptRecommendationRequest) GetApplyMode() v1.ApplyMode {
+	if x != nil {
+		return x.ApplyMode
+	}
+	return v1.ApplyMode(0)
+}
+
+func (x *AcceptRecommendationRequest) GetValidateOnly() bool {
+	if x != nil {
+		return x.ValidateOnly
+	}
+	return false
+}
+
 type AcceptRecommendationResponse struct {
 	state               protoimpl.MessageState `protogen:"open.v1"`
 	DraftRevisionNumber uint64                 `protobuf:"varint,1,opt,name=draft_revision_number,json=draftRevisionNumber,proto3" json:"draft_revision_number,omitempty"`
 	// Derived from the authenticated person, never the assignment or model.
-	AuthorIdentityId string `protobuf:"bytes,2,opt,name=author_identity_id,json=authorIdentityId,proto3" json:"author_identity_id,omitempty"`
-	RunId            string `protobuf:"bytes,3,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
-	StepId           string `protobuf:"bytes,4,opt,name=step_id,json=stepId,proto3" json:"step_id,omitempty"`
-	RecommendationId string `protobuf:"bytes,5,opt,name=recommendation_id,json=recommendationId,proto3" json:"recommendation_id,omitempty"`
-	RevisionNumber   uint64 `protobuf:"varint,6,opt,name=revision_number,json=revisionNumber,proto3" json:"revision_number,omitempty"`
+	AuthorIdentityId string                  `protobuf:"bytes,2,opt,name=author_identity_id,json=authorIdentityId,proto3" json:"author_identity_id,omitempty"`
+	RunId            string                  `protobuf:"bytes,3,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
+	StepId           string                  `protobuf:"bytes,4,opt,name=step_id,json=stepId,proto3" json:"step_id,omitempty"`
+	RecommendationId string                  `protobuf:"bytes,5,opt,name=recommendation_id,json=recommendationId,proto3" json:"recommendation_id,omitempty"`
+	RevisionNumber   uint64                  `protobuf:"varint,6,opt,name=revision_number,json=revisionNumber,proto3" json:"revision_number,omitempty"`
+	FailedTests      []*v1.PolicyTestFailure `protobuf:"bytes,7,rep,name=failed_tests,json=failedTests,proto3" json:"failed_tests,omitempty"`
+	Warnings         []*v1.PolicyWarning     `protobuf:"bytes,8,rep,name=warnings,proto3" json:"warnings,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -4382,6 +4403,20 @@ func (x *AcceptRecommendationResponse) GetRevisionNumber() uint64 {
 		return x.RevisionNumber
 	}
 	return 0
+}
+
+func (x *AcceptRecommendationResponse) GetFailedTests() []*v1.PolicyTestFailure {
+	if x != nil {
+		return x.FailedTests
+	}
+	return nil
+}
+
+func (x *AcceptRecommendationResponse) GetWarnings() []*v1.PolicyWarning {
+	if x != nil {
+		return x.Warnings
+	}
+	return nil
 }
 
 // Consumes the pending run created by a manual trigger or the control-plane
@@ -5979,7 +6014,7 @@ var File_n0x_assignments_v1_assignments_proto protoreflect.FileDescriptor
 
 const file_n0x_assignments_v1_assignments_proto_rawDesc = "" +
 	"\n" +
-	"$n0x/assignments/v1/assignments.proto\x12\x12n0x.assignments.v1\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cn0x/catalog/v1/catalog.proto\"W\n" +
+	"$n0x/assignments/v1/assignments.proto\x12\x12n0x.assignments.v1\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cn0x/catalog/v1/catalog.proto\x1a\x1an0x/policy/v1/policy.proto\"W\n" +
 	"\x14CustomAssignmentRead\x12\x1c\n" +
 	"\toperation\x18\x01 \x01(\tR\toperation\x12!\n" +
 	"\frequest_json\x18\x02 \x01(\tR\vrequestJson\"\xa3\x01\n" +
@@ -6370,7 +6405,7 @@ const file_n0x_assignments_v1_assignments_proto_rawDesc = "" +
 	"\x0frevision_number\x18\x02 \x01(\x04H\x00R\x0erevisionNumber\x88\x01\x01\x12\x19\n" +
 	"\bevent_id\x18\x03 \x01(\tR\aeventId\x12,\n" +
 	"\x12author_identity_id\x18\x04 \x01(\tR\x10authorIdentityIdB\x12\n" +
-	"\x10_revision_number\"\xa7\x02\n" +
+	"\x10_revision_number\"\x85\x03\n" +
 	"\x1bAcceptRecommendationRequest\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
@@ -6380,15 +6415,20 @@ const file_n0x_assignments_v1_assignments_proto_rawDesc = "" +
 	"\x06reason\x18\x05 \x01(\tR\x06reason\x127\n" +
 	"\x15draft_revision_number\x18\x06 \x01(\x04H\x00R\x13draftRevisionNumber\x88\x01\x01\x12\x1d\n" +
 	"\n" +
-	"request_id\x18\a \x01(\tR\trequestIdB\x18\n" +
-	"\x16_draft_revision_number\"\x86\x02\n" +
+	"request_id\x18\a \x01(\tR\trequestId\x127\n" +
+	"\n" +
+	"apply_mode\x18\b \x01(\x0e2\x18.n0x.policy.v1.ApplyModeR\tapplyMode\x12#\n" +
+	"\rvalidate_only\x18\t \x01(\bR\fvalidateOnlyB\x18\n" +
+	"\x16_draft_revision_number\"\x85\x03\n" +
 	"\x1cAcceptRecommendationResponse\x122\n" +
 	"\x15draft_revision_number\x18\x01 \x01(\x04R\x13draftRevisionNumber\x12,\n" +
 	"\x12author_identity_id\x18\x02 \x01(\tR\x10authorIdentityId\x12\x15\n" +
 	"\x06run_id\x18\x03 \x01(\tR\x05runId\x12\x17\n" +
 	"\astep_id\x18\x04 \x01(\tR\x06stepId\x12+\n" +
 	"\x11recommendation_id\x18\x05 \x01(\tR\x10recommendationId\x12'\n" +
-	"\x0frevision_number\x18\x06 \x01(\x04R\x0erevisionNumber\"\x8d\x01\n" +
+	"\x0frevision_number\x18\x06 \x01(\x04R\x0erevisionNumber\x12C\n" +
+	"\ffailed_tests\x18\a \x03(\v2 .n0x.policy.v1.PolicyTestFailureR\vfailedTests\x128\n" +
+	"\bwarnings\x18\b \x03(\v2\x1c.n0x.policy.v1.PolicyWarningR\bwarnings\"\x8d\x01\n" +
 	"\x19StartAssignmentRunRequest\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
@@ -6696,6 +6736,9 @@ var file_n0x_assignments_v1_assignments_proto_goTypes = []any{
 	(*ListCustomAssignmentPatternsResponse)(nil),   // 78: n0x.assignments.v1.ListCustomAssignmentPatternsResponse
 	(*timestamppb.Timestamp)(nil),                  // 79: google.protobuf.Timestamp
 	(*durationpb.Duration)(nil),                    // 80: google.protobuf.Duration
+	(v1.ApplyMode)(0),                              // 81: n0x.policy.v1.ApplyMode
+	(*v1.PolicyTestFailure)(nil),                   // 82: n0x.policy.v1.PolicyTestFailure
+	(*v1.PolicyWarning)(nil),                       // 83: n0x.policy.v1.PolicyWarning
 }
 var file_n0x_assignments_v1_assignments_proto_depIdxs = []int32{
 	5,   // 0: n0x.assignments.v1.CustomAssignmentEvaluator.mode:type_name -> n0x.assignments.v1.CustomAssignmentEvaluatorMode
@@ -6771,82 +6814,85 @@ var file_n0x_assignments_v1_assignments_proto_depIdxs = []int32{
 	28,  // 70: n0x.assignments.v1.GetAssignmentMetricsResponse.by_traffic_type:type_name -> n0x.assignments.v1.AssignmentTrafficMetrics
 	79,  // 71: n0x.assignments.v1.GetAssignmentMetricsResponse.calculated_at:type_name -> google.protobuf.Timestamp
 	25,  // 72: n0x.assignments.v1.RevertAssignmentChangeResponse.change:type_name -> n0x.assignments.v1.AssignmentChange
-	26,  // 73: n0x.assignments.v1.StartAssignmentRunResponse.run:type_name -> n0x.assignments.v1.AssignmentRun
-	19,  // 74: n0x.assignments.v1.AppendAssignmentStepRequest.step:type_name -> n0x.assignments.v1.AssignmentStep
-	19,  // 75: n0x.assignments.v1.AppendAssignmentStepResponse.step:type_name -> n0x.assignments.v1.AssignmentStep
-	21,  // 76: n0x.assignments.v1.RecordAssignmentFindingRequest.finding:type_name -> n0x.assignments.v1.AssignmentFinding
-	21,  // 77: n0x.assignments.v1.RecordAssignmentFindingResponse.finding:type_name -> n0x.assignments.v1.AssignmentFinding
-	23,  // 78: n0x.assignments.v1.RecordAssignmentRecommendationRequest.recommendation:type_name -> n0x.assignments.v1.AssignmentRecommendation
-	23,  // 79: n0x.assignments.v1.RecordAssignmentRecommendationResponse.recommendation:type_name -> n0x.assignments.v1.AssignmentRecommendation
-	25,  // 80: n0x.assignments.v1.RecordAssignmentChangeRequest.change:type_name -> n0x.assignments.v1.AssignmentChange
-	25,  // 81: n0x.assignments.v1.RecordAssignmentChangeResponse.change:type_name -> n0x.assignments.v1.AssignmentChange
-	3,   // 82: n0x.assignments.v1.FinishAssignmentRunRequest.result:type_name -> n0x.assignments.v1.AssignmentRunResult
-	26,  // 83: n0x.assignments.v1.FinishAssignmentRunResponse.run:type_name -> n0x.assignments.v1.AssignmentRun
-	0,   // 84: n0x.assignments.v1.CreateCustomAssignmentRequest.supported_triggers:type_name -> n0x.assignments.v1.AssignmentTriggerType
-	8,   // 85: n0x.assignments.v1.CreateCustomAssignmentRequest.blueprint:type_name -> n0x.assignments.v1.CustomAssignmentBlueprint
-	4,   // 86: n0x.assignments.v1.CreateCustomAssignmentRequest.origin_kind:type_name -> n0x.assignments.v1.CustomAssignmentOriginKind
-	9,   // 87: n0x.assignments.v1.CreateCustomAssignmentResponse.definition:type_name -> n0x.assignments.v1.CustomAssignmentDefinition
-	9,   // 88: n0x.assignments.v1.ListCustomAssignmentsResponse.definitions:type_name -> n0x.assignments.v1.CustomAssignmentDefinition
-	9,   // 89: n0x.assignments.v1.GetCustomAssignmentResponse.definition:type_name -> n0x.assignments.v1.CustomAssignmentDefinition
-	0,   // 90: n0x.assignments.v1.UpdateCustomAssignmentRequest.supported_triggers:type_name -> n0x.assignments.v1.AssignmentTriggerType
-	8,   // 91: n0x.assignments.v1.UpdateCustomAssignmentRequest.blueprint:type_name -> n0x.assignments.v1.CustomAssignmentBlueprint
-	9,   // 92: n0x.assignments.v1.UpdateCustomAssignmentResponse.definition:type_name -> n0x.assignments.v1.CustomAssignmentDefinition
-	10,  // 93: n0x.assignments.v1.ListCustomAssignmentPatternsResponse.patterns:type_name -> n0x.assignments.v1.CustomAssignmentPatternSummary
-	29,  // 94: n0x.assignments.v1.AssignmentsService.ListCatalogEntries:input_type -> n0x.assignments.v1.ListCatalogEntriesRequest
-	31,  // 95: n0x.assignments.v1.AssignmentsService.GetCatalogEntry:input_type -> n0x.assignments.v1.GetCatalogEntryRequest
-	33,  // 96: n0x.assignments.v1.AssignmentsService.ActivateAssignment:input_type -> n0x.assignments.v1.ActivateAssignmentRequest
-	35,  // 97: n0x.assignments.v1.AssignmentsService.ListAssignmentInstances:input_type -> n0x.assignments.v1.ListAssignmentInstancesRequest
-	37,  // 98: n0x.assignments.v1.AssignmentsService.GetAssignmentInstance:input_type -> n0x.assignments.v1.GetAssignmentInstanceRequest
-	39,  // 99: n0x.assignments.v1.AssignmentsService.ConfigureAssignmentInstance:input_type -> n0x.assignments.v1.ConfigureAssignmentInstanceRequest
-	41,  // 100: n0x.assignments.v1.AssignmentsService.DeactivateAssignmentInstance:input_type -> n0x.assignments.v1.DeactivateAssignmentInstanceRequest
-	43,  // 101: n0x.assignments.v1.AssignmentsService.TriggerAssignmentRun:input_type -> n0x.assignments.v1.TriggerAssignmentRunRequest
-	45,  // 102: n0x.assignments.v1.AssignmentsService.ListAssignmentRuns:input_type -> n0x.assignments.v1.ListAssignmentRunsRequest
-	47,  // 103: n0x.assignments.v1.AssignmentsService.GetAssignmentRun:input_type -> n0x.assignments.v1.GetAssignmentRunRequest
-	49,  // 104: n0x.assignments.v1.AssignmentsService.GetAssignmentMetrics:input_type -> n0x.assignments.v1.GetAssignmentMetricsRequest
-	51,  // 105: n0x.assignments.v1.AssignmentsService.RevertAssignmentChange:input_type -> n0x.assignments.v1.RevertAssignmentChangeRequest
-	53,  // 106: n0x.assignments.v1.AssignmentsService.AcceptRecommendation:input_type -> n0x.assignments.v1.AcceptRecommendationRequest
-	67,  // 107: n0x.assignments.v1.AssignmentsService.CreateCustomAssignment:input_type -> n0x.assignments.v1.CreateCustomAssignmentRequest
-	69,  // 108: n0x.assignments.v1.AssignmentsService.ListCustomAssignments:input_type -> n0x.assignments.v1.ListCustomAssignmentsRequest
-	71,  // 109: n0x.assignments.v1.AssignmentsService.GetCustomAssignment:input_type -> n0x.assignments.v1.GetCustomAssignmentRequest
-	73,  // 110: n0x.assignments.v1.AssignmentsService.UpdateCustomAssignment:input_type -> n0x.assignments.v1.UpdateCustomAssignmentRequest
-	75,  // 111: n0x.assignments.v1.AssignmentsService.DeleteCustomAssignment:input_type -> n0x.assignments.v1.DeleteCustomAssignmentRequest
-	77,  // 112: n0x.assignments.v1.AssignmentsService.ListCustomAssignmentPatterns:input_type -> n0x.assignments.v1.ListCustomAssignmentPatternsRequest
-	55,  // 113: n0x.assignments.v1.AssignmentsService.StartAssignmentRun:input_type -> n0x.assignments.v1.StartAssignmentRunRequest
-	57,  // 114: n0x.assignments.v1.AssignmentsService.AppendAssignmentStep:input_type -> n0x.assignments.v1.AppendAssignmentStepRequest
-	59,  // 115: n0x.assignments.v1.AssignmentsService.RecordAssignmentFinding:input_type -> n0x.assignments.v1.RecordAssignmentFindingRequest
-	61,  // 116: n0x.assignments.v1.AssignmentsService.RecordAssignmentRecommendation:input_type -> n0x.assignments.v1.RecordAssignmentRecommendationRequest
-	63,  // 117: n0x.assignments.v1.AssignmentsService.RecordAssignmentChange:input_type -> n0x.assignments.v1.RecordAssignmentChangeRequest
-	65,  // 118: n0x.assignments.v1.AssignmentsService.FinishAssignmentRun:input_type -> n0x.assignments.v1.FinishAssignmentRunRequest
-	30,  // 119: n0x.assignments.v1.AssignmentsService.ListCatalogEntries:output_type -> n0x.assignments.v1.ListCatalogEntriesResponse
-	32,  // 120: n0x.assignments.v1.AssignmentsService.GetCatalogEntry:output_type -> n0x.assignments.v1.GetCatalogEntryResponse
-	34,  // 121: n0x.assignments.v1.AssignmentsService.ActivateAssignment:output_type -> n0x.assignments.v1.ActivateAssignmentResponse
-	36,  // 122: n0x.assignments.v1.AssignmentsService.ListAssignmentInstances:output_type -> n0x.assignments.v1.ListAssignmentInstancesResponse
-	38,  // 123: n0x.assignments.v1.AssignmentsService.GetAssignmentInstance:output_type -> n0x.assignments.v1.GetAssignmentInstanceResponse
-	40,  // 124: n0x.assignments.v1.AssignmentsService.ConfigureAssignmentInstance:output_type -> n0x.assignments.v1.ConfigureAssignmentInstanceResponse
-	42,  // 125: n0x.assignments.v1.AssignmentsService.DeactivateAssignmentInstance:output_type -> n0x.assignments.v1.DeactivateAssignmentInstanceResponse
-	44,  // 126: n0x.assignments.v1.AssignmentsService.TriggerAssignmentRun:output_type -> n0x.assignments.v1.TriggerAssignmentRunResponse
-	46,  // 127: n0x.assignments.v1.AssignmentsService.ListAssignmentRuns:output_type -> n0x.assignments.v1.ListAssignmentRunsResponse
-	48,  // 128: n0x.assignments.v1.AssignmentsService.GetAssignmentRun:output_type -> n0x.assignments.v1.GetAssignmentRunResponse
-	50,  // 129: n0x.assignments.v1.AssignmentsService.GetAssignmentMetrics:output_type -> n0x.assignments.v1.GetAssignmentMetricsResponse
-	52,  // 130: n0x.assignments.v1.AssignmentsService.RevertAssignmentChange:output_type -> n0x.assignments.v1.RevertAssignmentChangeResponse
-	54,  // 131: n0x.assignments.v1.AssignmentsService.AcceptRecommendation:output_type -> n0x.assignments.v1.AcceptRecommendationResponse
-	68,  // 132: n0x.assignments.v1.AssignmentsService.CreateCustomAssignment:output_type -> n0x.assignments.v1.CreateCustomAssignmentResponse
-	70,  // 133: n0x.assignments.v1.AssignmentsService.ListCustomAssignments:output_type -> n0x.assignments.v1.ListCustomAssignmentsResponse
-	72,  // 134: n0x.assignments.v1.AssignmentsService.GetCustomAssignment:output_type -> n0x.assignments.v1.GetCustomAssignmentResponse
-	74,  // 135: n0x.assignments.v1.AssignmentsService.UpdateCustomAssignment:output_type -> n0x.assignments.v1.UpdateCustomAssignmentResponse
-	76,  // 136: n0x.assignments.v1.AssignmentsService.DeleteCustomAssignment:output_type -> n0x.assignments.v1.DeleteCustomAssignmentResponse
-	78,  // 137: n0x.assignments.v1.AssignmentsService.ListCustomAssignmentPatterns:output_type -> n0x.assignments.v1.ListCustomAssignmentPatternsResponse
-	56,  // 138: n0x.assignments.v1.AssignmentsService.StartAssignmentRun:output_type -> n0x.assignments.v1.StartAssignmentRunResponse
-	58,  // 139: n0x.assignments.v1.AssignmentsService.AppendAssignmentStep:output_type -> n0x.assignments.v1.AppendAssignmentStepResponse
-	60,  // 140: n0x.assignments.v1.AssignmentsService.RecordAssignmentFinding:output_type -> n0x.assignments.v1.RecordAssignmentFindingResponse
-	62,  // 141: n0x.assignments.v1.AssignmentsService.RecordAssignmentRecommendation:output_type -> n0x.assignments.v1.RecordAssignmentRecommendationResponse
-	64,  // 142: n0x.assignments.v1.AssignmentsService.RecordAssignmentChange:output_type -> n0x.assignments.v1.RecordAssignmentChangeResponse
-	66,  // 143: n0x.assignments.v1.AssignmentsService.FinishAssignmentRun:output_type -> n0x.assignments.v1.FinishAssignmentRunResponse
-	119, // [119:144] is the sub-list for method output_type
-	94,  // [94:119] is the sub-list for method input_type
-	94,  // [94:94] is the sub-list for extension type_name
-	94,  // [94:94] is the sub-list for extension extendee
-	0,   // [0:94] is the sub-list for field type_name
+	81,  // 73: n0x.assignments.v1.AcceptRecommendationRequest.apply_mode:type_name -> n0x.policy.v1.ApplyMode
+	82,  // 74: n0x.assignments.v1.AcceptRecommendationResponse.failed_tests:type_name -> n0x.policy.v1.PolicyTestFailure
+	83,  // 75: n0x.assignments.v1.AcceptRecommendationResponse.warnings:type_name -> n0x.policy.v1.PolicyWarning
+	26,  // 76: n0x.assignments.v1.StartAssignmentRunResponse.run:type_name -> n0x.assignments.v1.AssignmentRun
+	19,  // 77: n0x.assignments.v1.AppendAssignmentStepRequest.step:type_name -> n0x.assignments.v1.AssignmentStep
+	19,  // 78: n0x.assignments.v1.AppendAssignmentStepResponse.step:type_name -> n0x.assignments.v1.AssignmentStep
+	21,  // 79: n0x.assignments.v1.RecordAssignmentFindingRequest.finding:type_name -> n0x.assignments.v1.AssignmentFinding
+	21,  // 80: n0x.assignments.v1.RecordAssignmentFindingResponse.finding:type_name -> n0x.assignments.v1.AssignmentFinding
+	23,  // 81: n0x.assignments.v1.RecordAssignmentRecommendationRequest.recommendation:type_name -> n0x.assignments.v1.AssignmentRecommendation
+	23,  // 82: n0x.assignments.v1.RecordAssignmentRecommendationResponse.recommendation:type_name -> n0x.assignments.v1.AssignmentRecommendation
+	25,  // 83: n0x.assignments.v1.RecordAssignmentChangeRequest.change:type_name -> n0x.assignments.v1.AssignmentChange
+	25,  // 84: n0x.assignments.v1.RecordAssignmentChangeResponse.change:type_name -> n0x.assignments.v1.AssignmentChange
+	3,   // 85: n0x.assignments.v1.FinishAssignmentRunRequest.result:type_name -> n0x.assignments.v1.AssignmentRunResult
+	26,  // 86: n0x.assignments.v1.FinishAssignmentRunResponse.run:type_name -> n0x.assignments.v1.AssignmentRun
+	0,   // 87: n0x.assignments.v1.CreateCustomAssignmentRequest.supported_triggers:type_name -> n0x.assignments.v1.AssignmentTriggerType
+	8,   // 88: n0x.assignments.v1.CreateCustomAssignmentRequest.blueprint:type_name -> n0x.assignments.v1.CustomAssignmentBlueprint
+	4,   // 89: n0x.assignments.v1.CreateCustomAssignmentRequest.origin_kind:type_name -> n0x.assignments.v1.CustomAssignmentOriginKind
+	9,   // 90: n0x.assignments.v1.CreateCustomAssignmentResponse.definition:type_name -> n0x.assignments.v1.CustomAssignmentDefinition
+	9,   // 91: n0x.assignments.v1.ListCustomAssignmentsResponse.definitions:type_name -> n0x.assignments.v1.CustomAssignmentDefinition
+	9,   // 92: n0x.assignments.v1.GetCustomAssignmentResponse.definition:type_name -> n0x.assignments.v1.CustomAssignmentDefinition
+	0,   // 93: n0x.assignments.v1.UpdateCustomAssignmentRequest.supported_triggers:type_name -> n0x.assignments.v1.AssignmentTriggerType
+	8,   // 94: n0x.assignments.v1.UpdateCustomAssignmentRequest.blueprint:type_name -> n0x.assignments.v1.CustomAssignmentBlueprint
+	9,   // 95: n0x.assignments.v1.UpdateCustomAssignmentResponse.definition:type_name -> n0x.assignments.v1.CustomAssignmentDefinition
+	10,  // 96: n0x.assignments.v1.ListCustomAssignmentPatternsResponse.patterns:type_name -> n0x.assignments.v1.CustomAssignmentPatternSummary
+	29,  // 97: n0x.assignments.v1.AssignmentsService.ListCatalogEntries:input_type -> n0x.assignments.v1.ListCatalogEntriesRequest
+	31,  // 98: n0x.assignments.v1.AssignmentsService.GetCatalogEntry:input_type -> n0x.assignments.v1.GetCatalogEntryRequest
+	33,  // 99: n0x.assignments.v1.AssignmentsService.ActivateAssignment:input_type -> n0x.assignments.v1.ActivateAssignmentRequest
+	35,  // 100: n0x.assignments.v1.AssignmentsService.ListAssignmentInstances:input_type -> n0x.assignments.v1.ListAssignmentInstancesRequest
+	37,  // 101: n0x.assignments.v1.AssignmentsService.GetAssignmentInstance:input_type -> n0x.assignments.v1.GetAssignmentInstanceRequest
+	39,  // 102: n0x.assignments.v1.AssignmentsService.ConfigureAssignmentInstance:input_type -> n0x.assignments.v1.ConfigureAssignmentInstanceRequest
+	41,  // 103: n0x.assignments.v1.AssignmentsService.DeactivateAssignmentInstance:input_type -> n0x.assignments.v1.DeactivateAssignmentInstanceRequest
+	43,  // 104: n0x.assignments.v1.AssignmentsService.TriggerAssignmentRun:input_type -> n0x.assignments.v1.TriggerAssignmentRunRequest
+	45,  // 105: n0x.assignments.v1.AssignmentsService.ListAssignmentRuns:input_type -> n0x.assignments.v1.ListAssignmentRunsRequest
+	47,  // 106: n0x.assignments.v1.AssignmentsService.GetAssignmentRun:input_type -> n0x.assignments.v1.GetAssignmentRunRequest
+	49,  // 107: n0x.assignments.v1.AssignmentsService.GetAssignmentMetrics:input_type -> n0x.assignments.v1.GetAssignmentMetricsRequest
+	51,  // 108: n0x.assignments.v1.AssignmentsService.RevertAssignmentChange:input_type -> n0x.assignments.v1.RevertAssignmentChangeRequest
+	53,  // 109: n0x.assignments.v1.AssignmentsService.AcceptRecommendation:input_type -> n0x.assignments.v1.AcceptRecommendationRequest
+	67,  // 110: n0x.assignments.v1.AssignmentsService.CreateCustomAssignment:input_type -> n0x.assignments.v1.CreateCustomAssignmentRequest
+	69,  // 111: n0x.assignments.v1.AssignmentsService.ListCustomAssignments:input_type -> n0x.assignments.v1.ListCustomAssignmentsRequest
+	71,  // 112: n0x.assignments.v1.AssignmentsService.GetCustomAssignment:input_type -> n0x.assignments.v1.GetCustomAssignmentRequest
+	73,  // 113: n0x.assignments.v1.AssignmentsService.UpdateCustomAssignment:input_type -> n0x.assignments.v1.UpdateCustomAssignmentRequest
+	75,  // 114: n0x.assignments.v1.AssignmentsService.DeleteCustomAssignment:input_type -> n0x.assignments.v1.DeleteCustomAssignmentRequest
+	77,  // 115: n0x.assignments.v1.AssignmentsService.ListCustomAssignmentPatterns:input_type -> n0x.assignments.v1.ListCustomAssignmentPatternsRequest
+	55,  // 116: n0x.assignments.v1.AssignmentsService.StartAssignmentRun:input_type -> n0x.assignments.v1.StartAssignmentRunRequest
+	57,  // 117: n0x.assignments.v1.AssignmentsService.AppendAssignmentStep:input_type -> n0x.assignments.v1.AppendAssignmentStepRequest
+	59,  // 118: n0x.assignments.v1.AssignmentsService.RecordAssignmentFinding:input_type -> n0x.assignments.v1.RecordAssignmentFindingRequest
+	61,  // 119: n0x.assignments.v1.AssignmentsService.RecordAssignmentRecommendation:input_type -> n0x.assignments.v1.RecordAssignmentRecommendationRequest
+	63,  // 120: n0x.assignments.v1.AssignmentsService.RecordAssignmentChange:input_type -> n0x.assignments.v1.RecordAssignmentChangeRequest
+	65,  // 121: n0x.assignments.v1.AssignmentsService.FinishAssignmentRun:input_type -> n0x.assignments.v1.FinishAssignmentRunRequest
+	30,  // 122: n0x.assignments.v1.AssignmentsService.ListCatalogEntries:output_type -> n0x.assignments.v1.ListCatalogEntriesResponse
+	32,  // 123: n0x.assignments.v1.AssignmentsService.GetCatalogEntry:output_type -> n0x.assignments.v1.GetCatalogEntryResponse
+	34,  // 124: n0x.assignments.v1.AssignmentsService.ActivateAssignment:output_type -> n0x.assignments.v1.ActivateAssignmentResponse
+	36,  // 125: n0x.assignments.v1.AssignmentsService.ListAssignmentInstances:output_type -> n0x.assignments.v1.ListAssignmentInstancesResponse
+	38,  // 126: n0x.assignments.v1.AssignmentsService.GetAssignmentInstance:output_type -> n0x.assignments.v1.GetAssignmentInstanceResponse
+	40,  // 127: n0x.assignments.v1.AssignmentsService.ConfigureAssignmentInstance:output_type -> n0x.assignments.v1.ConfigureAssignmentInstanceResponse
+	42,  // 128: n0x.assignments.v1.AssignmentsService.DeactivateAssignmentInstance:output_type -> n0x.assignments.v1.DeactivateAssignmentInstanceResponse
+	44,  // 129: n0x.assignments.v1.AssignmentsService.TriggerAssignmentRun:output_type -> n0x.assignments.v1.TriggerAssignmentRunResponse
+	46,  // 130: n0x.assignments.v1.AssignmentsService.ListAssignmentRuns:output_type -> n0x.assignments.v1.ListAssignmentRunsResponse
+	48,  // 131: n0x.assignments.v1.AssignmentsService.GetAssignmentRun:output_type -> n0x.assignments.v1.GetAssignmentRunResponse
+	50,  // 132: n0x.assignments.v1.AssignmentsService.GetAssignmentMetrics:output_type -> n0x.assignments.v1.GetAssignmentMetricsResponse
+	52,  // 133: n0x.assignments.v1.AssignmentsService.RevertAssignmentChange:output_type -> n0x.assignments.v1.RevertAssignmentChangeResponse
+	54,  // 134: n0x.assignments.v1.AssignmentsService.AcceptRecommendation:output_type -> n0x.assignments.v1.AcceptRecommendationResponse
+	68,  // 135: n0x.assignments.v1.AssignmentsService.CreateCustomAssignment:output_type -> n0x.assignments.v1.CreateCustomAssignmentResponse
+	70,  // 136: n0x.assignments.v1.AssignmentsService.ListCustomAssignments:output_type -> n0x.assignments.v1.ListCustomAssignmentsResponse
+	72,  // 137: n0x.assignments.v1.AssignmentsService.GetCustomAssignment:output_type -> n0x.assignments.v1.GetCustomAssignmentResponse
+	74,  // 138: n0x.assignments.v1.AssignmentsService.UpdateCustomAssignment:output_type -> n0x.assignments.v1.UpdateCustomAssignmentResponse
+	76,  // 139: n0x.assignments.v1.AssignmentsService.DeleteCustomAssignment:output_type -> n0x.assignments.v1.DeleteCustomAssignmentResponse
+	78,  // 140: n0x.assignments.v1.AssignmentsService.ListCustomAssignmentPatterns:output_type -> n0x.assignments.v1.ListCustomAssignmentPatternsResponse
+	56,  // 141: n0x.assignments.v1.AssignmentsService.StartAssignmentRun:output_type -> n0x.assignments.v1.StartAssignmentRunResponse
+	58,  // 142: n0x.assignments.v1.AssignmentsService.AppendAssignmentStep:output_type -> n0x.assignments.v1.AppendAssignmentStepResponse
+	60,  // 143: n0x.assignments.v1.AssignmentsService.RecordAssignmentFinding:output_type -> n0x.assignments.v1.RecordAssignmentFindingResponse
+	62,  // 144: n0x.assignments.v1.AssignmentsService.RecordAssignmentRecommendation:output_type -> n0x.assignments.v1.RecordAssignmentRecommendationResponse
+	64,  // 145: n0x.assignments.v1.AssignmentsService.RecordAssignmentChange:output_type -> n0x.assignments.v1.RecordAssignmentChangeResponse
+	66,  // 146: n0x.assignments.v1.AssignmentsService.FinishAssignmentRun:output_type -> n0x.assignments.v1.FinishAssignmentRunResponse
+	122, // [122:147] is the sub-list for method output_type
+	97,  // [97:122] is the sub-list for method input_type
+	97,  // [97:97] is the sub-list for extension type_name
+	97,  // [97:97] is the sub-list for extension extendee
+	0,   // [0:97] is the sub-list for field type_name
 }
 
 func init() { file_n0x_assignments_v1_assignments_proto_init() }

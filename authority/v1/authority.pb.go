@@ -25,6 +25,57 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// Controls whether human policy mutations may apply directly or must pass
+// through a draft review cycle. FLEXIBLE (and UNSPECIFIED) is the default.
+type PolicyWorkflowMode int32
+
+const (
+	PolicyWorkflowMode_POLICY_WORKFLOW_MODE_UNSPECIFIED          PolicyWorkflowMode = 0
+	PolicyWorkflowMode_POLICY_WORKFLOW_MODE_FLEXIBLE             PolicyWorkflowMode = 1
+	PolicyWorkflowMode_POLICY_WORKFLOW_MODE_REQUIRE_DRAFT_REVIEW PolicyWorkflowMode = 2
+)
+
+// Enum value maps for PolicyWorkflowMode.
+var (
+	PolicyWorkflowMode_name = map[int32]string{
+		0: "POLICY_WORKFLOW_MODE_UNSPECIFIED",
+		1: "POLICY_WORKFLOW_MODE_FLEXIBLE",
+		2: "POLICY_WORKFLOW_MODE_REQUIRE_DRAFT_REVIEW",
+	}
+	PolicyWorkflowMode_value = map[string]int32{
+		"POLICY_WORKFLOW_MODE_UNSPECIFIED":          0,
+		"POLICY_WORKFLOW_MODE_FLEXIBLE":             1,
+		"POLICY_WORKFLOW_MODE_REQUIRE_DRAFT_REVIEW": 2,
+	}
+)
+
+func (x PolicyWorkflowMode) Enum() *PolicyWorkflowMode {
+	p := new(PolicyWorkflowMode)
+	*p = x
+	return p
+}
+
+func (x PolicyWorkflowMode) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (PolicyWorkflowMode) Descriptor() protoreflect.EnumDescriptor {
+	return file_n0x_authority_v1_authority_proto_enumTypes[0].Descriptor()
+}
+
+func (PolicyWorkflowMode) Type() protoreflect.EnumType {
+	return &file_n0x_authority_v1_authority_proto_enumTypes[0]
+}
+
+func (x PolicyWorkflowMode) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use PolicyWorkflowMode.Descriptor instead.
+func (PolicyWorkflowMode) EnumDescriptor() ([]byte, []int) {
+	return file_n0x_authority_v1_authority_proto_rawDescGZIP(), []int{0}
+}
+
 type Scope struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TenantId      string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
@@ -1200,8 +1251,10 @@ type Tenant struct {
 	InactivityTimeouts *TenantInactivityTimeouts `protobuf:"bytes,11,opt,name=inactivity_timeouts,json=inactivityTimeouts,proto3" json:"inactivity_timeouts,omitempty"`
 	// Last governed tenant settings revision; distinct from legacy version.
 	RevisionNumber *uint64 `protobuf:"varint,12,opt,name=revision_number,json=revisionNumber,proto3,oneof" json:"revision_number,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// Policy mutation governance mode (FLEXIBLE default vs REQUIRE_DRAFT_REVIEW).
+	PolicyWorkflowMode PolicyWorkflowMode `protobuf:"varint,13,opt,name=policy_workflow_mode,json=policyWorkflowMode,proto3,enum=n0x.authority.v1.PolicyWorkflowMode" json:"policy_workflow_mode,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *Tenant) Reset() {
@@ -1316,6 +1369,13 @@ func (x *Tenant) GetRevisionNumber() uint64 {
 		return *x.RevisionNumber
 	}
 	return 0
+}
+
+func (x *Tenant) GetPolicyWorkflowMode() PolicyWorkflowMode {
+	if x != nil {
+		return x.PolicyWorkflowMode
+	}
+	return PolicyWorkflowMode_POLICY_WORKFLOW_MODE_UNSPECIFIED
 }
 
 // Effective idle policy by subject. Durations must be nonnegative; zero disables
@@ -3583,9 +3643,10 @@ type CreateTenantRequest struct {
 	// Missing subject durations use the defaults documented above.
 	InactivityTimeouts *TenantInactivityTimeouts `protobuf:"bytes,7,opt,name=inactivity_timeouts,json=inactivityTimeouts,proto3" json:"inactivity_timeouts,omitempty"`
 	// Required for new settings-aware clients; legacy requests remain accepted.
-	Reason        *string `protobuf:"bytes,8,opt,name=reason,proto3,oneof" json:"reason,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Reason             *string            `protobuf:"bytes,8,opt,name=reason,proto3,oneof" json:"reason,omitempty"`
+	PolicyWorkflowMode PolicyWorkflowMode `protobuf:"varint,9,opt,name=policy_workflow_mode,json=policyWorkflowMode,proto3,enum=n0x.authority.v1.PolicyWorkflowMode" json:"policy_workflow_mode,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *CreateTenantRequest) Reset() {
@@ -3674,6 +3735,13 @@ func (x *CreateTenantRequest) GetReason() string {
 	return ""
 }
 
+func (x *CreateTenantRequest) GetPolicyWorkflowMode() PolicyWorkflowMode {
+	if x != nil {
+		return x.PolicyWorkflowMode
+	}
+	return PolicyWorkflowMode_POLICY_WORKFLOW_MODE_UNSPECIFIED
+}
+
 type CreateTenantResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Tenant        *Tenant                `protobuf:"bytes,1,opt,name=tenant,proto3" json:"tenant,omitempty"`
@@ -3733,8 +3801,10 @@ type UpdateTenantSettingsRequest struct {
 	Reason string `protobuf:"bytes,7,opt,name=reason,proto3" json:"reason,omitempty"`
 	// Present stages only; absent publishes a new revision immediately.
 	DraftRevisionNumber *uint64 `protobuf:"varint,8,opt,name=draft_revision_number,json=draftRevisionNumber,proto3,oneof" json:"draft_revision_number,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// Optional workflow mode update; UNSPECIFIED preserves the current setting.
+	PolicyWorkflowMode PolicyWorkflowMode `protobuf:"varint,9,opt,name=policy_workflow_mode,json=policyWorkflowMode,proto3,enum=n0x.authority.v1.PolicyWorkflowMode" json:"policy_workflow_mode,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *UpdateTenantSettingsRequest) Reset() {
@@ -3821,6 +3891,13 @@ func (x *UpdateTenantSettingsRequest) GetDraftRevisionNumber() uint64 {
 		return *x.DraftRevisionNumber
 	}
 	return 0
+}
+
+func (x *UpdateTenantSettingsRequest) GetPolicyWorkflowMode() PolicyWorkflowMode {
+	if x != nil {
+		return x.PolicyWorkflowMode
+	}
+	return PolicyWorkflowMode_POLICY_WORKFLOW_MODE_UNSPECIFIED
 }
 
 type UpdateTenantSettingsResponse struct {
@@ -6143,7 +6220,7 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"\x0eEnrollmentCode\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x1d\n" +
 	"\n" +
-	"expires_at\x18\x02 \x01(\tR\texpiresAt\"\xfc\x03\n" +
+	"expires_at\x18\x02 \x01(\tR\texpiresAt\"\xd4\x04\n" +
 	"\x06Tenant\x12\x1b\n" +
 	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x12\x1d\n" +
 	"\n" +
@@ -6158,7 +6235,8 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"\raddressing_v6\x18\n" +
 	" \x01(\tH\x01R\faddressingV6\x88\x01\x01\x12[\n" +
 	"\x13inactivity_timeouts\x18\v \x01(\v2*.n0x.authority.v1.TenantInactivityTimeoutsR\x12inactivityTimeouts\x12,\n" +
-	"\x0frevision_number\x18\f \x01(\x04H\x02R\x0erevisionNumber\x88\x01\x01B\x10\n" +
+	"\x0frevision_number\x18\f \x01(\x04H\x02R\x0erevisionNumber\x88\x01\x01\x12V\n" +
+	"\x14policy_workflow_mode\x18\r \x01(\x0e2$.n0x.authority.v1.PolicyWorkflowModeR\x12policyWorkflowModeB\x10\n" +
 	"\x0e_addressing_v4B\x10\n" +
 	"\x0e_addressing_v6B\x12\n" +
 	"\x10_revision_number\"\xc0\x01\n" +
@@ -6362,7 +6440,7 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
 	"\ttenant_id\x18\x02 \x01(\tR\btenantId\"E\n" +
 	"\x11GetTenantResponse\x120\n" +
-	"\x06tenant\x18\x01 \x01(\v2\x18.n0x.authority.v1.TenantR\x06tenant\"\xf8\x02\n" +
+	"\x06tenant\x18\x01 \x01(\v2\x18.n0x.authority.v1.TenantR\x06tenant\"\xd0\x03\n" +
 	"\x13CreateTenantRequest\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1d\n" +
@@ -6373,12 +6451,13 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"\raddressing_v4\x18\x05 \x01(\tH\x00R\faddressingV4\x88\x01\x01\x12(\n" +
 	"\raddressing_v6\x18\x06 \x01(\tH\x01R\faddressingV6\x88\x01\x01\x12[\n" +
 	"\x13inactivity_timeouts\x18\a \x01(\v2*.n0x.authority.v1.TenantInactivityTimeoutsR\x12inactivityTimeouts\x12\x1b\n" +
-	"\x06reason\x18\b \x01(\tH\x02R\x06reason\x88\x01\x01B\x10\n" +
+	"\x06reason\x18\b \x01(\tH\x02R\x06reason\x88\x01\x01\x12V\n" +
+	"\x14policy_workflow_mode\x18\t \x01(\x0e2$.n0x.authority.v1.PolicyWorkflowModeR\x12policyWorkflowModeB\x10\n" +
 	"\x0e_addressing_v4B\x10\n" +
 	"\x0e_addressing_v6B\t\n" +
 	"\a_reason\"H\n" +
 	"\x14CreateTenantResponse\x120\n" +
-	"\x06tenant\x18\x01 \x01(\v2\x18.n0x.authority.v1.TenantR\x06tenant\"\xb8\x03\n" +
+	"\x06tenant\x18\x01 \x01(\v2\x18.n0x.authority.v1.TenantR\x06tenant\"\x90\x04\n" +
 	"\x1bUpdateTenantSettingsRequest\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
@@ -6389,7 +6468,8 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"\n" +
 	"request_id\x18\x06 \x01(\tR\trequestId\x12\x16\n" +
 	"\x06reason\x18\a \x01(\tR\x06reason\x127\n" +
-	"\x15draft_revision_number\x18\b \x01(\x04H\x02R\x13draftRevisionNumber\x88\x01\x01B\x10\n" +
+	"\x15draft_revision_number\x18\b \x01(\x04H\x02R\x13draftRevisionNumber\x88\x01\x01\x12V\n" +
+	"\x14policy_workflow_mode\x18\t \x01(\x0e2$.n0x.authority.v1.PolicyWorkflowModeR\x12policyWorkflowModeB\x10\n" +
 	"\x0e_addressing_v4B\x10\n" +
 	"\x0e_addressing_v6B\x18\n" +
 	"\x16_draft_revision_number\"y\n" +
@@ -6557,7 +6637,11 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"\x05scope\x18\x03 \x01(\v2\x17.n0x.authority.v1.ScopeR\x05scope\x12%\n" +
 	"\x0eincarnation_id\x18\x04 \x01(\tR\rincarnationId\"n\n" +
 	"!CreateAdminEnrollmentCodeResponse\x12I\n" +
-	"\x0fenrollment_code\x18\x01 \x01(\v2 .n0x.authority.v1.EnrollmentCodeR\x0eenrollmentCode2\xbc\x0e\n" +
+	"\x0fenrollment_code\x18\x01 \x01(\v2 .n0x.authority.v1.EnrollmentCodeR\x0eenrollmentCode*\x8c\x01\n" +
+	"\x12PolicyWorkflowMode\x12$\n" +
+	" POLICY_WORKFLOW_MODE_UNSPECIFIED\x10\x00\x12!\n" +
+	"\x1dPOLICY_WORKFLOW_MODE_FLEXIBLE\x10\x01\x12-\n" +
+	")POLICY_WORKFLOW_MODE_REQUIRE_DRAFT_REVIEW\x10\x022\xbc\x0e\n" +
 	"\x0fResourceService\x12k\n" +
 	"\x0eExecuteCommand\x12'.n0x.authority.v1.ExecuteCommandRequest\x1a(.n0x.authority.v1.ExecuteCommandResponse\"\x06\xb2\xe1\x18\x02\b\x05\x12\xc2\x01\n" +
 	"\bGetState\x12!.n0x.authority.v1.GetStateRequest\x1a\".n0x.authority.v1.GetStateResponse\"o\xb2\xe1\x18k\b\x01\x12\n" +
@@ -6616,245 +6700,250 @@ func file_n0x_authority_v1_authority_proto_rawDescGZIP() []byte {
 	return file_n0x_authority_v1_authority_proto_rawDescData
 }
 
+var file_n0x_authority_v1_authority_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_n0x_authority_v1_authority_proto_msgTypes = make([]protoimpl.MessageInfo, 92)
 var file_n0x_authority_v1_authority_proto_goTypes = []any{
-	(*Scope)(nil),                             // 0: n0x.authority.v1.Scope
-	(*RetirementStatus)(nil),                  // 1: n0x.authority.v1.RetirementStatus
-	(*NodeView)(nil),                          // 2: n0x.authority.v1.NodeView
-	(*OperationActor)(nil),                    // 3: n0x.authority.v1.OperationActor
-	(*Operation)(nil),                         // 4: n0x.authority.v1.Operation
-	(*ControllerView)(nil),                    // 5: n0x.authority.v1.ControllerView
-	(*State)(nil),                             // 6: n0x.authority.v1.State
-	(*ScopeState)(nil),                        // 7: n0x.authority.v1.ScopeState
-	(*NodeResources)(nil),                     // 8: n0x.authority.v1.NodeResources
-	(*Node)(nil),                              // 9: n0x.authority.v1.Node
-	(*Retirement)(nil),                        // 10: n0x.authority.v1.Retirement
-	(*EnrollmentCode)(nil),                    // 11: n0x.authority.v1.EnrollmentCode
-	(*Tenant)(nil),                            // 12: n0x.authority.v1.Tenant
-	(*TenantInactivityTimeouts)(nil),          // 13: n0x.authority.v1.TenantInactivityTimeouts
-	(*Role)(nil),                              // 14: n0x.authority.v1.Role
-	(*RoleBinding)(nil),                       // 15: n0x.authority.v1.RoleBinding
-	(*ServiceAccount)(nil),                    // 16: n0x.authority.v1.ServiceAccount
-	(*ApiKey)(nil),                            // 17: n0x.authority.v1.ApiKey
-	(*AccountBinding)(nil),                    // 18: n0x.authority.v1.AccountBinding
-	(*MembershipUpdate)(nil),                  // 19: n0x.authority.v1.MembershipUpdate
-	(*RuleSet)(nil),                           // 20: n0x.authority.v1.RuleSet
-	(*TagSet)(nil),                            // 21: n0x.authority.v1.TagSet
-	(*ExecuteCommandRequest)(nil),             // 22: n0x.authority.v1.ExecuteCommandRequest
-	(*ExecuteCommandResponse)(nil),            // 23: n0x.authority.v1.ExecuteCommandResponse
-	(*GetStateRequest)(nil),                   // 24: n0x.authority.v1.GetStateRequest
-	(*GetStateResponse)(nil),                  // 25: n0x.authority.v1.GetStateResponse
-	(*GetScopeRequest)(nil),                   // 26: n0x.authority.v1.GetScopeRequest
-	(*GetScopeResponse)(nil),                  // 27: n0x.authority.v1.GetScopeResponse
-	(*ListNodesRequest)(nil),                  // 28: n0x.authority.v1.ListNodesRequest
-	(*ListNodesResponse)(nil),                 // 29: n0x.authority.v1.ListNodesResponse
-	(*GetOperationRequest)(nil),               // 30: n0x.authority.v1.GetOperationRequest
-	(*GetOperationResponse)(nil),              // 31: n0x.authority.v1.GetOperationResponse
-	(*GetRetirementRequest)(nil),              // 32: n0x.authority.v1.GetRetirementRequest
-	(*GetRetirementResponse)(nil),             // 33: n0x.authority.v1.GetRetirementResponse
-	(*CreateEnrollmentCodeRequest)(nil),       // 34: n0x.authority.v1.CreateEnrollmentCodeRequest
-	(*CreateEnrollmentCodeResponse)(nil),      // 35: n0x.authority.v1.CreateEnrollmentCodeResponse
-	(*SetNodeTagsRequest)(nil),                // 36: n0x.authority.v1.SetNodeTagsRequest
-	(*SetNodeTagsResponse)(nil),               // 37: n0x.authority.v1.SetNodeTagsResponse
-	(*SetNodeRouteRequest)(nil),               // 38: n0x.authority.v1.SetNodeRouteRequest
-	(*SetNodeRouteResponse)(nil),              // 39: n0x.authority.v1.SetNodeRouteResponse
-	(*RetireNodeRequest)(nil),                 // 40: n0x.authority.v1.RetireNodeRequest
-	(*RetireNodeResponse)(nil),                // 41: n0x.authority.v1.RetireNodeResponse
-	(*CreateExternalNodeRequest)(nil),         // 42: n0x.authority.v1.CreateExternalNodeRequest
-	(*CreateExternalNodeResponse)(nil),        // 43: n0x.authority.v1.CreateExternalNodeResponse
-	(*ListTenantsRequest)(nil),                // 44: n0x.authority.v1.ListTenantsRequest
-	(*ListTenantsResponse)(nil),               // 45: n0x.authority.v1.ListTenantsResponse
-	(*GetTenantRequest)(nil),                  // 46: n0x.authority.v1.GetTenantRequest
-	(*GetTenantResponse)(nil),                 // 47: n0x.authority.v1.GetTenantResponse
-	(*CreateTenantRequest)(nil),               // 48: n0x.authority.v1.CreateTenantRequest
-	(*CreateTenantResponse)(nil),              // 49: n0x.authority.v1.CreateTenantResponse
-	(*UpdateTenantSettingsRequest)(nil),       // 50: n0x.authority.v1.UpdateTenantSettingsRequest
-	(*UpdateTenantSettingsResponse)(nil),      // 51: n0x.authority.v1.UpdateTenantSettingsResponse
-	(*ListPermissionsRequest)(nil),            // 52: n0x.authority.v1.ListPermissionsRequest
-	(*ListPermissionsResponse)(nil),           // 53: n0x.authority.v1.ListPermissionsResponse
-	(*ListRolesRequest)(nil),                  // 54: n0x.authority.v1.ListRolesRequest
-	(*ListRolesResponse)(nil),                 // 55: n0x.authority.v1.ListRolesResponse
-	(*PutRoleRequest)(nil),                    // 56: n0x.authority.v1.PutRoleRequest
-	(*PutRoleResponse)(nil),                   // 57: n0x.authority.v1.PutRoleResponse
-	(*ListRoleBindingsRequest)(nil),           // 58: n0x.authority.v1.ListRoleBindingsRequest
-	(*ListRoleBindingsResponse)(nil),          // 59: n0x.authority.v1.ListRoleBindingsResponse
-	(*PutRoleBindingRequest)(nil),             // 60: n0x.authority.v1.PutRoleBindingRequest
-	(*PutRoleBindingResponse)(nil),            // 61: n0x.authority.v1.PutRoleBindingResponse
-	(*DeleteRoleBindingRequest)(nil),          // 62: n0x.authority.v1.DeleteRoleBindingRequest
-	(*DeleteRoleBindingResponse)(nil),         // 63: n0x.authority.v1.DeleteRoleBindingResponse
-	(*ListServiceAccountsRequest)(nil),        // 64: n0x.authority.v1.ListServiceAccountsRequest
-	(*ListServiceAccountsResponse)(nil),       // 65: n0x.authority.v1.ListServiceAccountsResponse
-	(*CreateServiceAccountRequest)(nil),       // 66: n0x.authority.v1.CreateServiceAccountRequest
-	(*CreateServiceAccountResponse)(nil),      // 67: n0x.authority.v1.CreateServiceAccountResponse
-	(*SetServiceAccountStateRequest)(nil),     // 68: n0x.authority.v1.SetServiceAccountStateRequest
-	(*SetServiceAccountStateResponse)(nil),    // 69: n0x.authority.v1.SetServiceAccountStateResponse
-	(*ListApiKeysRequest)(nil),                // 70: n0x.authority.v1.ListApiKeysRequest
-	(*ListApiKeysResponse)(nil),               // 71: n0x.authority.v1.ListApiKeysResponse
-	(*CreateApiKeyRequest)(nil),               // 72: n0x.authority.v1.CreateApiKeyRequest
-	(*CreateApiKeyResponse)(nil),              // 73: n0x.authority.v1.CreateApiKeyResponse
-	(*RevokeApiKeyRequest)(nil),               // 74: n0x.authority.v1.RevokeApiKeyRequest
-	(*RevokeApiKeyResponse)(nil),              // 75: n0x.authority.v1.RevokeApiKeyResponse
-	(*MigratePrimaryRequest)(nil),             // 76: n0x.authority.v1.MigratePrimaryRequest
-	(*MigratePrimaryResponse)(nil),            // 77: n0x.authority.v1.MigratePrimaryResponse
-	(*ExecuteAdminCommandRequest)(nil),        // 78: n0x.authority.v1.ExecuteAdminCommandRequest
-	(*ExecuteAdminCommandResponse)(nil),       // 79: n0x.authority.v1.ExecuteAdminCommandResponse
-	(*GetAdminStateRequest)(nil),              // 80: n0x.authority.v1.GetAdminStateRequest
-	(*GetAdminStateResponse)(nil),             // 81: n0x.authority.v1.GetAdminStateResponse
-	(*GetAdminScopeRequest)(nil),              // 82: n0x.authority.v1.GetAdminScopeRequest
-	(*GetAdminScopeResponse)(nil),             // 83: n0x.authority.v1.GetAdminScopeResponse
-	(*ListAdminNodesRequest)(nil),             // 84: n0x.authority.v1.ListAdminNodesRequest
-	(*ListAdminNodesResponse)(nil),            // 85: n0x.authority.v1.ListAdminNodesResponse
-	(*GetAdminOperationRequest)(nil),          // 86: n0x.authority.v1.GetAdminOperationRequest
-	(*GetAdminOperationResponse)(nil),         // 87: n0x.authority.v1.GetAdminOperationResponse
-	(*GetAdminRetirementRequest)(nil),         // 88: n0x.authority.v1.GetAdminRetirementRequest
-	(*GetAdminRetirementResponse)(nil),        // 89: n0x.authority.v1.GetAdminRetirementResponse
-	(*CreateAdminEnrollmentCodeRequest)(nil),  // 90: n0x.authority.v1.CreateAdminEnrollmentCodeRequest
-	(*CreateAdminEnrollmentCodeResponse)(nil), // 91: n0x.authority.v1.CreateAdminEnrollmentCodeResponse
-	(*v1.FlowTelemetry)(nil),                  // 92: n0x.control.v1.FlowTelemetry
-	(*v11.Rule)(nil),                          // 93: n0x.signed.v1.Rule
-	(*durationpb.Duration)(nil),               // 94: google.protobuf.Duration
+	(PolicyWorkflowMode)(0),                   // 0: n0x.authority.v1.PolicyWorkflowMode
+	(*Scope)(nil),                             // 1: n0x.authority.v1.Scope
+	(*RetirementStatus)(nil),                  // 2: n0x.authority.v1.RetirementStatus
+	(*NodeView)(nil),                          // 3: n0x.authority.v1.NodeView
+	(*OperationActor)(nil),                    // 4: n0x.authority.v1.OperationActor
+	(*Operation)(nil),                         // 5: n0x.authority.v1.Operation
+	(*ControllerView)(nil),                    // 6: n0x.authority.v1.ControllerView
+	(*State)(nil),                             // 7: n0x.authority.v1.State
+	(*ScopeState)(nil),                        // 8: n0x.authority.v1.ScopeState
+	(*NodeResources)(nil),                     // 9: n0x.authority.v1.NodeResources
+	(*Node)(nil),                              // 10: n0x.authority.v1.Node
+	(*Retirement)(nil),                        // 11: n0x.authority.v1.Retirement
+	(*EnrollmentCode)(nil),                    // 12: n0x.authority.v1.EnrollmentCode
+	(*Tenant)(nil),                            // 13: n0x.authority.v1.Tenant
+	(*TenantInactivityTimeouts)(nil),          // 14: n0x.authority.v1.TenantInactivityTimeouts
+	(*Role)(nil),                              // 15: n0x.authority.v1.Role
+	(*RoleBinding)(nil),                       // 16: n0x.authority.v1.RoleBinding
+	(*ServiceAccount)(nil),                    // 17: n0x.authority.v1.ServiceAccount
+	(*ApiKey)(nil),                            // 18: n0x.authority.v1.ApiKey
+	(*AccountBinding)(nil),                    // 19: n0x.authority.v1.AccountBinding
+	(*MembershipUpdate)(nil),                  // 20: n0x.authority.v1.MembershipUpdate
+	(*RuleSet)(nil),                           // 21: n0x.authority.v1.RuleSet
+	(*TagSet)(nil),                            // 22: n0x.authority.v1.TagSet
+	(*ExecuteCommandRequest)(nil),             // 23: n0x.authority.v1.ExecuteCommandRequest
+	(*ExecuteCommandResponse)(nil),            // 24: n0x.authority.v1.ExecuteCommandResponse
+	(*GetStateRequest)(nil),                   // 25: n0x.authority.v1.GetStateRequest
+	(*GetStateResponse)(nil),                  // 26: n0x.authority.v1.GetStateResponse
+	(*GetScopeRequest)(nil),                   // 27: n0x.authority.v1.GetScopeRequest
+	(*GetScopeResponse)(nil),                  // 28: n0x.authority.v1.GetScopeResponse
+	(*ListNodesRequest)(nil),                  // 29: n0x.authority.v1.ListNodesRequest
+	(*ListNodesResponse)(nil),                 // 30: n0x.authority.v1.ListNodesResponse
+	(*GetOperationRequest)(nil),               // 31: n0x.authority.v1.GetOperationRequest
+	(*GetOperationResponse)(nil),              // 32: n0x.authority.v1.GetOperationResponse
+	(*GetRetirementRequest)(nil),              // 33: n0x.authority.v1.GetRetirementRequest
+	(*GetRetirementResponse)(nil),             // 34: n0x.authority.v1.GetRetirementResponse
+	(*CreateEnrollmentCodeRequest)(nil),       // 35: n0x.authority.v1.CreateEnrollmentCodeRequest
+	(*CreateEnrollmentCodeResponse)(nil),      // 36: n0x.authority.v1.CreateEnrollmentCodeResponse
+	(*SetNodeTagsRequest)(nil),                // 37: n0x.authority.v1.SetNodeTagsRequest
+	(*SetNodeTagsResponse)(nil),               // 38: n0x.authority.v1.SetNodeTagsResponse
+	(*SetNodeRouteRequest)(nil),               // 39: n0x.authority.v1.SetNodeRouteRequest
+	(*SetNodeRouteResponse)(nil),              // 40: n0x.authority.v1.SetNodeRouteResponse
+	(*RetireNodeRequest)(nil),                 // 41: n0x.authority.v1.RetireNodeRequest
+	(*RetireNodeResponse)(nil),                // 42: n0x.authority.v1.RetireNodeResponse
+	(*CreateExternalNodeRequest)(nil),         // 43: n0x.authority.v1.CreateExternalNodeRequest
+	(*CreateExternalNodeResponse)(nil),        // 44: n0x.authority.v1.CreateExternalNodeResponse
+	(*ListTenantsRequest)(nil),                // 45: n0x.authority.v1.ListTenantsRequest
+	(*ListTenantsResponse)(nil),               // 46: n0x.authority.v1.ListTenantsResponse
+	(*GetTenantRequest)(nil),                  // 47: n0x.authority.v1.GetTenantRequest
+	(*GetTenantResponse)(nil),                 // 48: n0x.authority.v1.GetTenantResponse
+	(*CreateTenantRequest)(nil),               // 49: n0x.authority.v1.CreateTenantRequest
+	(*CreateTenantResponse)(nil),              // 50: n0x.authority.v1.CreateTenantResponse
+	(*UpdateTenantSettingsRequest)(nil),       // 51: n0x.authority.v1.UpdateTenantSettingsRequest
+	(*UpdateTenantSettingsResponse)(nil),      // 52: n0x.authority.v1.UpdateTenantSettingsResponse
+	(*ListPermissionsRequest)(nil),            // 53: n0x.authority.v1.ListPermissionsRequest
+	(*ListPermissionsResponse)(nil),           // 54: n0x.authority.v1.ListPermissionsResponse
+	(*ListRolesRequest)(nil),                  // 55: n0x.authority.v1.ListRolesRequest
+	(*ListRolesResponse)(nil),                 // 56: n0x.authority.v1.ListRolesResponse
+	(*PutRoleRequest)(nil),                    // 57: n0x.authority.v1.PutRoleRequest
+	(*PutRoleResponse)(nil),                   // 58: n0x.authority.v1.PutRoleResponse
+	(*ListRoleBindingsRequest)(nil),           // 59: n0x.authority.v1.ListRoleBindingsRequest
+	(*ListRoleBindingsResponse)(nil),          // 60: n0x.authority.v1.ListRoleBindingsResponse
+	(*PutRoleBindingRequest)(nil),             // 61: n0x.authority.v1.PutRoleBindingRequest
+	(*PutRoleBindingResponse)(nil),            // 62: n0x.authority.v1.PutRoleBindingResponse
+	(*DeleteRoleBindingRequest)(nil),          // 63: n0x.authority.v1.DeleteRoleBindingRequest
+	(*DeleteRoleBindingResponse)(nil),         // 64: n0x.authority.v1.DeleteRoleBindingResponse
+	(*ListServiceAccountsRequest)(nil),        // 65: n0x.authority.v1.ListServiceAccountsRequest
+	(*ListServiceAccountsResponse)(nil),       // 66: n0x.authority.v1.ListServiceAccountsResponse
+	(*CreateServiceAccountRequest)(nil),       // 67: n0x.authority.v1.CreateServiceAccountRequest
+	(*CreateServiceAccountResponse)(nil),      // 68: n0x.authority.v1.CreateServiceAccountResponse
+	(*SetServiceAccountStateRequest)(nil),     // 69: n0x.authority.v1.SetServiceAccountStateRequest
+	(*SetServiceAccountStateResponse)(nil),    // 70: n0x.authority.v1.SetServiceAccountStateResponse
+	(*ListApiKeysRequest)(nil),                // 71: n0x.authority.v1.ListApiKeysRequest
+	(*ListApiKeysResponse)(nil),               // 72: n0x.authority.v1.ListApiKeysResponse
+	(*CreateApiKeyRequest)(nil),               // 73: n0x.authority.v1.CreateApiKeyRequest
+	(*CreateApiKeyResponse)(nil),              // 74: n0x.authority.v1.CreateApiKeyResponse
+	(*RevokeApiKeyRequest)(nil),               // 75: n0x.authority.v1.RevokeApiKeyRequest
+	(*RevokeApiKeyResponse)(nil),              // 76: n0x.authority.v1.RevokeApiKeyResponse
+	(*MigratePrimaryRequest)(nil),             // 77: n0x.authority.v1.MigratePrimaryRequest
+	(*MigratePrimaryResponse)(nil),            // 78: n0x.authority.v1.MigratePrimaryResponse
+	(*ExecuteAdminCommandRequest)(nil),        // 79: n0x.authority.v1.ExecuteAdminCommandRequest
+	(*ExecuteAdminCommandResponse)(nil),       // 80: n0x.authority.v1.ExecuteAdminCommandResponse
+	(*GetAdminStateRequest)(nil),              // 81: n0x.authority.v1.GetAdminStateRequest
+	(*GetAdminStateResponse)(nil),             // 82: n0x.authority.v1.GetAdminStateResponse
+	(*GetAdminScopeRequest)(nil),              // 83: n0x.authority.v1.GetAdminScopeRequest
+	(*GetAdminScopeResponse)(nil),             // 84: n0x.authority.v1.GetAdminScopeResponse
+	(*ListAdminNodesRequest)(nil),             // 85: n0x.authority.v1.ListAdminNodesRequest
+	(*ListAdminNodesResponse)(nil),            // 86: n0x.authority.v1.ListAdminNodesResponse
+	(*GetAdminOperationRequest)(nil),          // 87: n0x.authority.v1.GetAdminOperationRequest
+	(*GetAdminOperationResponse)(nil),         // 88: n0x.authority.v1.GetAdminOperationResponse
+	(*GetAdminRetirementRequest)(nil),         // 89: n0x.authority.v1.GetAdminRetirementRequest
+	(*GetAdminRetirementResponse)(nil),        // 90: n0x.authority.v1.GetAdminRetirementResponse
+	(*CreateAdminEnrollmentCodeRequest)(nil),  // 91: n0x.authority.v1.CreateAdminEnrollmentCodeRequest
+	(*CreateAdminEnrollmentCodeResponse)(nil), // 92: n0x.authority.v1.CreateAdminEnrollmentCodeResponse
+	(*v1.FlowTelemetry)(nil),                  // 93: n0x.control.v1.FlowTelemetry
+	(*v11.Rule)(nil),                          // 94: n0x.signed.v1.Rule
+	(*durationpb.Duration)(nil),               // 95: google.protobuf.Duration
 }
 var file_n0x_authority_v1_authority_proto_depIdxs = []int32{
-	1,   // 0: n0x.authority.v1.NodeView.retirement:type_name -> n0x.authority.v1.RetirementStatus
-	92,  // 1: n0x.authority.v1.NodeView.telemetry:type_name -> n0x.control.v1.FlowTelemetry
-	0,   // 2: n0x.authority.v1.Operation.scope:type_name -> n0x.authority.v1.Scope
-	3,   // 3: n0x.authority.v1.Operation.actor:type_name -> n0x.authority.v1.OperationActor
-	0,   // 4: n0x.authority.v1.State.scope:type_name -> n0x.authority.v1.Scope
-	2,   // 5: n0x.authority.v1.State.nodes:type_name -> n0x.authority.v1.NodeView
-	4,   // 6: n0x.authority.v1.State.operations:type_name -> n0x.authority.v1.Operation
-	93,  // 7: n0x.authority.v1.State.rules:type_name -> n0x.signed.v1.Rule
-	5,   // 8: n0x.authority.v1.State.controllers:type_name -> n0x.authority.v1.ControllerView
-	0,   // 9: n0x.authority.v1.ScopeState.scope:type_name -> n0x.authority.v1.Scope
-	0,   // 10: n0x.authority.v1.Node.scope:type_name -> n0x.authority.v1.Scope
-	8,   // 11: n0x.authority.v1.Node.resources:type_name -> n0x.authority.v1.NodeResources
-	0,   // 12: n0x.authority.v1.Retirement.scope:type_name -> n0x.authority.v1.Scope
-	0,   // 13: n0x.authority.v1.Tenant.scope:type_name -> n0x.authority.v1.Scope
-	13,  // 14: n0x.authority.v1.Tenant.inactivity_timeouts:type_name -> n0x.authority.v1.TenantInactivityTimeouts
-	94,  // 15: n0x.authority.v1.TenantInactivityTimeouts.person:type_name -> google.protobuf.Duration
-	94,  // 16: n0x.authority.v1.TenantInactivityTimeouts.node:type_name -> google.protobuf.Duration
-	94,  // 17: n0x.authority.v1.TenantInactivityTimeouts.service_account:type_name -> google.protobuf.Duration
-	18,  // 18: n0x.authority.v1.MembershipUpdate.binding:type_name -> n0x.authority.v1.AccountBinding
-	93,  // 19: n0x.authority.v1.RuleSet.rules:type_name -> n0x.signed.v1.Rule
-	0,   // 20: n0x.authority.v1.ExecuteCommandRequest.scope:type_name -> n0x.authority.v1.Scope
-	20,  // 21: n0x.authority.v1.ExecuteCommandRequest.policy:type_name -> n0x.authority.v1.RuleSet
-	21,  // 22: n0x.authority.v1.ExecuteCommandRequest.tags:type_name -> n0x.authority.v1.TagSet
-	4,   // 23: n0x.authority.v1.ExecuteCommandResponse.operation:type_name -> n0x.authority.v1.Operation
-	6,   // 24: n0x.authority.v1.GetStateResponse.state:type_name -> n0x.authority.v1.State
-	7,   // 25: n0x.authority.v1.GetScopeResponse.scope:type_name -> n0x.authority.v1.ScopeState
-	9,   // 26: n0x.authority.v1.ListNodesResponse.nodes:type_name -> n0x.authority.v1.Node
-	4,   // 27: n0x.authority.v1.GetOperationResponse.operation:type_name -> n0x.authority.v1.Operation
-	10,  // 28: n0x.authority.v1.GetRetirementResponse.retirement:type_name -> n0x.authority.v1.Retirement
-	0,   // 29: n0x.authority.v1.CreateEnrollmentCodeRequest.scope:type_name -> n0x.authority.v1.Scope
-	11,  // 30: n0x.authority.v1.CreateEnrollmentCodeResponse.enrollment_code:type_name -> n0x.authority.v1.EnrollmentCode
-	0,   // 31: n0x.authority.v1.SetNodeTagsRequest.scope:type_name -> n0x.authority.v1.Scope
-	4,   // 32: n0x.authority.v1.SetNodeTagsResponse.operation:type_name -> n0x.authority.v1.Operation
-	0,   // 33: n0x.authority.v1.SetNodeRouteRequest.scope:type_name -> n0x.authority.v1.Scope
-	4,   // 34: n0x.authority.v1.SetNodeRouteResponse.operation:type_name -> n0x.authority.v1.Operation
-	0,   // 35: n0x.authority.v1.RetireNodeRequest.scope:type_name -> n0x.authority.v1.Scope
-	4,   // 36: n0x.authority.v1.RetireNodeResponse.operation:type_name -> n0x.authority.v1.Operation
-	0,   // 37: n0x.authority.v1.CreateExternalNodeRequest.scope:type_name -> n0x.authority.v1.Scope
-	4,   // 38: n0x.authority.v1.CreateExternalNodeResponse.operation:type_name -> n0x.authority.v1.Operation
-	12,  // 39: n0x.authority.v1.ListTenantsResponse.tenants:type_name -> n0x.authority.v1.Tenant
-	12,  // 40: n0x.authority.v1.GetTenantResponse.tenant:type_name -> n0x.authority.v1.Tenant
-	13,  // 41: n0x.authority.v1.CreateTenantRequest.inactivity_timeouts:type_name -> n0x.authority.v1.TenantInactivityTimeouts
-	12,  // 42: n0x.authority.v1.CreateTenantResponse.tenant:type_name -> n0x.authority.v1.Tenant
-	13,  // 43: n0x.authority.v1.UpdateTenantSettingsRequest.inactivity_timeouts:type_name -> n0x.authority.v1.TenantInactivityTimeouts
-	12,  // 44: n0x.authority.v1.UpdateTenantSettingsResponse.tenant:type_name -> n0x.authority.v1.Tenant
-	14,  // 45: n0x.authority.v1.ListRolesResponse.roles:type_name -> n0x.authority.v1.Role
-	14,  // 46: n0x.authority.v1.PutRoleRequest.role:type_name -> n0x.authority.v1.Role
-	15,  // 47: n0x.authority.v1.ListRoleBindingsResponse.bindings:type_name -> n0x.authority.v1.RoleBinding
-	15,  // 48: n0x.authority.v1.PutRoleBindingRequest.binding:type_name -> n0x.authority.v1.RoleBinding
-	16,  // 49: n0x.authority.v1.ListServiceAccountsResponse.service_accounts:type_name -> n0x.authority.v1.ServiceAccount
-	16,  // 50: n0x.authority.v1.CreateServiceAccountResponse.service_account:type_name -> n0x.authority.v1.ServiceAccount
-	17,  // 51: n0x.authority.v1.ListApiKeysResponse.api_keys:type_name -> n0x.authority.v1.ApiKey
-	17,  // 52: n0x.authority.v1.CreateApiKeyResponse.key:type_name -> n0x.authority.v1.ApiKey
-	19,  // 53: n0x.authority.v1.MigratePrimaryRequest.memberships:type_name -> n0x.authority.v1.MembershipUpdate
-	0,   // 54: n0x.authority.v1.ExecuteAdminCommandRequest.scope:type_name -> n0x.authority.v1.Scope
-	20,  // 55: n0x.authority.v1.ExecuteAdminCommandRequest.policy:type_name -> n0x.authority.v1.RuleSet
-	21,  // 56: n0x.authority.v1.ExecuteAdminCommandRequest.tags:type_name -> n0x.authority.v1.TagSet
-	4,   // 57: n0x.authority.v1.ExecuteAdminCommandResponse.operation:type_name -> n0x.authority.v1.Operation
-	6,   // 58: n0x.authority.v1.GetAdminStateResponse.state:type_name -> n0x.authority.v1.State
-	7,   // 59: n0x.authority.v1.GetAdminScopeResponse.scope:type_name -> n0x.authority.v1.ScopeState
-	9,   // 60: n0x.authority.v1.ListAdminNodesResponse.nodes:type_name -> n0x.authority.v1.Node
-	4,   // 61: n0x.authority.v1.GetAdminOperationResponse.operation:type_name -> n0x.authority.v1.Operation
-	10,  // 62: n0x.authority.v1.GetAdminRetirementResponse.retirement:type_name -> n0x.authority.v1.Retirement
-	0,   // 63: n0x.authority.v1.CreateAdminEnrollmentCodeRequest.scope:type_name -> n0x.authority.v1.Scope
-	11,  // 64: n0x.authority.v1.CreateAdminEnrollmentCodeResponse.enrollment_code:type_name -> n0x.authority.v1.EnrollmentCode
-	22,  // 65: n0x.authority.v1.ResourceService.ExecuteCommand:input_type -> n0x.authority.v1.ExecuteCommandRequest
-	24,  // 66: n0x.authority.v1.ResourceService.GetState:input_type -> n0x.authority.v1.GetStateRequest
-	26,  // 67: n0x.authority.v1.ResourceService.GetScope:input_type -> n0x.authority.v1.GetScopeRequest
-	28,  // 68: n0x.authority.v1.ResourceService.ListNodes:input_type -> n0x.authority.v1.ListNodesRequest
-	30,  // 69: n0x.authority.v1.ResourceService.GetOperation:input_type -> n0x.authority.v1.GetOperationRequest
-	32,  // 70: n0x.authority.v1.ResourceService.GetRetirement:input_type -> n0x.authority.v1.GetRetirementRequest
-	34,  // 71: n0x.authority.v1.ResourceService.CreateEnrollmentCode:input_type -> n0x.authority.v1.CreateEnrollmentCodeRequest
-	36,  // 72: n0x.authority.v1.ResourceService.SetNodeTags:input_type -> n0x.authority.v1.SetNodeTagsRequest
-	38,  // 73: n0x.authority.v1.ResourceService.SetNodeRoute:input_type -> n0x.authority.v1.SetNodeRouteRequest
-	40,  // 74: n0x.authority.v1.ResourceService.RetireNode:input_type -> n0x.authority.v1.RetireNodeRequest
-	42,  // 75: n0x.authority.v1.ResourceService.CreateExternalNode:input_type -> n0x.authority.v1.CreateExternalNodeRequest
-	44,  // 76: n0x.authority.v1.TenantService.ListTenants:input_type -> n0x.authority.v1.ListTenantsRequest
-	46,  // 77: n0x.authority.v1.TenantService.GetTenant:input_type -> n0x.authority.v1.GetTenantRequest
-	48,  // 78: n0x.authority.v1.TenantService.CreateTenant:input_type -> n0x.authority.v1.CreateTenantRequest
-	50,  // 79: n0x.authority.v1.TenantService.UpdateTenantSettings:input_type -> n0x.authority.v1.UpdateTenantSettingsRequest
-	52,  // 80: n0x.authority.v1.IamService.ListPermissions:input_type -> n0x.authority.v1.ListPermissionsRequest
-	54,  // 81: n0x.authority.v1.IamService.ListRoles:input_type -> n0x.authority.v1.ListRolesRequest
-	56,  // 82: n0x.authority.v1.IamService.PutRole:input_type -> n0x.authority.v1.PutRoleRequest
-	58,  // 83: n0x.authority.v1.IamService.ListRoleBindings:input_type -> n0x.authority.v1.ListRoleBindingsRequest
-	60,  // 84: n0x.authority.v1.IamService.PutRoleBinding:input_type -> n0x.authority.v1.PutRoleBindingRequest
-	62,  // 85: n0x.authority.v1.IamService.DeleteRoleBinding:input_type -> n0x.authority.v1.DeleteRoleBindingRequest
-	64,  // 86: n0x.authority.v1.IamService.ListServiceAccounts:input_type -> n0x.authority.v1.ListServiceAccountsRequest
-	66,  // 87: n0x.authority.v1.IamService.CreateServiceAccount:input_type -> n0x.authority.v1.CreateServiceAccountRequest
-	68,  // 88: n0x.authority.v1.IamService.SetServiceAccountState:input_type -> n0x.authority.v1.SetServiceAccountStateRequest
-	70,  // 89: n0x.authority.v1.IamService.ListApiKeys:input_type -> n0x.authority.v1.ListApiKeysRequest
-	72,  // 90: n0x.authority.v1.IamService.CreateApiKey:input_type -> n0x.authority.v1.CreateApiKeyRequest
-	74,  // 91: n0x.authority.v1.IamService.RevokeApiKey:input_type -> n0x.authority.v1.RevokeApiKeyRequest
-	76,  // 92: n0x.authority.v1.AdminService.MigratePrimary:input_type -> n0x.authority.v1.MigratePrimaryRequest
-	78,  // 93: n0x.authority.v1.AdminService.ExecuteAdminCommand:input_type -> n0x.authority.v1.ExecuteAdminCommandRequest
-	80,  // 94: n0x.authority.v1.AdminService.GetAdminState:input_type -> n0x.authority.v1.GetAdminStateRequest
-	82,  // 95: n0x.authority.v1.AdminService.GetAdminScope:input_type -> n0x.authority.v1.GetAdminScopeRequest
-	84,  // 96: n0x.authority.v1.AdminService.ListAdminNodes:input_type -> n0x.authority.v1.ListAdminNodesRequest
-	86,  // 97: n0x.authority.v1.AdminService.GetAdminOperation:input_type -> n0x.authority.v1.GetAdminOperationRequest
-	88,  // 98: n0x.authority.v1.AdminService.GetAdminRetirement:input_type -> n0x.authority.v1.GetAdminRetirementRequest
-	90,  // 99: n0x.authority.v1.AdminService.CreateAdminEnrollmentCode:input_type -> n0x.authority.v1.CreateAdminEnrollmentCodeRequest
-	23,  // 100: n0x.authority.v1.ResourceService.ExecuteCommand:output_type -> n0x.authority.v1.ExecuteCommandResponse
-	25,  // 101: n0x.authority.v1.ResourceService.GetState:output_type -> n0x.authority.v1.GetStateResponse
-	27,  // 102: n0x.authority.v1.ResourceService.GetScope:output_type -> n0x.authority.v1.GetScopeResponse
-	29,  // 103: n0x.authority.v1.ResourceService.ListNodes:output_type -> n0x.authority.v1.ListNodesResponse
-	31,  // 104: n0x.authority.v1.ResourceService.GetOperation:output_type -> n0x.authority.v1.GetOperationResponse
-	33,  // 105: n0x.authority.v1.ResourceService.GetRetirement:output_type -> n0x.authority.v1.GetRetirementResponse
-	35,  // 106: n0x.authority.v1.ResourceService.CreateEnrollmentCode:output_type -> n0x.authority.v1.CreateEnrollmentCodeResponse
-	37,  // 107: n0x.authority.v1.ResourceService.SetNodeTags:output_type -> n0x.authority.v1.SetNodeTagsResponse
-	39,  // 108: n0x.authority.v1.ResourceService.SetNodeRoute:output_type -> n0x.authority.v1.SetNodeRouteResponse
-	41,  // 109: n0x.authority.v1.ResourceService.RetireNode:output_type -> n0x.authority.v1.RetireNodeResponse
-	43,  // 110: n0x.authority.v1.ResourceService.CreateExternalNode:output_type -> n0x.authority.v1.CreateExternalNodeResponse
-	45,  // 111: n0x.authority.v1.TenantService.ListTenants:output_type -> n0x.authority.v1.ListTenantsResponse
-	47,  // 112: n0x.authority.v1.TenantService.GetTenant:output_type -> n0x.authority.v1.GetTenantResponse
-	49,  // 113: n0x.authority.v1.TenantService.CreateTenant:output_type -> n0x.authority.v1.CreateTenantResponse
-	51,  // 114: n0x.authority.v1.TenantService.UpdateTenantSettings:output_type -> n0x.authority.v1.UpdateTenantSettingsResponse
-	53,  // 115: n0x.authority.v1.IamService.ListPermissions:output_type -> n0x.authority.v1.ListPermissionsResponse
-	55,  // 116: n0x.authority.v1.IamService.ListRoles:output_type -> n0x.authority.v1.ListRolesResponse
-	57,  // 117: n0x.authority.v1.IamService.PutRole:output_type -> n0x.authority.v1.PutRoleResponse
-	59,  // 118: n0x.authority.v1.IamService.ListRoleBindings:output_type -> n0x.authority.v1.ListRoleBindingsResponse
-	61,  // 119: n0x.authority.v1.IamService.PutRoleBinding:output_type -> n0x.authority.v1.PutRoleBindingResponse
-	63,  // 120: n0x.authority.v1.IamService.DeleteRoleBinding:output_type -> n0x.authority.v1.DeleteRoleBindingResponse
-	65,  // 121: n0x.authority.v1.IamService.ListServiceAccounts:output_type -> n0x.authority.v1.ListServiceAccountsResponse
-	67,  // 122: n0x.authority.v1.IamService.CreateServiceAccount:output_type -> n0x.authority.v1.CreateServiceAccountResponse
-	69,  // 123: n0x.authority.v1.IamService.SetServiceAccountState:output_type -> n0x.authority.v1.SetServiceAccountStateResponse
-	71,  // 124: n0x.authority.v1.IamService.ListApiKeys:output_type -> n0x.authority.v1.ListApiKeysResponse
-	73,  // 125: n0x.authority.v1.IamService.CreateApiKey:output_type -> n0x.authority.v1.CreateApiKeyResponse
-	75,  // 126: n0x.authority.v1.IamService.RevokeApiKey:output_type -> n0x.authority.v1.RevokeApiKeyResponse
-	77,  // 127: n0x.authority.v1.AdminService.MigratePrimary:output_type -> n0x.authority.v1.MigratePrimaryResponse
-	79,  // 128: n0x.authority.v1.AdminService.ExecuteAdminCommand:output_type -> n0x.authority.v1.ExecuteAdminCommandResponse
-	81,  // 129: n0x.authority.v1.AdminService.GetAdminState:output_type -> n0x.authority.v1.GetAdminStateResponse
-	83,  // 130: n0x.authority.v1.AdminService.GetAdminScope:output_type -> n0x.authority.v1.GetAdminScopeResponse
-	85,  // 131: n0x.authority.v1.AdminService.ListAdminNodes:output_type -> n0x.authority.v1.ListAdminNodesResponse
-	87,  // 132: n0x.authority.v1.AdminService.GetAdminOperation:output_type -> n0x.authority.v1.GetAdminOperationResponse
-	89,  // 133: n0x.authority.v1.AdminService.GetAdminRetirement:output_type -> n0x.authority.v1.GetAdminRetirementResponse
-	91,  // 134: n0x.authority.v1.AdminService.CreateAdminEnrollmentCode:output_type -> n0x.authority.v1.CreateAdminEnrollmentCodeResponse
-	100, // [100:135] is the sub-list for method output_type
-	65,  // [65:100] is the sub-list for method input_type
-	65,  // [65:65] is the sub-list for extension type_name
-	65,  // [65:65] is the sub-list for extension extendee
-	0,   // [0:65] is the sub-list for field type_name
+	2,   // 0: n0x.authority.v1.NodeView.retirement:type_name -> n0x.authority.v1.RetirementStatus
+	93,  // 1: n0x.authority.v1.NodeView.telemetry:type_name -> n0x.control.v1.FlowTelemetry
+	1,   // 2: n0x.authority.v1.Operation.scope:type_name -> n0x.authority.v1.Scope
+	4,   // 3: n0x.authority.v1.Operation.actor:type_name -> n0x.authority.v1.OperationActor
+	1,   // 4: n0x.authority.v1.State.scope:type_name -> n0x.authority.v1.Scope
+	3,   // 5: n0x.authority.v1.State.nodes:type_name -> n0x.authority.v1.NodeView
+	5,   // 6: n0x.authority.v1.State.operations:type_name -> n0x.authority.v1.Operation
+	94,  // 7: n0x.authority.v1.State.rules:type_name -> n0x.signed.v1.Rule
+	6,   // 8: n0x.authority.v1.State.controllers:type_name -> n0x.authority.v1.ControllerView
+	1,   // 9: n0x.authority.v1.ScopeState.scope:type_name -> n0x.authority.v1.Scope
+	1,   // 10: n0x.authority.v1.Node.scope:type_name -> n0x.authority.v1.Scope
+	9,   // 11: n0x.authority.v1.Node.resources:type_name -> n0x.authority.v1.NodeResources
+	1,   // 12: n0x.authority.v1.Retirement.scope:type_name -> n0x.authority.v1.Scope
+	1,   // 13: n0x.authority.v1.Tenant.scope:type_name -> n0x.authority.v1.Scope
+	14,  // 14: n0x.authority.v1.Tenant.inactivity_timeouts:type_name -> n0x.authority.v1.TenantInactivityTimeouts
+	0,   // 15: n0x.authority.v1.Tenant.policy_workflow_mode:type_name -> n0x.authority.v1.PolicyWorkflowMode
+	95,  // 16: n0x.authority.v1.TenantInactivityTimeouts.person:type_name -> google.protobuf.Duration
+	95,  // 17: n0x.authority.v1.TenantInactivityTimeouts.node:type_name -> google.protobuf.Duration
+	95,  // 18: n0x.authority.v1.TenantInactivityTimeouts.service_account:type_name -> google.protobuf.Duration
+	19,  // 19: n0x.authority.v1.MembershipUpdate.binding:type_name -> n0x.authority.v1.AccountBinding
+	94,  // 20: n0x.authority.v1.RuleSet.rules:type_name -> n0x.signed.v1.Rule
+	1,   // 21: n0x.authority.v1.ExecuteCommandRequest.scope:type_name -> n0x.authority.v1.Scope
+	21,  // 22: n0x.authority.v1.ExecuteCommandRequest.policy:type_name -> n0x.authority.v1.RuleSet
+	22,  // 23: n0x.authority.v1.ExecuteCommandRequest.tags:type_name -> n0x.authority.v1.TagSet
+	5,   // 24: n0x.authority.v1.ExecuteCommandResponse.operation:type_name -> n0x.authority.v1.Operation
+	7,   // 25: n0x.authority.v1.GetStateResponse.state:type_name -> n0x.authority.v1.State
+	8,   // 26: n0x.authority.v1.GetScopeResponse.scope:type_name -> n0x.authority.v1.ScopeState
+	10,  // 27: n0x.authority.v1.ListNodesResponse.nodes:type_name -> n0x.authority.v1.Node
+	5,   // 28: n0x.authority.v1.GetOperationResponse.operation:type_name -> n0x.authority.v1.Operation
+	11,  // 29: n0x.authority.v1.GetRetirementResponse.retirement:type_name -> n0x.authority.v1.Retirement
+	1,   // 30: n0x.authority.v1.CreateEnrollmentCodeRequest.scope:type_name -> n0x.authority.v1.Scope
+	12,  // 31: n0x.authority.v1.CreateEnrollmentCodeResponse.enrollment_code:type_name -> n0x.authority.v1.EnrollmentCode
+	1,   // 32: n0x.authority.v1.SetNodeTagsRequest.scope:type_name -> n0x.authority.v1.Scope
+	5,   // 33: n0x.authority.v1.SetNodeTagsResponse.operation:type_name -> n0x.authority.v1.Operation
+	1,   // 34: n0x.authority.v1.SetNodeRouteRequest.scope:type_name -> n0x.authority.v1.Scope
+	5,   // 35: n0x.authority.v1.SetNodeRouteResponse.operation:type_name -> n0x.authority.v1.Operation
+	1,   // 36: n0x.authority.v1.RetireNodeRequest.scope:type_name -> n0x.authority.v1.Scope
+	5,   // 37: n0x.authority.v1.RetireNodeResponse.operation:type_name -> n0x.authority.v1.Operation
+	1,   // 38: n0x.authority.v1.CreateExternalNodeRequest.scope:type_name -> n0x.authority.v1.Scope
+	5,   // 39: n0x.authority.v1.CreateExternalNodeResponse.operation:type_name -> n0x.authority.v1.Operation
+	13,  // 40: n0x.authority.v1.ListTenantsResponse.tenants:type_name -> n0x.authority.v1.Tenant
+	13,  // 41: n0x.authority.v1.GetTenantResponse.tenant:type_name -> n0x.authority.v1.Tenant
+	14,  // 42: n0x.authority.v1.CreateTenantRequest.inactivity_timeouts:type_name -> n0x.authority.v1.TenantInactivityTimeouts
+	0,   // 43: n0x.authority.v1.CreateTenantRequest.policy_workflow_mode:type_name -> n0x.authority.v1.PolicyWorkflowMode
+	13,  // 44: n0x.authority.v1.CreateTenantResponse.tenant:type_name -> n0x.authority.v1.Tenant
+	14,  // 45: n0x.authority.v1.UpdateTenantSettingsRequest.inactivity_timeouts:type_name -> n0x.authority.v1.TenantInactivityTimeouts
+	0,   // 46: n0x.authority.v1.UpdateTenantSettingsRequest.policy_workflow_mode:type_name -> n0x.authority.v1.PolicyWorkflowMode
+	13,  // 47: n0x.authority.v1.UpdateTenantSettingsResponse.tenant:type_name -> n0x.authority.v1.Tenant
+	15,  // 48: n0x.authority.v1.ListRolesResponse.roles:type_name -> n0x.authority.v1.Role
+	15,  // 49: n0x.authority.v1.PutRoleRequest.role:type_name -> n0x.authority.v1.Role
+	16,  // 50: n0x.authority.v1.ListRoleBindingsResponse.bindings:type_name -> n0x.authority.v1.RoleBinding
+	16,  // 51: n0x.authority.v1.PutRoleBindingRequest.binding:type_name -> n0x.authority.v1.RoleBinding
+	17,  // 52: n0x.authority.v1.ListServiceAccountsResponse.service_accounts:type_name -> n0x.authority.v1.ServiceAccount
+	17,  // 53: n0x.authority.v1.CreateServiceAccountResponse.service_account:type_name -> n0x.authority.v1.ServiceAccount
+	18,  // 54: n0x.authority.v1.ListApiKeysResponse.api_keys:type_name -> n0x.authority.v1.ApiKey
+	18,  // 55: n0x.authority.v1.CreateApiKeyResponse.key:type_name -> n0x.authority.v1.ApiKey
+	20,  // 56: n0x.authority.v1.MigratePrimaryRequest.memberships:type_name -> n0x.authority.v1.MembershipUpdate
+	1,   // 57: n0x.authority.v1.ExecuteAdminCommandRequest.scope:type_name -> n0x.authority.v1.Scope
+	21,  // 58: n0x.authority.v1.ExecuteAdminCommandRequest.policy:type_name -> n0x.authority.v1.RuleSet
+	22,  // 59: n0x.authority.v1.ExecuteAdminCommandRequest.tags:type_name -> n0x.authority.v1.TagSet
+	5,   // 60: n0x.authority.v1.ExecuteAdminCommandResponse.operation:type_name -> n0x.authority.v1.Operation
+	7,   // 61: n0x.authority.v1.GetAdminStateResponse.state:type_name -> n0x.authority.v1.State
+	8,   // 62: n0x.authority.v1.GetAdminScopeResponse.scope:type_name -> n0x.authority.v1.ScopeState
+	10,  // 63: n0x.authority.v1.ListAdminNodesResponse.nodes:type_name -> n0x.authority.v1.Node
+	5,   // 64: n0x.authority.v1.GetAdminOperationResponse.operation:type_name -> n0x.authority.v1.Operation
+	11,  // 65: n0x.authority.v1.GetAdminRetirementResponse.retirement:type_name -> n0x.authority.v1.Retirement
+	1,   // 66: n0x.authority.v1.CreateAdminEnrollmentCodeRequest.scope:type_name -> n0x.authority.v1.Scope
+	12,  // 67: n0x.authority.v1.CreateAdminEnrollmentCodeResponse.enrollment_code:type_name -> n0x.authority.v1.EnrollmentCode
+	23,  // 68: n0x.authority.v1.ResourceService.ExecuteCommand:input_type -> n0x.authority.v1.ExecuteCommandRequest
+	25,  // 69: n0x.authority.v1.ResourceService.GetState:input_type -> n0x.authority.v1.GetStateRequest
+	27,  // 70: n0x.authority.v1.ResourceService.GetScope:input_type -> n0x.authority.v1.GetScopeRequest
+	29,  // 71: n0x.authority.v1.ResourceService.ListNodes:input_type -> n0x.authority.v1.ListNodesRequest
+	31,  // 72: n0x.authority.v1.ResourceService.GetOperation:input_type -> n0x.authority.v1.GetOperationRequest
+	33,  // 73: n0x.authority.v1.ResourceService.GetRetirement:input_type -> n0x.authority.v1.GetRetirementRequest
+	35,  // 74: n0x.authority.v1.ResourceService.CreateEnrollmentCode:input_type -> n0x.authority.v1.CreateEnrollmentCodeRequest
+	37,  // 75: n0x.authority.v1.ResourceService.SetNodeTags:input_type -> n0x.authority.v1.SetNodeTagsRequest
+	39,  // 76: n0x.authority.v1.ResourceService.SetNodeRoute:input_type -> n0x.authority.v1.SetNodeRouteRequest
+	41,  // 77: n0x.authority.v1.ResourceService.RetireNode:input_type -> n0x.authority.v1.RetireNodeRequest
+	43,  // 78: n0x.authority.v1.ResourceService.CreateExternalNode:input_type -> n0x.authority.v1.CreateExternalNodeRequest
+	45,  // 79: n0x.authority.v1.TenantService.ListTenants:input_type -> n0x.authority.v1.ListTenantsRequest
+	47,  // 80: n0x.authority.v1.TenantService.GetTenant:input_type -> n0x.authority.v1.GetTenantRequest
+	49,  // 81: n0x.authority.v1.TenantService.CreateTenant:input_type -> n0x.authority.v1.CreateTenantRequest
+	51,  // 82: n0x.authority.v1.TenantService.UpdateTenantSettings:input_type -> n0x.authority.v1.UpdateTenantSettingsRequest
+	53,  // 83: n0x.authority.v1.IamService.ListPermissions:input_type -> n0x.authority.v1.ListPermissionsRequest
+	55,  // 84: n0x.authority.v1.IamService.ListRoles:input_type -> n0x.authority.v1.ListRolesRequest
+	57,  // 85: n0x.authority.v1.IamService.PutRole:input_type -> n0x.authority.v1.PutRoleRequest
+	59,  // 86: n0x.authority.v1.IamService.ListRoleBindings:input_type -> n0x.authority.v1.ListRoleBindingsRequest
+	61,  // 87: n0x.authority.v1.IamService.PutRoleBinding:input_type -> n0x.authority.v1.PutRoleBindingRequest
+	63,  // 88: n0x.authority.v1.IamService.DeleteRoleBinding:input_type -> n0x.authority.v1.DeleteRoleBindingRequest
+	65,  // 89: n0x.authority.v1.IamService.ListServiceAccounts:input_type -> n0x.authority.v1.ListServiceAccountsRequest
+	67,  // 90: n0x.authority.v1.IamService.CreateServiceAccount:input_type -> n0x.authority.v1.CreateServiceAccountRequest
+	69,  // 91: n0x.authority.v1.IamService.SetServiceAccountState:input_type -> n0x.authority.v1.SetServiceAccountStateRequest
+	71,  // 92: n0x.authority.v1.IamService.ListApiKeys:input_type -> n0x.authority.v1.ListApiKeysRequest
+	73,  // 93: n0x.authority.v1.IamService.CreateApiKey:input_type -> n0x.authority.v1.CreateApiKeyRequest
+	75,  // 94: n0x.authority.v1.IamService.RevokeApiKey:input_type -> n0x.authority.v1.RevokeApiKeyRequest
+	77,  // 95: n0x.authority.v1.AdminService.MigratePrimary:input_type -> n0x.authority.v1.MigratePrimaryRequest
+	79,  // 96: n0x.authority.v1.AdminService.ExecuteAdminCommand:input_type -> n0x.authority.v1.ExecuteAdminCommandRequest
+	81,  // 97: n0x.authority.v1.AdminService.GetAdminState:input_type -> n0x.authority.v1.GetAdminStateRequest
+	83,  // 98: n0x.authority.v1.AdminService.GetAdminScope:input_type -> n0x.authority.v1.GetAdminScopeRequest
+	85,  // 99: n0x.authority.v1.AdminService.ListAdminNodes:input_type -> n0x.authority.v1.ListAdminNodesRequest
+	87,  // 100: n0x.authority.v1.AdminService.GetAdminOperation:input_type -> n0x.authority.v1.GetAdminOperationRequest
+	89,  // 101: n0x.authority.v1.AdminService.GetAdminRetirement:input_type -> n0x.authority.v1.GetAdminRetirementRequest
+	91,  // 102: n0x.authority.v1.AdminService.CreateAdminEnrollmentCode:input_type -> n0x.authority.v1.CreateAdminEnrollmentCodeRequest
+	24,  // 103: n0x.authority.v1.ResourceService.ExecuteCommand:output_type -> n0x.authority.v1.ExecuteCommandResponse
+	26,  // 104: n0x.authority.v1.ResourceService.GetState:output_type -> n0x.authority.v1.GetStateResponse
+	28,  // 105: n0x.authority.v1.ResourceService.GetScope:output_type -> n0x.authority.v1.GetScopeResponse
+	30,  // 106: n0x.authority.v1.ResourceService.ListNodes:output_type -> n0x.authority.v1.ListNodesResponse
+	32,  // 107: n0x.authority.v1.ResourceService.GetOperation:output_type -> n0x.authority.v1.GetOperationResponse
+	34,  // 108: n0x.authority.v1.ResourceService.GetRetirement:output_type -> n0x.authority.v1.GetRetirementResponse
+	36,  // 109: n0x.authority.v1.ResourceService.CreateEnrollmentCode:output_type -> n0x.authority.v1.CreateEnrollmentCodeResponse
+	38,  // 110: n0x.authority.v1.ResourceService.SetNodeTags:output_type -> n0x.authority.v1.SetNodeTagsResponse
+	40,  // 111: n0x.authority.v1.ResourceService.SetNodeRoute:output_type -> n0x.authority.v1.SetNodeRouteResponse
+	42,  // 112: n0x.authority.v1.ResourceService.RetireNode:output_type -> n0x.authority.v1.RetireNodeResponse
+	44,  // 113: n0x.authority.v1.ResourceService.CreateExternalNode:output_type -> n0x.authority.v1.CreateExternalNodeResponse
+	46,  // 114: n0x.authority.v1.TenantService.ListTenants:output_type -> n0x.authority.v1.ListTenantsResponse
+	48,  // 115: n0x.authority.v1.TenantService.GetTenant:output_type -> n0x.authority.v1.GetTenantResponse
+	50,  // 116: n0x.authority.v1.TenantService.CreateTenant:output_type -> n0x.authority.v1.CreateTenantResponse
+	52,  // 117: n0x.authority.v1.TenantService.UpdateTenantSettings:output_type -> n0x.authority.v1.UpdateTenantSettingsResponse
+	54,  // 118: n0x.authority.v1.IamService.ListPermissions:output_type -> n0x.authority.v1.ListPermissionsResponse
+	56,  // 119: n0x.authority.v1.IamService.ListRoles:output_type -> n0x.authority.v1.ListRolesResponse
+	58,  // 120: n0x.authority.v1.IamService.PutRole:output_type -> n0x.authority.v1.PutRoleResponse
+	60,  // 121: n0x.authority.v1.IamService.ListRoleBindings:output_type -> n0x.authority.v1.ListRoleBindingsResponse
+	62,  // 122: n0x.authority.v1.IamService.PutRoleBinding:output_type -> n0x.authority.v1.PutRoleBindingResponse
+	64,  // 123: n0x.authority.v1.IamService.DeleteRoleBinding:output_type -> n0x.authority.v1.DeleteRoleBindingResponse
+	66,  // 124: n0x.authority.v1.IamService.ListServiceAccounts:output_type -> n0x.authority.v1.ListServiceAccountsResponse
+	68,  // 125: n0x.authority.v1.IamService.CreateServiceAccount:output_type -> n0x.authority.v1.CreateServiceAccountResponse
+	70,  // 126: n0x.authority.v1.IamService.SetServiceAccountState:output_type -> n0x.authority.v1.SetServiceAccountStateResponse
+	72,  // 127: n0x.authority.v1.IamService.ListApiKeys:output_type -> n0x.authority.v1.ListApiKeysResponse
+	74,  // 128: n0x.authority.v1.IamService.CreateApiKey:output_type -> n0x.authority.v1.CreateApiKeyResponse
+	76,  // 129: n0x.authority.v1.IamService.RevokeApiKey:output_type -> n0x.authority.v1.RevokeApiKeyResponse
+	78,  // 130: n0x.authority.v1.AdminService.MigratePrimary:output_type -> n0x.authority.v1.MigratePrimaryResponse
+	80,  // 131: n0x.authority.v1.AdminService.ExecuteAdminCommand:output_type -> n0x.authority.v1.ExecuteAdminCommandResponse
+	82,  // 132: n0x.authority.v1.AdminService.GetAdminState:output_type -> n0x.authority.v1.GetAdminStateResponse
+	84,  // 133: n0x.authority.v1.AdminService.GetAdminScope:output_type -> n0x.authority.v1.GetAdminScopeResponse
+	86,  // 134: n0x.authority.v1.AdminService.ListAdminNodes:output_type -> n0x.authority.v1.ListAdminNodesResponse
+	88,  // 135: n0x.authority.v1.AdminService.GetAdminOperation:output_type -> n0x.authority.v1.GetAdminOperationResponse
+	90,  // 136: n0x.authority.v1.AdminService.GetAdminRetirement:output_type -> n0x.authority.v1.GetAdminRetirementResponse
+	92,  // 137: n0x.authority.v1.AdminService.CreateAdminEnrollmentCode:output_type -> n0x.authority.v1.CreateAdminEnrollmentCodeResponse
+	103, // [103:138] is the sub-list for method output_type
+	68,  // [68:103] is the sub-list for method input_type
+	68,  // [68:68] is the sub-list for extension type_name
+	68,  // [68:68] is the sub-list for extension extendee
+	0,   // [0:68] is the sub-list for field type_name
 }
 
 func init() { file_n0x_authority_v1_authority_proto_init() }
@@ -6870,13 +6959,14 @@ func file_n0x_authority_v1_authority_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_authority_v1_authority_proto_rawDesc), len(file_n0x_authority_v1_authority_proto_rawDesc)),
-			NumEnums:      0,
+			NumEnums:      1,
 			NumMessages:   92,
 			NumExtensions: 0,
 			NumServices:   4,
 		},
 		GoTypes:           file_n0x_authority_v1_authority_proto_goTypes,
 		DependencyIndexes: file_n0x_authority_v1_authority_proto_depIdxs,
+		EnumInfos:         file_n0x_authority_v1_authority_proto_enumTypes,
 		MessageInfos:      file_n0x_authority_v1_authority_proto_msgTypes,
 	}.Build()
 	File_n0x_authority_v1_authority_proto = out.File

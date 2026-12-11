@@ -1085,6 +1085,7 @@ type ForwardRequest struct {
 	//	*ForwardRequest_RegisterWorkloadFromHost
 	//	*ForwardRequest_MqttQuery
 	//	*ForwardRequest_AnswerNodeQuery
+	//	*ForwardRequest_ListAssignedWorkloads
 	Request       isForwardRequest_Request `protobuf_oneof:"request"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1290,6 +1291,15 @@ func (x *ForwardRequest) GetAnswerNodeQuery() *v11.AnswerNodeQueryRequest {
 	return nil
 }
 
+func (x *ForwardRequest) GetListAssignedWorkloads() *v11.RenewLeaseRequest {
+	if x != nil {
+		if x, ok := x.Request.(*ForwardRequest_ListAssignedWorkloads); ok {
+			return x.ListAssignedWorkloads
+		}
+	}
+	return nil
+}
+
 type isForwardRequest_Request interface {
 	isForwardRequest_Request()
 }
@@ -1364,6 +1374,13 @@ type ForwardRequest_AnswerNodeQuery struct {
 	AnswerNodeQuery *v11.AnswerNodeQueryRequest `protobuf:"bytes,24,opt,name=answer_node_query,json=answerNodeQuery,proto3,oneof"`
 }
 
+type ForwardRequest_ListAssignedWorkloads struct {
+	// Forward between controllers to the scope owner; carries the node session
+	// and returns n0x.workloads.v1.ListWorkloadsResponse bytes in
+	// ForwardResponse.response.
+	ListAssignedWorkloads *v11.RenewLeaseRequest `protobuf:"bytes,25,opt,name=list_assigned_workloads,json=listAssignedWorkloads,proto3,oneof"`
+}
+
 func (*ForwardRequest_BeginActivation) isForwardRequest_Request() {}
 
 func (*ForwardRequest_ActivateNode) isForwardRequest_Request() {}
@@ -1393,6 +1410,8 @@ func (*ForwardRequest_RegisterWorkloadFromHost) isForwardRequest_Request() {}
 func (*ForwardRequest_MqttQuery) isForwardRequest_Request() {}
 
 func (*ForwardRequest_AnswerNodeQuery) isForwardRequest_Request() {}
+
+func (*ForwardRequest_ListAssignedWorkloads) isForwardRequest_Request() {}
 
 type ForwardResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -2173,8 +2192,7 @@ const file_n0x_mesh_v1_mesh_proto_rawDesc = "" +
 	"\apayload\x18\x02 \x01(\fR\apayload\";\n" +
 	"\tMqttQuery\x12\x14\n" +
 	"\x05topic\x18\x01 \x01(\tR\x05topic\x12\x18\n" +
-	"\apayload\x18\x02 \x01(\fR\apayload\"\xba\n" +
-	"\n" +
+	"\apayload\x18\x02 \x01(\fR\apayload\"\x97\v\n" +
 	"\x0eForwardRequest\x12\x1d\n" +
 	"\n" +
 	"forward_id\x18\x01 \x01(\tR\tforwardId\x12*\n" +
@@ -2201,7 +2219,8 @@ const file_n0x_mesh_v1_mesh_proto_rawDesc = "" +
 	"\x1bregister_workload_from_host\x18\x16 \x01(\v2/.n0x.control.v1.RegisterWorkloadFromHostRequestH\x00R\x18registerWorkloadFromHost\x127\n" +
 	"\n" +
 	"mqtt_query\x18\x17 \x01(\v2\x16.n0x.mesh.v1.MqttQueryH\x00R\tmqttQuery\x12T\n" +
-	"\x11answer_node_query\x18\x18 \x01(\v2&.n0x.control.v1.AnswerNodeQueryRequestH\x00R\x0fanswerNodeQueryB\t\n" +
+	"\x11answer_node_query\x18\x18 \x01(\v2&.n0x.control.v1.AnswerNodeQueryRequestH\x00R\x0fanswerNodeQuery\x12[\n" +
+	"\x17list_assigned_workloads\x18\x19 \x01(\v2!.n0x.control.v1.RenewLeaseRequestH\x00R\x15listAssignedWorkloadsB\t\n" +
 	"\arequest\"n\n" +
 	"\x0fForwardResponse\x12%\n" +
 	"\x04code\x18\x01 \x01(\x0e2\x11.n0x.mesh.v1.CodeR\x04code\x12\x18\n" +
@@ -2371,29 +2390,30 @@ var file_n0x_mesh_v1_mesh_proto_depIdxs = []int32{
 	38, // 29: n0x.mesh.v1.ForwardRequest.register_workload_from_host:type_name -> n0x.control.v1.RegisterWorkloadFromHostRequest
 	17, // 30: n0x.mesh.v1.ForwardRequest.mqtt_query:type_name -> n0x.mesh.v1.MqttQuery
 	39, // 31: n0x.mesh.v1.ForwardRequest.answer_node_query:type_name -> n0x.control.v1.AnswerNodeQueryRequest
-	0,  // 32: n0x.mesh.v1.ForwardResponse.code:type_name -> n0x.mesh.v1.Code
-	4,  // 33: n0x.mesh.v1.Frame.summary:type_name -> n0x.mesh.v1.Summary
-	8,  // 34: n0x.mesh.v1.Frame.entries:type_name -> n0x.mesh.v1.Entries
-	9,  // 35: n0x.mesh.v1.Frame.want:type_name -> n0x.mesh.v1.Want
-	10, // 36: n0x.mesh.v1.Frame.delta:type_name -> n0x.mesh.v1.Delta
-	5,  // 37: n0x.mesh.v1.Frame.presence:type_name -> n0x.mesh.v1.Presence
-	7,  // 38: n0x.mesh.v1.Frame.load:type_name -> n0x.mesh.v1.Load
-	11, // 39: n0x.mesh.v1.Frame.done:type_name -> n0x.mesh.v1.Done
-	12, // 40: n0x.mesh.v1.Frame.ack:type_name -> n0x.mesh.v1.Ack
-	18, // 41: n0x.mesh.v1.Frame.forward:type_name -> n0x.mesh.v1.ForwardRequest
-	19, // 42: n0x.mesh.v1.Frame.response:type_name -> n0x.mesh.v1.ForwardResponse
-	13, // 43: n0x.mesh.v1.Frame.emission:type_name -> n0x.mesh.v1.Emission
-	28, // 44: n0x.mesh.v1.PeerStatus.attested_until:type_name -> google.protobuf.Timestamp
-	22, // 45: n0x.mesh.v1.GetStatusResponse.peers:type_name -> n0x.mesh.v1.PeerStatus
-	23, // 46: n0x.mesh.v1.GetStatusResponse.table:type_name -> n0x.mesh.v1.TableStatus
-	24, // 47: n0x.mesh.v1.GetStatusResponse.forwards:type_name -> n0x.mesh.v1.ForwardStats
-	25, // 48: n0x.mesh.v1.MeshStatusService.GetStatus:input_type -> n0x.mesh.v1.GetStatusRequest
-	26, // 49: n0x.mesh.v1.MeshStatusService.GetStatus:output_type -> n0x.mesh.v1.GetStatusResponse
-	49, // [49:50] is the sub-list for method output_type
-	48, // [48:49] is the sub-list for method input_type
-	48, // [48:48] is the sub-list for extension type_name
-	48, // [48:48] is the sub-list for extension extendee
-	0,  // [0:48] is the sub-list for field type_name
+	32, // 32: n0x.mesh.v1.ForwardRequest.list_assigned_workloads:type_name -> n0x.control.v1.RenewLeaseRequest
+	0,  // 33: n0x.mesh.v1.ForwardResponse.code:type_name -> n0x.mesh.v1.Code
+	4,  // 34: n0x.mesh.v1.Frame.summary:type_name -> n0x.mesh.v1.Summary
+	8,  // 35: n0x.mesh.v1.Frame.entries:type_name -> n0x.mesh.v1.Entries
+	9,  // 36: n0x.mesh.v1.Frame.want:type_name -> n0x.mesh.v1.Want
+	10, // 37: n0x.mesh.v1.Frame.delta:type_name -> n0x.mesh.v1.Delta
+	5,  // 38: n0x.mesh.v1.Frame.presence:type_name -> n0x.mesh.v1.Presence
+	7,  // 39: n0x.mesh.v1.Frame.load:type_name -> n0x.mesh.v1.Load
+	11, // 40: n0x.mesh.v1.Frame.done:type_name -> n0x.mesh.v1.Done
+	12, // 41: n0x.mesh.v1.Frame.ack:type_name -> n0x.mesh.v1.Ack
+	18, // 42: n0x.mesh.v1.Frame.forward:type_name -> n0x.mesh.v1.ForwardRequest
+	19, // 43: n0x.mesh.v1.Frame.response:type_name -> n0x.mesh.v1.ForwardResponse
+	13, // 44: n0x.mesh.v1.Frame.emission:type_name -> n0x.mesh.v1.Emission
+	28, // 45: n0x.mesh.v1.PeerStatus.attested_until:type_name -> google.protobuf.Timestamp
+	22, // 46: n0x.mesh.v1.GetStatusResponse.peers:type_name -> n0x.mesh.v1.PeerStatus
+	23, // 47: n0x.mesh.v1.GetStatusResponse.table:type_name -> n0x.mesh.v1.TableStatus
+	24, // 48: n0x.mesh.v1.GetStatusResponse.forwards:type_name -> n0x.mesh.v1.ForwardStats
+	25, // 49: n0x.mesh.v1.MeshStatusService.GetStatus:input_type -> n0x.mesh.v1.GetStatusRequest
+	26, // 50: n0x.mesh.v1.MeshStatusService.GetStatus:output_type -> n0x.mesh.v1.GetStatusResponse
+	50, // [50:51] is the sub-list for method output_type
+	49, // [49:50] is the sub-list for method input_type
+	49, // [49:49] is the sub-list for extension type_name
+	49, // [49:49] is the sub-list for extension extendee
+	0,  // [0:49] is the sub-list for field type_name
 }
 
 func init() { file_n0x_mesh_v1_mesh_proto_init() }
@@ -2417,6 +2437,7 @@ func file_n0x_mesh_v1_mesh_proto_init() {
 		(*ForwardRequest_RegisterWorkloadFromHost)(nil),
 		(*ForwardRequest_MqttQuery)(nil),
 		(*ForwardRequest_AnswerNodeQuery)(nil),
+		(*ForwardRequest_ListAssignedWorkloads)(nil),
 	}
 	file_n0x_mesh_v1_mesh_proto_msgTypes[19].OneofWrappers = []any{
 		(*Frame_Summary)(nil),

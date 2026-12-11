@@ -39,6 +39,9 @@ const (
 	// NetworkPolicyServiceRemovePolicyProcedure is the procedure name of the NetworkPolicyService's
 	// RemovePolicy RPC.
 	NetworkPolicyServiceRemovePolicyProcedure = "/n0x.policy.v1.NetworkPolicyService/RemovePolicy"
+	// NetworkPolicyServiceApplyPolicyBatchProcedure is the procedure name of the NetworkPolicyService's
+	// ApplyPolicyBatch RPC.
+	NetworkPolicyServiceApplyPolicyBatchProcedure = "/n0x.policy.v1.NetworkPolicyService/ApplyPolicyBatch"
 	// NetworkPolicyServiceSetPolicyProtectionProcedure is the procedure name of the
 	// NetworkPolicyService's SetPolicyProtection RPC.
 	NetworkPolicyServiceSetPolicyProtectionProcedure = "/n0x.policy.v1.NetworkPolicyService/SetPolicyProtection"
@@ -123,6 +126,13 @@ var (
 			StreamType: connect.StreamTypeUnary,
 			Schema:     v1.File_n0x_policy_v1_policy_proto.Services().ByName("NetworkPolicyService").Methods().ByName("RemovePolicy"),
 			Procedure:  NetworkPolicyServiceRemovePolicyProcedure,
+		}
+	})
+	networkPolicyServiceApplyPolicyBatchSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_policy_v1_policy_proto.Services().ByName("NetworkPolicyService").Methods().ByName("ApplyPolicyBatch"),
+			Procedure:  NetworkPolicyServiceApplyPolicyBatchProcedure,
 		}
 	})
 	networkPolicyServiceSetPolicyProtectionSpec = sync.OnceValue(func() connect.Spec {
@@ -246,6 +256,7 @@ type NetworkPolicyServiceClient interface {
 	CreatePolicy(context.Context, *v1.CreatePolicyRequest) (*v1.CreatePolicyResponse, error)
 	UpdatePolicy(context.Context, *v1.UpdatePolicyRequest) (*v1.UpdatePolicyResponse, error)
 	RemovePolicy(context.Context, *v1.RemovePolicyRequest) (*v1.RemovePolicyResponse, error)
+	ApplyPolicyBatch(context.Context, *v1.ApplyPolicyBatchRequest) (*v1.ApplyPolicyBatchResponse, error)
 	SetPolicyProtection(context.Context, *v1.SetPolicyProtectionRequest) (*v1.SetPolicyProtectionResponse, error)
 	ListRevisions(context.Context, *v1.ListRevisionsRequest) (*v1.ListRevisionsResponse, error)
 	GetRevision(context.Context, *v1.GetRevisionRequest) (*v1.GetRevisionResponse, error)
@@ -301,6 +312,7 @@ type NetworkPolicyServiceHandler interface {
 	CreatePolicy(context.Context, *v1.CreatePolicyRequest) (*v1.CreatePolicyResponse, error)
 	UpdatePolicy(context.Context, *v1.UpdatePolicyRequest) (*v1.UpdatePolicyResponse, error)
 	RemovePolicy(context.Context, *v1.RemovePolicyRequest) (*v1.RemovePolicyResponse, error)
+	ApplyPolicyBatch(context.Context, *v1.ApplyPolicyBatchRequest) (*v1.ApplyPolicyBatchResponse, error)
 	SetPolicyProtection(context.Context, *v1.SetPolicyProtectionRequest) (*v1.SetPolicyProtectionResponse, error)
 	ListRevisions(context.Context, *v1.ListRevisionsRequest) (*v1.ListRevisionsResponse, error)
 	GetRevision(context.Context, *v1.GetRevisionRequest) (*v1.GetRevisionResponse, error)
@@ -331,6 +343,7 @@ func RegisterNetworkPolicyServiceHandler(server *connect.Server, svc NetworkPoli
 		connect.Method{Spec: networkPolicyServiceCreatePolicySpec(), Handler: adapter.createPolicy},
 		connect.Method{Spec: networkPolicyServiceUpdatePolicySpec(), Handler: adapter.updatePolicy},
 		connect.Method{Spec: networkPolicyServiceRemovePolicySpec(), Handler: adapter.removePolicy},
+		connect.Method{Spec: networkPolicyServiceApplyPolicyBatchSpec(), Handler: adapter.applyPolicyBatch},
 		connect.Method{Spec: networkPolicyServiceSetPolicyProtectionSpec(), Handler: adapter.setPolicyProtection},
 		connect.Method{Spec: networkPolicyServiceListRevisionsSpec(), Handler: adapter.listRevisions},
 		connect.Method{Spec: networkPolicyServiceGetRevisionSpec(), Handler: adapter.getRevision},
@@ -387,6 +400,10 @@ func (UnimplementedNetworkPolicyServiceHandler) UpdatePolicy(context.Context, *v
 
 func (UnimplementedNetworkPolicyServiceHandler) RemovePolicy(context.Context, *v1.RemovePolicyRequest) (*v1.RemovePolicyResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.policy.v1.NetworkPolicyService.RemovePolicy is not implemented")
+}
+
+func (UnimplementedNetworkPolicyServiceHandler) ApplyPolicyBatch(context.Context, *v1.ApplyPolicyBatchRequest) (*v1.ApplyPolicyBatchResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.policy.v1.NetworkPolicyService.ApplyPolicyBatch is not implemented")
 }
 
 func (UnimplementedNetworkPolicyServiceHandler) SetPolicyProtection(context.Context, *v1.SetPolicyProtectionRequest) (*v1.SetPolicyProtectionResponse, error) {
@@ -492,6 +509,14 @@ func (c *networkPolicyServiceClient) UpdatePolicy(ctx context.Context, req *v1.U
 func (c *networkPolicyServiceClient) RemovePolicy(ctx context.Context, req *v1.RemovePolicyRequest) (*v1.RemovePolicyResponse, error) {
 	var res v1.RemovePolicyResponse
 	if err := c.client.CallUnary(ctx, networkPolicyServiceRemovePolicySpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *networkPolicyServiceClient) ApplyPolicyBatch(ctx context.Context, req *v1.ApplyPolicyBatchRequest) (*v1.ApplyPolicyBatchResponse, error) {
+	var res v1.ApplyPolicyBatchResponse
+	if err := c.client.CallUnary(ctx, networkPolicyServiceApplyPolicyBatchSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -681,6 +706,18 @@ func (h networkPolicyServiceHandler) removePolicy(ctx context.Context, _ connect
 		return err
 	}
 	res, err := h.svc.RemovePolicy(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h networkPolicyServiceHandler) applyPolicyBatch(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.ApplyPolicyBatchRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.ApplyPolicyBatch(ctx, &req)
 	if err != nil {
 		return err
 	}

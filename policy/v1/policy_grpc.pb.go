@@ -24,6 +24,7 @@ const (
 	NetworkPolicyService_CreatePolicy_FullMethodName          = "/n0x.policy.v1.NetworkPolicyService/CreatePolicy"
 	NetworkPolicyService_UpdatePolicy_FullMethodName          = "/n0x.policy.v1.NetworkPolicyService/UpdatePolicy"
 	NetworkPolicyService_RemovePolicy_FullMethodName          = "/n0x.policy.v1.NetworkPolicyService/RemovePolicy"
+	NetworkPolicyService_ApplyPolicyBatch_FullMethodName      = "/n0x.policy.v1.NetworkPolicyService/ApplyPolicyBatch"
 	NetworkPolicyService_SetPolicyProtection_FullMethodName   = "/n0x.policy.v1.NetworkPolicyService/SetPolicyProtection"
 	NetworkPolicyService_ListRevisions_FullMethodName         = "/n0x.policy.v1.NetworkPolicyService/ListRevisions"
 	NetworkPolicyService_GetRevision_FullMethodName           = "/n0x.policy.v1.NetworkPolicyService/GetRevision"
@@ -55,6 +56,7 @@ type NetworkPolicyServiceClient interface {
 	CreatePolicy(ctx context.Context, in *CreatePolicyRequest, opts ...grpc.CallOption) (*CreatePolicyResponse, error)
 	UpdatePolicy(ctx context.Context, in *UpdatePolicyRequest, opts ...grpc.CallOption) (*UpdatePolicyResponse, error)
 	RemovePolicy(ctx context.Context, in *RemovePolicyRequest, opts ...grpc.CallOption) (*RemovePolicyResponse, error)
+	ApplyPolicyBatch(ctx context.Context, in *ApplyPolicyBatchRequest, opts ...grpc.CallOption) (*ApplyPolicyBatchResponse, error)
 	SetPolicyProtection(ctx context.Context, in *SetPolicyProtectionRequest, opts ...grpc.CallOption) (*SetPolicyProtectionResponse, error)
 	ListRevisions(ctx context.Context, in *ListRevisionsRequest, opts ...grpc.CallOption) (*ListRevisionsResponse, error)
 	GetRevision(ctx context.Context, in *GetRevisionRequest, opts ...grpc.CallOption) (*GetRevisionResponse, error)
@@ -127,6 +129,16 @@ func (c *networkPolicyServiceClient) RemovePolicy(ctx context.Context, in *Remov
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RemovePolicyResponse)
 	err := c.cc.Invoke(ctx, NetworkPolicyService_RemovePolicy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *networkPolicyServiceClient) ApplyPolicyBatch(ctx context.Context, in *ApplyPolicyBatchRequest, opts ...grpc.CallOption) (*ApplyPolicyBatchResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ApplyPolicyBatchResponse)
+	err := c.cc.Invoke(ctx, NetworkPolicyService_ApplyPolicyBatch_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -315,6 +327,7 @@ type NetworkPolicyServiceServer interface {
 	CreatePolicy(context.Context, *CreatePolicyRequest) (*CreatePolicyResponse, error)
 	UpdatePolicy(context.Context, *UpdatePolicyRequest) (*UpdatePolicyResponse, error)
 	RemovePolicy(context.Context, *RemovePolicyRequest) (*RemovePolicyResponse, error)
+	ApplyPolicyBatch(context.Context, *ApplyPolicyBatchRequest) (*ApplyPolicyBatchResponse, error)
 	SetPolicyProtection(context.Context, *SetPolicyProtectionRequest) (*SetPolicyProtectionResponse, error)
 	ListRevisions(context.Context, *ListRevisionsRequest) (*ListRevisionsResponse, error)
 	GetRevision(context.Context, *GetRevisionRequest) (*GetRevisionResponse, error)
@@ -357,6 +370,9 @@ func (UnimplementedNetworkPolicyServiceServer) UpdatePolicy(context.Context, *Up
 }
 func (UnimplementedNetworkPolicyServiceServer) RemovePolicy(context.Context, *RemovePolicyRequest) (*RemovePolicyResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RemovePolicy not implemented")
+}
+func (UnimplementedNetworkPolicyServiceServer) ApplyPolicyBatch(context.Context, *ApplyPolicyBatchRequest) (*ApplyPolicyBatchResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ApplyPolicyBatch not implemented")
 }
 func (UnimplementedNetworkPolicyServiceServer) SetPolicyProtection(context.Context, *SetPolicyProtectionRequest) (*SetPolicyProtectionResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetPolicyProtection not implemented")
@@ -513,6 +529,24 @@ func _NetworkPolicyService_RemovePolicy_Handler(srv interface{}, ctx context.Con
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(NetworkPolicyServiceServer).RemovePolicy(ctx, req.(*RemovePolicyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _NetworkPolicyService_ApplyPolicyBatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ApplyPolicyBatchRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NetworkPolicyServiceServer).ApplyPolicyBatch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: NetworkPolicyService_ApplyPolicyBatch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NetworkPolicyServiceServer).ApplyPolicyBatch(ctx, req.(*ApplyPolicyBatchRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -824,6 +858,10 @@ var NetworkPolicyService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RemovePolicy",
 			Handler:    _NetworkPolicyService_RemovePolicy_Handler,
+		},
+		{
+			MethodName: "ApplyPolicyBatch",
+			Handler:    _NetworkPolicyService_ApplyPolicyBatch_Handler,
 		},
 		{
 			MethodName: "SetPolicyProtection",
