@@ -1062,6 +1062,61 @@ func (x *MqttQuery) GetPayload() []byte {
 	return nil
 }
 
+// Owner-signed per-node configuration envelope (n0x.signed.v1.NodeConfigEnvelope)
+// forwarded to the controller holding the node's MQTT session for non-retained
+// broker injection on the node's per-incarnation config topic.
+type MqttNodeConfig struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Topic         string                 `protobuf:"bytes,1,opt,name=topic,proto3" json:"topic,omitempty"`
+	Payload       []byte                 `protobuf:"bytes,2,opt,name=payload,proto3" json:"payload,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MqttNodeConfig) Reset() {
+	*x = MqttNodeConfig{}
+	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MqttNodeConfig) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MqttNodeConfig) ProtoMessage() {}
+
+func (x *MqttNodeConfig) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MqttNodeConfig.ProtoReflect.Descriptor instead.
+func (*MqttNodeConfig) Descriptor() ([]byte, []int) {
+	return file_n0x_mesh_v1_mesh_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *MqttNodeConfig) GetTopic() string {
+	if x != nil {
+		return x.Topic
+	}
+	return ""
+}
+
+func (x *MqttNodeConfig) GetPayload() []byte {
+	if x != nil {
+		return x.Payload
+	}
+	return nil
+}
+
 type ForwardRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	ForwardId string                 `protobuf:"bytes,1,opt,name=forward_id,json=forwardId,proto3" json:"forward_id,omitempty"`
@@ -1086,6 +1141,8 @@ type ForwardRequest struct {
 	//	*ForwardRequest_MqttQuery
 	//	*ForwardRequest_AnswerNodeQuery
 	//	*ForwardRequest_ListAssignedWorkloads
+	//	*ForwardRequest_MqttNodeConfig
+	//	*ForwardRequest_GetSnapshot
 	Request       isForwardRequest_Request `protobuf_oneof:"request"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1093,7 +1150,7 @@ type ForwardRequest struct {
 
 func (x *ForwardRequest) Reset() {
 	*x = ForwardRequest{}
-	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[17]
+	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1105,7 +1162,7 @@ func (x *ForwardRequest) String() string {
 func (*ForwardRequest) ProtoMessage() {}
 
 func (x *ForwardRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[17]
+	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1118,7 +1175,7 @@ func (x *ForwardRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ForwardRequest.ProtoReflect.Descriptor instead.
 func (*ForwardRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_mesh_v1_mesh_proto_rawDescGZIP(), []int{17}
+	return file_n0x_mesh_v1_mesh_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ForwardRequest) GetForwardId() string {
@@ -1300,6 +1357,24 @@ func (x *ForwardRequest) GetListAssignedWorkloads() *v11.RenewLeaseRequest {
 	return nil
 }
 
+func (x *ForwardRequest) GetMqttNodeConfig() *MqttNodeConfig {
+	if x != nil {
+		if x, ok := x.Request.(*ForwardRequest_MqttNodeConfig); ok {
+			return x.MqttNodeConfig
+		}
+	}
+	return nil
+}
+
+func (x *ForwardRequest) GetGetSnapshot() *v11.GetSnapshotRequest {
+	if x != nil {
+		if x, ok := x.Request.(*ForwardRequest_GetSnapshot); ok {
+			return x.GetSnapshot
+		}
+	}
+	return nil
+}
+
 type isForwardRequest_Request interface {
 	isForwardRequest_Request()
 }
@@ -1381,6 +1456,19 @@ type ForwardRequest_ListAssignedWorkloads struct {
 	ListAssignedWorkloads *v11.RenewLeaseRequest `protobuf:"bytes,25,opt,name=list_assigned_workloads,json=listAssignedWorkloads,proto3,oneof"`
 }
 
+type ForwardRequest_MqttNodeConfig struct {
+	// Forward from scope owner to the controller holding the node's MQTT
+	// session for per-node NodeConfigEnvelope delivery.
+	MqttNodeConfig *MqttNodeConfig `protobuf:"bytes,26,opt,name=mqtt_node_config,json=mqttNodeConfig,proto3,oneof"`
+}
+
+type ForwardRequest_GetSnapshot struct {
+	// Forward from a non-owner controller to the scope owner for projected
+	// per-node GetSnapshot requests; returns n0x.control.v1.GetSnapshotResponse
+	// bytes in ForwardResponse.response.
+	GetSnapshot *v11.GetSnapshotRequest `protobuf:"bytes,27,opt,name=get_snapshot,json=getSnapshot,proto3,oneof"`
+}
+
 func (*ForwardRequest_BeginActivation) isForwardRequest_Request() {}
 
 func (*ForwardRequest_ActivateNode) isForwardRequest_Request() {}
@@ -1413,6 +1501,10 @@ func (*ForwardRequest_AnswerNodeQuery) isForwardRequest_Request() {}
 
 func (*ForwardRequest_ListAssignedWorkloads) isForwardRequest_Request() {}
 
+func (*ForwardRequest_MqttNodeConfig) isForwardRequest_Request() {}
+
+func (*ForwardRequest_GetSnapshot) isForwardRequest_Request() {}
+
 type ForwardResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Code          Code                   `protobuf:"varint,1,opt,name=code,proto3,enum=n0x.mesh.v1.Code" json:"code,omitempty"`
@@ -1424,7 +1516,7 @@ type ForwardResponse struct {
 
 func (x *ForwardResponse) Reset() {
 	*x = ForwardResponse{}
-	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[18]
+	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1436,7 +1528,7 @@ func (x *ForwardResponse) String() string {
 func (*ForwardResponse) ProtoMessage() {}
 
 func (x *ForwardResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[18]
+	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1449,7 +1541,7 @@ func (x *ForwardResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ForwardResponse.ProtoReflect.Descriptor instead.
 func (*ForwardResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_mesh_v1_mesh_proto_rawDescGZIP(), []int{18}
+	return file_n0x_mesh_v1_mesh_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ForwardResponse) GetCode() Code {
@@ -1496,7 +1588,7 @@ type Frame struct {
 
 func (x *Frame) Reset() {
 	*x = Frame{}
-	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[19]
+	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1508,7 +1600,7 @@ func (x *Frame) String() string {
 func (*Frame) ProtoMessage() {}
 
 func (x *Frame) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[19]
+	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1521,7 +1613,7 @@ func (x *Frame) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Frame.ProtoReflect.Descriptor instead.
 func (*Frame) Descriptor() ([]byte, []int) {
-	return file_n0x_mesh_v1_mesh_proto_rawDescGZIP(), []int{19}
+	return file_n0x_mesh_v1_mesh_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *Frame) GetVersion() uint32 {
@@ -1724,7 +1816,7 @@ type Attestation struct {
 
 func (x *Attestation) Reset() {
 	*x = Attestation{}
-	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[20]
+	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1736,7 +1828,7 @@ func (x *Attestation) String() string {
 func (*Attestation) ProtoMessage() {}
 
 func (x *Attestation) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[20]
+	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1749,7 +1841,7 @@ func (x *Attestation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Attestation.ProtoReflect.Descriptor instead.
 func (*Attestation) Descriptor() ([]byte, []int) {
-	return file_n0x_mesh_v1_mesh_proto_rawDescGZIP(), []int{20}
+	return file_n0x_mesh_v1_mesh_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *Attestation) GetFederationId() string {
@@ -1827,7 +1919,7 @@ type PeerStatus struct {
 
 func (x *PeerStatus) Reset() {
 	*x = PeerStatus{}
-	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[21]
+	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1839,7 +1931,7 @@ func (x *PeerStatus) String() string {
 func (*PeerStatus) ProtoMessage() {}
 
 func (x *PeerStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[21]
+	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1852,7 +1944,7 @@ func (x *PeerStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PeerStatus.ProtoReflect.Descriptor instead.
 func (*PeerStatus) Descriptor() ([]byte, []int) {
-	return file_n0x_mesh_v1_mesh_proto_rawDescGZIP(), []int{21}
+	return file_n0x_mesh_v1_mesh_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *PeerStatus) GetInstanceId() string {
@@ -1894,7 +1986,7 @@ type TableStatus struct {
 
 func (x *TableStatus) Reset() {
 	*x = TableStatus{}
-	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[22]
+	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1906,7 +1998,7 @@ func (x *TableStatus) String() string {
 func (*TableStatus) ProtoMessage() {}
 
 func (x *TableStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[22]
+	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1919,7 +2011,7 @@ func (x *TableStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TableStatus.ProtoReflect.Descriptor instead.
 func (*TableStatus) Descriptor() ([]byte, []int) {
-	return file_n0x_mesh_v1_mesh_proto_rawDescGZIP(), []int{22}
+	return file_n0x_mesh_v1_mesh_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *TableStatus) GetScopes() int64 {
@@ -1953,7 +2045,7 @@ type ForwardStats struct {
 
 func (x *ForwardStats) Reset() {
 	*x = ForwardStats{}
-	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[23]
+	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1965,7 +2057,7 @@ func (x *ForwardStats) String() string {
 func (*ForwardStats) ProtoMessage() {}
 
 func (x *ForwardStats) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[23]
+	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1978,7 +2070,7 @@ func (x *ForwardStats) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ForwardStats.ProtoReflect.Descriptor instead.
 func (*ForwardStats) Descriptor() ([]byte, []int) {
-	return file_n0x_mesh_v1_mesh_proto_rawDescGZIP(), []int{23}
+	return file_n0x_mesh_v1_mesh_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ForwardStats) GetOk() uint64 {
@@ -2003,7 +2095,7 @@ type GetStatusRequest struct {
 
 func (x *GetStatusRequest) Reset() {
 	*x = GetStatusRequest{}
-	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[24]
+	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2015,7 +2107,7 @@ func (x *GetStatusRequest) String() string {
 func (*GetStatusRequest) ProtoMessage() {}
 
 func (x *GetStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[24]
+	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2028,7 +2120,7 @@ func (x *GetStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStatusRequest.ProtoReflect.Descriptor instead.
 func (*GetStatusRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_mesh_v1_mesh_proto_rawDescGZIP(), []int{24}
+	return file_n0x_mesh_v1_mesh_proto_rawDescGZIP(), []int{25}
 }
 
 type GetStatusResponse struct {
@@ -2046,7 +2138,7 @@ type GetStatusResponse struct {
 
 func (x *GetStatusResponse) Reset() {
 	*x = GetStatusResponse{}
-	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[25]
+	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2058,7 +2150,7 @@ func (x *GetStatusResponse) String() string {
 func (*GetStatusResponse) ProtoMessage() {}
 
 func (x *GetStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[25]
+	mi := &file_n0x_mesh_v1_mesh_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2071,7 +2163,7 @@ func (x *GetStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStatusResponse.ProtoReflect.Descriptor instead.
 func (*GetStatusResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_mesh_v1_mesh_proto_rawDescGZIP(), []int{25}
+	return file_n0x_mesh_v1_mesh_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *GetStatusResponse) GetInstanceId() string {
@@ -2192,7 +2284,10 @@ const file_n0x_mesh_v1_mesh_proto_rawDesc = "" +
 	"\apayload\x18\x02 \x01(\fR\apayload\";\n" +
 	"\tMqttQuery\x12\x14\n" +
 	"\x05topic\x18\x01 \x01(\tR\x05topic\x12\x18\n" +
-	"\apayload\x18\x02 \x01(\fR\apayload\"\x97\v\n" +
+	"\apayload\x18\x02 \x01(\fR\apayload\"@\n" +
+	"\x0eMqttNodeConfig\x12\x14\n" +
+	"\x05topic\x18\x01 \x01(\tR\x05topic\x12\x18\n" +
+	"\apayload\x18\x02 \x01(\fR\apayload\"\xa9\f\n" +
 	"\x0eForwardRequest\x12\x1d\n" +
 	"\n" +
 	"forward_id\x18\x01 \x01(\tR\tforwardId\x12*\n" +
@@ -2220,7 +2315,9 @@ const file_n0x_mesh_v1_mesh_proto_rawDesc = "" +
 	"\n" +
 	"mqtt_query\x18\x17 \x01(\v2\x16.n0x.mesh.v1.MqttQueryH\x00R\tmqttQuery\x12T\n" +
 	"\x11answer_node_query\x18\x18 \x01(\v2&.n0x.control.v1.AnswerNodeQueryRequestH\x00R\x0fanswerNodeQuery\x12[\n" +
-	"\x17list_assigned_workloads\x18\x19 \x01(\v2!.n0x.control.v1.RenewLeaseRequestH\x00R\x15listAssignedWorkloadsB\t\n" +
+	"\x17list_assigned_workloads\x18\x19 \x01(\v2!.n0x.control.v1.RenewLeaseRequestH\x00R\x15listAssignedWorkloads\x12G\n" +
+	"\x10mqtt_node_config\x18\x1a \x01(\v2\x1b.n0x.mesh.v1.MqttNodeConfigH\x00R\x0emqttNodeConfig\x12G\n" +
+	"\fget_snapshot\x18\x1b \x01(\v2\".n0x.control.v1.GetSnapshotRequestH\x00R\vgetSnapshotB\t\n" +
 	"\arequest\"n\n" +
 	"\x0fForwardResponse\x12%\n" +
 	"\x04code\x18\x01 \x01(\x0e2\x11.n0x.mesh.v1.CodeR\x04code\x12\x18\n" +
@@ -2314,7 +2411,7 @@ func file_n0x_mesh_v1_mesh_proto_rawDescGZIP() []byte {
 }
 
 var file_n0x_mesh_v1_mesh_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_n0x_mesh_v1_mesh_proto_msgTypes = make([]protoimpl.MessageInfo, 26)
+var file_n0x_mesh_v1_mesh_proto_msgTypes = make([]protoimpl.MessageInfo, 27)
 var file_n0x_mesh_v1_mesh_proto_goTypes = []any{
 	(Code)(0),                                   // 0: n0x.mesh.v1.Code
 	(*Version)(nil),                             // 1: n0x.mesh.v1.Version
@@ -2334,86 +2431,90 @@ var file_n0x_mesh_v1_mesh_proto_goTypes = []any{
 	(*MqttLease)(nil),                           // 15: n0x.mesh.v1.MqttLease
 	(*MqttReport)(nil),                          // 16: n0x.mesh.v1.MqttReport
 	(*MqttQuery)(nil),                           // 17: n0x.mesh.v1.MqttQuery
-	(*ForwardRequest)(nil),                      // 18: n0x.mesh.v1.ForwardRequest
-	(*ForwardResponse)(nil),                     // 19: n0x.mesh.v1.ForwardResponse
-	(*Frame)(nil),                               // 20: n0x.mesh.v1.Frame
-	(*Attestation)(nil),                         // 21: n0x.mesh.v1.Attestation
-	(*PeerStatus)(nil),                          // 22: n0x.mesh.v1.PeerStatus
-	(*TableStatus)(nil),                         // 23: n0x.mesh.v1.TableStatus
-	(*ForwardStats)(nil),                        // 24: n0x.mesh.v1.ForwardStats
-	(*GetStatusRequest)(nil),                    // 25: n0x.mesh.v1.GetStatusRequest
-	(*GetStatusResponse)(nil),                   // 26: n0x.mesh.v1.GetStatusResponse
-	(*v1.Scope)(nil),                            // 27: n0x.signed.v1.Scope
-	(*timestamppb.Timestamp)(nil),               // 28: google.protobuf.Timestamp
-	(*v11.BeginActivationRequest)(nil),          // 29: n0x.control.v1.BeginActivationRequest
-	(*v11.ActivateNodeRequest)(nil),             // 30: n0x.control.v1.ActivateNodeRequest
-	(*v11.RecoverSessionRequest)(nil),           // 31: n0x.control.v1.RecoverSessionRequest
-	(*v11.RenewLeaseRequest)(nil),               // 32: n0x.control.v1.RenewLeaseRequest
-	(*v11.ReportStateRequest)(nil),              // 33: n0x.control.v1.ReportStateRequest
-	(*v11.AdmitRequest)(nil),                    // 34: n0x.control.v1.AdmitRequest
-	(*v11.ReportFlowsRequest)(nil),              // 35: n0x.control.v1.ReportFlowsRequest
-	(*v11.AdmitWorkloadOfferRequest)(nil),       // 36: n0x.control.v1.AdmitWorkloadOfferRequest
-	(*v11.RenewWorkloadOfferRequest)(nil),       // 37: n0x.control.v1.RenewWorkloadOfferRequest
-	(*v11.RegisterWorkloadFromHostRequest)(nil), // 38: n0x.control.v1.RegisterWorkloadFromHostRequest
-	(*v11.AnswerNodeQueryRequest)(nil),          // 39: n0x.control.v1.AnswerNodeQueryRequest
+	(*MqttNodeConfig)(nil),                      // 18: n0x.mesh.v1.MqttNodeConfig
+	(*ForwardRequest)(nil),                      // 19: n0x.mesh.v1.ForwardRequest
+	(*ForwardResponse)(nil),                     // 20: n0x.mesh.v1.ForwardResponse
+	(*Frame)(nil),                               // 21: n0x.mesh.v1.Frame
+	(*Attestation)(nil),                         // 22: n0x.mesh.v1.Attestation
+	(*PeerStatus)(nil),                          // 23: n0x.mesh.v1.PeerStatus
+	(*TableStatus)(nil),                         // 24: n0x.mesh.v1.TableStatus
+	(*ForwardStats)(nil),                        // 25: n0x.mesh.v1.ForwardStats
+	(*GetStatusRequest)(nil),                    // 26: n0x.mesh.v1.GetStatusRequest
+	(*GetStatusResponse)(nil),                   // 27: n0x.mesh.v1.GetStatusResponse
+	(*v1.Scope)(nil),                            // 28: n0x.signed.v1.Scope
+	(*timestamppb.Timestamp)(nil),               // 29: google.protobuf.Timestamp
+	(*v11.BeginActivationRequest)(nil),          // 30: n0x.control.v1.BeginActivationRequest
+	(*v11.ActivateNodeRequest)(nil),             // 31: n0x.control.v1.ActivateNodeRequest
+	(*v11.RecoverSessionRequest)(nil),           // 32: n0x.control.v1.RecoverSessionRequest
+	(*v11.RenewLeaseRequest)(nil),               // 33: n0x.control.v1.RenewLeaseRequest
+	(*v11.ReportStateRequest)(nil),              // 34: n0x.control.v1.ReportStateRequest
+	(*v11.AdmitRequest)(nil),                    // 35: n0x.control.v1.AdmitRequest
+	(*v11.ReportFlowsRequest)(nil),              // 36: n0x.control.v1.ReportFlowsRequest
+	(*v11.AdmitWorkloadOfferRequest)(nil),       // 37: n0x.control.v1.AdmitWorkloadOfferRequest
+	(*v11.RenewWorkloadOfferRequest)(nil),       // 38: n0x.control.v1.RenewWorkloadOfferRequest
+	(*v11.RegisterWorkloadFromHostRequest)(nil), // 39: n0x.control.v1.RegisterWorkloadFromHostRequest
+	(*v11.AnswerNodeQueryRequest)(nil),          // 40: n0x.control.v1.AnswerNodeQueryRequest
+	(*v11.GetSnapshotRequest)(nil),              // 41: n0x.control.v1.GetSnapshotRequest
 }
 var file_n0x_mesh_v1_mesh_proto_depIdxs = []int32{
-	27, // 0: n0x.mesh.v1.ScopeEntry.scope:type_name -> n0x.signed.v1.Scope
+	28, // 0: n0x.mesh.v1.ScopeEntry.scope:type_name -> n0x.signed.v1.Scope
 	1,  // 1: n0x.mesh.v1.ScopeEntry.version:type_name -> n0x.mesh.v1.Version
-	28, // 2: n0x.mesh.v1.ScopeEntry.expires_at:type_name -> google.protobuf.Timestamp
-	27, // 3: n0x.mesh.v1.SummaryItem.scope:type_name -> n0x.signed.v1.Scope
+	29, // 2: n0x.mesh.v1.ScopeEntry.expires_at:type_name -> google.protobuf.Timestamp
+	28, // 3: n0x.mesh.v1.SummaryItem.scope:type_name -> n0x.signed.v1.Scope
 	1,  // 4: n0x.mesh.v1.SummaryItem.version:type_name -> n0x.mesh.v1.Version
 	3,  // 5: n0x.mesh.v1.Summary.scopes:type_name -> n0x.mesh.v1.SummaryItem
-	27, // 6: n0x.mesh.v1.Presence.scope:type_name -> n0x.signed.v1.Scope
-	28, // 7: n0x.mesh.v1.Presence.attached_at:type_name -> google.protobuf.Timestamp
-	28, // 8: n0x.mesh.v1.Presence.expires_at:type_name -> google.protobuf.Timestamp
+	28, // 6: n0x.mesh.v1.Presence.scope:type_name -> n0x.signed.v1.Scope
+	29, // 7: n0x.mesh.v1.Presence.attached_at:type_name -> google.protobuf.Timestamp
+	29, // 8: n0x.mesh.v1.Presence.expires_at:type_name -> google.protobuf.Timestamp
 	5,  // 9: n0x.mesh.v1.Presences.presences:type_name -> n0x.mesh.v1.Presence
 	2,  // 10: n0x.mesh.v1.Entries.entries:type_name -> n0x.mesh.v1.ScopeEntry
-	27, // 11: n0x.mesh.v1.Want.scopes:type_name -> n0x.signed.v1.Scope
+	28, // 11: n0x.mesh.v1.Want.scopes:type_name -> n0x.signed.v1.Scope
 	2,  // 12: n0x.mesh.v1.Delta.entries:type_name -> n0x.mesh.v1.ScopeEntry
-	27, // 13: n0x.mesh.v1.Delta.want:type_name -> n0x.signed.v1.Scope
-	27, // 14: n0x.mesh.v1.Emission.scope:type_name -> n0x.signed.v1.Scope
-	27, // 15: n0x.mesh.v1.ForwardRequest.scope:type_name -> n0x.signed.v1.Scope
-	28, // 16: n0x.mesh.v1.ForwardRequest.deadline:type_name -> google.protobuf.Timestamp
-	29, // 17: n0x.mesh.v1.ForwardRequest.begin_activation:type_name -> n0x.control.v1.BeginActivationRequest
-	30, // 18: n0x.mesh.v1.ForwardRequest.activate_node:type_name -> n0x.control.v1.ActivateNodeRequest
-	31, // 19: n0x.mesh.v1.ForwardRequest.recover_session:type_name -> n0x.control.v1.RecoverSessionRequest
-	32, // 20: n0x.mesh.v1.ForwardRequest.renew_lease:type_name -> n0x.control.v1.RenewLeaseRequest
-	33, // 21: n0x.mesh.v1.ForwardRequest.report_state:type_name -> n0x.control.v1.ReportStateRequest
-	34, // 22: n0x.mesh.v1.ForwardRequest.admit:type_name -> n0x.control.v1.AdmitRequest
+	28, // 13: n0x.mesh.v1.Delta.want:type_name -> n0x.signed.v1.Scope
+	28, // 14: n0x.mesh.v1.Emission.scope:type_name -> n0x.signed.v1.Scope
+	28, // 15: n0x.mesh.v1.ForwardRequest.scope:type_name -> n0x.signed.v1.Scope
+	29, // 16: n0x.mesh.v1.ForwardRequest.deadline:type_name -> google.protobuf.Timestamp
+	30, // 17: n0x.mesh.v1.ForwardRequest.begin_activation:type_name -> n0x.control.v1.BeginActivationRequest
+	31, // 18: n0x.mesh.v1.ForwardRequest.activate_node:type_name -> n0x.control.v1.ActivateNodeRequest
+	32, // 19: n0x.mesh.v1.ForwardRequest.recover_session:type_name -> n0x.control.v1.RecoverSessionRequest
+	33, // 20: n0x.mesh.v1.ForwardRequest.renew_lease:type_name -> n0x.control.v1.RenewLeaseRequest
+	34, // 21: n0x.mesh.v1.ForwardRequest.report_state:type_name -> n0x.control.v1.ReportStateRequest
+	35, // 22: n0x.mesh.v1.ForwardRequest.admit:type_name -> n0x.control.v1.AdmitRequest
 	14, // 23: n0x.mesh.v1.ForwardRequest.mqtt_activation:type_name -> n0x.mesh.v1.MqttActivation
 	15, // 24: n0x.mesh.v1.ForwardRequest.mqtt_lease:type_name -> n0x.mesh.v1.MqttLease
 	16, // 25: n0x.mesh.v1.ForwardRequest.mqtt_report:type_name -> n0x.mesh.v1.MqttReport
-	35, // 26: n0x.mesh.v1.ForwardRequest.report_flows:type_name -> n0x.control.v1.ReportFlowsRequest
-	36, // 27: n0x.mesh.v1.ForwardRequest.admit_workload_offer:type_name -> n0x.control.v1.AdmitWorkloadOfferRequest
-	37, // 28: n0x.mesh.v1.ForwardRequest.renew_workload_offer:type_name -> n0x.control.v1.RenewWorkloadOfferRequest
-	38, // 29: n0x.mesh.v1.ForwardRequest.register_workload_from_host:type_name -> n0x.control.v1.RegisterWorkloadFromHostRequest
+	36, // 26: n0x.mesh.v1.ForwardRequest.report_flows:type_name -> n0x.control.v1.ReportFlowsRequest
+	37, // 27: n0x.mesh.v1.ForwardRequest.admit_workload_offer:type_name -> n0x.control.v1.AdmitWorkloadOfferRequest
+	38, // 28: n0x.mesh.v1.ForwardRequest.renew_workload_offer:type_name -> n0x.control.v1.RenewWorkloadOfferRequest
+	39, // 29: n0x.mesh.v1.ForwardRequest.register_workload_from_host:type_name -> n0x.control.v1.RegisterWorkloadFromHostRequest
 	17, // 30: n0x.mesh.v1.ForwardRequest.mqtt_query:type_name -> n0x.mesh.v1.MqttQuery
-	39, // 31: n0x.mesh.v1.ForwardRequest.answer_node_query:type_name -> n0x.control.v1.AnswerNodeQueryRequest
-	32, // 32: n0x.mesh.v1.ForwardRequest.list_assigned_workloads:type_name -> n0x.control.v1.RenewLeaseRequest
-	0,  // 33: n0x.mesh.v1.ForwardResponse.code:type_name -> n0x.mesh.v1.Code
-	4,  // 34: n0x.mesh.v1.Frame.summary:type_name -> n0x.mesh.v1.Summary
-	8,  // 35: n0x.mesh.v1.Frame.entries:type_name -> n0x.mesh.v1.Entries
-	9,  // 36: n0x.mesh.v1.Frame.want:type_name -> n0x.mesh.v1.Want
-	10, // 37: n0x.mesh.v1.Frame.delta:type_name -> n0x.mesh.v1.Delta
-	5,  // 38: n0x.mesh.v1.Frame.presence:type_name -> n0x.mesh.v1.Presence
-	7,  // 39: n0x.mesh.v1.Frame.load:type_name -> n0x.mesh.v1.Load
-	11, // 40: n0x.mesh.v1.Frame.done:type_name -> n0x.mesh.v1.Done
-	12, // 41: n0x.mesh.v1.Frame.ack:type_name -> n0x.mesh.v1.Ack
-	18, // 42: n0x.mesh.v1.Frame.forward:type_name -> n0x.mesh.v1.ForwardRequest
-	19, // 43: n0x.mesh.v1.Frame.response:type_name -> n0x.mesh.v1.ForwardResponse
-	13, // 44: n0x.mesh.v1.Frame.emission:type_name -> n0x.mesh.v1.Emission
-	28, // 45: n0x.mesh.v1.PeerStatus.attested_until:type_name -> google.protobuf.Timestamp
-	22, // 46: n0x.mesh.v1.GetStatusResponse.peers:type_name -> n0x.mesh.v1.PeerStatus
-	23, // 47: n0x.mesh.v1.GetStatusResponse.table:type_name -> n0x.mesh.v1.TableStatus
-	24, // 48: n0x.mesh.v1.GetStatusResponse.forwards:type_name -> n0x.mesh.v1.ForwardStats
-	25, // 49: n0x.mesh.v1.MeshStatusService.GetStatus:input_type -> n0x.mesh.v1.GetStatusRequest
-	26, // 50: n0x.mesh.v1.MeshStatusService.GetStatus:output_type -> n0x.mesh.v1.GetStatusResponse
-	50, // [50:51] is the sub-list for method output_type
-	49, // [49:50] is the sub-list for method input_type
-	49, // [49:49] is the sub-list for extension type_name
-	49, // [49:49] is the sub-list for extension extendee
-	0,  // [0:49] is the sub-list for field type_name
+	40, // 31: n0x.mesh.v1.ForwardRequest.answer_node_query:type_name -> n0x.control.v1.AnswerNodeQueryRequest
+	33, // 32: n0x.mesh.v1.ForwardRequest.list_assigned_workloads:type_name -> n0x.control.v1.RenewLeaseRequest
+	18, // 33: n0x.mesh.v1.ForwardRequest.mqtt_node_config:type_name -> n0x.mesh.v1.MqttNodeConfig
+	41, // 34: n0x.mesh.v1.ForwardRequest.get_snapshot:type_name -> n0x.control.v1.GetSnapshotRequest
+	0,  // 35: n0x.mesh.v1.ForwardResponse.code:type_name -> n0x.mesh.v1.Code
+	4,  // 36: n0x.mesh.v1.Frame.summary:type_name -> n0x.mesh.v1.Summary
+	8,  // 37: n0x.mesh.v1.Frame.entries:type_name -> n0x.mesh.v1.Entries
+	9,  // 38: n0x.mesh.v1.Frame.want:type_name -> n0x.mesh.v1.Want
+	10, // 39: n0x.mesh.v1.Frame.delta:type_name -> n0x.mesh.v1.Delta
+	5,  // 40: n0x.mesh.v1.Frame.presence:type_name -> n0x.mesh.v1.Presence
+	7,  // 41: n0x.mesh.v1.Frame.load:type_name -> n0x.mesh.v1.Load
+	11, // 42: n0x.mesh.v1.Frame.done:type_name -> n0x.mesh.v1.Done
+	12, // 43: n0x.mesh.v1.Frame.ack:type_name -> n0x.mesh.v1.Ack
+	19, // 44: n0x.mesh.v1.Frame.forward:type_name -> n0x.mesh.v1.ForwardRequest
+	20, // 45: n0x.mesh.v1.Frame.response:type_name -> n0x.mesh.v1.ForwardResponse
+	13, // 46: n0x.mesh.v1.Frame.emission:type_name -> n0x.mesh.v1.Emission
+	29, // 47: n0x.mesh.v1.PeerStatus.attested_until:type_name -> google.protobuf.Timestamp
+	23, // 48: n0x.mesh.v1.GetStatusResponse.peers:type_name -> n0x.mesh.v1.PeerStatus
+	24, // 49: n0x.mesh.v1.GetStatusResponse.table:type_name -> n0x.mesh.v1.TableStatus
+	25, // 50: n0x.mesh.v1.GetStatusResponse.forwards:type_name -> n0x.mesh.v1.ForwardStats
+	26, // 51: n0x.mesh.v1.MeshStatusService.GetStatus:input_type -> n0x.mesh.v1.GetStatusRequest
+	27, // 52: n0x.mesh.v1.MeshStatusService.GetStatus:output_type -> n0x.mesh.v1.GetStatusResponse
+	52, // [52:53] is the sub-list for method output_type
+	51, // [51:52] is the sub-list for method input_type
+	51, // [51:51] is the sub-list for extension type_name
+	51, // [51:51] is the sub-list for extension extendee
+	0,  // [0:51] is the sub-list for field type_name
 }
 
 func init() { file_n0x_mesh_v1_mesh_proto_init() }
@@ -2421,7 +2522,7 @@ func file_n0x_mesh_v1_mesh_proto_init() {
 	if File_n0x_mesh_v1_mesh_proto != nil {
 		return
 	}
-	file_n0x_mesh_v1_mesh_proto_msgTypes[17].OneofWrappers = []any{
+	file_n0x_mesh_v1_mesh_proto_msgTypes[18].OneofWrappers = []any{
 		(*ForwardRequest_BeginActivation)(nil),
 		(*ForwardRequest_ActivateNode)(nil),
 		(*ForwardRequest_RecoverSession)(nil),
@@ -2438,8 +2539,10 @@ func file_n0x_mesh_v1_mesh_proto_init() {
 		(*ForwardRequest_MqttQuery)(nil),
 		(*ForwardRequest_AnswerNodeQuery)(nil),
 		(*ForwardRequest_ListAssignedWorkloads)(nil),
+		(*ForwardRequest_MqttNodeConfig)(nil),
+		(*ForwardRequest_GetSnapshot)(nil),
 	}
-	file_n0x_mesh_v1_mesh_proto_msgTypes[19].OneofWrappers = []any{
+	file_n0x_mesh_v1_mesh_proto_msgTypes[20].OneofWrappers = []any{
 		(*Frame_Summary)(nil),
 		(*Frame_Entries)(nil),
 		(*Frame_Want)(nil),
@@ -2458,7 +2561,7 @@ func file_n0x_mesh_v1_mesh_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_mesh_v1_mesh_proto_rawDesc), len(file_n0x_mesh_v1_mesh_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   26,
+			NumMessages:   27,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -1390,6 +1390,9 @@ type BeginActivationRequest struct {
 	BootId        string                 `protobuf:"bytes,3,opt,name=boot_id,json=bootId,proto3" json:"boot_id,omitempty"`
 	RequestId     string                 `protobuf:"bytes,4,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
 	ClientNonce   string                 `protobuf:"bytes,5,opt,name=client_nonce,json=clientNonce,proto3" json:"client_nonce,omitempty"`
+	// Optional agent capability tokens advertised during activation
+	// (for example, "zk-config-v1" for zero-knowledge projected configs).
+	Capabilities  []string `protobuf:"bytes,6,rep,name=capabilities,proto3" json:"capabilities,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1457,6 +1460,13 @@ func (x *BeginActivationRequest) GetClientNonce() string {
 		return x.ClientNonce
 	}
 	return ""
+}
+
+func (x *BeginActivationRequest) GetCapabilities() []string {
+	if x != nil {
+		return x.Capabilities
+	}
+	return nil
 }
 
 type BeginActivationResponse struct {
@@ -1723,8 +1733,14 @@ type GetSnapshotRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Scope         *Scope                 `protobuf:"bytes,1,opt,name=scope,proto3" json:"scope,omitempty"`
 	IncarnationId string                 `protobuf:"bytes,2,opt,name=incarnation_id,json=incarnationId,proto3" json:"incarnation_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	// When true, returns an owner-signed NodeConfigEnvelope projected for
+	// incarnation_id instead of the legacy scope-wide ConfigEnvelope.
+	Projected bool `protobuf:"varint,3,opt,name=projected,proto3" json:"projected,omitempty"`
+	// Optional hex-encoded SHA-256 of the node's currently applied
+	// NodeConfigDocument; if unchanged, the server sets not_modified = true.
+	KnownNodeConfigHash string `protobuf:"bytes,4,opt,name=known_node_config_hash,json=knownNodeConfigHash,proto3" json:"known_node_config_hash,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *GetSnapshotRequest) Reset() {
@@ -1771,9 +1787,26 @@ func (x *GetSnapshotRequest) GetIncarnationId() string {
 	return ""
 }
 
+func (x *GetSnapshotRequest) GetProjected() bool {
+	if x != nil {
+		return x.Projected
+	}
+	return false
+}
+
+func (x *GetSnapshotRequest) GetKnownNodeConfigHash() string {
+	if x != nil {
+		return x.KnownNodeConfigHash
+	}
+	return ""
+}
+
 type GetSnapshotResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Jws           []byte                 `protobuf:"bytes,1,opt,name=jws,proto3" json:"jws,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Jws   []byte                 `protobuf:"bytes,1,opt,name=jws,proto3" json:"jws,omitempty"`
+	// True when projected was requested and known_node_config_hash matches the
+	// node's current projected view; jws is omitted in that case.
+	NotModified   bool `protobuf:"varint,2,opt,name=not_modified,json=notModified,proto3" json:"not_modified,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1815,6 +1848,13 @@ func (x *GetSnapshotResponse) GetJws() []byte {
 	return nil
 }
 
+func (x *GetSnapshotResponse) GetNotModified() bool {
+	if x != nil {
+		return x.NotModified
+	}
+	return false
+}
+
 type RenewLeaseRequest struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	Scope             *Scope                 `protobuf:"bytes,1,opt,name=scope,proto3" json:"scope,omitempty"`
@@ -1826,8 +1866,12 @@ type RenewLeaseRequest struct {
 	ConfigHash        string                 `protobuf:"bytes,7,opt,name=config_hash,json=configHash,proto3" json:"config_hash,omitempty"`
 	RequestId         string                 `protobuf:"bytes,8,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
 	ClientNonce       string                 `protobuf:"bytes,9,opt,name=client_nonce,json=clientNonce,proto3" json:"client_nonce,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	// Hex-encoded SHA-256 digest of the node's currently applied
+	// NodeConfigDocument; enables steady-state lease renewal without re-fetching
+	// snapshots across unrelated tenant revisions.
+	NodeConfigHash string `protobuf:"bytes,10,opt,name=node_config_hash,json=nodeConfigHash,proto3" json:"node_config_hash,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *RenewLeaseRequest) Reset() {
@@ -1919,6 +1963,13 @@ func (x *RenewLeaseRequest) GetRequestId() string {
 func (x *RenewLeaseRequest) GetClientNonce() string {
 	if x != nil {
 		return x.ClientNonce
+	}
+	return ""
+}
+
+func (x *RenewLeaseRequest) GetNodeConfigHash() string {
+	if x != nil {
+		return x.NodeConfigHash
 	}
 	return ""
 }
@@ -9434,14 +9485,15 @@ const file_n0x_control_v1_control_proto_rawDesc = "" +
 	"\x05scope\x18\x01 \x01(\v2\x15.n0x.control.v1.ScopeR\x05scope\x12\x1d\n" +
 	"\n" +
 	"runtime_id\x18\x02 \x01(\tR\truntimeId\x12\"\n" +
-	"\fcertificates\x18\x03 \x03(\fR\fcertificates\"\xc7\x01\n" +
+	"\fcertificates\x18\x03 \x03(\fR\fcertificates\"\xeb\x01\n" +
 	"\x16BeginActivationRequest\x12+\n" +
 	"\x05scope\x18\x01 \x01(\v2\x15.n0x.control.v1.ScopeR\x05scope\x12%\n" +
 	"\x0eincarnation_id\x18\x02 \x01(\tR\rincarnationId\x12\x17\n" +
 	"\aboot_id\x18\x03 \x01(\tR\x06bootId\x12\x1d\n" +
 	"\n" +
 	"request_id\x18\x04 \x01(\tR\trequestId\x12!\n" +
-	"\fclient_nonce\x18\x05 \x01(\tR\vclientNonce\"+\n" +
+	"\fclient_nonce\x18\x05 \x01(\tR\vclientNonce\x12\"\n" +
+	"\fcapabilities\x18\x06 \x03(\tR\fcapabilities\"+\n" +
 	"\x17BeginActivationResponse\x12\x10\n" +
 	"\x03jws\x18\x01 \x01(\fR\x03jws\":\n" +
 	"\x13ActivateNodeRequest\x12#\n" +
@@ -9460,12 +9512,15 @@ const file_n0x_control_v1_control_proto_rawDesc = "" +
 	"sessionJws\x12\x1d\n" +
 	"\n" +
 	"config_jws\x18\x02 \x01(\fR\tconfigJws\x12\x1b\n" +
-	"\tlease_jws\x18\x03 \x01(\fR\bleaseJws\"h\n" +
+	"\tlease_jws\x18\x03 \x01(\fR\bleaseJws\"\xbb\x01\n" +
 	"\x12GetSnapshotRequest\x12+\n" +
 	"\x05scope\x18\x01 \x01(\v2\x15.n0x.control.v1.ScopeR\x05scope\x12%\n" +
-	"\x0eincarnation_id\x18\x02 \x01(\tR\rincarnationId\"'\n" +
+	"\x0eincarnation_id\x18\x02 \x01(\tR\rincarnationId\x12\x1c\n" +
+	"\tprojected\x18\x03 \x01(\bR\tprojected\x123\n" +
+	"\x16known_node_config_hash\x18\x04 \x01(\tR\x13knownNodeConfigHash\"J\n" +
 	"\x13GetSnapshotResponse\x12\x10\n" +
-	"\x03jws\x18\x01 \x01(\fR\x03jws\"\xea\x02\n" +
+	"\x03jws\x18\x01 \x01(\fR\x03jws\x12!\n" +
+	"\fnot_modified\x18\x02 \x01(\bR\vnotModified\"\x94\x03\n" +
 	"\x11RenewLeaseRequest\x12+\n" +
 	"\x05scope\x18\x01 \x01(\v2\x15.n0x.control.v1.ScopeR\x05scope\x12%\n" +
 	"\x0eincarnation_id\x18\x02 \x01(\tR\rincarnationId\x12\x17\n" +
@@ -9477,7 +9532,9 @@ const file_n0x_control_v1_control_proto_rawDesc = "" +
 	"configHash\x12\x1d\n" +
 	"\n" +
 	"request_id\x18\b \x01(\tR\trequestId\x12!\n" +
-	"\fclient_nonce\x18\t \x01(\tR\vclientNonce\"z\n" +
+	"\fclient_nonce\x18\t \x01(\tR\vclientNonce\x12(\n" +
+	"\x10node_config_hash\x18\n" +
+	" \x01(\tR\x0enodeConfigHash\"z\n" +
 	"\x12MetricsUploadGrant\x12\x14\n" +
 	"\x05grant\x18\x01 \x01(\tR\x05grant\x12\x10\n" +
 	"\x03kid\x18\x02 \x01(\tR\x03kid\x12\x1d\n" +

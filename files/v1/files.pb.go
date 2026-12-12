@@ -4450,13 +4450,15 @@ func (x *AssignmentTrust) GetKeys() []*PublicJwk {
 }
 
 type AgentHighWater struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Revision      string                 `protobuf:"bytes,1,opt,name=revision,proto3" json:"revision,omitempty"`
-	Hash          string                 `protobuf:"bytes,2,opt,name=hash,proto3" json:"hash,omitempty"`
-	Epoch         string                 `protobuf:"bytes,3,opt,name=epoch,proto3" json:"epoch,omitempty"`
-	GrantSeq      string                 `protobuf:"bytes,4,opt,name=grant_seq,json=grantSeq,proto3" json:"grant_seq,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Revision string                 `protobuf:"bytes,1,opt,name=revision,proto3" json:"revision,omitempty"`
+	Hash     string                 `protobuf:"bytes,2,opt,name=hash,proto3" json:"hash,omitempty"`
+	Epoch    string                 `protobuf:"bytes,3,opt,name=epoch,proto3" json:"epoch,omitempty"`
+	GrantSeq string                 `protobuf:"bytes,4,opt,name=grant_seq,json=grantSeq,proto3" json:"grant_seq,omitempty"`
+	// Hex-encoded SHA-256 digest of the last accepted projected NodeConfigDocument.
+	NodeConfigHash string `protobuf:"bytes,5,opt,name=node_config_hash,json=nodeConfigHash,proto3" json:"node_config_hash,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *AgentHighWater) Reset() {
@@ -4517,6 +4519,13 @@ func (x *AgentHighWater) GetGrantSeq() string {
 	return ""
 }
 
+func (x *AgentHighWater) GetNodeConfigHash() string {
+	if x != nil {
+		return x.NodeConfigHash
+	}
+	return ""
+}
+
 // ProtoJSON keeps the signed document bytes intact (base64) and permits inspection.
 type AgentCache struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -4527,6 +4536,9 @@ type AgentCache struct {
 	Ip            string                 `protobuf:"bytes,5,opt,name=ip,proto3" json:"ip,omitempty"`
 	HighWater     *AgentHighWater        `protobuf:"bytes,6,opt,name=high_water,json=highWater,proto3" json:"high_water,omitempty"`
 	Document      []byte                 `protobuf:"bytes,7,opt,name=document,proto3" json:"document,omitempty"`
+	// True when document stores a projected NodeConfigDocument rather than a
+	// legacy scope-wide ConfigDocument.
+	Projected     bool `protobuf:"varint,8,opt,name=projected,proto3" json:"projected,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4608,6 +4620,13 @@ func (x *AgentCache) GetDocument() []byte {
 		return x.Document
 	}
 	return nil
+}
+
+func (x *AgentCache) GetProjected() bool {
+	if x != nil {
+		return x.Projected
+	}
+	return false
 }
 
 type OverlaydPolicy struct {
@@ -5802,12 +5821,13 @@ const file_n0x_files_v1_files_proto_rawDesc = "" +
 	"\x06issuer\x18\x02 \x01(\tR\x06issuer\x12+\n" +
 	"\x04keys\x18\x03 \x03(\v2\x17.n0x.files.v1.PublicJwkR\x04keys\">\n" +
 	"\x0fAssignmentTrust\x12+\n" +
-	"\x04keys\x18\x01 \x03(\v2\x17.n0x.files.v1.PublicJwkR\x04keys\"s\n" +
+	"\x04keys\x18\x01 \x03(\v2\x17.n0x.files.v1.PublicJwkR\x04keys\"\x9d\x01\n" +
 	"\x0eAgentHighWater\x12\x1a\n" +
 	"\brevision\x18\x01 \x01(\tR\brevision\x12\x12\n" +
 	"\x04hash\x18\x02 \x01(\tR\x04hash\x12\x14\n" +
 	"\x05epoch\x18\x03 \x01(\tR\x05epoch\x12\x1b\n" +
-	"\tgrant_seq\x18\x04 \x01(\tR\bgrantSeq\"\x8b\x02\n" +
+	"\tgrant_seq\x18\x04 \x01(\tR\bgrantSeq\x12(\n" +
+	"\x10node_config_hash\x18\x05 \x01(\tR\x0enodeConfigHash\"\xa9\x02\n" +
 	"\n" +
 	"AgentCache\x12%\n" +
 	"\x0eschema_version\x18\x01 \x01(\x05R\rschemaVersion\x12)\n" +
@@ -5817,7 +5837,8 @@ const file_n0x_files_v1_files_proto_rawDesc = "" +
 	"\x02ip\x18\x05 \x01(\tR\x02ip\x12;\n" +
 	"\n" +
 	"high_water\x18\x06 \x01(\v2\x1c.n0x.files.v1.AgentHighWaterR\thighWater\x12\x1a\n" +
-	"\bdocument\x18\a \x01(\fR\bdocument\"^\n" +
+	"\bdocument\x18\a \x01(\fR\bdocument\x12\x1c\n" +
+	"\tprojected\x18\b \x01(\bR\tprojected\"^\n" +
 	"\x0eOverlaydPolicy\x12\x1a\n" +
 	"\brevision\x18\x01 \x01(\tR\brevision\x120\n" +
 	"\x05rules\x18\x02 \x03(\v2\x1a.n0x.files.v1.OverlaydRuleR\x05rules\"\x93\x01\n" +
