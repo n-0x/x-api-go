@@ -19,8 +19,12 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	MetricsService_GetSeries_FullMethodName      = "/n0x.metrics.v1.MetricsService/GetSeries"
-	MetricsService_IssueReadGrant_FullMethodName = "/n0x.metrics.v1.MetricsService/IssueReadGrant"
+	MetricsService_GetSeries_FullMethodName        = "/n0x.metrics.v1.MetricsService/GetSeries"
+	MetricsService_IssueReadGrant_FullMethodName   = "/n0x.metrics.v1.MetricsService/IssueReadGrant"
+	MetricsService_IssueLiveLease_FullMethodName   = "/n0x.metrics.v1.MetricsService/IssueLiveLease"
+	MetricsService_WatchLiveMetrics_FullMethodName = "/n0x.metrics.v1.MetricsService/WatchLiveMetrics"
+	MetricsService_RequestExport_FullMethodName    = "/n0x.metrics.v1.MetricsService/RequestExport"
+	MetricsService_GetExport_FullMethodName        = "/n0x.metrics.v1.MetricsService/GetExport"
 )
 
 // MetricsServiceClient is the client API for MetricsService service.
@@ -38,6 +42,17 @@ type MetricsServiceClient interface {
 	// Mints a short-lived Ed25519 read grant for browser/console access to
 	// Cloudflare Edge R2 trailing-window metrics blocks (ADR 0047 D3).
 	IssueReadGrant(ctx context.Context, in *IssueReadGrantRequest, opts ...grpc.CallOption) (*IssueReadGrantResponse, error)
+	// Mints a short-lived lease for same-origin live metrics streaming via
+	// n0x-livemetrics (ADR 0047 D4).
+	IssueLiveLease(ctx context.Context, in *IssueLiveLeaseRequest, opts ...grpc.CallOption) (*IssueLiveLeaseResponse, error)
+	// Streams Frame 0 (open and unconfirmed closed hours), coalesced 1s live
+	// samples, and heartbeats from n0x-livemetrics (ADR 0047 D4).
+	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+	WatchLiveMetrics(ctx context.Context, in *WatchLiveMetricsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[WatchLiveMetricsFrame], error)
+	// Requests an asynchronous Tier D metrics export written to R2 (ADR 0047 D4).
+	RequestExport(ctx context.Context, in *RequestExportRequest, opts ...grpc.CallOption) (*RequestExportResponse, error)
+	// Checks status and presigned download metadata for a Tier D export (ADR 0047 D4).
+	GetExport(ctx context.Context, in *GetExportRequest, opts ...grpc.CallOption) (*GetExportResponse, error)
 }
 
 type metricsServiceClient struct {
@@ -68,6 +83,55 @@ func (c *metricsServiceClient) IssueReadGrant(ctx context.Context, in *IssueRead
 	return out, nil
 }
 
+func (c *metricsServiceClient) IssueLiveLease(ctx context.Context, in *IssueLiveLeaseRequest, opts ...grpc.CallOption) (*IssueLiveLeaseResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IssueLiveLeaseResponse)
+	err := c.cc.Invoke(ctx, MetricsService_IssueLiveLease_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *metricsServiceClient) WatchLiveMetrics(ctx context.Context, in *WatchLiveMetricsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[WatchLiveMetricsFrame], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &MetricsService_ServiceDesc.Streams[0], MetricsService_WatchLiveMetrics_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[WatchLiveMetricsRequest, WatchLiveMetricsFrame]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type MetricsService_WatchLiveMetricsClient = grpc.ServerStreamingClient[WatchLiveMetricsFrame]
+
+func (c *metricsServiceClient) RequestExport(ctx context.Context, in *RequestExportRequest, opts ...grpc.CallOption) (*RequestExportResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RequestExportResponse)
+	err := c.cc.Invoke(ctx, MetricsService_RequestExport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *metricsServiceClient) GetExport(ctx context.Context, in *GetExportRequest, opts ...grpc.CallOption) (*GetExportResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetExportResponse)
+	err := c.cc.Invoke(ctx, MetricsService_GetExport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // MetricsServiceServer is the server API for MetricsService service.
 // All implementations must embed UnimplementedMetricsServiceServer
 // for forward compatibility.
@@ -83,6 +147,17 @@ type MetricsServiceServer interface {
 	// Mints a short-lived Ed25519 read grant for browser/console access to
 	// Cloudflare Edge R2 trailing-window metrics blocks (ADR 0047 D3).
 	IssueReadGrant(context.Context, *IssueReadGrantRequest) (*IssueReadGrantResponse, error)
+	// Mints a short-lived lease for same-origin live metrics streaming via
+	// n0x-livemetrics (ADR 0047 D4).
+	IssueLiveLease(context.Context, *IssueLiveLeaseRequest) (*IssueLiveLeaseResponse, error)
+	// Streams Frame 0 (open and unconfirmed closed hours), coalesced 1s live
+	// samples, and heartbeats from n0x-livemetrics (ADR 0047 D4).
+	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+	WatchLiveMetrics(*WatchLiveMetricsRequest, grpc.ServerStreamingServer[WatchLiveMetricsFrame]) error
+	// Requests an asynchronous Tier D metrics export written to R2 (ADR 0047 D4).
+	RequestExport(context.Context, *RequestExportRequest) (*RequestExportResponse, error)
+	// Checks status and presigned download metadata for a Tier D export (ADR 0047 D4).
+	GetExport(context.Context, *GetExportRequest) (*GetExportResponse, error)
 	mustEmbedUnimplementedMetricsServiceServer()
 }
 
@@ -98,6 +173,18 @@ func (UnimplementedMetricsServiceServer) GetSeries(context.Context, *GetSeriesRe
 }
 func (UnimplementedMetricsServiceServer) IssueReadGrant(context.Context, *IssueReadGrantRequest) (*IssueReadGrantResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method IssueReadGrant not implemented")
+}
+func (UnimplementedMetricsServiceServer) IssueLiveLease(context.Context, *IssueLiveLeaseRequest) (*IssueLiveLeaseResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method IssueLiveLease not implemented")
+}
+func (UnimplementedMetricsServiceServer) WatchLiveMetrics(*WatchLiveMetricsRequest, grpc.ServerStreamingServer[WatchLiveMetricsFrame]) error {
+	return status.Errorf(codes.Unimplemented, "method WatchLiveMetrics not implemented")
+}
+func (UnimplementedMetricsServiceServer) RequestExport(context.Context, *RequestExportRequest) (*RequestExportResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RequestExport not implemented")
+}
+func (UnimplementedMetricsServiceServer) GetExport(context.Context, *GetExportRequest) (*GetExportResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetExport not implemented")
 }
 func (UnimplementedMetricsServiceServer) mustEmbedUnimplementedMetricsServiceServer() {}
 func (UnimplementedMetricsServiceServer) testEmbeddedByValue()                        {}
@@ -156,6 +243,71 @@ func _MetricsService_IssueReadGrant_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _MetricsService_IssueLiveLease_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IssueLiveLeaseRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MetricsServiceServer).IssueLiveLease(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MetricsService_IssueLiveLease_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MetricsServiceServer).IssueLiveLease(ctx, req.(*IssueLiveLeaseRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MetricsService_WatchLiveMetrics_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(WatchLiveMetricsRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(MetricsServiceServer).WatchLiveMetrics(m, &grpc.GenericServerStream[WatchLiveMetricsRequest, WatchLiveMetricsFrame]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type MetricsService_WatchLiveMetricsServer = grpc.ServerStreamingServer[WatchLiveMetricsFrame]
+
+func _MetricsService_RequestExport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestExportRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MetricsServiceServer).RequestExport(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MetricsService_RequestExport_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MetricsServiceServer).RequestExport(ctx, req.(*RequestExportRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MetricsService_GetExport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetExportRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MetricsServiceServer).GetExport(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MetricsService_GetExport_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MetricsServiceServer).GetExport(ctx, req.(*GetExportRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // MetricsService_ServiceDesc is the grpc.ServiceDesc for MetricsService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -171,7 +323,25 @@ var MetricsService_ServiceDesc = grpc.ServiceDesc{
 			MethodName: "IssueReadGrant",
 			Handler:    _MetricsService_IssueReadGrant_Handler,
 		},
+		{
+			MethodName: "IssueLiveLease",
+			Handler:    _MetricsService_IssueLiveLease_Handler,
+		},
+		{
+			MethodName: "RequestExport",
+			Handler:    _MetricsService_RequestExport_Handler,
+		},
+		{
+			MethodName: "GetExport",
+			Handler:    _MetricsService_GetExport_Handler,
+		},
 	},
-	Streams:  []grpc.StreamDesc{},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "WatchLiveMetrics",
+			Handler:       _MetricsService_WatchLiveMetrics_Handler,
+			ServerStreams: true,
+		},
+	},
 	Metadata: "n0x/metrics/v1/metrics.proto",
 }

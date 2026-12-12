@@ -459,6 +459,116 @@ func (WindowTier) EnumDescriptor() ([]byte, []int) {
 	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{4}
 }
 
+type ExportFormat int32
+
+const (
+	ExportFormat_EXPORT_FORMAT_UNSPECIFIED ExportFormat = 0
+	ExportFormat_EXPORT_FORMAT_CSV         ExportFormat = 1
+	ExportFormat_EXPORT_FORMAT_JSON        ExportFormat = 2
+	ExportFormat_EXPORT_FORMAT_OPENMETRICS ExportFormat = 3
+	ExportFormat_EXPORT_FORMAT_OTLP        ExportFormat = 4
+)
+
+// Enum value maps for ExportFormat.
+var (
+	ExportFormat_name = map[int32]string{
+		0: "EXPORT_FORMAT_UNSPECIFIED",
+		1: "EXPORT_FORMAT_CSV",
+		2: "EXPORT_FORMAT_JSON",
+		3: "EXPORT_FORMAT_OPENMETRICS",
+		4: "EXPORT_FORMAT_OTLP",
+	}
+	ExportFormat_value = map[string]int32{
+		"EXPORT_FORMAT_UNSPECIFIED": 0,
+		"EXPORT_FORMAT_CSV":         1,
+		"EXPORT_FORMAT_JSON":        2,
+		"EXPORT_FORMAT_OPENMETRICS": 3,
+		"EXPORT_FORMAT_OTLP":        4,
+	}
+)
+
+func (x ExportFormat) Enum() *ExportFormat {
+	p := new(ExportFormat)
+	*p = x
+	return p
+}
+
+func (x ExportFormat) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ExportFormat) Descriptor() protoreflect.EnumDescriptor {
+	return file_n0x_metrics_v1_metrics_proto_enumTypes[5].Descriptor()
+}
+
+func (ExportFormat) Type() protoreflect.EnumType {
+	return &file_n0x_metrics_v1_metrics_proto_enumTypes[5]
+}
+
+func (x ExportFormat) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ExportFormat.Descriptor instead.
+func (ExportFormat) EnumDescriptor() ([]byte, []int) {
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{5}
+}
+
+type ExportStatus int32
+
+const (
+	ExportStatus_EXPORT_STATUS_UNSPECIFIED ExportStatus = 0
+	ExportStatus_EXPORT_STATUS_PENDING     ExportStatus = 1
+	ExportStatus_EXPORT_STATUS_READY       ExportStatus = 2
+	ExportStatus_EXPORT_STATUS_FAILED      ExportStatus = 3
+	ExportStatus_EXPORT_STATUS_EXPIRED     ExportStatus = 4
+)
+
+// Enum value maps for ExportStatus.
+var (
+	ExportStatus_name = map[int32]string{
+		0: "EXPORT_STATUS_UNSPECIFIED",
+		1: "EXPORT_STATUS_PENDING",
+		2: "EXPORT_STATUS_READY",
+		3: "EXPORT_STATUS_FAILED",
+		4: "EXPORT_STATUS_EXPIRED",
+	}
+	ExportStatus_value = map[string]int32{
+		"EXPORT_STATUS_UNSPECIFIED": 0,
+		"EXPORT_STATUS_PENDING":     1,
+		"EXPORT_STATUS_READY":       2,
+		"EXPORT_STATUS_FAILED":      3,
+		"EXPORT_STATUS_EXPIRED":     4,
+	}
+)
+
+func (x ExportStatus) Enum() *ExportStatus {
+	p := new(ExportStatus)
+	*p = x
+	return p
+}
+
+func (x ExportStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ExportStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_n0x_metrics_v1_metrics_proto_enumTypes[6].Descriptor()
+}
+
+func (ExportStatus) Type() protoreflect.EnumType {
+	return &file_n0x_metrics_v1_metrics_proto_enumTypes[6]
+}
+
+func (x ExportStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ExportStatus.Descriptor instead.
+func (ExportStatus) EnumDescriptor() ([]byte, []int) {
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{6}
+}
+
 type IssueReadGrantRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AccountId     *string                `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3,oneof" json:"account_id,omitempty"`
@@ -740,8 +850,11 @@ type GetSeriesResponse struct {
 	Availability Availability `protobuf:"varint,5,opt,name=availability,proto3,enum=n0x.metrics.v1.Availability" json:"availability,omitempty"`
 	// Con PARTIAL, los nodos que no respondieron; vacio en los demas casos.
 	MissingNodeIds []string `protobuf:"bytes,6,rep,name=missing_node_ids,json=missingNodeIds,proto3" json:"missing_node_ids,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// Timestamp from which tail data is stale when availability is PARTIAL
+	// (e.g., offline node with closed R2 history available) (ADR 0047 D4).
+	StaleSince    *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=stale_since,json=staleSince,proto3,oneof" json:"stale_since,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GetSeriesResponse) Reset() {
@@ -812,6 +925,13 @@ func (x *GetSeriesResponse) GetAvailability() Availability {
 func (x *GetSeriesResponse) GetMissingNodeIds() []string {
 	if x != nil {
 		return x.MissingNodeIds
+	}
+	return nil
+}
+
+func (x *GetSeriesResponse) GetStaleSince() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StaleSince
 	}
 	return nil
 }
@@ -1186,6 +1306,903 @@ func (x *MetricsBlock) GetTrailingWindows() []*TrailingWindow {
 	return nil
 }
 
+type IssueLiveLeaseRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     *string                `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3,oneof" json:"account_id,omitempty"`
+	TenantId      *string                `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3,oneof" json:"tenant_id,omitempty"`
+	NodeId        string                 `protobuf:"bytes,3,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	WorkloadId    *string                `protobuf:"bytes,4,opt,name=workload_id,json=workloadId,proto3,oneof" json:"workload_id,omitempty"`
+	IncludeFlows  bool                   `protobuf:"varint,5,opt,name=include_flows,json=includeFlows,proto3" json:"include_flows,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IssueLiveLeaseRequest) Reset() {
+	*x = IssueLiveLeaseRequest{}
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IssueLiveLeaseRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IssueLiveLeaseRequest) ProtoMessage() {}
+
+func (x *IssueLiveLeaseRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IssueLiveLeaseRequest.ProtoReflect.Descriptor instead.
+func (*IssueLiveLeaseRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *IssueLiveLeaseRequest) GetAccountId() string {
+	if x != nil && x.AccountId != nil {
+		return *x.AccountId
+	}
+	return ""
+}
+
+func (x *IssueLiveLeaseRequest) GetTenantId() string {
+	if x != nil && x.TenantId != nil {
+		return *x.TenantId
+	}
+	return ""
+}
+
+func (x *IssueLiveLeaseRequest) GetNodeId() string {
+	if x != nil {
+		return x.NodeId
+	}
+	return ""
+}
+
+func (x *IssueLiveLeaseRequest) GetWorkloadId() string {
+	if x != nil && x.WorkloadId != nil {
+		return *x.WorkloadId
+	}
+	return ""
+}
+
+func (x *IssueLiveLeaseRequest) GetIncludeFlows() bool {
+	if x != nil {
+		return x.IncludeFlows
+	}
+	return false
+}
+
+type IssueLiveLeaseResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Short-lived Ed25519 lease token bound to scope, target, and replica.
+	Lease         string                 `protobuf:"bytes,1,opt,name=lease,proto3" json:"lease,omitempty"`
+	Kid           string                 `protobuf:"bytes,2,opt,name=kid,proto3" json:"kid,omitempty"`
+	ExpiresAt     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	StreamPath    string                 `protobuf:"bytes,4,opt,name=stream_path,json=streamPath,proto3" json:"stream_path,omitempty"`
+	ReplicaHost   string                 `protobuf:"bytes,5,opt,name=replica_host,json=replicaHost,proto3" json:"replica_host,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IssueLiveLeaseResponse) Reset() {
+	*x = IssueLiveLeaseResponse{}
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IssueLiveLeaseResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IssueLiveLeaseResponse) ProtoMessage() {}
+
+func (x *IssueLiveLeaseResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IssueLiveLeaseResponse.ProtoReflect.Descriptor instead.
+func (*IssueLiveLeaseResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *IssueLiveLeaseResponse) GetLease() string {
+	if x != nil {
+		return x.Lease
+	}
+	return ""
+}
+
+func (x *IssueLiveLeaseResponse) GetKid() string {
+	if x != nil {
+		return x.Kid
+	}
+	return ""
+}
+
+func (x *IssueLiveLeaseResponse) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+func (x *IssueLiveLeaseResponse) GetStreamPath() string {
+	if x != nil {
+		return x.StreamPath
+	}
+	return ""
+}
+
+func (x *IssueLiveLeaseResponse) GetReplicaHost() string {
+	if x != nil {
+		return x.ReplicaHost
+	}
+	return ""
+}
+
+type WatchLiveMetricsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Lease         string                 `protobuf:"bytes,1,opt,name=lease,proto3" json:"lease,omitempty"`
+	AccountId     *string                `protobuf:"bytes,2,opt,name=account_id,json=accountId,proto3,oneof" json:"account_id,omitempty"`
+	TenantId      *string                `protobuf:"bytes,3,opt,name=tenant_id,json=tenantId,proto3,oneof" json:"tenant_id,omitempty"`
+	NodeId        string                 `protobuf:"bytes,4,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	WorkloadId    *string                `protobuf:"bytes,5,opt,name=workload_id,json=workloadId,proto3,oneof" json:"workload_id,omitempty"`
+	IncludeFlows  bool                   `protobuf:"varint,6,opt,name=include_flows,json=includeFlows,proto3" json:"include_flows,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WatchLiveMetricsRequest) Reset() {
+	*x = WatchLiveMetricsRequest{}
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WatchLiveMetricsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WatchLiveMetricsRequest) ProtoMessage() {}
+
+func (x *WatchLiveMetricsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WatchLiveMetricsRequest.ProtoReflect.Descriptor instead.
+func (*WatchLiveMetricsRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *WatchLiveMetricsRequest) GetLease() string {
+	if x != nil {
+		return x.Lease
+	}
+	return ""
+}
+
+func (x *WatchLiveMetricsRequest) GetAccountId() string {
+	if x != nil && x.AccountId != nil {
+		return *x.AccountId
+	}
+	return ""
+}
+
+func (x *WatchLiveMetricsRequest) GetTenantId() string {
+	if x != nil && x.TenantId != nil {
+		return *x.TenantId
+	}
+	return ""
+}
+
+func (x *WatchLiveMetricsRequest) GetNodeId() string {
+	if x != nil {
+		return x.NodeId
+	}
+	return ""
+}
+
+func (x *WatchLiveMetricsRequest) GetWorkloadId() string {
+	if x != nil && x.WorkloadId != nil {
+		return *x.WorkloadId
+	}
+	return ""
+}
+
+func (x *WatchLiveMetricsRequest) GetIncludeFlows() bool {
+	if x != nil {
+		return x.IncludeFlows
+	}
+	return false
+}
+
+type WatchLiveMetricsFrame struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Payload:
+	//
+	//	*WatchLiveMetricsFrame_FrameZero
+	//	*WatchLiveMetricsFrame_Sample
+	//	*WatchLiveMetricsFrame_Heartbeat
+	Payload       isWatchLiveMetricsFrame_Payload `protobuf_oneof:"payload"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WatchLiveMetricsFrame) Reset() {
+	*x = WatchLiveMetricsFrame{}
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WatchLiveMetricsFrame) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WatchLiveMetricsFrame) ProtoMessage() {}
+
+func (x *WatchLiveMetricsFrame) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WatchLiveMetricsFrame.ProtoReflect.Descriptor instead.
+func (*WatchLiveMetricsFrame) Descriptor() ([]byte, []int) {
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *WatchLiveMetricsFrame) GetPayload() isWatchLiveMetricsFrame_Payload {
+	if x != nil {
+		return x.Payload
+	}
+	return nil
+}
+
+func (x *WatchLiveMetricsFrame) GetFrameZero() *LiveFrameZero {
+	if x != nil {
+		if x, ok := x.Payload.(*WatchLiveMetricsFrame_FrameZero); ok {
+			return x.FrameZero
+		}
+	}
+	return nil
+}
+
+func (x *WatchLiveMetricsFrame) GetSample() *LiveSample {
+	if x != nil {
+		if x, ok := x.Payload.(*WatchLiveMetricsFrame_Sample); ok {
+			return x.Sample
+		}
+	}
+	return nil
+}
+
+func (x *WatchLiveMetricsFrame) GetHeartbeat() *LiveHeartbeat {
+	if x != nil {
+		if x, ok := x.Payload.(*WatchLiveMetricsFrame_Heartbeat); ok {
+			return x.Heartbeat
+		}
+	}
+	return nil
+}
+
+type isWatchLiveMetricsFrame_Payload interface {
+	isWatchLiveMetricsFrame_Payload()
+}
+
+type WatchLiveMetricsFrame_FrameZero struct {
+	FrameZero *LiveFrameZero `protobuf:"bytes,1,opt,name=frame_zero,json=frameZero,proto3,oneof"`
+}
+
+type WatchLiveMetricsFrame_Sample struct {
+	Sample *LiveSample `protobuf:"bytes,2,opt,name=sample,proto3,oneof"`
+}
+
+type WatchLiveMetricsFrame_Heartbeat struct {
+	Heartbeat *LiveHeartbeat `protobuf:"bytes,3,opt,name=heartbeat,proto3,oneof"`
+}
+
+func (*WatchLiveMetricsFrame_FrameZero) isWatchLiveMetricsFrame_Payload() {}
+
+func (*WatchLiveMetricsFrame_Sample) isWatchLiveMetricsFrame_Payload() {}
+
+func (*WatchLiveMetricsFrame_Heartbeat) isWatchLiveMetricsFrame_Payload() {}
+
+type LiveFrameZero struct {
+	state                      protoimpl.MessageState     `protogen:"open.v1"`
+	OpenHourStartUnix          int64                      `protobuf:"varint,1,opt,name=open_hour_start_unix,json=openHourStartUnix,proto3" json:"open_hour_start_unix,omitempty"`
+	UnconfirmedClosedHoursUnix []int64                    `protobuf:"varint,2,rep,packed,name=unconfirmed_closed_hours_unix,json=unconfirmedClosedHoursUnix,proto3" json:"unconfirmed_closed_hours_unix,omitempty"`
+	SubjectDocuments           []*SubjectMetricsDocuments `protobuf:"bytes,3,rep,name=subject_documents,json=subjectDocuments,proto3" json:"subject_documents,omitempty"`
+	StaleSince                 *timestamppb.Timestamp     `protobuf:"bytes,4,opt,name=stale_since,json=staleSince,proto3,oneof" json:"stale_since,omitempty"`
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
+}
+
+func (x *LiveFrameZero) Reset() {
+	*x = LiveFrameZero{}
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LiveFrameZero) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LiveFrameZero) ProtoMessage() {}
+
+func (x *LiveFrameZero) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LiveFrameZero.ProtoReflect.Descriptor instead.
+func (*LiveFrameZero) Descriptor() ([]byte, []int) {
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *LiveFrameZero) GetOpenHourStartUnix() int64 {
+	if x != nil {
+		return x.OpenHourStartUnix
+	}
+	return 0
+}
+
+func (x *LiveFrameZero) GetUnconfirmedClosedHoursUnix() []int64 {
+	if x != nil {
+		return x.UnconfirmedClosedHoursUnix
+	}
+	return nil
+}
+
+func (x *LiveFrameZero) GetSubjectDocuments() []*SubjectMetricsDocuments {
+	if x != nil {
+		return x.SubjectDocuments
+	}
+	return nil
+}
+
+func (x *LiveFrameZero) GetStaleSince() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StaleSince
+	}
+	return nil
+}
+
+type LiveSample struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	ObservedAt       *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`
+	NodeDocument     *v1.MetricsDocument    `protobuf:"bytes,2,opt,name=node_document,json=nodeDocument,proto3" json:"node_document,omitempty"`
+	WorkloadDocument *v1.MetricsDocument    `protobuf:"bytes,3,opt,name=workload_document,json=workloadDocument,proto3" json:"workload_document,omitempty"`
+	ActiveFlows      []*v1.FlowRecord       `protobuf:"bytes,4,rep,name=active_flows,json=activeFlows,proto3" json:"active_flows,omitempty"`
+	DroppedFrames    uint64                 `protobuf:"varint,5,opt,name=dropped_frames,json=droppedFrames,proto3" json:"dropped_frames,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *LiveSample) Reset() {
+	*x = LiveSample{}
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LiveSample) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LiveSample) ProtoMessage() {}
+
+func (x *LiveSample) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LiveSample.ProtoReflect.Descriptor instead.
+func (*LiveSample) Descriptor() ([]byte, []int) {
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *LiveSample) GetObservedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ObservedAt
+	}
+	return nil
+}
+
+func (x *LiveSample) GetNodeDocument() *v1.MetricsDocument {
+	if x != nil {
+		return x.NodeDocument
+	}
+	return nil
+}
+
+func (x *LiveSample) GetWorkloadDocument() *v1.MetricsDocument {
+	if x != nil {
+		return x.WorkloadDocument
+	}
+	return nil
+}
+
+func (x *LiveSample) GetActiveFlows() []*v1.FlowRecord {
+	if x != nil {
+		return x.ActiveFlows
+	}
+	return nil
+}
+
+func (x *LiveSample) GetDroppedFrames() uint64 {
+	if x != nil {
+		return x.DroppedFrames
+	}
+	return 0
+}
+
+type LiveHeartbeat struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	ServerTime      *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=server_time,json=serverTime,proto3" json:"server_time,omitempty"`
+	LeaseExpiresAt  *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=lease_expires_at,json=leaseExpiresAt,proto3" json:"lease_expires_at,omitempty"`
+	RenewalRequired bool                   `protobuf:"varint,3,opt,name=renewal_required,json=renewalRequired,proto3" json:"renewal_required,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *LiveHeartbeat) Reset() {
+	*x = LiveHeartbeat{}
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LiveHeartbeat) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LiveHeartbeat) ProtoMessage() {}
+
+func (x *LiveHeartbeat) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LiveHeartbeat.ProtoReflect.Descriptor instead.
+func (*LiveHeartbeat) Descriptor() ([]byte, []int) {
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *LiveHeartbeat) GetServerTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ServerTime
+	}
+	return nil
+}
+
+func (x *LiveHeartbeat) GetLeaseExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LeaseExpiresAt
+	}
+	return nil
+}
+
+func (x *LiveHeartbeat) GetRenewalRequired() bool {
+	if x != nil {
+		return x.RenewalRequired
+	}
+	return false
+}
+
+type RequestExportRequest struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	AccountId *string                `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3,oneof" json:"account_id,omitempty"`
+	TenantId  *string                `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3,oneof" json:"tenant_id,omitempty"`
+	// Types that are valid to be assigned to Subject:
+	//
+	//	*RequestExportRequest_NodeId
+	//	*RequestExportRequest_WorkloadId
+	//	*RequestExportRequest_Tenant
+	Subject       isRequestExportRequest_Subject `protobuf_oneof:"subject"`
+	Metrics       []Metric                       `protobuf:"varint,6,rep,packed,name=metrics,proto3,enum=n0x.metrics.v1.Metric" json:"metrics,omitempty"`
+	Range         Range                          `protobuf:"varint,7,opt,name=range,proto3,enum=n0x.metrics.v1.Range" json:"range,omitempty"`
+	Format        ExportFormat                   `protobuf:"varint,8,opt,name=format,proto3,enum=n0x.metrics.v1.ExportFormat" json:"format,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RequestExportRequest) Reset() {
+	*x = RequestExportRequest{}
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RequestExportRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RequestExportRequest) ProtoMessage() {}
+
+func (x *RequestExportRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RequestExportRequest.ProtoReflect.Descriptor instead.
+func (*RequestExportRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *RequestExportRequest) GetAccountId() string {
+	if x != nil && x.AccountId != nil {
+		return *x.AccountId
+	}
+	return ""
+}
+
+func (x *RequestExportRequest) GetTenantId() string {
+	if x != nil && x.TenantId != nil {
+		return *x.TenantId
+	}
+	return ""
+}
+
+func (x *RequestExportRequest) GetSubject() isRequestExportRequest_Subject {
+	if x != nil {
+		return x.Subject
+	}
+	return nil
+}
+
+func (x *RequestExportRequest) GetNodeId() string {
+	if x != nil {
+		if x, ok := x.Subject.(*RequestExportRequest_NodeId); ok {
+			return x.NodeId
+		}
+	}
+	return ""
+}
+
+func (x *RequestExportRequest) GetWorkloadId() string {
+	if x != nil {
+		if x, ok := x.Subject.(*RequestExportRequest_WorkloadId); ok {
+			return x.WorkloadId
+		}
+	}
+	return ""
+}
+
+func (x *RequestExportRequest) GetTenant() bool {
+	if x != nil {
+		if x, ok := x.Subject.(*RequestExportRequest_Tenant); ok {
+			return x.Tenant
+		}
+	}
+	return false
+}
+
+func (x *RequestExportRequest) GetMetrics() []Metric {
+	if x != nil {
+		return x.Metrics
+	}
+	return nil
+}
+
+func (x *RequestExportRequest) GetRange() Range {
+	if x != nil {
+		return x.Range
+	}
+	return Range_RANGE_UNSPECIFIED
+}
+
+func (x *RequestExportRequest) GetFormat() ExportFormat {
+	if x != nil {
+		return x.Format
+	}
+	return ExportFormat_EXPORT_FORMAT_UNSPECIFIED
+}
+
+type isRequestExportRequest_Subject interface {
+	isRequestExportRequest_Subject()
+}
+
+type RequestExportRequest_NodeId struct {
+	NodeId string `protobuf:"bytes,3,opt,name=node_id,json=nodeId,proto3,oneof"`
+}
+
+type RequestExportRequest_WorkloadId struct {
+	WorkloadId string `protobuf:"bytes,4,opt,name=workload_id,json=workloadId,proto3,oneof"`
+}
+
+type RequestExportRequest_Tenant struct {
+	Tenant bool `protobuf:"varint,5,opt,name=tenant,proto3,oneof"`
+}
+
+func (*RequestExportRequest_NodeId) isRequestExportRequest_Subject() {}
+
+func (*RequestExportRequest_WorkloadId) isRequestExportRequest_Subject() {}
+
+func (*RequestExportRequest_Tenant) isRequestExportRequest_Subject() {}
+
+type RequestExportResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ExportId      string                 `protobuf:"bytes,1,opt,name=export_id,json=exportId,proto3" json:"export_id,omitempty"`
+	Status        ExportStatus           `protobuf:"varint,2,opt,name=status,proto3,enum=n0x.metrics.v1.ExportStatus" json:"status,omitempty"`
+	ExpiresAt     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RequestExportResponse) Reset() {
+	*x = RequestExportResponse{}
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RequestExportResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RequestExportResponse) ProtoMessage() {}
+
+func (x *RequestExportResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RequestExportResponse.ProtoReflect.Descriptor instead.
+func (*RequestExportResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *RequestExportResponse) GetExportId() string {
+	if x != nil {
+		return x.ExportId
+	}
+	return ""
+}
+
+func (x *RequestExportResponse) GetStatus() ExportStatus {
+	if x != nil {
+		return x.Status
+	}
+	return ExportStatus_EXPORT_STATUS_UNSPECIFIED
+}
+
+func (x *RequestExportResponse) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+type GetExportRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     *string                `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3,oneof" json:"account_id,omitempty"`
+	TenantId      *string                `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3,oneof" json:"tenant_id,omitempty"`
+	ExportId      string                 `protobuf:"bytes,3,opt,name=export_id,json=exportId,proto3" json:"export_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetExportRequest) Reset() {
+	*x = GetExportRequest{}
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetExportRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetExportRequest) ProtoMessage() {}
+
+func (x *GetExportRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetExportRequest.ProtoReflect.Descriptor instead.
+func (*GetExportRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *GetExportRequest) GetAccountId() string {
+	if x != nil && x.AccountId != nil {
+		return *x.AccountId
+	}
+	return ""
+}
+
+func (x *GetExportRequest) GetTenantId() string {
+	if x != nil && x.TenantId != nil {
+		return *x.TenantId
+	}
+	return ""
+}
+
+func (x *GetExportRequest) GetExportId() string {
+	if x != nil {
+		return x.ExportId
+	}
+	return ""
+}
+
+type GetExportResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ExportId      string                 `protobuf:"bytes,1,opt,name=export_id,json=exportId,proto3" json:"export_id,omitempty"`
+	Status        ExportStatus           `protobuf:"varint,2,opt,name=status,proto3,enum=n0x.metrics.v1.ExportStatus" json:"status,omitempty"`
+	Format        ExportFormat           `protobuf:"varint,3,opt,name=format,proto3,enum=n0x.metrics.v1.ExportFormat" json:"format,omitempty"`
+	DownloadUrl   string                 `protobuf:"bytes,4,opt,name=download_url,json=downloadUrl,proto3" json:"download_url,omitempty"`
+	ExpiresAt     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	ContentSha256 string                 `protobuf:"bytes,6,opt,name=content_sha256,json=contentSha256,proto3" json:"content_sha256,omitempty"`
+	SizeBytes     uint64                 `protobuf:"varint,7,opt,name=size_bytes,json=sizeBytes,proto3" json:"size_bytes,omitempty"`
+	ErrorMessage  string                 `protobuf:"bytes,8,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetExportResponse) Reset() {
+	*x = GetExportResponse{}
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetExportResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetExportResponse) ProtoMessage() {}
+
+func (x *GetExportResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_metrics_v1_metrics_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetExportResponse.ProtoReflect.Descriptor instead.
+func (*GetExportResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *GetExportResponse) GetExportId() string {
+	if x != nil {
+		return x.ExportId
+	}
+	return ""
+}
+
+func (x *GetExportResponse) GetStatus() ExportStatus {
+	if x != nil {
+		return x.Status
+	}
+	return ExportStatus_EXPORT_STATUS_UNSPECIFIED
+}
+
+func (x *GetExportResponse) GetFormat() ExportFormat {
+	if x != nil {
+		return x.Format
+	}
+	return ExportFormat_EXPORT_FORMAT_UNSPECIFIED
+}
+
+func (x *GetExportResponse) GetDownloadUrl() string {
+	if x != nil {
+		return x.DownloadUrl
+	}
+	return ""
+}
+
+func (x *GetExportResponse) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+func (x *GetExportResponse) GetContentSha256() string {
+	if x != nil {
+		return x.ContentSha256
+	}
+	return ""
+}
+
+func (x *GetExportResponse) GetSizeBytes() uint64 {
+	if x != nil {
+		return x.SizeBytes
+	}
+	return 0
+}
+
+func (x *GetExportResponse) GetErrorMessage() string {
+	if x != nil {
+		return x.ErrorMessage
+	}
+	return ""
+}
+
 var File_n0x_metrics_v1_metrics_proto protoreflect.FileDescriptor
 
 const file_n0x_metrics_v1_metrics_proto_rawDesc = "" +
@@ -1219,14 +2236,17 @@ const file_n0x_metrics_v1_metrics_proto_rawDesc = "" +
 	"\asubjectB\r\n" +
 	"\v_account_idB\f\n" +
 	"\n" +
-	"_tenant_id\"\xb6\x02\n" +
+	"_tenant_id\"\x88\x03\n" +
 	"\x11GetSeriesResponse\x120\n" +
 	"\x05start\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x05start\x12,\n" +
 	"\x03end\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x03end\x12%\n" +
 	"\x0ebucket_seconds\x18\x03 \x01(\rR\rbucketSeconds\x12.\n" +
 	"\x06series\x18\x04 \x03(\v2\x16.n0x.metrics.v1.SeriesR\x06series\x12@\n" +
 	"\favailability\x18\x05 \x01(\x0e2\x1c.n0x.metrics.v1.AvailabilityR\favailability\x12(\n" +
-	"\x10missing_node_ids\x18\x06 \x03(\tR\x0emissingNodeIds\"\xc3\x02\n" +
+	"\x10missing_node_ids\x18\x06 \x03(\tR\x0emissingNodeIds\x12@\n" +
+	"\vstale_since\x18\a \x01(\v2\x1a.google.protobuf.TimestampH\x00R\n" +
+	"staleSince\x88\x01\x01B\x0e\n" +
+	"\f_stale_since\"\xc3\x02\n" +
 	"\x06Series\x12.\n" +
 	"\x06metric\x18\x01 \x01(\x0e2\x16.n0x.metrics.v1.MetricR\x06metric\x12(\n" +
 	"\x04unit\x18\x02 \x01(\x0e2\x14.n0x.metrics.v1.UnitR\x04unit\x120\n" +
@@ -1260,7 +2280,105 @@ const file_n0x_metrics_v1_metrics_proto_rawDesc = "" +
 	"\x0ebucket_seconds\x18\x04 \x01(\rR\rbucketSeconds\x12+\n" +
 	"\x11completeness_mask\x18\x05 \x01(\fR\x10completenessMask\x12T\n" +
 	"\x11subject_documents\x18\x06 \x03(\v2'.n0x.metrics.v1.SubjectMetricsDocumentsR\x10subjectDocuments\x12I\n" +
-	"\x10trailing_windows\x18\a \x03(\v2\x1e.n0x.metrics.v1.TrailingWindowR\x0ftrailingWindows*f\n" +
+	"\x10trailing_windows\x18\a \x03(\v2\x1e.n0x.metrics.v1.TrailingWindowR\x0ftrailingWindows\"\xee\x01\n" +
+	"\x15IssueLiveLeaseRequest\x12\"\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tH\x00R\taccountId\x88\x01\x01\x12 \n" +
+	"\ttenant_id\x18\x02 \x01(\tH\x01R\btenantId\x88\x01\x01\x12\x17\n" +
+	"\anode_id\x18\x03 \x01(\tR\x06nodeId\x12$\n" +
+	"\vworkload_id\x18\x04 \x01(\tH\x02R\n" +
+	"workloadId\x88\x01\x01\x12#\n" +
+	"\rinclude_flows\x18\x05 \x01(\bR\fincludeFlowsB\r\n" +
+	"\v_account_idB\f\n" +
+	"\n" +
+	"_tenant_idB\x0e\n" +
+	"\f_workload_id\"\xbf\x01\n" +
+	"\x16IssueLiveLeaseResponse\x12\x14\n" +
+	"\x05lease\x18\x01 \x01(\tR\x05lease\x12\x10\n" +
+	"\x03kid\x18\x02 \x01(\tR\x03kid\x129\n" +
+	"\n" +
+	"expires_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12\x1f\n" +
+	"\vstream_path\x18\x04 \x01(\tR\n" +
+	"streamPath\x12!\n" +
+	"\freplica_host\x18\x05 \x01(\tR\vreplicaHost\"\x86\x02\n" +
+	"\x17WatchLiveMetricsRequest\x12\x14\n" +
+	"\x05lease\x18\x01 \x01(\tR\x05lease\x12\"\n" +
+	"\n" +
+	"account_id\x18\x02 \x01(\tH\x00R\taccountId\x88\x01\x01\x12 \n" +
+	"\ttenant_id\x18\x03 \x01(\tH\x01R\btenantId\x88\x01\x01\x12\x17\n" +
+	"\anode_id\x18\x04 \x01(\tR\x06nodeId\x12$\n" +
+	"\vworkload_id\x18\x05 \x01(\tH\x02R\n" +
+	"workloadId\x88\x01\x01\x12#\n" +
+	"\rinclude_flows\x18\x06 \x01(\bR\fincludeFlowsB\r\n" +
+	"\v_account_idB\f\n" +
+	"\n" +
+	"_tenant_idB\x0e\n" +
+	"\f_workload_id\"\xd7\x01\n" +
+	"\x15WatchLiveMetricsFrame\x12>\n" +
+	"\n" +
+	"frame_zero\x18\x01 \x01(\v2\x1d.n0x.metrics.v1.LiveFrameZeroH\x00R\tframeZero\x124\n" +
+	"\x06sample\x18\x02 \x01(\v2\x1a.n0x.metrics.v1.LiveSampleH\x00R\x06sample\x12=\n" +
+	"\theartbeat\x18\x03 \x01(\v2\x1d.n0x.metrics.v1.LiveHeartbeatH\x00R\theartbeatB\t\n" +
+	"\apayload\"\xab\x02\n" +
+	"\rLiveFrameZero\x12/\n" +
+	"\x14open_hour_start_unix\x18\x01 \x01(\x03R\x11openHourStartUnix\x12A\n" +
+	"\x1dunconfirmed_closed_hours_unix\x18\x02 \x03(\x03R\x1aunconfirmedClosedHoursUnix\x12T\n" +
+	"\x11subject_documents\x18\x03 \x03(\v2'.n0x.metrics.v1.SubjectMetricsDocumentsR\x10subjectDocuments\x12@\n" +
+	"\vstale_since\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampH\x00R\n" +
+	"staleSince\x88\x01\x01B\x0e\n" +
+	"\f_stale_since\"\xc3\x02\n" +
+	"\n" +
+	"LiveSample\x12;\n" +
+	"\vobserved_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"observedAt\x12D\n" +
+	"\rnode_document\x18\x02 \x01(\v2\x1f.n0x.control.v1.MetricsDocumentR\fnodeDocument\x12L\n" +
+	"\x11workload_document\x18\x03 \x01(\v2\x1f.n0x.control.v1.MetricsDocumentR\x10workloadDocument\x12=\n" +
+	"\factive_flows\x18\x04 \x03(\v2\x1a.n0x.control.v1.FlowRecordR\vactiveFlows\x12%\n" +
+	"\x0edropped_frames\x18\x05 \x01(\x04R\rdroppedFrames\"\xbd\x01\n" +
+	"\rLiveHeartbeat\x12;\n" +
+	"\vserver_time\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"serverTime\x12D\n" +
+	"\x10lease_expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x0eleaseExpiresAt\x12)\n" +
+	"\x10renewal_required\x18\x03 \x01(\bR\x0frenewalRequired\"\xf1\x02\n" +
+	"\x14RequestExportRequest\x12\"\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tH\x01R\taccountId\x88\x01\x01\x12 \n" +
+	"\ttenant_id\x18\x02 \x01(\tH\x02R\btenantId\x88\x01\x01\x12\x19\n" +
+	"\anode_id\x18\x03 \x01(\tH\x00R\x06nodeId\x12!\n" +
+	"\vworkload_id\x18\x04 \x01(\tH\x00R\n" +
+	"workloadId\x12\x18\n" +
+	"\x06tenant\x18\x05 \x01(\bH\x00R\x06tenant\x120\n" +
+	"\ametrics\x18\x06 \x03(\x0e2\x16.n0x.metrics.v1.MetricR\ametrics\x12+\n" +
+	"\x05range\x18\a \x01(\x0e2\x15.n0x.metrics.v1.RangeR\x05range\x124\n" +
+	"\x06format\x18\b \x01(\x0e2\x1c.n0x.metrics.v1.ExportFormatR\x06formatB\t\n" +
+	"\asubjectB\r\n" +
+	"\v_account_idB\f\n" +
+	"\n" +
+	"_tenant_id\"\xa5\x01\n" +
+	"\x15RequestExportResponse\x12\x1b\n" +
+	"\texport_id\x18\x01 \x01(\tR\bexportId\x124\n" +
+	"\x06status\x18\x02 \x01(\x0e2\x1c.n0x.metrics.v1.ExportStatusR\x06status\x129\n" +
+	"\n" +
+	"expires_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\x92\x01\n" +
+	"\x10GetExportRequest\x12\"\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tH\x00R\taccountId\x88\x01\x01\x12 \n" +
+	"\ttenant_id\x18\x02 \x01(\tH\x01R\btenantId\x88\x01\x01\x12\x1b\n" +
+	"\texport_id\x18\x03 \x01(\tR\bexportIdB\r\n" +
+	"\v_account_idB\f\n" +
+	"\n" +
+	"_tenant_id\"\xe5\x02\n" +
+	"\x11GetExportResponse\x12\x1b\n" +
+	"\texport_id\x18\x01 \x01(\tR\bexportId\x124\n" +
+	"\x06status\x18\x02 \x01(\x0e2\x1c.n0x.metrics.v1.ExportStatusR\x06status\x124\n" +
+	"\x06format\x18\x03 \x01(\x0e2\x1c.n0x.metrics.v1.ExportFormatR\x06format\x12!\n" +
+	"\fdownload_url\x18\x04 \x01(\tR\vdownloadUrl\x129\n" +
+	"\n" +
+	"expires_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12%\n" +
+	"\x0econtent_sha256\x18\x06 \x01(\tR\rcontentSha256\x12\x1d\n" +
+	"\n" +
+	"size_bytes\x18\a \x01(\x04R\tsizeBytes\x12#\n" +
+	"\rerror_message\x18\b \x01(\tR\ferrorMessage*f\n" +
 	"\x05Range\x12\x15\n" +
 	"\x11RANGE_UNSPECIFIED\x10\x00\x12\f\n" +
 	"\bRANGE_1H\x10\x01\x12\f\n" +
@@ -1322,11 +2440,31 @@ const file_n0x_metrics_v1_metrics_proto_rawDesc = "" +
 	"WindowTier\x12\x1b\n" +
 	"\x17WINDOW_TIER_UNSPECIFIED\x10\x00\x12\x16\n" +
 	"\x12WINDOW_TIER_HOURLY\x10\x01\x12\x15\n" +
-	"\x11WINDOW_TIER_DAILY\x10\x022\x87\x03\n" +
+	"\x11WINDOW_TIER_DAILY\x10\x02*\x93\x01\n" +
+	"\fExportFormat\x12\x1d\n" +
+	"\x19EXPORT_FORMAT_UNSPECIFIED\x10\x00\x12\x15\n" +
+	"\x11EXPORT_FORMAT_CSV\x10\x01\x12\x16\n" +
+	"\x12EXPORT_FORMAT_JSON\x10\x02\x12\x1d\n" +
+	"\x19EXPORT_FORMAT_OPENMETRICS\x10\x03\x12\x16\n" +
+	"\x12EXPORT_FORMAT_OTLP\x10\x04*\x96\x01\n" +
+	"\fExportStatus\x12\x1d\n" +
+	"\x19EXPORT_STATUS_UNSPECIFIED\x10\x00\x12\x19\n" +
+	"\x15EXPORT_STATUS_PENDING\x10\x01\x12\x17\n" +
+	"\x13EXPORT_STATUS_READY\x10\x02\x12\x18\n" +
+	"\x14EXPORT_STATUS_FAILED\x10\x03\x12\x19\n" +
+	"\x15EXPORT_STATUS_EXPIRED\x10\x042\xce\x06\n" +
 	"\x0eMetricsService\x12\xff\x01\n" +
 	"\tGetSeries\x12 .n0x.metrics.v1.GetSeriesRequest\x1a!.n0x.metrics.v1.GetSeriesResponse\"\xac\x01\xb2\xe1\x18\xa7\x01\b\x01\x12\n" +
 	"nodes.read\x1a\x96\x01Get usage history for a node, workload or the tenant, fetched on demand from the nodes: CPU, memory, traffic, flows and latency, last hour to 30 days.\x12s\n" +
 	"\x0eIssueReadGrant\x12%.n0x.metrics.v1.IssueReadGrantRequest\x1a&.n0x.metrics.v1.IssueReadGrantResponse\"\x12\xb2\xe1\x18\x0e\b\x04\x12\n" +
+	"nodes.read\x12s\n" +
+	"\x0eIssueLiveLease\x12%.n0x.metrics.v1.IssueLiveLeaseRequest\x1a&.n0x.metrics.v1.IssueLiveLeaseResponse\"\x12\xb2\xe1\x18\x0e\b\x04\x12\n" +
+	"nodes.read\x12x\n" +
+	"\x10WatchLiveMetrics\x12'.n0x.metrics.v1.WatchLiveMetricsRequest\x1a%.n0x.metrics.v1.WatchLiveMetricsFrame\"\x12\xb2\xe1\x18\x0e\b\x05\x12\n" +
+	"nodes.read0\x01\x12p\n" +
+	"\rRequestExport\x12$.n0x.metrics.v1.RequestExportRequest\x1a%.n0x.metrics.v1.RequestExportResponse\"\x12\xb2\xe1\x18\x0e\b\x04\x12\n" +
+	"nodes.read\x12d\n" +
+	"\tGetExport\x12 .n0x.metrics.v1.GetExportRequest\x1a!.n0x.metrics.v1.GetExportResponse\"\x12\xb2\xe1\x18\x0e\b\x04\x12\n" +
 	"nodes.readB/Z-github.com/n-0x/x-api-go/metrics/v1;metricsv1b\x06proto3"
 
 var (
@@ -1341,54 +2479,97 @@ func file_n0x_metrics_v1_metrics_proto_rawDescGZIP() []byte {
 	return file_n0x_metrics_v1_metrics_proto_rawDescData
 }
 
-var file_n0x_metrics_v1_metrics_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
-var file_n0x_metrics_v1_metrics_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_n0x_metrics_v1_metrics_proto_enumTypes = make([]protoimpl.EnumInfo, 7)
+var file_n0x_metrics_v1_metrics_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_n0x_metrics_v1_metrics_proto_goTypes = []any{
 	(Range)(0),                      // 0: n0x.metrics.v1.Range
 	(Metric)(0),                     // 1: n0x.metrics.v1.Metric
 	(Availability)(0),               // 2: n0x.metrics.v1.Availability
 	(Unit)(0),                       // 3: n0x.metrics.v1.Unit
 	(WindowTier)(0),                 // 4: n0x.metrics.v1.WindowTier
-	(*IssueReadGrantRequest)(nil),   // 5: n0x.metrics.v1.IssueReadGrantRequest
-	(*IssueReadGrantResponse)(nil),  // 6: n0x.metrics.v1.IssueReadGrantResponse
-	(*GetSeriesRequest)(nil),        // 7: n0x.metrics.v1.GetSeriesRequest
-	(*GetSeriesResponse)(nil),       // 8: n0x.metrics.v1.GetSeriesResponse
-	(*Series)(nil),                  // 9: n0x.metrics.v1.Series
-	(*Bucket)(nil),                  // 10: n0x.metrics.v1.Bucket
-	(*SubjectMetricsDocuments)(nil), // 11: n0x.metrics.v1.SubjectMetricsDocuments
-	(*TrailingWindow)(nil),          // 12: n0x.metrics.v1.TrailingWindow
-	(*MetricsBlock)(nil),            // 13: n0x.metrics.v1.MetricsBlock
-	(*timestamppb.Timestamp)(nil),   // 14: google.protobuf.Timestamp
-	(*v1.MetricsDocument)(nil),      // 15: n0x.control.v1.MetricsDocument
+	(ExportFormat)(0),               // 5: n0x.metrics.v1.ExportFormat
+	(ExportStatus)(0),               // 6: n0x.metrics.v1.ExportStatus
+	(*IssueReadGrantRequest)(nil),   // 7: n0x.metrics.v1.IssueReadGrantRequest
+	(*IssueReadGrantResponse)(nil),  // 8: n0x.metrics.v1.IssueReadGrantResponse
+	(*GetSeriesRequest)(nil),        // 9: n0x.metrics.v1.GetSeriesRequest
+	(*GetSeriesResponse)(nil),       // 10: n0x.metrics.v1.GetSeriesResponse
+	(*Series)(nil),                  // 11: n0x.metrics.v1.Series
+	(*Bucket)(nil),                  // 12: n0x.metrics.v1.Bucket
+	(*SubjectMetricsDocuments)(nil), // 13: n0x.metrics.v1.SubjectMetricsDocuments
+	(*TrailingWindow)(nil),          // 14: n0x.metrics.v1.TrailingWindow
+	(*MetricsBlock)(nil),            // 15: n0x.metrics.v1.MetricsBlock
+	(*IssueLiveLeaseRequest)(nil),   // 16: n0x.metrics.v1.IssueLiveLeaseRequest
+	(*IssueLiveLeaseResponse)(nil),  // 17: n0x.metrics.v1.IssueLiveLeaseResponse
+	(*WatchLiveMetricsRequest)(nil), // 18: n0x.metrics.v1.WatchLiveMetricsRequest
+	(*WatchLiveMetricsFrame)(nil),   // 19: n0x.metrics.v1.WatchLiveMetricsFrame
+	(*LiveFrameZero)(nil),           // 20: n0x.metrics.v1.LiveFrameZero
+	(*LiveSample)(nil),              // 21: n0x.metrics.v1.LiveSample
+	(*LiveHeartbeat)(nil),           // 22: n0x.metrics.v1.LiveHeartbeat
+	(*RequestExportRequest)(nil),    // 23: n0x.metrics.v1.RequestExportRequest
+	(*RequestExportResponse)(nil),   // 24: n0x.metrics.v1.RequestExportResponse
+	(*GetExportRequest)(nil),        // 25: n0x.metrics.v1.GetExportRequest
+	(*GetExportResponse)(nil),       // 26: n0x.metrics.v1.GetExportResponse
+	(*timestamppb.Timestamp)(nil),   // 27: google.protobuf.Timestamp
+	(*v1.MetricsDocument)(nil),      // 28: n0x.control.v1.MetricsDocument
+	(*v1.FlowRecord)(nil),           // 29: n0x.control.v1.FlowRecord
 }
 var file_n0x_metrics_v1_metrics_proto_depIdxs = []int32{
-	14, // 0: n0x.metrics.v1.IssueReadGrantResponse.expires_at:type_name -> google.protobuf.Timestamp
+	27, // 0: n0x.metrics.v1.IssueReadGrantResponse.expires_at:type_name -> google.protobuf.Timestamp
 	1,  // 1: n0x.metrics.v1.GetSeriesRequest.metrics:type_name -> n0x.metrics.v1.Metric
 	0,  // 2: n0x.metrics.v1.GetSeriesRequest.range:type_name -> n0x.metrics.v1.Range
-	14, // 3: n0x.metrics.v1.GetSeriesResponse.start:type_name -> google.protobuf.Timestamp
-	14, // 4: n0x.metrics.v1.GetSeriesResponse.end:type_name -> google.protobuf.Timestamp
-	9,  // 5: n0x.metrics.v1.GetSeriesResponse.series:type_name -> n0x.metrics.v1.Series
+	27, // 3: n0x.metrics.v1.GetSeriesResponse.start:type_name -> google.protobuf.Timestamp
+	27, // 4: n0x.metrics.v1.GetSeriesResponse.end:type_name -> google.protobuf.Timestamp
+	11, // 5: n0x.metrics.v1.GetSeriesResponse.series:type_name -> n0x.metrics.v1.Series
 	2,  // 6: n0x.metrics.v1.GetSeriesResponse.availability:type_name -> n0x.metrics.v1.Availability
-	1,  // 7: n0x.metrics.v1.Series.metric:type_name -> n0x.metrics.v1.Metric
-	3,  // 8: n0x.metrics.v1.Series.unit:type_name -> n0x.metrics.v1.Unit
-	10, // 9: n0x.metrics.v1.Series.current:type_name -> n0x.metrics.v1.Bucket
-	10, // 10: n0x.metrics.v1.Series.previous:type_name -> n0x.metrics.v1.Bucket
-	14, // 11: n0x.metrics.v1.Bucket.start:type_name -> google.protobuf.Timestamp
-	15, // 12: n0x.metrics.v1.SubjectMetricsDocuments.documents:type_name -> n0x.control.v1.MetricsDocument
-	0,  // 13: n0x.metrics.v1.TrailingWindow.range:type_name -> n0x.metrics.v1.Range
-	11, // 14: n0x.metrics.v1.TrailingWindow.subject_documents:type_name -> n0x.metrics.v1.SubjectMetricsDocuments
-	4,  // 15: n0x.metrics.v1.MetricsBlock.window_tier:type_name -> n0x.metrics.v1.WindowTier
-	11, // 16: n0x.metrics.v1.MetricsBlock.subject_documents:type_name -> n0x.metrics.v1.SubjectMetricsDocuments
-	12, // 17: n0x.metrics.v1.MetricsBlock.trailing_windows:type_name -> n0x.metrics.v1.TrailingWindow
-	7,  // 18: n0x.metrics.v1.MetricsService.GetSeries:input_type -> n0x.metrics.v1.GetSeriesRequest
-	5,  // 19: n0x.metrics.v1.MetricsService.IssueReadGrant:input_type -> n0x.metrics.v1.IssueReadGrantRequest
-	8,  // 20: n0x.metrics.v1.MetricsService.GetSeries:output_type -> n0x.metrics.v1.GetSeriesResponse
-	6,  // 21: n0x.metrics.v1.MetricsService.IssueReadGrant:output_type -> n0x.metrics.v1.IssueReadGrantResponse
-	20, // [20:22] is the sub-list for method output_type
-	18, // [18:20] is the sub-list for method input_type
-	18, // [18:18] is the sub-list for extension type_name
-	18, // [18:18] is the sub-list for extension extendee
-	0,  // [0:18] is the sub-list for field type_name
+	27, // 7: n0x.metrics.v1.GetSeriesResponse.stale_since:type_name -> google.protobuf.Timestamp
+	1,  // 8: n0x.metrics.v1.Series.metric:type_name -> n0x.metrics.v1.Metric
+	3,  // 9: n0x.metrics.v1.Series.unit:type_name -> n0x.metrics.v1.Unit
+	12, // 10: n0x.metrics.v1.Series.current:type_name -> n0x.metrics.v1.Bucket
+	12, // 11: n0x.metrics.v1.Series.previous:type_name -> n0x.metrics.v1.Bucket
+	27, // 12: n0x.metrics.v1.Bucket.start:type_name -> google.protobuf.Timestamp
+	28, // 13: n0x.metrics.v1.SubjectMetricsDocuments.documents:type_name -> n0x.control.v1.MetricsDocument
+	0,  // 14: n0x.metrics.v1.TrailingWindow.range:type_name -> n0x.metrics.v1.Range
+	13, // 15: n0x.metrics.v1.TrailingWindow.subject_documents:type_name -> n0x.metrics.v1.SubjectMetricsDocuments
+	4,  // 16: n0x.metrics.v1.MetricsBlock.window_tier:type_name -> n0x.metrics.v1.WindowTier
+	13, // 17: n0x.metrics.v1.MetricsBlock.subject_documents:type_name -> n0x.metrics.v1.SubjectMetricsDocuments
+	14, // 18: n0x.metrics.v1.MetricsBlock.trailing_windows:type_name -> n0x.metrics.v1.TrailingWindow
+	27, // 19: n0x.metrics.v1.IssueLiveLeaseResponse.expires_at:type_name -> google.protobuf.Timestamp
+	20, // 20: n0x.metrics.v1.WatchLiveMetricsFrame.frame_zero:type_name -> n0x.metrics.v1.LiveFrameZero
+	21, // 21: n0x.metrics.v1.WatchLiveMetricsFrame.sample:type_name -> n0x.metrics.v1.LiveSample
+	22, // 22: n0x.metrics.v1.WatchLiveMetricsFrame.heartbeat:type_name -> n0x.metrics.v1.LiveHeartbeat
+	13, // 23: n0x.metrics.v1.LiveFrameZero.subject_documents:type_name -> n0x.metrics.v1.SubjectMetricsDocuments
+	27, // 24: n0x.metrics.v1.LiveFrameZero.stale_since:type_name -> google.protobuf.Timestamp
+	27, // 25: n0x.metrics.v1.LiveSample.observed_at:type_name -> google.protobuf.Timestamp
+	28, // 26: n0x.metrics.v1.LiveSample.node_document:type_name -> n0x.control.v1.MetricsDocument
+	28, // 27: n0x.metrics.v1.LiveSample.workload_document:type_name -> n0x.control.v1.MetricsDocument
+	29, // 28: n0x.metrics.v1.LiveSample.active_flows:type_name -> n0x.control.v1.FlowRecord
+	27, // 29: n0x.metrics.v1.LiveHeartbeat.server_time:type_name -> google.protobuf.Timestamp
+	27, // 30: n0x.metrics.v1.LiveHeartbeat.lease_expires_at:type_name -> google.protobuf.Timestamp
+	1,  // 31: n0x.metrics.v1.RequestExportRequest.metrics:type_name -> n0x.metrics.v1.Metric
+	0,  // 32: n0x.metrics.v1.RequestExportRequest.range:type_name -> n0x.metrics.v1.Range
+	5,  // 33: n0x.metrics.v1.RequestExportRequest.format:type_name -> n0x.metrics.v1.ExportFormat
+	6,  // 34: n0x.metrics.v1.RequestExportResponse.status:type_name -> n0x.metrics.v1.ExportStatus
+	27, // 35: n0x.metrics.v1.RequestExportResponse.expires_at:type_name -> google.protobuf.Timestamp
+	6,  // 36: n0x.metrics.v1.GetExportResponse.status:type_name -> n0x.metrics.v1.ExportStatus
+	5,  // 37: n0x.metrics.v1.GetExportResponse.format:type_name -> n0x.metrics.v1.ExportFormat
+	27, // 38: n0x.metrics.v1.GetExportResponse.expires_at:type_name -> google.protobuf.Timestamp
+	9,  // 39: n0x.metrics.v1.MetricsService.GetSeries:input_type -> n0x.metrics.v1.GetSeriesRequest
+	7,  // 40: n0x.metrics.v1.MetricsService.IssueReadGrant:input_type -> n0x.metrics.v1.IssueReadGrantRequest
+	16, // 41: n0x.metrics.v1.MetricsService.IssueLiveLease:input_type -> n0x.metrics.v1.IssueLiveLeaseRequest
+	18, // 42: n0x.metrics.v1.MetricsService.WatchLiveMetrics:input_type -> n0x.metrics.v1.WatchLiveMetricsRequest
+	23, // 43: n0x.metrics.v1.MetricsService.RequestExport:input_type -> n0x.metrics.v1.RequestExportRequest
+	25, // 44: n0x.metrics.v1.MetricsService.GetExport:input_type -> n0x.metrics.v1.GetExportRequest
+	10, // 45: n0x.metrics.v1.MetricsService.GetSeries:output_type -> n0x.metrics.v1.GetSeriesResponse
+	8,  // 46: n0x.metrics.v1.MetricsService.IssueReadGrant:output_type -> n0x.metrics.v1.IssueReadGrantResponse
+	17, // 47: n0x.metrics.v1.MetricsService.IssueLiveLease:output_type -> n0x.metrics.v1.IssueLiveLeaseResponse
+	19, // 48: n0x.metrics.v1.MetricsService.WatchLiveMetrics:output_type -> n0x.metrics.v1.WatchLiveMetricsFrame
+	24, // 49: n0x.metrics.v1.MetricsService.RequestExport:output_type -> n0x.metrics.v1.RequestExportResponse
+	26, // 50: n0x.metrics.v1.MetricsService.GetExport:output_type -> n0x.metrics.v1.GetExportResponse
+	45, // [45:51] is the sub-list for method output_type
+	39, // [39:45] is the sub-list for method input_type
+	39, // [39:39] is the sub-list for extension type_name
+	39, // [39:39] is the sub-list for extension extendee
+	0,  // [0:39] is the sub-list for field type_name
 }
 
 func init() { file_n0x_metrics_v1_metrics_proto_init() }
@@ -1402,15 +2583,30 @@ func file_n0x_metrics_v1_metrics_proto_init() {
 		(*GetSeriesRequest_WorkloadId)(nil),
 		(*GetSeriesRequest_Tenant)(nil),
 	}
+	file_n0x_metrics_v1_metrics_proto_msgTypes[3].OneofWrappers = []any{}
 	file_n0x_metrics_v1_metrics_proto_msgTypes[4].OneofWrappers = []any{}
 	file_n0x_metrics_v1_metrics_proto_msgTypes[5].OneofWrappers = []any{}
+	file_n0x_metrics_v1_metrics_proto_msgTypes[9].OneofWrappers = []any{}
+	file_n0x_metrics_v1_metrics_proto_msgTypes[11].OneofWrappers = []any{}
+	file_n0x_metrics_v1_metrics_proto_msgTypes[12].OneofWrappers = []any{
+		(*WatchLiveMetricsFrame_FrameZero)(nil),
+		(*WatchLiveMetricsFrame_Sample)(nil),
+		(*WatchLiveMetricsFrame_Heartbeat)(nil),
+	}
+	file_n0x_metrics_v1_metrics_proto_msgTypes[13].OneofWrappers = []any{}
+	file_n0x_metrics_v1_metrics_proto_msgTypes[16].OneofWrappers = []any{
+		(*RequestExportRequest_NodeId)(nil),
+		(*RequestExportRequest_WorkloadId)(nil),
+		(*RequestExportRequest_Tenant)(nil),
+	}
+	file_n0x_metrics_v1_metrics_proto_msgTypes[18].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_metrics_v1_metrics_proto_rawDesc), len(file_n0x_metrics_v1_metrics_proto_rawDesc)),
-			NumEnums:      5,
-			NumMessages:   9,
+			NumEnums:      7,
+			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

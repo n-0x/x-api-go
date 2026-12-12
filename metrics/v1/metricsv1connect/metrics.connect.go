@@ -29,6 +29,17 @@ const (
 	// MetricsServiceIssueReadGrantProcedure is the procedure name of the MetricsService's
 	// IssueReadGrant RPC.
 	MetricsServiceIssueReadGrantProcedure = "/n0x.metrics.v1.MetricsService/IssueReadGrant"
+	// MetricsServiceIssueLiveLeaseProcedure is the procedure name of the MetricsService's
+	// IssueLiveLease RPC.
+	MetricsServiceIssueLiveLeaseProcedure = "/n0x.metrics.v1.MetricsService/IssueLiveLease"
+	// MetricsServiceWatchLiveMetricsProcedure is the procedure name of the MetricsService's
+	// WatchLiveMetrics RPC.
+	MetricsServiceWatchLiveMetricsProcedure = "/n0x.metrics.v1.MetricsService/WatchLiveMetrics"
+	// MetricsServiceRequestExportProcedure is the procedure name of the MetricsService's RequestExport
+	// RPC.
+	MetricsServiceRequestExportProcedure = "/n0x.metrics.v1.MetricsService/RequestExport"
+	// MetricsServiceGetExportProcedure is the procedure name of the MetricsService's GetExport RPC.
+	MetricsServiceGetExportProcedure = "/n0x.metrics.v1.MetricsService/GetExport"
 )
 
 var (
@@ -46,6 +57,34 @@ var (
 			Procedure:  MetricsServiceIssueReadGrantProcedure,
 		}
 	})
+	metricsServiceIssueLiveLeaseSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_metrics_v1_metrics_proto.Services().ByName("MetricsService").Methods().ByName("IssueLiveLease"),
+			Procedure:  MetricsServiceIssueLiveLeaseProcedure,
+		}
+	})
+	metricsServiceWatchLiveMetricsSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeServer,
+			Schema:     v1.File_n0x_metrics_v1_metrics_proto.Services().ByName("MetricsService").Methods().ByName("WatchLiveMetrics"),
+			Procedure:  MetricsServiceWatchLiveMetricsProcedure,
+		}
+	})
+	metricsServiceRequestExportSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_metrics_v1_metrics_proto.Services().ByName("MetricsService").Methods().ByName("RequestExport"),
+			Procedure:  MetricsServiceRequestExportProcedure,
+		}
+	})
+	metricsServiceGetExportSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_metrics_v1_metrics_proto.Services().ByName("MetricsService").Methods().ByName("GetExport"),
+			Procedure:  MetricsServiceGetExportProcedure,
+		}
+	})
 )
 
 // MetricsServiceClient is a client for the n0x.metrics.v1.MetricsService service.
@@ -57,12 +96,44 @@ type MetricsServiceClient interface {
 	// Mints a short-lived Ed25519 read grant for browser/console access to
 	// Cloudflare Edge R2 trailing-window metrics blocks (ADR 0047 D3).
 	IssueReadGrant(context.Context, *v1.IssueReadGrantRequest) (*v1.IssueReadGrantResponse, error)
+	// Mints a short-lived lease for same-origin live metrics streaming via
+	// n0x-livemetrics (ADR 0047 D4).
+	IssueLiveLease(context.Context, *v1.IssueLiveLeaseRequest) (*v1.IssueLiveLeaseResponse, error)
+	// Streams Frame 0 (open and unconfirmed closed hours), coalesced 1s live
+	// samples, and heartbeats from n0x-livemetrics (ADR 0047 D4).
+	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+	WatchLiveMetrics(context.Context, *v1.WatchLiveMetricsRequest) (MetricsServiceWatchLiveMetricsClientStream, error)
+	// Requests an asynchronous Tier D metrics export written to R2 (ADR 0047 D4).
+	RequestExport(context.Context, *v1.RequestExportRequest) (*v1.RequestExportResponse, error)
+	// Checks status and presigned download metadata for a Tier D export (ADR 0047 D4).
+	GetExport(context.Context, *v1.GetExportRequest) (*v1.GetExportResponse, error)
 }
 
 // NewMetricsServiceClient constructs a client for the n0x.metrics.v1.MetricsService service.
 // Multiple service clients may share a single connect.Client.
 func NewMetricsServiceClient(client *connect.Client) MetricsServiceClient {
 	return &metricsServiceClient{client: client}
+}
+
+// MetricsServiceWatchLiveMetricsClientStream is the client stream for the MetricsService's
+// WatchLiveMetrics RPC.
+type MetricsServiceWatchLiveMetricsClientStream struct {
+	stream connect.ClientStream
+}
+
+// Receive returns the next response message from the server.
+func (s MetricsServiceWatchLiveMetricsClientStream) Receive() (*v1.WatchLiveMetricsFrame, error) {
+	var res v1.WatchLiveMetricsFrame
+	if err := s.stream.Receive(&res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+// Close releases the stream's resources. It is idempotent and is typically deferred to clean up a
+// stream abandoned before io.EOF.
+func (s MetricsServiceWatchLiveMetricsClientStream) Close() error {
+	return s.stream.Close()
 }
 
 // MetricsServiceHandler is an implementation of the n0x.metrics.v1.MetricsService service.
@@ -74,6 +145,17 @@ type MetricsServiceHandler interface {
 	// Mints a short-lived Ed25519 read grant for browser/console access to
 	// Cloudflare Edge R2 trailing-window metrics blocks (ADR 0047 D3).
 	IssueReadGrant(context.Context, *v1.IssueReadGrantRequest) (*v1.IssueReadGrantResponse, error)
+	// Mints a short-lived lease for same-origin live metrics streaming via
+	// n0x-livemetrics (ADR 0047 D4).
+	IssueLiveLease(context.Context, *v1.IssueLiveLeaseRequest) (*v1.IssueLiveLeaseResponse, error)
+	// Streams Frame 0 (open and unconfirmed closed hours), coalesced 1s live
+	// samples, and heartbeats from n0x-livemetrics (ADR 0047 D4).
+	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+	WatchLiveMetrics(context.Context, *v1.WatchLiveMetricsRequest, MetricsServiceWatchLiveMetricsServerStream) error
+	// Requests an asynchronous Tier D metrics export written to R2 (ADR 0047 D4).
+	RequestExport(context.Context, *v1.RequestExportRequest) (*v1.RequestExportResponse, error)
+	// Checks status and presigned download metadata for a Tier D export (ADR 0047 D4).
+	GetExport(context.Context, *v1.GetExportRequest) (*v1.GetExportResponse, error)
 }
 
 // RegisterMetricsServiceHandler registers svc as the n0x.metrics.v1.MetricsService implementation
@@ -83,7 +165,27 @@ func RegisterMetricsServiceHandler(server *connect.Server, svc MetricsServiceHan
 	server.Register(
 		connect.Method{Spec: metricsServiceGetSeriesSpec(), Handler: adapter.getSeries},
 		connect.Method{Spec: metricsServiceIssueReadGrantSpec(), Handler: adapter.issueReadGrant},
+		connect.Method{Spec: metricsServiceIssueLiveLeaseSpec(), Handler: adapter.issueLiveLease},
+		connect.Method{Spec: metricsServiceWatchLiveMetricsSpec(), Handler: adapter.watchLiveMetrics},
+		connect.Method{Spec: metricsServiceRequestExportSpec(), Handler: adapter.requestExport},
+		connect.Method{Spec: metricsServiceGetExportSpec(), Handler: adapter.getExport},
 	)
+}
+
+// MetricsServiceWatchLiveMetricsServerStream is the server stream for the MetricsService's
+// WatchLiveMetrics RPC.
+type MetricsServiceWatchLiveMetricsServerStream struct {
+	stream connect.ServerStream
+}
+
+// SendHeaders flushes the response headers without a message. The first Send does this implicitly.
+func (s MetricsServiceWatchLiveMetricsServerStream) SendHeaders() error {
+	return s.stream.SendHeaders()
+}
+
+// Send sends a response message to the client.
+func (s MetricsServiceWatchLiveMetricsServerStream) Send(res *v1.WatchLiveMetricsFrame) error {
+	return s.stream.Send(res)
 }
 
 // UnimplementedMetricsServiceHandler returns CodeUnimplemented from all methods.
@@ -95,6 +197,22 @@ func (UnimplementedMetricsServiceHandler) GetSeries(context.Context, *v1.GetSeri
 
 func (UnimplementedMetricsServiceHandler) IssueReadGrant(context.Context, *v1.IssueReadGrantRequest) (*v1.IssueReadGrantResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.metrics.v1.MetricsService.IssueReadGrant is not implemented")
+}
+
+func (UnimplementedMetricsServiceHandler) IssueLiveLease(context.Context, *v1.IssueLiveLeaseRequest) (*v1.IssueLiveLeaseResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.metrics.v1.MetricsService.IssueLiveLease is not implemented")
+}
+
+func (UnimplementedMetricsServiceHandler) WatchLiveMetrics(context.Context, *v1.WatchLiveMetricsRequest, MetricsServiceWatchLiveMetricsServerStream) error {
+	return connect.NewError(connect.CodeUnimplemented, "n0x.metrics.v1.MetricsService.WatchLiveMetrics is not implemented")
+}
+
+func (UnimplementedMetricsServiceHandler) RequestExport(context.Context, *v1.RequestExportRequest) (*v1.RequestExportResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.metrics.v1.MetricsService.RequestExport is not implemented")
+}
+
+func (UnimplementedMetricsServiceHandler) GetExport(context.Context, *v1.GetExportRequest) (*v1.GetExportResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.metrics.v1.MetricsService.GetExport is not implemented")
 }
 
 type metricsServiceClient struct {
@@ -112,6 +230,38 @@ func (c *metricsServiceClient) GetSeries(ctx context.Context, req *v1.GetSeriesR
 func (c *metricsServiceClient) IssueReadGrant(ctx context.Context, req *v1.IssueReadGrantRequest) (*v1.IssueReadGrantResponse, error) {
 	var res v1.IssueReadGrantResponse
 	if err := c.client.CallUnary(ctx, metricsServiceIssueReadGrantSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *metricsServiceClient) IssueLiveLease(ctx context.Context, req *v1.IssueLiveLeaseRequest) (*v1.IssueLiveLeaseResponse, error) {
+	var res v1.IssueLiveLeaseResponse
+	if err := c.client.CallUnary(ctx, metricsServiceIssueLiveLeaseSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *metricsServiceClient) WatchLiveMetrics(ctx context.Context, req *v1.WatchLiveMetricsRequest) (MetricsServiceWatchLiveMetricsClientStream, error) {
+	stream, err := c.client.CallServerStream(ctx, metricsServiceWatchLiveMetricsSpec(), req)
+	if err != nil {
+		return MetricsServiceWatchLiveMetricsClientStream{}, err
+	}
+	return MetricsServiceWatchLiveMetricsClientStream{stream: stream}, nil
+}
+
+func (c *metricsServiceClient) RequestExport(ctx context.Context, req *v1.RequestExportRequest) (*v1.RequestExportResponse, error) {
+	var res v1.RequestExportResponse
+	if err := c.client.CallUnary(ctx, metricsServiceRequestExportSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *metricsServiceClient) GetExport(ctx context.Context, req *v1.GetExportRequest) (*v1.GetExportResponse, error) {
+	var res v1.GetExportResponse
+	if err := c.client.CallUnary(ctx, metricsServiceGetExportSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -137,6 +287,50 @@ func (h metricsServiceHandler) issueReadGrant(ctx context.Context, _ connect.Spe
 		return err
 	}
 	res, err := h.svc.IssueReadGrant(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h metricsServiceHandler) issueLiveLease(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.IssueLiveLeaseRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.IssueLiveLease(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h metricsServiceHandler) watchLiveMetrics(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.WatchLiveMetricsRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	return h.svc.WatchLiveMetrics(ctx, &req, MetricsServiceWatchLiveMetricsServerStream{stream: stream})
+}
+
+func (h metricsServiceHandler) requestExport(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.RequestExportRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.RequestExport(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h metricsServiceHandler) getExport(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.GetExportRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.GetExport(ctx, &req)
 	if err != nil {
 		return err
 	}
