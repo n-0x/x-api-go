@@ -39,6 +39,9 @@ const (
 	// confirmar; nunca la ejecuta.
 	OperationKind_OPERATION_KIND_EFFECT OperationKind = 3
 	// Solo una persona, desde la consola. No aparece en search; call la rechaza.
+	// Tampoco la ejecuta AUTOMATE ni ningun token delegado, de asignacion o de
+	// clave de API. Un RPC documentado como solo para personas es PERSON_ONLY
+	// (PERSON_ONLY_OPERATIONS en scripts/check-catalog.mjs).
 	OperationKind_OPERATION_KIND_PERSON_ONLY OperationKind = 4
 	// Fuera del asistente. No aparece en search; call la rechaza.
 	OperationKind_OPERATION_KIND_EXCLUDED OperationKind = 5

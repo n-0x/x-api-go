@@ -79,6 +79,8 @@ type IdentitiesServiceClient interface {
 	// Requires identities.quarantine; automatic assignment actions are future work.
 	QuarantineIdentity(ctx context.Context, in *QuarantineIdentityRequest, opts ...grpc.CallOption) (*QuarantineIdentityResponse, error)
 	// Human callers only, including reversal of a future assignment change.
+	// PERSON_ONLY: never a delegated token, an AUTOMATE conversation or an
+	// assignment.
 	ReleaseIdentityQuarantine(ctx context.Context, in *ReleaseIdentityQuarantineRequest, opts ...grpc.CallOption) (*ReleaseIdentityQuarantineResponse, error)
 	DeactivateIdentity(ctx context.Context, in *DeactivateIdentityRequest, opts ...grpc.CallOption) (*DeactivateIdentityResponse, error)
 	ListGroups(ctx context.Context, in *ListGroupsRequest, opts ...grpc.CallOption) (*ListGroupsResponse, error)
@@ -345,6 +347,8 @@ type IdentitiesServiceServer interface {
 	// Requires identities.quarantine; automatic assignment actions are future work.
 	QuarantineIdentity(context.Context, *QuarantineIdentityRequest) (*QuarantineIdentityResponse, error)
 	// Human callers only, including reversal of a future assignment change.
+	// PERSON_ONLY: never a delegated token, an AUTOMATE conversation or an
+	// assignment.
 	ReleaseIdentityQuarantine(context.Context, *ReleaseIdentityQuarantineRequest) (*ReleaseIdentityQuarantineResponse, error)
 	DeactivateIdentity(context.Context, *DeactivateIdentityRequest) (*DeactivateIdentityResponse, error)
 	ListGroups(context.Context, *ListGroupsRequest) (*ListGroupsResponse, error)

@@ -2344,7 +2344,7 @@ const file_n0x_playbook_v1_playbook_proto_rawDesc = "" +
 	"request_id\x18\x04 \x01(\tR\trequestId\x12\x12\n" +
 	"\x04note\x18\x05 \x01(\tR\x04note\"K\n" +
 	"\x15DecideFindingResponse\x122\n" +
-	"\afinding\x18\x01 \x01(\v2\x18.n0x.playbook.v1.FindingR\afinding2\xd8\x05\n" +
+	"\afinding\x18\x01 \x01(\v2\x18.n0x.playbook.v1.FindingR\afinding2\xdd\x05\n" +
 	"\x0fPlaybookService\x12^\n" +
 	"\rListPlaybooks\x12%.n0x.playbook.v1.ListPlaybooksRequest\x1a&.n0x.playbook.v1.ListPlaybooksResponse\x12^\n" +
 	"\rCreateRoutine\x12%.n0x.playbook.v1.CreateRoutineRequest\x1a&.n0x.playbook.v1.CreateRoutineResponse\x12[\n" +
@@ -2353,7 +2353,7 @@ const file_n0x_playbook_v1_playbook_proto_rawDesc = "" +
 	"\x06GetRun\x12\x1e.n0x.playbook.v1.GetRunRequest\x1a\x1f.n0x.playbook.v1.GetRunResponse\x12O\n" +
 	"\bListRuns\x12 .n0x.playbook.v1.ListRunsRequest\x1a!.n0x.playbook.v1.ListRunsResponse\x12[\n" +
 	"\fListFindings\x12$.n0x.playbook.v1.ListFindingsRequest\x1a%.n0x.playbook.v1.ListFindingsResponse\x12^\n" +
-	"\rDecideFinding\x12%.n0x.playbook.v1.DecideFindingRequest\x1a&.n0x.playbook.v1.DecideFindingResponseB1Z/github.com/n-0x/x-api-go/playbook/v1;playbookv1b\x06proto3"
+	"\rDecideFinding\x12%.n0x.playbook.v1.DecideFindingRequest\x1a&.n0x.playbook.v1.DecideFindingResponse\x1a\x03\x88\x02\x01B1Z/github.com/n-0x/x-api-go/playbook/v1;playbookv1b\x06proto3"
 
 var (
 	file_n0x_playbook_v1_playbook_proto_rawDescOnce sync.Once

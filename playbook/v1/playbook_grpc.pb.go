@@ -32,6 +32,8 @@ const (
 // PlaybookServiceClient is the client API for PlaybookService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+//
+// Deprecated: Do not use.
 type PlaybookServiceClient interface {
 	ListPlaybooks(ctx context.Context, in *ListPlaybooksRequest, opts ...grpc.CallOption) (*ListPlaybooksResponse, error)
 	CreateRoutine(ctx context.Context, in *CreateRoutineRequest, opts ...grpc.CallOption) (*CreateRoutineResponse, error)
@@ -47,6 +49,7 @@ type playbookServiceClient struct {
 	cc grpc.ClientConnInterface
 }
 
+// Deprecated: Do not use.
 func NewPlaybookServiceClient(cc grpc.ClientConnInterface) PlaybookServiceClient {
 	return &playbookServiceClient{cc}
 }
@@ -134,6 +137,8 @@ func (c *playbookServiceClient) DecideFinding(ctx context.Context, in *DecideFin
 // PlaybookServiceServer is the server API for PlaybookService service.
 // All implementations must embed UnimplementedPlaybookServiceServer
 // for forward compatibility.
+//
+// Deprecated: Do not use.
 type PlaybookServiceServer interface {
 	ListPlaybooks(context.Context, *ListPlaybooksRequest) (*ListPlaybooksResponse, error)
 	CreateRoutine(context.Context, *CreateRoutineRequest) (*CreateRoutineResponse, error)
@@ -187,6 +192,7 @@ type UnsafePlaybookServiceServer interface {
 	mustEmbedUnimplementedPlaybookServiceServer()
 }
 
+// Deprecated: Do not use.
 func RegisterPlaybookServiceServer(s grpc.ServiceRegistrar, srv PlaybookServiceServer) {
 	// If the following call pancis, it indicates UnimplementedPlaybookServiceServer was
 	// embedded by pointer and is nil.  This will cause panics if an

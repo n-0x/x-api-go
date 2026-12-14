@@ -41,6 +41,15 @@ const (
 	// AssignmentsRunServiceCreateAssignmentTriggerProcedure is the procedure name of the
 	// AssignmentsRunService's CreateAssignmentTrigger RPC.
 	AssignmentsRunServiceCreateAssignmentTriggerProcedure = "/n0x.assignments.v2.AssignmentsRunService/CreateAssignmentTrigger"
+	// AssignmentsRunServiceListAssignmentTriggersProcedure is the procedure name of the
+	// AssignmentsRunService's ListAssignmentTriggers RPC.
+	AssignmentsRunServiceListAssignmentTriggersProcedure = "/n0x.assignments.v2.AssignmentsRunService/ListAssignmentTriggers"
+	// AssignmentsRunServiceUpdateAssignmentTriggerProcedure is the procedure name of the
+	// AssignmentsRunService's UpdateAssignmentTrigger RPC.
+	AssignmentsRunServiceUpdateAssignmentTriggerProcedure = "/n0x.assignments.v2.AssignmentsRunService/UpdateAssignmentTrigger"
+	// AssignmentsRunServiceDeleteAssignmentTriggerProcedure is the procedure name of the
+	// AssignmentsRunService's DeleteAssignmentTrigger RPC.
+	AssignmentsRunServiceDeleteAssignmentTriggerProcedure = "/n0x.assignments.v2.AssignmentsRunService/DeleteAssignmentTrigger"
 	// AssignmentsInitiativeServiceListInitiativesProcedure is the procedure name of the
 	// AssignmentsInitiativeService's ListInitiatives RPC.
 	AssignmentsInitiativeServiceListInitiativesProcedure = "/n0x.assignments.v2.AssignmentsInitiativeService/ListInitiatives"
@@ -68,6 +77,12 @@ const (
 	// AssignmentsInitiativeServiceUpdateAutonomyProfileProcedure is the procedure name of the
 	// AssignmentsInitiativeService's UpdateAutonomyProfile RPC.
 	AssignmentsInitiativeServiceUpdateAutonomyProfileProcedure = "/n0x.assignments.v2.AssignmentsInitiativeService/UpdateAutonomyProfile"
+	// AssignmentsInitiativeServiceGetDelegationProposalProcedure is the procedure name of the
+	// AssignmentsInitiativeService's GetDelegationProposal RPC.
+	AssignmentsInitiativeServiceGetDelegationProposalProcedure = "/n0x.assignments.v2.AssignmentsInitiativeService/GetDelegationProposal"
+	// AssignmentsInitiativeServiceConfirmDelegationProcedure is the procedure name of the
+	// AssignmentsInitiativeService's ConfirmDelegation RPC.
+	AssignmentsInitiativeServiceConfirmDelegationProcedure = "/n0x.assignments.v2.AssignmentsInitiativeService/ConfirmDelegation"
 	// AssignmentsMemoryServiceListMemoryEntriesProcedure is the procedure name of the
 	// AssignmentsMemoryService's ListMemoryEntries RPC.
 	AssignmentsMemoryServiceListMemoryEntriesProcedure = "/n0x.assignments.v2.AssignmentsMemoryService/ListMemoryEntries"
@@ -116,6 +131,27 @@ var (
 			Procedure:  AssignmentsRunServiceCreateAssignmentTriggerProcedure,
 		}
 	})
+	assignmentsRunServiceListAssignmentTriggersSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v2.File_n0x_assignments_v2_assignments_proto.Services().ByName("AssignmentsRunService").Methods().ByName("ListAssignmentTriggers"),
+			Procedure:  AssignmentsRunServiceListAssignmentTriggersProcedure,
+		}
+	})
+	assignmentsRunServiceUpdateAssignmentTriggerSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v2.File_n0x_assignments_v2_assignments_proto.Services().ByName("AssignmentsRunService").Methods().ByName("UpdateAssignmentTrigger"),
+			Procedure:  AssignmentsRunServiceUpdateAssignmentTriggerProcedure,
+		}
+	})
+	assignmentsRunServiceDeleteAssignmentTriggerSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v2.File_n0x_assignments_v2_assignments_proto.Services().ByName("AssignmentsRunService").Methods().ByName("DeleteAssignmentTrigger"),
+			Procedure:  AssignmentsRunServiceDeleteAssignmentTriggerProcedure,
+		}
+	})
 )
 
 // AssignmentsRunServiceClient is a client for the n0x.assignments.v2.AssignmentsRunService service.
@@ -123,6 +159,9 @@ type AssignmentsRunServiceClient interface {
 	ListAssignmentRuns(context.Context, *v2.ListAssignmentRunsRequest) (*v2.ListAssignmentRunsResponse, error)
 	ListAssignmentRunStepLogs(context.Context, *v2.ListAssignmentRunStepLogsRequest) (*v2.ListAssignmentRunStepLogsResponse, error)
 	CreateAssignmentTrigger(context.Context, *v2.CreateAssignmentTriggerRequest) (*v2.CreateAssignmentTriggerResponse, error)
+	ListAssignmentTriggers(context.Context, *v2.ListAssignmentTriggersRequest) (*v2.ListAssignmentTriggersResponse, error)
+	UpdateAssignmentTrigger(context.Context, *v2.UpdateAssignmentTriggerRequest) (*v2.UpdateAssignmentTriggerResponse, error)
+	DeleteAssignmentTrigger(context.Context, *v2.DeleteAssignmentTriggerRequest) (*v2.DeleteAssignmentTriggerResponse, error)
 }
 
 // NewAssignmentsRunServiceClient constructs a client for the
@@ -138,6 +177,9 @@ type AssignmentsRunServiceHandler interface {
 	ListAssignmentRuns(context.Context, *v2.ListAssignmentRunsRequest) (*v2.ListAssignmentRunsResponse, error)
 	ListAssignmentRunStepLogs(context.Context, *v2.ListAssignmentRunStepLogsRequest) (*v2.ListAssignmentRunStepLogsResponse, error)
 	CreateAssignmentTrigger(context.Context, *v2.CreateAssignmentTriggerRequest) (*v2.CreateAssignmentTriggerResponse, error)
+	ListAssignmentTriggers(context.Context, *v2.ListAssignmentTriggersRequest) (*v2.ListAssignmentTriggersResponse, error)
+	UpdateAssignmentTrigger(context.Context, *v2.UpdateAssignmentTriggerRequest) (*v2.UpdateAssignmentTriggerResponse, error)
+	DeleteAssignmentTrigger(context.Context, *v2.DeleteAssignmentTriggerRequest) (*v2.DeleteAssignmentTriggerResponse, error)
 }
 
 // RegisterAssignmentsRunServiceHandler registers svc as the
@@ -148,6 +190,9 @@ func RegisterAssignmentsRunServiceHandler(server *connect.Server, svc Assignment
 		connect.Method{Spec: assignmentsRunServiceListAssignmentRunsSpec(), Handler: adapter.listAssignmentRuns},
 		connect.Method{Spec: assignmentsRunServiceListAssignmentRunStepLogsSpec(), Handler: adapter.listAssignmentRunStepLogs},
 		connect.Method{Spec: assignmentsRunServiceCreateAssignmentTriggerSpec(), Handler: adapter.createAssignmentTrigger},
+		connect.Method{Spec: assignmentsRunServiceListAssignmentTriggersSpec(), Handler: adapter.listAssignmentTriggers},
+		connect.Method{Spec: assignmentsRunServiceUpdateAssignmentTriggerSpec(), Handler: adapter.updateAssignmentTrigger},
+		connect.Method{Spec: assignmentsRunServiceDeleteAssignmentTriggerSpec(), Handler: adapter.deleteAssignmentTrigger},
 	)
 }
 
@@ -164,6 +209,18 @@ func (UnimplementedAssignmentsRunServiceHandler) ListAssignmentRunStepLogs(conte
 
 func (UnimplementedAssignmentsRunServiceHandler) CreateAssignmentTrigger(context.Context, *v2.CreateAssignmentTriggerRequest) (*v2.CreateAssignmentTriggerResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.assignments.v2.AssignmentsRunService.CreateAssignmentTrigger is not implemented")
+}
+
+func (UnimplementedAssignmentsRunServiceHandler) ListAssignmentTriggers(context.Context, *v2.ListAssignmentTriggersRequest) (*v2.ListAssignmentTriggersResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.assignments.v2.AssignmentsRunService.ListAssignmentTriggers is not implemented")
+}
+
+func (UnimplementedAssignmentsRunServiceHandler) UpdateAssignmentTrigger(context.Context, *v2.UpdateAssignmentTriggerRequest) (*v2.UpdateAssignmentTriggerResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.assignments.v2.AssignmentsRunService.UpdateAssignmentTrigger is not implemented")
+}
+
+func (UnimplementedAssignmentsRunServiceHandler) DeleteAssignmentTrigger(context.Context, *v2.DeleteAssignmentTriggerRequest) (*v2.DeleteAssignmentTriggerResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.assignments.v2.AssignmentsRunService.DeleteAssignmentTrigger is not implemented")
 }
 
 type assignmentsRunServiceClient struct {
@@ -189,6 +246,30 @@ func (c *assignmentsRunServiceClient) ListAssignmentRunStepLogs(ctx context.Cont
 func (c *assignmentsRunServiceClient) CreateAssignmentTrigger(ctx context.Context, req *v2.CreateAssignmentTriggerRequest) (*v2.CreateAssignmentTriggerResponse, error) {
 	var res v2.CreateAssignmentTriggerResponse
 	if err := c.client.CallUnary(ctx, assignmentsRunServiceCreateAssignmentTriggerSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *assignmentsRunServiceClient) ListAssignmentTriggers(ctx context.Context, req *v2.ListAssignmentTriggersRequest) (*v2.ListAssignmentTriggersResponse, error) {
+	var res v2.ListAssignmentTriggersResponse
+	if err := c.client.CallUnary(ctx, assignmentsRunServiceListAssignmentTriggersSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *assignmentsRunServiceClient) UpdateAssignmentTrigger(ctx context.Context, req *v2.UpdateAssignmentTriggerRequest) (*v2.UpdateAssignmentTriggerResponse, error) {
+	var res v2.UpdateAssignmentTriggerResponse
+	if err := c.client.CallUnary(ctx, assignmentsRunServiceUpdateAssignmentTriggerSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *assignmentsRunServiceClient) DeleteAssignmentTrigger(ctx context.Context, req *v2.DeleteAssignmentTriggerRequest) (*v2.DeleteAssignmentTriggerResponse, error) {
+	var res v2.DeleteAssignmentTriggerResponse
+	if err := c.client.CallUnary(ctx, assignmentsRunServiceDeleteAssignmentTriggerSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -226,6 +307,42 @@ func (h assignmentsRunServiceHandler) createAssignmentTrigger(ctx context.Contex
 		return err
 	}
 	res, err := h.svc.CreateAssignmentTrigger(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h assignmentsRunServiceHandler) listAssignmentTriggers(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v2.ListAssignmentTriggersRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.ListAssignmentTriggers(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h assignmentsRunServiceHandler) updateAssignmentTrigger(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v2.UpdateAssignmentTriggerRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.UpdateAssignmentTrigger(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h assignmentsRunServiceHandler) deleteAssignmentTrigger(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v2.DeleteAssignmentTriggerRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.DeleteAssignmentTrigger(ctx, &req)
 	if err != nil {
 		return err
 	}
@@ -296,6 +413,20 @@ var (
 			Procedure:  AssignmentsInitiativeServiceUpdateAutonomyProfileProcedure,
 		}
 	})
+	assignmentsInitiativeServiceGetDelegationProposalSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v2.File_n0x_assignments_v2_assignments_proto.Services().ByName("AssignmentsInitiativeService").Methods().ByName("GetDelegationProposal"),
+			Procedure:  AssignmentsInitiativeServiceGetDelegationProposalProcedure,
+		}
+	})
+	assignmentsInitiativeServiceConfirmDelegationSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v2.File_n0x_assignments_v2_assignments_proto.Services().ByName("AssignmentsInitiativeService").Methods().ByName("ConfirmDelegation"),
+			Procedure:  AssignmentsInitiativeServiceConfirmDelegationProcedure,
+		}
+	})
 )
 
 // AssignmentsInitiativeServiceClient is a client for the
@@ -310,6 +441,8 @@ type AssignmentsInitiativeServiceClient interface {
 	RespondAutonomyProposal(context.Context, *v2.RespondAutonomyProposalRequest) (*v2.RespondAutonomyProposalResponse, error)
 	GetAutonomyProfile(context.Context, *v2.GetAutonomyProfileRequest) (*v2.GetAutonomyProfileResponse, error)
 	UpdateAutonomyProfile(context.Context, *v2.UpdateAutonomyProfileRequest) (*v2.UpdateAutonomyProfileResponse, error)
+	GetDelegationProposal(context.Context, *v2.GetDelegationProposalRequest) (*v2.GetDelegationProposalResponse, error)
+	ConfirmDelegation(context.Context, *v2.ConfirmDelegationRequest) (*v2.ConfirmDelegationResponse, error)
 }
 
 // NewAssignmentsInitiativeServiceClient constructs a client for the
@@ -352,6 +485,8 @@ type AssignmentsInitiativeServiceHandler interface {
 	RespondAutonomyProposal(context.Context, *v2.RespondAutonomyProposalRequest) (*v2.RespondAutonomyProposalResponse, error)
 	GetAutonomyProfile(context.Context, *v2.GetAutonomyProfileRequest) (*v2.GetAutonomyProfileResponse, error)
 	UpdateAutonomyProfile(context.Context, *v2.UpdateAutonomyProfileRequest) (*v2.UpdateAutonomyProfileResponse, error)
+	GetDelegationProposal(context.Context, *v2.GetDelegationProposalRequest) (*v2.GetDelegationProposalResponse, error)
+	ConfirmDelegation(context.Context, *v2.ConfirmDelegationRequest) (*v2.ConfirmDelegationResponse, error)
 }
 
 // RegisterAssignmentsInitiativeServiceHandler registers svc as the
@@ -368,6 +503,8 @@ func RegisterAssignmentsInitiativeServiceHandler(server *connect.Server, svc Ass
 		connect.Method{Spec: assignmentsInitiativeServiceRespondAutonomyProposalSpec(), Handler: adapter.respondAutonomyProposal},
 		connect.Method{Spec: assignmentsInitiativeServiceGetAutonomyProfileSpec(), Handler: adapter.getAutonomyProfile},
 		connect.Method{Spec: assignmentsInitiativeServiceUpdateAutonomyProfileSpec(), Handler: adapter.updateAutonomyProfile},
+		connect.Method{Spec: assignmentsInitiativeServiceGetDelegationProposalSpec(), Handler: adapter.getDelegationProposal},
+		connect.Method{Spec: assignmentsInitiativeServiceConfirmDelegationSpec(), Handler: adapter.confirmDelegation},
 	)
 }
 
@@ -424,6 +561,14 @@ func (UnimplementedAssignmentsInitiativeServiceHandler) GetAutonomyProfile(conte
 
 func (UnimplementedAssignmentsInitiativeServiceHandler) UpdateAutonomyProfile(context.Context, *v2.UpdateAutonomyProfileRequest) (*v2.UpdateAutonomyProfileResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.assignments.v2.AssignmentsInitiativeService.UpdateAutonomyProfile is not implemented")
+}
+
+func (UnimplementedAssignmentsInitiativeServiceHandler) GetDelegationProposal(context.Context, *v2.GetDelegationProposalRequest) (*v2.GetDelegationProposalResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.assignments.v2.AssignmentsInitiativeService.GetDelegationProposal is not implemented")
+}
+
+func (UnimplementedAssignmentsInitiativeServiceHandler) ConfirmDelegation(context.Context, *v2.ConfirmDelegationRequest) (*v2.ConfirmDelegationResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.assignments.v2.AssignmentsInitiativeService.ConfirmDelegation is not implemented")
 }
 
 type assignmentsInitiativeServiceClient struct {
@@ -497,6 +642,22 @@ func (c *assignmentsInitiativeServiceClient) GetAutonomyProfile(ctx context.Cont
 func (c *assignmentsInitiativeServiceClient) UpdateAutonomyProfile(ctx context.Context, req *v2.UpdateAutonomyProfileRequest) (*v2.UpdateAutonomyProfileResponse, error) {
 	var res v2.UpdateAutonomyProfileResponse
 	if err := c.client.CallUnary(ctx, assignmentsInitiativeServiceUpdateAutonomyProfileSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *assignmentsInitiativeServiceClient) GetDelegationProposal(ctx context.Context, req *v2.GetDelegationProposalRequest) (*v2.GetDelegationProposalResponse, error) {
+	var res v2.GetDelegationProposalResponse
+	if err := c.client.CallUnary(ctx, assignmentsInitiativeServiceGetDelegationProposalSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *assignmentsInitiativeServiceClient) ConfirmDelegation(ctx context.Context, req *v2.ConfirmDelegationRequest) (*v2.ConfirmDelegationResponse, error) {
+	var res v2.ConfirmDelegationResponse
+	if err := c.client.CallUnary(ctx, assignmentsInitiativeServiceConfirmDelegationSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -604,6 +765,30 @@ func (h assignmentsInitiativeServiceHandler) updateAutonomyProfile(ctx context.C
 		return err
 	}
 	res, err := h.svc.UpdateAutonomyProfile(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h assignmentsInitiativeServiceHandler) getDelegationProposal(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v2.GetDelegationProposalRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.GetDelegationProposal(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h assignmentsInitiativeServiceHandler) confirmDelegation(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v2.ConfirmDelegationRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.ConfirmDelegation(ctx, &req)
 	if err != nil {
 		return err
 	}

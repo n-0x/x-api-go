@@ -7,6 +7,7 @@
 package internalv1
 
 import (
+	v11 "github.com/n-0x/x-api-go/assistant/v1"
 	v1 "github.com/n-0x/x-api-go/auth/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -71,6 +72,55 @@ func (x ServiceAccountBootstrapSource) Number() protoreflect.EnumNumber {
 // Deprecated: Use ServiceAccountBootstrapSource.Descriptor instead.
 func (ServiceAccountBootstrapSource) EnumDescriptor() ([]byte, []int) {
 	return file_n0x_internal_v1_internal_proto_rawDescGZIP(), []int{0}
+}
+
+type InitiativeOutboxOperation int32
+
+const (
+	InitiativeOutboxOperation_INITIATIVE_OUTBOX_OPERATION_UNSPECIFIED InitiativeOutboxOperation = 0
+	InitiativeOutboxOperation_INITIATIVE_OUTBOX_OPERATION_SEED        InitiativeOutboxOperation = 1
+	InitiativeOutboxOperation_INITIATIVE_OUTBOX_OPERATION_APPEND      InitiativeOutboxOperation = 2
+)
+
+// Enum value maps for InitiativeOutboxOperation.
+var (
+	InitiativeOutboxOperation_name = map[int32]string{
+		0: "INITIATIVE_OUTBOX_OPERATION_UNSPECIFIED",
+		1: "INITIATIVE_OUTBOX_OPERATION_SEED",
+		2: "INITIATIVE_OUTBOX_OPERATION_APPEND",
+	}
+	InitiativeOutboxOperation_value = map[string]int32{
+		"INITIATIVE_OUTBOX_OPERATION_UNSPECIFIED": 0,
+		"INITIATIVE_OUTBOX_OPERATION_SEED":        1,
+		"INITIATIVE_OUTBOX_OPERATION_APPEND":      2,
+	}
+)
+
+func (x InitiativeOutboxOperation) Enum() *InitiativeOutboxOperation {
+	p := new(InitiativeOutboxOperation)
+	*p = x
+	return p
+}
+
+func (x InitiativeOutboxOperation) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (InitiativeOutboxOperation) Descriptor() protoreflect.EnumDescriptor {
+	return file_n0x_internal_v1_internal_proto_enumTypes[1].Descriptor()
+}
+
+func (InitiativeOutboxOperation) Type() protoreflect.EnumType {
+	return &file_n0x_internal_v1_internal_proto_enumTypes[1]
+}
+
+func (x InitiativeOutboxOperation) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use InitiativeOutboxOperation.Descriptor instead.
+func (InitiativeOutboxOperation) EnumDescriptor() ([]byte, []int) {
+	return file_n0x_internal_v1_internal_proto_rawDescGZIP(), []int{1}
 }
 
 type Restrictions struct {
@@ -3669,11 +3719,495 @@ func (x *SyncAutonomyGrantResponse) GetGrant() *AutonomyGrantRecord {
 	return nil
 }
 
+type InitiativeConversationOutboxEntry struct {
+	state                  protoimpl.MessageState    `protogen:"open.v1"`
+	OutboxId               string                    `protobuf:"bytes,1,opt,name=outbox_id,json=outboxId,proto3" json:"outbox_id,omitempty"`
+	Sequence               uint64                    `protobuf:"varint,2,opt,name=sequence,proto3" json:"sequence,omitempty"`
+	AccountId              string                    `protobuf:"bytes,3,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId               string                    `protobuf:"bytes,4,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	InitiativeId           string                    `protobuf:"bytes,5,opt,name=initiative_id,json=initiativeId,proto3" json:"initiative_id,omitempty"`
+	ReservedConversationId string                    `protobuf:"bytes,6,opt,name=reserved_conversation_id,json=reservedConversationId,proto3" json:"reserved_conversation_id,omitempty"`
+	Operation              InitiativeOutboxOperation `protobuf:"varint,7,opt,name=operation,proto3,enum=n0x.internal.v1.InitiativeOutboxOperation" json:"operation,omitempty"`
+	Origin                 *v11.ConversationOrigin   `protobuf:"bytes,8,opt,name=origin,proto3" json:"origin,omitempty"`
+	Title                  string                    `protobuf:"bytes,9,opt,name=title,proto3" json:"title,omitempty"`
+	SummaryText            string                    `protobuf:"bytes,10,opt,name=summary_text,json=summaryText,proto3" json:"summary_text,omitempty"`
+	EvidenceArtifacts      []*v11.CanvasArtifact     `protobuf:"bytes,11,rep,name=evidence_artifacts,json=evidenceArtifacts,proto3" json:"evidence_artifacts,omitempty"`
+	ProposedChanges        []*v11.ProposedChange     `protobuf:"bytes,12,rep,name=proposed_changes,json=proposedChanges,proto3" json:"proposed_changes,omitempty"`
+	CreatedAt              *timestamppb.Timestamp    `protobuf:"bytes,13,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *InitiativeConversationOutboxEntry) Reset() {
+	*x = InitiativeConversationOutboxEntry{}
+	mi := &file_n0x_internal_v1_internal_proto_msgTypes[61]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InitiativeConversationOutboxEntry) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InitiativeConversationOutboxEntry) ProtoMessage() {}
+
+func (x *InitiativeConversationOutboxEntry) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_internal_v1_internal_proto_msgTypes[61]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InitiativeConversationOutboxEntry.ProtoReflect.Descriptor instead.
+func (*InitiativeConversationOutboxEntry) Descriptor() ([]byte, []int) {
+	return file_n0x_internal_v1_internal_proto_rawDescGZIP(), []int{61}
+}
+
+func (x *InitiativeConversationOutboxEntry) GetOutboxId() string {
+	if x != nil {
+		return x.OutboxId
+	}
+	return ""
+}
+
+func (x *InitiativeConversationOutboxEntry) GetSequence() uint64 {
+	if x != nil {
+		return x.Sequence
+	}
+	return 0
+}
+
+func (x *InitiativeConversationOutboxEntry) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *InitiativeConversationOutboxEntry) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *InitiativeConversationOutboxEntry) GetInitiativeId() string {
+	if x != nil {
+		return x.InitiativeId
+	}
+	return ""
+}
+
+func (x *InitiativeConversationOutboxEntry) GetReservedConversationId() string {
+	if x != nil {
+		return x.ReservedConversationId
+	}
+	return ""
+}
+
+func (x *InitiativeConversationOutboxEntry) GetOperation() InitiativeOutboxOperation {
+	if x != nil {
+		return x.Operation
+	}
+	return InitiativeOutboxOperation_INITIATIVE_OUTBOX_OPERATION_UNSPECIFIED
+}
+
+func (x *InitiativeConversationOutboxEntry) GetOrigin() *v11.ConversationOrigin {
+	if x != nil {
+		return x.Origin
+	}
+	return nil
+}
+
+func (x *InitiativeConversationOutboxEntry) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *InitiativeConversationOutboxEntry) GetSummaryText() string {
+	if x != nil {
+		return x.SummaryText
+	}
+	return ""
+}
+
+func (x *InitiativeConversationOutboxEntry) GetEvidenceArtifacts() []*v11.CanvasArtifact {
+	if x != nil {
+		return x.EvidenceArtifacts
+	}
+	return nil
+}
+
+func (x *InitiativeConversationOutboxEntry) GetProposedChanges() []*v11.ProposedChange {
+	if x != nil {
+		return x.ProposedChanges
+	}
+	return nil
+}
+
+func (x *InitiativeConversationOutboxEntry) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+type PullInitiativeConversationOutboxRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Limit         uint32                 `protobuf:"varint,1,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PullInitiativeConversationOutboxRequest) Reset() {
+	*x = PullInitiativeConversationOutboxRequest{}
+	mi := &file_n0x_internal_v1_internal_proto_msgTypes[62]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PullInitiativeConversationOutboxRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PullInitiativeConversationOutboxRequest) ProtoMessage() {}
+
+func (x *PullInitiativeConversationOutboxRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_internal_v1_internal_proto_msgTypes[62]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PullInitiativeConversationOutboxRequest.ProtoReflect.Descriptor instead.
+func (*PullInitiativeConversationOutboxRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_internal_v1_internal_proto_rawDescGZIP(), []int{62}
+}
+
+func (x *PullInitiativeConversationOutboxRequest) GetLimit() uint32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type PullInitiativeConversationOutboxResponse struct {
+	state         protoimpl.MessageState               `protogen:"open.v1"`
+	Entries       []*InitiativeConversationOutboxEntry `protobuf:"bytes,1,rep,name=entries,proto3" json:"entries,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PullInitiativeConversationOutboxResponse) Reset() {
+	*x = PullInitiativeConversationOutboxResponse{}
+	mi := &file_n0x_internal_v1_internal_proto_msgTypes[63]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PullInitiativeConversationOutboxResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PullInitiativeConversationOutboxResponse) ProtoMessage() {}
+
+func (x *PullInitiativeConversationOutboxResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_internal_v1_internal_proto_msgTypes[63]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PullInitiativeConversationOutboxResponse.ProtoReflect.Descriptor instead.
+func (*PullInitiativeConversationOutboxResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_internal_v1_internal_proto_rawDescGZIP(), []int{63}
+}
+
+func (x *PullInitiativeConversationOutboxResponse) GetEntries() []*InitiativeConversationOutboxEntry {
+	if x != nil {
+		return x.Entries
+	}
+	return nil
+}
+
+type AckInitiativeConversationOutboxRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	OutboxId       string                 `protobuf:"bytes,1,opt,name=outbox_id,json=outboxId,proto3" json:"outbox_id,omitempty"`
+	AccountId      string                 `protobuf:"bytes,2,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId       string                 `protobuf:"bytes,3,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	InitiativeId   string                 `protobuf:"bytes,4,opt,name=initiative_id,json=initiativeId,proto3" json:"initiative_id,omitempty"`
+	ConversationId string                 `protobuf:"bytes,5,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
+	ErrorCode      string                 `protobuf:"bytes,6,opt,name=error_code,json=errorCode,proto3" json:"error_code,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *AckInitiativeConversationOutboxRequest) Reset() {
+	*x = AckInitiativeConversationOutboxRequest{}
+	mi := &file_n0x_internal_v1_internal_proto_msgTypes[64]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AckInitiativeConversationOutboxRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AckInitiativeConversationOutboxRequest) ProtoMessage() {}
+
+func (x *AckInitiativeConversationOutboxRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_internal_v1_internal_proto_msgTypes[64]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AckInitiativeConversationOutboxRequest.ProtoReflect.Descriptor instead.
+func (*AckInitiativeConversationOutboxRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_internal_v1_internal_proto_rawDescGZIP(), []int{64}
+}
+
+func (x *AckInitiativeConversationOutboxRequest) GetOutboxId() string {
+	if x != nil {
+		return x.OutboxId
+	}
+	return ""
+}
+
+func (x *AckInitiativeConversationOutboxRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *AckInitiativeConversationOutboxRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *AckInitiativeConversationOutboxRequest) GetInitiativeId() string {
+	if x != nil {
+		return x.InitiativeId
+	}
+	return ""
+}
+
+func (x *AckInitiativeConversationOutboxRequest) GetConversationId() string {
+	if x != nil {
+		return x.ConversationId
+	}
+	return ""
+}
+
+func (x *AckInitiativeConversationOutboxRequest) GetErrorCode() string {
+	if x != nil {
+		return x.ErrorCode
+	}
+	return ""
+}
+
+type AckInitiativeConversationOutboxResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Bound          bool                   `protobuf:"varint,1,opt,name=bound,proto3" json:"bound,omitempty"`
+	ConversationId string                 `protobuf:"bytes,2,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *AckInitiativeConversationOutboxResponse) Reset() {
+	*x = AckInitiativeConversationOutboxResponse{}
+	mi := &file_n0x_internal_v1_internal_proto_msgTypes[65]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AckInitiativeConversationOutboxResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AckInitiativeConversationOutboxResponse) ProtoMessage() {}
+
+func (x *AckInitiativeConversationOutboxResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_internal_v1_internal_proto_msgTypes[65]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AckInitiativeConversationOutboxResponse.ProtoReflect.Descriptor instead.
+func (*AckInitiativeConversationOutboxResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_internal_v1_internal_proto_rawDescGZIP(), []int{65}
+}
+
+func (x *AckInitiativeConversationOutboxResponse) GetBound() bool {
+	if x != nil {
+		return x.Bound
+	}
+	return false
+}
+
+func (x *AckInitiativeConversationOutboxResponse) GetConversationId() string {
+	if x != nil {
+		return x.ConversationId
+	}
+	return ""
+}
+
+type CheckUserPermissionsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId      string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	UserId        string                 `protobuf:"bytes,3,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Permissions   []string               `protobuf:"bytes,4,rep,name=permissions,proto3" json:"permissions,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CheckUserPermissionsRequest) Reset() {
+	*x = CheckUserPermissionsRequest{}
+	mi := &file_n0x_internal_v1_internal_proto_msgTypes[66]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CheckUserPermissionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CheckUserPermissionsRequest) ProtoMessage() {}
+
+func (x *CheckUserPermissionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_internal_v1_internal_proto_msgTypes[66]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CheckUserPermissionsRequest.ProtoReflect.Descriptor instead.
+func (*CheckUserPermissionsRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_internal_v1_internal_proto_rawDescGZIP(), []int{66}
+}
+
+func (x *CheckUserPermissionsRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *CheckUserPermissionsRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *CheckUserPermissionsRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *CheckUserPermissionsRequest) GetPermissions() []string {
+	if x != nil {
+		return x.Permissions
+	}
+	return nil
+}
+
+type CheckUserPermissionsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Allowed       bool                   `protobuf:"varint,1,opt,name=allowed,proto3" json:"allowed,omitempty"`
+	Results       map[string]bool        `protobuf:"bytes,2,rep,name=results,proto3" json:"results,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CheckUserPermissionsResponse) Reset() {
+	*x = CheckUserPermissionsResponse{}
+	mi := &file_n0x_internal_v1_internal_proto_msgTypes[67]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CheckUserPermissionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CheckUserPermissionsResponse) ProtoMessage() {}
+
+func (x *CheckUserPermissionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_internal_v1_internal_proto_msgTypes[67]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CheckUserPermissionsResponse.ProtoReflect.Descriptor instead.
+func (*CheckUserPermissionsResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_internal_v1_internal_proto_rawDescGZIP(), []int{67}
+}
+
+func (x *CheckUserPermissionsResponse) GetAllowed() bool {
+	if x != nil {
+		return x.Allowed
+	}
+	return false
+}
+
+func (x *CheckUserPermissionsResponse) GetResults() map[string]bool {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
 var File_n0x_internal_v1_internal_proto protoreflect.FileDescriptor
 
 const file_n0x_internal_v1_internal_proto_rawDesc = "" +
 	"\n" +
-	"\x1en0x/internal/v1/internal.proto\x12\x0fn0x.internal.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x16n0x/auth/v1/auth.proto\"\x87\x01\n" +
+	"\x1en0x/internal/v1/internal.proto\x12\x0fn0x.internal.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a n0x/assistant/v1/assistant.proto\x1a\x16n0x/auth/v1/auth.proto\"\x87\x01\n" +
 	"\fRestrictions\x12%\n" +
 	"\x0eresources_read\x18\x01 \x01(\bR\rresourcesRead\x12'\n" +
 	"\x0fresources_write\x18\x02 \x01(\bR\x0eresourcesWrite\x12'\n" +
@@ -3971,11 +4505,60 @@ const file_n0x_internal_v1_internal_proto_rawDesc = "" +
 	"\x18SyncAutonomyGrantRequest\x12:\n" +
 	"\x05grant\x18\x01 \x01(\v2$.n0x.internal.v1.AutonomyGrantRecordR\x05grant\"W\n" +
 	"\x19SyncAutonomyGrantResponse\x12:\n" +
-	"\x05grant\x18\x01 \x01(\v2$.n0x.internal.v1.AutonomyGrantRecordR\x05grant*\xb5\x01\n" +
+	"\x05grant\x18\x01 \x01(\v2$.n0x.internal.v1.AutonomyGrantRecordR\x05grant\"\x91\x05\n" +
+	"!InitiativeConversationOutboxEntry\x12\x1b\n" +
+	"\toutbox_id\x18\x01 \x01(\tR\boutboxId\x12\x1a\n" +
+	"\bsequence\x18\x02 \x01(\x04R\bsequence\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x03 \x01(\tR\taccountId\x12\x1b\n" +
+	"\ttenant_id\x18\x04 \x01(\tR\btenantId\x12#\n" +
+	"\rinitiative_id\x18\x05 \x01(\tR\finitiativeId\x128\n" +
+	"\x18reserved_conversation_id\x18\x06 \x01(\tR\x16reservedConversationId\x12H\n" +
+	"\toperation\x18\a \x01(\x0e2*.n0x.internal.v1.InitiativeOutboxOperationR\toperation\x12<\n" +
+	"\x06origin\x18\b \x01(\v2$.n0x.assistant.v1.ConversationOriginR\x06origin\x12\x14\n" +
+	"\x05title\x18\t \x01(\tR\x05title\x12!\n" +
+	"\fsummary_text\x18\n" +
+	" \x01(\tR\vsummaryText\x12O\n" +
+	"\x12evidence_artifacts\x18\v \x03(\v2 .n0x.assistant.v1.CanvasArtifactR\x11evidenceArtifacts\x12K\n" +
+	"\x10proposed_changes\x18\f \x03(\v2 .n0x.assistant.v1.ProposedChangeR\x0fproposedChanges\x129\n" +
+	"\n" +
+	"created_at\x18\r \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"?\n" +
+	"'PullInitiativeConversationOutboxRequest\x12\x14\n" +
+	"\x05limit\x18\x01 \x01(\rR\x05limit\"x\n" +
+	"(PullInitiativeConversationOutboxResponse\x12L\n" +
+	"\aentries\x18\x01 \x03(\v22.n0x.internal.v1.InitiativeConversationOutboxEntryR\aentries\"\xee\x01\n" +
+	"&AckInitiativeConversationOutboxRequest\x12\x1b\n" +
+	"\toutbox_id\x18\x01 \x01(\tR\boutboxId\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x02 \x01(\tR\taccountId\x12\x1b\n" +
+	"\ttenant_id\x18\x03 \x01(\tR\btenantId\x12#\n" +
+	"\rinitiative_id\x18\x04 \x01(\tR\finitiativeId\x12'\n" +
+	"\x0fconversation_id\x18\x05 \x01(\tR\x0econversationId\x12\x1d\n" +
+	"\n" +
+	"error_code\x18\x06 \x01(\tR\terrorCode\"h\n" +
+	"'AckInitiativeConversationOutboxResponse\x12\x14\n" +
+	"\x05bound\x18\x01 \x01(\bR\x05bound\x12'\n" +
+	"\x0fconversation_id\x18\x02 \x01(\tR\x0econversationId\"\x94\x01\n" +
+	"\x1bCheckUserPermissionsRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12\x17\n" +
+	"\auser_id\x18\x03 \x01(\tR\x06userId\x12 \n" +
+	"\vpermissions\x18\x04 \x03(\tR\vpermissions\"\xca\x01\n" +
+	"\x1cCheckUserPermissionsResponse\x12\x18\n" +
+	"\aallowed\x18\x01 \x01(\bR\aallowed\x12T\n" +
+	"\aresults\x18\x02 \x03(\v2:.n0x.internal.v1.CheckUserPermissionsResponse.ResultsEntryR\aresults\x1a:\n" +
+	"\fResultsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\bR\x05value:\x028\x01*\xb5\x01\n" +
 	"\x1dServiceAccountBootstrapSource\x120\n" +
 	",SERVICE_ACCOUNT_BOOTSTRAP_SOURCE_UNSPECIFIED\x10\x00\x124\n" +
 	"0SERVICE_ACCOUNT_BOOTSTRAP_SOURCE_IDENTITY_SECRET\x10\x01\x12,\n" +
-	"(SERVICE_ACCOUNT_BOOTSTRAP_SOURCE_API_KEY\x10\x022\xd3\x05\n" +
+	"(SERVICE_ACCOUNT_BOOTSTRAP_SOURCE_API_KEY\x10\x02*\x96\x01\n" +
+	"\x19InitiativeOutboxOperation\x12+\n" +
+	"'INITIATIVE_OUTBOX_OPERATION_UNSPECIFIED\x10\x00\x12$\n" +
+	" INITIATIVE_OUTBOX_OPERATION_SEED\x10\x01\x12&\n" +
+	"\"INITIATIVE_OUTBOX_OPERATION_APPEND\x10\x022\xf9\b\n" +
 	"\x10AuthorityService\x12p\n" +
 	"\x13BootstrapMembership\x12+.n0x.internal.v1.BootstrapMembershipRequest\x1a,.n0x.internal.v1.BootstrapMembershipResponse\x12g\n" +
 	"\x10UpdateMembership\x12(.n0x.internal.v1.UpdateMembershipRequest\x1a).n0x.internal.v1.UpdateMembershipResponse\x12a\n" +
@@ -3983,7 +4566,10 @@ const file_n0x_internal_v1_internal_proto_rawDesc = "" +
 	"\fListBindings\x12$.n0x.internal.v1.ListBindingsRequest\x1a%.n0x.internal.v1.ListBindingsResponse\x12O\n" +
 	"\bActivate\x12 .n0x.internal.v1.ActivateRequest\x1a!.n0x.internal.v1.ActivateResponse\x12g\n" +
 	"\x10UpdateCommercial\x12(.n0x.internal.v1.UpdateCommercialRequest\x1a).n0x.internal.v1.UpdateCommercialResponse\x12j\n" +
-	"\x11SyncAutonomyGrant\x12).n0x.internal.v1.SyncAutonomyGrantRequest\x1a*.n0x.internal.v1.SyncAutonomyGrantResponse2\xb3\x02\n" +
+	"\x11SyncAutonomyGrant\x12).n0x.internal.v1.SyncAutonomyGrantRequest\x1a*.n0x.internal.v1.SyncAutonomyGrantResponse\x12\x97\x01\n" +
+	" PullInitiativeConversationOutbox\x128.n0x.internal.v1.PullInitiativeConversationOutboxRequest\x1a9.n0x.internal.v1.PullInitiativeConversationOutboxResponse\x12\x94\x01\n" +
+	"\x1fAckInitiativeConversationOutbox\x127.n0x.internal.v1.AckInitiativeConversationOutboxRequest\x1a8.n0x.internal.v1.AckInitiativeConversationOutboxResponse\x12s\n" +
+	"\x14CheckUserPermissions\x12,.n0x.internal.v1.CheckUserPermissionsRequest\x1a-.n0x.internal.v1.CheckUserPermissionsResponse2\xb3\x02\n" +
 	"\x0eCatalogService\x12s\n" +
 	"\x14ConnectivityServices\x12,.n0x.internal.v1.ConnectivityServicesRequest\x1a-.n0x.internal.v1.ConnectivityServicesResponse\x12R\n" +
 	"\tLocations\x12!.n0x.internal.v1.LocationsRequest\x1a\".n0x.internal.v1.LocationsResponse\x12X\n" +
@@ -3997,10 +4583,10 @@ const file_n0x_internal_v1_internal_proto_rawDesc = "" +
 	"\aPrepare\x12\x1f.n0x.internal.v1.PrepareRequest\x1a .n0x.internal.v1.PrepareResponse\x12F\n" +
 	"\x05Apply\x12\x1d.n0x.internal.v1.ApplyRequest\x1a\x1e.n0x.internal.v1.ApplyResponse\x12L\n" +
 	"\aObserve\x12\x1f.n0x.internal.v1.ObserveRequest\x1a .n0x.internal.v1.ObserveResponse\x12|\n" +
-	"\x17IssueServiceAccountSVID\x12/.n0x.internal.v1.IssueServiceAccountSVIDRequest\x1a0.n0x.internal.v1.IssueServiceAccountSVIDResponse2\x98\x02\n" +
+	"\x17IssueServiceAccountSVID\x12/.n0x.internal.v1.IssueServiceAccountSVIDRequest\x1a0.n0x.internal.v1.IssueServiceAccountSVIDResponse2\x9d\x02\n" +
 	"\x19AssignmentsRuntimeService\x12m\n" +
 	"\x12ClaimAssignmentRun\x12*.n0x.internal.v1.ClaimAssignmentRunRequest\x1a+.n0x.internal.v1.ClaimAssignmentRunResponse\x12\x8b\x01\n" +
-	"\x1cRenewAssignmentInstanceToken\x124.n0x.internal.v1.RenewAssignmentInstanceTokenRequest\x1a5.n0x.internal.v1.RenewAssignmentInstanceTokenResponseB4Z2github.com/n-0x/x-api-go/internalapi/v1;internalv1b\x06proto3"
+	"\x1cRenewAssignmentInstanceToken\x124.n0x.internal.v1.RenewAssignmentInstanceTokenRequest\x1a5.n0x.internal.v1.RenewAssignmentInstanceTokenResponse\x1a\x03\x88\x02\x01B4Z2github.com/n-0x/x-api-go/internalapi/v1;internalv1b\x06proto3"
 
 var (
 	file_n0x_internal_v1_internal_proto_rawDescOnce sync.Once
@@ -4014,175 +4600,200 @@ func file_n0x_internal_v1_internal_proto_rawDescGZIP() []byte {
 	return file_n0x_internal_v1_internal_proto_rawDescData
 }
 
-var file_n0x_internal_v1_internal_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_n0x_internal_v1_internal_proto_msgTypes = make([]protoimpl.MessageInfo, 61)
+var file_n0x_internal_v1_internal_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_n0x_internal_v1_internal_proto_msgTypes = make([]protoimpl.MessageInfo, 69)
 var file_n0x_internal_v1_internal_proto_goTypes = []any{
-	(ServiceAccountBootstrapSource)(0),           // 0: n0x.internal.v1.ServiceAccountBootstrapSource
-	(*Restrictions)(nil),                         // 1: n0x.internal.v1.Restrictions
-	(*BindingRecord)(nil),                        // 2: n0x.internal.v1.BindingRecord
-	(*TrustStatus)(nil),                          // 3: n0x.internal.v1.TrustStatus
-	(*AccessState)(nil),                          // 4: n0x.internal.v1.AccessState
-	(*MembershipUpdate)(nil),                     // 5: n0x.internal.v1.MembershipUpdate
-	(*MembershipSnapshot)(nil),                   // 6: n0x.internal.v1.MembershipSnapshot
-	(*CommercialUpdate)(nil),                     // 7: n0x.internal.v1.CommercialUpdate
-	(*BootstrapMembershipRequest)(nil),           // 8: n0x.internal.v1.BootstrapMembershipRequest
-	(*BootstrapMembershipResponse)(nil),          // 9: n0x.internal.v1.BootstrapMembershipResponse
-	(*UpdateMembershipRequest)(nil),              // 10: n0x.internal.v1.UpdateMembershipRequest
-	(*UpdateMembershipResponse)(nil),             // 11: n0x.internal.v1.UpdateMembershipResponse
-	(*GetAccessStateRequest)(nil),                // 12: n0x.internal.v1.GetAccessStateRequest
-	(*GetAccessStateResponse)(nil),               // 13: n0x.internal.v1.GetAccessStateResponse
-	(*ListBindingsRequest)(nil),                  // 14: n0x.internal.v1.ListBindingsRequest
-	(*ListBindingsResponse)(nil),                 // 15: n0x.internal.v1.ListBindingsResponse
-	(*ActivateRequest)(nil),                      // 16: n0x.internal.v1.ActivateRequest
-	(*ActivateResponse)(nil),                     // 17: n0x.internal.v1.ActivateResponse
-	(*UpdateCommercialRequest)(nil),              // 18: n0x.internal.v1.UpdateCommercialRequest
-	(*UpdateCommercialResponse)(nil),             // 19: n0x.internal.v1.UpdateCommercialResponse
-	(*Location)(nil),                             // 20: n0x.internal.v1.Location
-	(*Counts)(nil),                               // 21: n0x.internal.v1.Counts
-	(*Federation)(nil),                           // 22: n0x.internal.v1.Federation
-	(*ConnectivityService)(nil),                  // 23: n0x.internal.v1.ConnectivityService
-	(*ConnectivityServicesRequest)(nil),          // 24: n0x.internal.v1.ConnectivityServicesRequest
-	(*ConnectivityServicesResponse)(nil),         // 25: n0x.internal.v1.ConnectivityServicesResponse
-	(*LocationsRequest)(nil),                     // 26: n0x.internal.v1.LocationsRequest
-	(*LocationsResponse)(nil),                    // 27: n0x.internal.v1.LocationsResponse
-	(*FederationsRequest)(nil),                   // 28: n0x.internal.v1.FederationsRequest
-	(*FederationsResponse)(nil),                  // 29: n0x.internal.v1.FederationsResponse
-	(*SetPasswordRequest)(nil),                   // 30: n0x.internal.v1.SetPasswordRequest
-	(*SetPasswordResponse)(nil),                  // 31: n0x.internal.v1.SetPasswordResponse
-	(*NodeSpec)(nil),                             // 32: n0x.internal.v1.NodeSpec
-	(*Peer)(nil),                                 // 33: n0x.internal.v1.Peer
-	(*Resources)(nil),                            // 34: n0x.internal.v1.Resources
-	(*Observation)(nil),                          // 35: n0x.internal.v1.Observation
-	(*Bootstrap)(nil),                            // 36: n0x.internal.v1.Bootstrap
-	(*Intent)(nil),                               // 37: n0x.internal.v1.Intent
-	(*ReserveRequest)(nil),                       // 38: n0x.internal.v1.ReserveRequest
-	(*ReserveResponse)(nil),                      // 39: n0x.internal.v1.ReserveResponse
-	(*EnrollmentStatusRequest)(nil),              // 40: n0x.internal.v1.EnrollmentStatusRequest
-	(*EnrollmentStatusResponse)(nil),             // 41: n0x.internal.v1.EnrollmentStatusResponse
-	(*EnrollmentBootstrapRequest)(nil),           // 42: n0x.internal.v1.EnrollmentBootstrapRequest
-	(*EnrollmentBootstrapResponse)(nil),          // 43: n0x.internal.v1.EnrollmentBootstrapResponse
-	(*PrepareRequest)(nil),                       // 44: n0x.internal.v1.PrepareRequest
-	(*PrepareResponse)(nil),                      // 45: n0x.internal.v1.PrepareResponse
-	(*ApplyRequest)(nil),                         // 46: n0x.internal.v1.ApplyRequest
-	(*ApplyResponse)(nil),                        // 47: n0x.internal.v1.ApplyResponse
-	(*ObserveRequest)(nil),                       // 48: n0x.internal.v1.ObserveRequest
-	(*ObserveResponse)(nil),                      // 49: n0x.internal.v1.ObserveResponse
-	(*BillingDigest)(nil),                        // 50: n0x.internal.v1.BillingDigest
-	(*CommercialDeliveryKey)(nil),                // 51: n0x.internal.v1.CommercialDeliveryKey
-	(*ServiceAccountSpec)(nil),                   // 52: n0x.internal.v1.ServiceAccountSpec
-	(*IssueServiceAccountSVIDRequest)(nil),       // 53: n0x.internal.v1.IssueServiceAccountSVIDRequest
-	(*IssueServiceAccountSVIDResponse)(nil),      // 54: n0x.internal.v1.IssueServiceAccountSVIDResponse
-	(*ClaimAssignmentRunRequest)(nil),            // 55: n0x.internal.v1.ClaimAssignmentRunRequest
-	(*ClaimAssignmentRunResponse)(nil),           // 56: n0x.internal.v1.ClaimAssignmentRunResponse
-	(*RenewAssignmentInstanceTokenRequest)(nil),  // 57: n0x.internal.v1.RenewAssignmentInstanceTokenRequest
-	(*RenewAssignmentInstanceTokenResponse)(nil), // 58: n0x.internal.v1.RenewAssignmentInstanceTokenResponse
-	(*AutonomyGrantRecord)(nil),                  // 59: n0x.internal.v1.AutonomyGrantRecord
-	(*SyncAutonomyGrantRequest)(nil),             // 60: n0x.internal.v1.SyncAutonomyGrantRequest
-	(*SyncAutonomyGrantResponse)(nil),            // 61: n0x.internal.v1.SyncAutonomyGrantResponse
-	(*v1.Binding)(nil),                           // 62: n0x.auth.v1.Binding
-	(*v1.Scope)(nil),                             // 63: n0x.auth.v1.Scope
-	(*timestamppb.Timestamp)(nil),                // 64: google.protobuf.Timestamp
+	(ServiceAccountBootstrapSource)(0),               // 0: n0x.internal.v1.ServiceAccountBootstrapSource
+	(InitiativeOutboxOperation)(0),                   // 1: n0x.internal.v1.InitiativeOutboxOperation
+	(*Restrictions)(nil),                             // 2: n0x.internal.v1.Restrictions
+	(*BindingRecord)(nil),                            // 3: n0x.internal.v1.BindingRecord
+	(*TrustStatus)(nil),                              // 4: n0x.internal.v1.TrustStatus
+	(*AccessState)(nil),                              // 5: n0x.internal.v1.AccessState
+	(*MembershipUpdate)(nil),                         // 6: n0x.internal.v1.MembershipUpdate
+	(*MembershipSnapshot)(nil),                       // 7: n0x.internal.v1.MembershipSnapshot
+	(*CommercialUpdate)(nil),                         // 8: n0x.internal.v1.CommercialUpdate
+	(*BootstrapMembershipRequest)(nil),               // 9: n0x.internal.v1.BootstrapMembershipRequest
+	(*BootstrapMembershipResponse)(nil),              // 10: n0x.internal.v1.BootstrapMembershipResponse
+	(*UpdateMembershipRequest)(nil),                  // 11: n0x.internal.v1.UpdateMembershipRequest
+	(*UpdateMembershipResponse)(nil),                 // 12: n0x.internal.v1.UpdateMembershipResponse
+	(*GetAccessStateRequest)(nil),                    // 13: n0x.internal.v1.GetAccessStateRequest
+	(*GetAccessStateResponse)(nil),                   // 14: n0x.internal.v1.GetAccessStateResponse
+	(*ListBindingsRequest)(nil),                      // 15: n0x.internal.v1.ListBindingsRequest
+	(*ListBindingsResponse)(nil),                     // 16: n0x.internal.v1.ListBindingsResponse
+	(*ActivateRequest)(nil),                          // 17: n0x.internal.v1.ActivateRequest
+	(*ActivateResponse)(nil),                         // 18: n0x.internal.v1.ActivateResponse
+	(*UpdateCommercialRequest)(nil),                  // 19: n0x.internal.v1.UpdateCommercialRequest
+	(*UpdateCommercialResponse)(nil),                 // 20: n0x.internal.v1.UpdateCommercialResponse
+	(*Location)(nil),                                 // 21: n0x.internal.v1.Location
+	(*Counts)(nil),                                   // 22: n0x.internal.v1.Counts
+	(*Federation)(nil),                               // 23: n0x.internal.v1.Federation
+	(*ConnectivityService)(nil),                      // 24: n0x.internal.v1.ConnectivityService
+	(*ConnectivityServicesRequest)(nil),              // 25: n0x.internal.v1.ConnectivityServicesRequest
+	(*ConnectivityServicesResponse)(nil),             // 26: n0x.internal.v1.ConnectivityServicesResponse
+	(*LocationsRequest)(nil),                         // 27: n0x.internal.v1.LocationsRequest
+	(*LocationsResponse)(nil),                        // 28: n0x.internal.v1.LocationsResponse
+	(*FederationsRequest)(nil),                       // 29: n0x.internal.v1.FederationsRequest
+	(*FederationsResponse)(nil),                      // 30: n0x.internal.v1.FederationsResponse
+	(*SetPasswordRequest)(nil),                       // 31: n0x.internal.v1.SetPasswordRequest
+	(*SetPasswordResponse)(nil),                      // 32: n0x.internal.v1.SetPasswordResponse
+	(*NodeSpec)(nil),                                 // 33: n0x.internal.v1.NodeSpec
+	(*Peer)(nil),                                     // 34: n0x.internal.v1.Peer
+	(*Resources)(nil),                                // 35: n0x.internal.v1.Resources
+	(*Observation)(nil),                              // 36: n0x.internal.v1.Observation
+	(*Bootstrap)(nil),                                // 37: n0x.internal.v1.Bootstrap
+	(*Intent)(nil),                                   // 38: n0x.internal.v1.Intent
+	(*ReserveRequest)(nil),                           // 39: n0x.internal.v1.ReserveRequest
+	(*ReserveResponse)(nil),                          // 40: n0x.internal.v1.ReserveResponse
+	(*EnrollmentStatusRequest)(nil),                  // 41: n0x.internal.v1.EnrollmentStatusRequest
+	(*EnrollmentStatusResponse)(nil),                 // 42: n0x.internal.v1.EnrollmentStatusResponse
+	(*EnrollmentBootstrapRequest)(nil),               // 43: n0x.internal.v1.EnrollmentBootstrapRequest
+	(*EnrollmentBootstrapResponse)(nil),              // 44: n0x.internal.v1.EnrollmentBootstrapResponse
+	(*PrepareRequest)(nil),                           // 45: n0x.internal.v1.PrepareRequest
+	(*PrepareResponse)(nil),                          // 46: n0x.internal.v1.PrepareResponse
+	(*ApplyRequest)(nil),                             // 47: n0x.internal.v1.ApplyRequest
+	(*ApplyResponse)(nil),                            // 48: n0x.internal.v1.ApplyResponse
+	(*ObserveRequest)(nil),                           // 49: n0x.internal.v1.ObserveRequest
+	(*ObserveResponse)(nil),                          // 50: n0x.internal.v1.ObserveResponse
+	(*BillingDigest)(nil),                            // 51: n0x.internal.v1.BillingDigest
+	(*CommercialDeliveryKey)(nil),                    // 52: n0x.internal.v1.CommercialDeliveryKey
+	(*ServiceAccountSpec)(nil),                       // 53: n0x.internal.v1.ServiceAccountSpec
+	(*IssueServiceAccountSVIDRequest)(nil),           // 54: n0x.internal.v1.IssueServiceAccountSVIDRequest
+	(*IssueServiceAccountSVIDResponse)(nil),          // 55: n0x.internal.v1.IssueServiceAccountSVIDResponse
+	(*ClaimAssignmentRunRequest)(nil),                // 56: n0x.internal.v1.ClaimAssignmentRunRequest
+	(*ClaimAssignmentRunResponse)(nil),               // 57: n0x.internal.v1.ClaimAssignmentRunResponse
+	(*RenewAssignmentInstanceTokenRequest)(nil),      // 58: n0x.internal.v1.RenewAssignmentInstanceTokenRequest
+	(*RenewAssignmentInstanceTokenResponse)(nil),     // 59: n0x.internal.v1.RenewAssignmentInstanceTokenResponse
+	(*AutonomyGrantRecord)(nil),                      // 60: n0x.internal.v1.AutonomyGrantRecord
+	(*SyncAutonomyGrantRequest)(nil),                 // 61: n0x.internal.v1.SyncAutonomyGrantRequest
+	(*SyncAutonomyGrantResponse)(nil),                // 62: n0x.internal.v1.SyncAutonomyGrantResponse
+	(*InitiativeConversationOutboxEntry)(nil),        // 63: n0x.internal.v1.InitiativeConversationOutboxEntry
+	(*PullInitiativeConversationOutboxRequest)(nil),  // 64: n0x.internal.v1.PullInitiativeConversationOutboxRequest
+	(*PullInitiativeConversationOutboxResponse)(nil), // 65: n0x.internal.v1.PullInitiativeConversationOutboxResponse
+	(*AckInitiativeConversationOutboxRequest)(nil),   // 66: n0x.internal.v1.AckInitiativeConversationOutboxRequest
+	(*AckInitiativeConversationOutboxResponse)(nil),  // 67: n0x.internal.v1.AckInitiativeConversationOutboxResponse
+	(*CheckUserPermissionsRequest)(nil),              // 68: n0x.internal.v1.CheckUserPermissionsRequest
+	(*CheckUserPermissionsResponse)(nil),             // 69: n0x.internal.v1.CheckUserPermissionsResponse
+	nil,                                              // 70: n0x.internal.v1.CheckUserPermissionsResponse.ResultsEntry
+	(*v1.Binding)(nil),                               // 71: n0x.auth.v1.Binding
+	(*v1.Scope)(nil),                                 // 72: n0x.auth.v1.Scope
+	(*timestamppb.Timestamp)(nil),                    // 73: google.protobuf.Timestamp
+	(*v11.ConversationOrigin)(nil),                   // 74: n0x.assistant.v1.ConversationOrigin
+	(*v11.CanvasArtifact)(nil),                       // 75: n0x.assistant.v1.CanvasArtifact
+	(*v11.ProposedChange)(nil),                       // 76: n0x.assistant.v1.ProposedChange
 }
 var file_n0x_internal_v1_internal_proto_depIdxs = []int32{
-	62, // 0: n0x.internal.v1.BindingRecord.binding:type_name -> n0x.auth.v1.Binding
-	63, // 1: n0x.internal.v1.BindingRecord.scopes:type_name -> n0x.auth.v1.Scope
-	1,  // 2: n0x.internal.v1.BindingRecord.restrictions:type_name -> n0x.internal.v1.Restrictions
-	62, // 3: n0x.internal.v1.AccessState.binding:type_name -> n0x.auth.v1.Binding
-	63, // 4: n0x.internal.v1.AccessState.scopes:type_name -> n0x.auth.v1.Scope
-	1,  // 5: n0x.internal.v1.AccessState.restrictions:type_name -> n0x.internal.v1.Restrictions
-	3,  // 6: n0x.internal.v1.AccessState.trust:type_name -> n0x.internal.v1.TrustStatus
-	62, // 7: n0x.internal.v1.MembershipUpdate.binding:type_name -> n0x.auth.v1.Binding
-	62, // 8: n0x.internal.v1.MembershipSnapshot.binding:type_name -> n0x.auth.v1.Binding
-	5,  // 9: n0x.internal.v1.MembershipSnapshot.members:type_name -> n0x.internal.v1.MembershipUpdate
-	62, // 10: n0x.internal.v1.CommercialUpdate.binding:type_name -> n0x.auth.v1.Binding
-	1,  // 11: n0x.internal.v1.CommercialUpdate.restrictions:type_name -> n0x.internal.v1.Restrictions
-	6,  // 12: n0x.internal.v1.BootstrapMembershipRequest.snapshot:type_name -> n0x.internal.v1.MembershipSnapshot
-	5,  // 13: n0x.internal.v1.UpdateMembershipRequest.update:type_name -> n0x.internal.v1.MembershipUpdate
-	62, // 14: n0x.internal.v1.GetAccessStateRequest.binding:type_name -> n0x.auth.v1.Binding
-	4,  // 15: n0x.internal.v1.GetAccessStateResponse.state:type_name -> n0x.internal.v1.AccessState
-	2,  // 16: n0x.internal.v1.ListBindingsResponse.bindings:type_name -> n0x.internal.v1.BindingRecord
-	2,  // 17: n0x.internal.v1.ActivateRequest.binding:type_name -> n0x.internal.v1.BindingRecord
-	7,  // 18: n0x.internal.v1.UpdateCommercialRequest.update:type_name -> n0x.internal.v1.CommercialUpdate
-	7,  // 19: n0x.internal.v1.UpdateCommercialResponse.update:type_name -> n0x.internal.v1.CommercialUpdate
-	21, // 20: n0x.internal.v1.Federation.capacity:type_name -> n0x.internal.v1.Counts
-	21, // 21: n0x.internal.v1.Federation.used:type_name -> n0x.internal.v1.Counts
-	23, // 22: n0x.internal.v1.ConnectivityServicesRequest.value:type_name -> n0x.internal.v1.ConnectivityService
-	23, // 23: n0x.internal.v1.ConnectivityServicesResponse.value:type_name -> n0x.internal.v1.ConnectivityService
-	23, // 24: n0x.internal.v1.ConnectivityServicesResponse.values:type_name -> n0x.internal.v1.ConnectivityService
-	20, // 25: n0x.internal.v1.LocationsRequest.value:type_name -> n0x.internal.v1.Location
-	20, // 26: n0x.internal.v1.LocationsResponse.value:type_name -> n0x.internal.v1.Location
-	20, // 27: n0x.internal.v1.LocationsResponse.values:type_name -> n0x.internal.v1.Location
-	22, // 28: n0x.internal.v1.FederationsRequest.value:type_name -> n0x.internal.v1.Federation
-	22, // 29: n0x.internal.v1.FederationsResponse.value:type_name -> n0x.internal.v1.Federation
-	22, // 30: n0x.internal.v1.FederationsResponse.values:type_name -> n0x.internal.v1.Federation
-	33, // 31: n0x.internal.v1.NodeSpec.peer:type_name -> n0x.internal.v1.Peer
-	32, // 32: n0x.internal.v1.Intent.node:type_name -> n0x.internal.v1.NodeSpec
-	32, // 33: n0x.internal.v1.ReserveRequest.node:type_name -> n0x.internal.v1.NodeSpec
-	34, // 34: n0x.internal.v1.ReserveResponse.resources:type_name -> n0x.internal.v1.Resources
-	36, // 35: n0x.internal.v1.EnrollmentBootstrapResponse.bootstrap:type_name -> n0x.internal.v1.Bootstrap
-	32, // 36: n0x.internal.v1.PrepareRequest.node:type_name -> n0x.internal.v1.NodeSpec
-	37, // 37: n0x.internal.v1.PrepareResponse.intent:type_name -> n0x.internal.v1.Intent
-	37, // 38: n0x.internal.v1.ApplyRequest.intent:type_name -> n0x.internal.v1.Intent
-	34, // 39: n0x.internal.v1.ApplyResponse.resources:type_name -> n0x.internal.v1.Resources
-	32, // 40: n0x.internal.v1.ObserveRequest.node:type_name -> n0x.internal.v1.NodeSpec
-	34, // 41: n0x.internal.v1.ObserveRequest.resources:type_name -> n0x.internal.v1.Resources
-	35, // 42: n0x.internal.v1.ObserveResponse.observation:type_name -> n0x.internal.v1.Observation
-	62, // 43: n0x.internal.v1.CommercialDeliveryKey.binding:type_name -> n0x.auth.v1.Binding
+	71, // 0: n0x.internal.v1.BindingRecord.binding:type_name -> n0x.auth.v1.Binding
+	72, // 1: n0x.internal.v1.BindingRecord.scopes:type_name -> n0x.auth.v1.Scope
+	2,  // 2: n0x.internal.v1.BindingRecord.restrictions:type_name -> n0x.internal.v1.Restrictions
+	71, // 3: n0x.internal.v1.AccessState.binding:type_name -> n0x.auth.v1.Binding
+	72, // 4: n0x.internal.v1.AccessState.scopes:type_name -> n0x.auth.v1.Scope
+	2,  // 5: n0x.internal.v1.AccessState.restrictions:type_name -> n0x.internal.v1.Restrictions
+	4,  // 6: n0x.internal.v1.AccessState.trust:type_name -> n0x.internal.v1.TrustStatus
+	71, // 7: n0x.internal.v1.MembershipUpdate.binding:type_name -> n0x.auth.v1.Binding
+	71, // 8: n0x.internal.v1.MembershipSnapshot.binding:type_name -> n0x.auth.v1.Binding
+	6,  // 9: n0x.internal.v1.MembershipSnapshot.members:type_name -> n0x.internal.v1.MembershipUpdate
+	71, // 10: n0x.internal.v1.CommercialUpdate.binding:type_name -> n0x.auth.v1.Binding
+	2,  // 11: n0x.internal.v1.CommercialUpdate.restrictions:type_name -> n0x.internal.v1.Restrictions
+	7,  // 12: n0x.internal.v1.BootstrapMembershipRequest.snapshot:type_name -> n0x.internal.v1.MembershipSnapshot
+	6,  // 13: n0x.internal.v1.UpdateMembershipRequest.update:type_name -> n0x.internal.v1.MembershipUpdate
+	71, // 14: n0x.internal.v1.GetAccessStateRequest.binding:type_name -> n0x.auth.v1.Binding
+	5,  // 15: n0x.internal.v1.GetAccessStateResponse.state:type_name -> n0x.internal.v1.AccessState
+	3,  // 16: n0x.internal.v1.ListBindingsResponse.bindings:type_name -> n0x.internal.v1.BindingRecord
+	3,  // 17: n0x.internal.v1.ActivateRequest.binding:type_name -> n0x.internal.v1.BindingRecord
+	8,  // 18: n0x.internal.v1.UpdateCommercialRequest.update:type_name -> n0x.internal.v1.CommercialUpdate
+	8,  // 19: n0x.internal.v1.UpdateCommercialResponse.update:type_name -> n0x.internal.v1.CommercialUpdate
+	22, // 20: n0x.internal.v1.Federation.capacity:type_name -> n0x.internal.v1.Counts
+	22, // 21: n0x.internal.v1.Federation.used:type_name -> n0x.internal.v1.Counts
+	24, // 22: n0x.internal.v1.ConnectivityServicesRequest.value:type_name -> n0x.internal.v1.ConnectivityService
+	24, // 23: n0x.internal.v1.ConnectivityServicesResponse.value:type_name -> n0x.internal.v1.ConnectivityService
+	24, // 24: n0x.internal.v1.ConnectivityServicesResponse.values:type_name -> n0x.internal.v1.ConnectivityService
+	21, // 25: n0x.internal.v1.LocationsRequest.value:type_name -> n0x.internal.v1.Location
+	21, // 26: n0x.internal.v1.LocationsResponse.value:type_name -> n0x.internal.v1.Location
+	21, // 27: n0x.internal.v1.LocationsResponse.values:type_name -> n0x.internal.v1.Location
+	23, // 28: n0x.internal.v1.FederationsRequest.value:type_name -> n0x.internal.v1.Federation
+	23, // 29: n0x.internal.v1.FederationsResponse.value:type_name -> n0x.internal.v1.Federation
+	23, // 30: n0x.internal.v1.FederationsResponse.values:type_name -> n0x.internal.v1.Federation
+	34, // 31: n0x.internal.v1.NodeSpec.peer:type_name -> n0x.internal.v1.Peer
+	33, // 32: n0x.internal.v1.Intent.node:type_name -> n0x.internal.v1.NodeSpec
+	33, // 33: n0x.internal.v1.ReserveRequest.node:type_name -> n0x.internal.v1.NodeSpec
+	35, // 34: n0x.internal.v1.ReserveResponse.resources:type_name -> n0x.internal.v1.Resources
+	37, // 35: n0x.internal.v1.EnrollmentBootstrapResponse.bootstrap:type_name -> n0x.internal.v1.Bootstrap
+	33, // 36: n0x.internal.v1.PrepareRequest.node:type_name -> n0x.internal.v1.NodeSpec
+	38, // 37: n0x.internal.v1.PrepareResponse.intent:type_name -> n0x.internal.v1.Intent
+	38, // 38: n0x.internal.v1.ApplyRequest.intent:type_name -> n0x.internal.v1.Intent
+	35, // 39: n0x.internal.v1.ApplyResponse.resources:type_name -> n0x.internal.v1.Resources
+	33, // 40: n0x.internal.v1.ObserveRequest.node:type_name -> n0x.internal.v1.NodeSpec
+	35, // 41: n0x.internal.v1.ObserveRequest.resources:type_name -> n0x.internal.v1.Resources
+	36, // 42: n0x.internal.v1.ObserveResponse.observation:type_name -> n0x.internal.v1.Observation
+	71, // 43: n0x.internal.v1.CommercialDeliveryKey.binding:type_name -> n0x.auth.v1.Binding
 	0,  // 44: n0x.internal.v1.ServiceAccountSpec.bootstrap_source:type_name -> n0x.internal.v1.ServiceAccountBootstrapSource
-	52, // 45: n0x.internal.v1.IssueServiceAccountSVIDRequest.spec:type_name -> n0x.internal.v1.ServiceAccountSpec
-	64, // 46: n0x.internal.v1.IssueServiceAccountSVIDResponse.expires_at:type_name -> google.protobuf.Timestamp
-	64, // 47: n0x.internal.v1.IssueServiceAccountSVIDResponse.renew_after:type_name -> google.protobuf.Timestamp
-	64, // 48: n0x.internal.v1.ClaimAssignmentRunResponse.expires_at:type_name -> google.protobuf.Timestamp
-	64, // 49: n0x.internal.v1.RenewAssignmentInstanceTokenResponse.expires_at:type_name -> google.protobuf.Timestamp
-	64, // 50: n0x.internal.v1.AutonomyGrantRecord.expires_at:type_name -> google.protobuf.Timestamp
-	64, // 51: n0x.internal.v1.AutonomyGrantRecord.revoked_at:type_name -> google.protobuf.Timestamp
-	59, // 52: n0x.internal.v1.SyncAutonomyGrantRequest.grant:type_name -> n0x.internal.v1.AutonomyGrantRecord
-	59, // 53: n0x.internal.v1.SyncAutonomyGrantResponse.grant:type_name -> n0x.internal.v1.AutonomyGrantRecord
-	8,  // 54: n0x.internal.v1.AuthorityService.BootstrapMembership:input_type -> n0x.internal.v1.BootstrapMembershipRequest
-	10, // 55: n0x.internal.v1.AuthorityService.UpdateMembership:input_type -> n0x.internal.v1.UpdateMembershipRequest
-	12, // 56: n0x.internal.v1.AuthorityService.GetAccessState:input_type -> n0x.internal.v1.GetAccessStateRequest
-	14, // 57: n0x.internal.v1.AuthorityService.ListBindings:input_type -> n0x.internal.v1.ListBindingsRequest
-	16, // 58: n0x.internal.v1.AuthorityService.Activate:input_type -> n0x.internal.v1.ActivateRequest
-	18, // 59: n0x.internal.v1.AuthorityService.UpdateCommercial:input_type -> n0x.internal.v1.UpdateCommercialRequest
-	60, // 60: n0x.internal.v1.AuthorityService.SyncAutonomyGrant:input_type -> n0x.internal.v1.SyncAutonomyGrantRequest
-	24, // 61: n0x.internal.v1.CatalogService.ConnectivityServices:input_type -> n0x.internal.v1.ConnectivityServicesRequest
-	26, // 62: n0x.internal.v1.CatalogService.Locations:input_type -> n0x.internal.v1.LocationsRequest
-	28, // 63: n0x.internal.v1.CatalogService.Federations:input_type -> n0x.internal.v1.FederationsRequest
-	30, // 64: n0x.internal.v1.PasswordService.SetPassword:input_type -> n0x.internal.v1.SetPasswordRequest
-	38, // 65: n0x.internal.v1.ProvisionService.Reserve:input_type -> n0x.internal.v1.ReserveRequest
-	40, // 66: n0x.internal.v1.ProvisionService.EnrollmentStatus:input_type -> n0x.internal.v1.EnrollmentStatusRequest
-	42, // 67: n0x.internal.v1.ProvisionService.EnrollmentBootstrap:input_type -> n0x.internal.v1.EnrollmentBootstrapRequest
-	44, // 68: n0x.internal.v1.ProvisionService.Prepare:input_type -> n0x.internal.v1.PrepareRequest
-	46, // 69: n0x.internal.v1.ProvisionService.Apply:input_type -> n0x.internal.v1.ApplyRequest
-	48, // 70: n0x.internal.v1.ProvisionService.Observe:input_type -> n0x.internal.v1.ObserveRequest
-	53, // 71: n0x.internal.v1.ProvisionService.IssueServiceAccountSVID:input_type -> n0x.internal.v1.IssueServiceAccountSVIDRequest
-	55, // 72: n0x.internal.v1.AssignmentsRuntimeService.ClaimAssignmentRun:input_type -> n0x.internal.v1.ClaimAssignmentRunRequest
-	57, // 73: n0x.internal.v1.AssignmentsRuntimeService.RenewAssignmentInstanceToken:input_type -> n0x.internal.v1.RenewAssignmentInstanceTokenRequest
-	9,  // 74: n0x.internal.v1.AuthorityService.BootstrapMembership:output_type -> n0x.internal.v1.BootstrapMembershipResponse
-	11, // 75: n0x.internal.v1.AuthorityService.UpdateMembership:output_type -> n0x.internal.v1.UpdateMembershipResponse
-	13, // 76: n0x.internal.v1.AuthorityService.GetAccessState:output_type -> n0x.internal.v1.GetAccessStateResponse
-	15, // 77: n0x.internal.v1.AuthorityService.ListBindings:output_type -> n0x.internal.v1.ListBindingsResponse
-	17, // 78: n0x.internal.v1.AuthorityService.Activate:output_type -> n0x.internal.v1.ActivateResponse
-	19, // 79: n0x.internal.v1.AuthorityService.UpdateCommercial:output_type -> n0x.internal.v1.UpdateCommercialResponse
-	61, // 80: n0x.internal.v1.AuthorityService.SyncAutonomyGrant:output_type -> n0x.internal.v1.SyncAutonomyGrantResponse
-	25, // 81: n0x.internal.v1.CatalogService.ConnectivityServices:output_type -> n0x.internal.v1.ConnectivityServicesResponse
-	27, // 82: n0x.internal.v1.CatalogService.Locations:output_type -> n0x.internal.v1.LocationsResponse
-	29, // 83: n0x.internal.v1.CatalogService.Federations:output_type -> n0x.internal.v1.FederationsResponse
-	31, // 84: n0x.internal.v1.PasswordService.SetPassword:output_type -> n0x.internal.v1.SetPasswordResponse
-	39, // 85: n0x.internal.v1.ProvisionService.Reserve:output_type -> n0x.internal.v1.ReserveResponse
-	41, // 86: n0x.internal.v1.ProvisionService.EnrollmentStatus:output_type -> n0x.internal.v1.EnrollmentStatusResponse
-	43, // 87: n0x.internal.v1.ProvisionService.EnrollmentBootstrap:output_type -> n0x.internal.v1.EnrollmentBootstrapResponse
-	45, // 88: n0x.internal.v1.ProvisionService.Prepare:output_type -> n0x.internal.v1.PrepareResponse
-	47, // 89: n0x.internal.v1.ProvisionService.Apply:output_type -> n0x.internal.v1.ApplyResponse
-	49, // 90: n0x.internal.v1.ProvisionService.Observe:output_type -> n0x.internal.v1.ObserveResponse
-	54, // 91: n0x.internal.v1.ProvisionService.IssueServiceAccountSVID:output_type -> n0x.internal.v1.IssueServiceAccountSVIDResponse
-	56, // 92: n0x.internal.v1.AssignmentsRuntimeService.ClaimAssignmentRun:output_type -> n0x.internal.v1.ClaimAssignmentRunResponse
-	58, // 93: n0x.internal.v1.AssignmentsRuntimeService.RenewAssignmentInstanceToken:output_type -> n0x.internal.v1.RenewAssignmentInstanceTokenResponse
-	74, // [74:94] is the sub-list for method output_type
-	54, // [54:74] is the sub-list for method input_type
-	54, // [54:54] is the sub-list for extension type_name
-	54, // [54:54] is the sub-list for extension extendee
-	0,  // [0:54] is the sub-list for field type_name
+	53, // 45: n0x.internal.v1.IssueServiceAccountSVIDRequest.spec:type_name -> n0x.internal.v1.ServiceAccountSpec
+	73, // 46: n0x.internal.v1.IssueServiceAccountSVIDResponse.expires_at:type_name -> google.protobuf.Timestamp
+	73, // 47: n0x.internal.v1.IssueServiceAccountSVIDResponse.renew_after:type_name -> google.protobuf.Timestamp
+	73, // 48: n0x.internal.v1.ClaimAssignmentRunResponse.expires_at:type_name -> google.protobuf.Timestamp
+	73, // 49: n0x.internal.v1.RenewAssignmentInstanceTokenResponse.expires_at:type_name -> google.protobuf.Timestamp
+	73, // 50: n0x.internal.v1.AutonomyGrantRecord.expires_at:type_name -> google.protobuf.Timestamp
+	73, // 51: n0x.internal.v1.AutonomyGrantRecord.revoked_at:type_name -> google.protobuf.Timestamp
+	60, // 52: n0x.internal.v1.SyncAutonomyGrantRequest.grant:type_name -> n0x.internal.v1.AutonomyGrantRecord
+	60, // 53: n0x.internal.v1.SyncAutonomyGrantResponse.grant:type_name -> n0x.internal.v1.AutonomyGrantRecord
+	1,  // 54: n0x.internal.v1.InitiativeConversationOutboxEntry.operation:type_name -> n0x.internal.v1.InitiativeOutboxOperation
+	74, // 55: n0x.internal.v1.InitiativeConversationOutboxEntry.origin:type_name -> n0x.assistant.v1.ConversationOrigin
+	75, // 56: n0x.internal.v1.InitiativeConversationOutboxEntry.evidence_artifacts:type_name -> n0x.assistant.v1.CanvasArtifact
+	76, // 57: n0x.internal.v1.InitiativeConversationOutboxEntry.proposed_changes:type_name -> n0x.assistant.v1.ProposedChange
+	73, // 58: n0x.internal.v1.InitiativeConversationOutboxEntry.created_at:type_name -> google.protobuf.Timestamp
+	63, // 59: n0x.internal.v1.PullInitiativeConversationOutboxResponse.entries:type_name -> n0x.internal.v1.InitiativeConversationOutboxEntry
+	70, // 60: n0x.internal.v1.CheckUserPermissionsResponse.results:type_name -> n0x.internal.v1.CheckUserPermissionsResponse.ResultsEntry
+	9,  // 61: n0x.internal.v1.AuthorityService.BootstrapMembership:input_type -> n0x.internal.v1.BootstrapMembershipRequest
+	11, // 62: n0x.internal.v1.AuthorityService.UpdateMembership:input_type -> n0x.internal.v1.UpdateMembershipRequest
+	13, // 63: n0x.internal.v1.AuthorityService.GetAccessState:input_type -> n0x.internal.v1.GetAccessStateRequest
+	15, // 64: n0x.internal.v1.AuthorityService.ListBindings:input_type -> n0x.internal.v1.ListBindingsRequest
+	17, // 65: n0x.internal.v1.AuthorityService.Activate:input_type -> n0x.internal.v1.ActivateRequest
+	19, // 66: n0x.internal.v1.AuthorityService.UpdateCommercial:input_type -> n0x.internal.v1.UpdateCommercialRequest
+	61, // 67: n0x.internal.v1.AuthorityService.SyncAutonomyGrant:input_type -> n0x.internal.v1.SyncAutonomyGrantRequest
+	64, // 68: n0x.internal.v1.AuthorityService.PullInitiativeConversationOutbox:input_type -> n0x.internal.v1.PullInitiativeConversationOutboxRequest
+	66, // 69: n0x.internal.v1.AuthorityService.AckInitiativeConversationOutbox:input_type -> n0x.internal.v1.AckInitiativeConversationOutboxRequest
+	68, // 70: n0x.internal.v1.AuthorityService.CheckUserPermissions:input_type -> n0x.internal.v1.CheckUserPermissionsRequest
+	25, // 71: n0x.internal.v1.CatalogService.ConnectivityServices:input_type -> n0x.internal.v1.ConnectivityServicesRequest
+	27, // 72: n0x.internal.v1.CatalogService.Locations:input_type -> n0x.internal.v1.LocationsRequest
+	29, // 73: n0x.internal.v1.CatalogService.Federations:input_type -> n0x.internal.v1.FederationsRequest
+	31, // 74: n0x.internal.v1.PasswordService.SetPassword:input_type -> n0x.internal.v1.SetPasswordRequest
+	39, // 75: n0x.internal.v1.ProvisionService.Reserve:input_type -> n0x.internal.v1.ReserveRequest
+	41, // 76: n0x.internal.v1.ProvisionService.EnrollmentStatus:input_type -> n0x.internal.v1.EnrollmentStatusRequest
+	43, // 77: n0x.internal.v1.ProvisionService.EnrollmentBootstrap:input_type -> n0x.internal.v1.EnrollmentBootstrapRequest
+	45, // 78: n0x.internal.v1.ProvisionService.Prepare:input_type -> n0x.internal.v1.PrepareRequest
+	47, // 79: n0x.internal.v1.ProvisionService.Apply:input_type -> n0x.internal.v1.ApplyRequest
+	49, // 80: n0x.internal.v1.ProvisionService.Observe:input_type -> n0x.internal.v1.ObserveRequest
+	54, // 81: n0x.internal.v1.ProvisionService.IssueServiceAccountSVID:input_type -> n0x.internal.v1.IssueServiceAccountSVIDRequest
+	56, // 82: n0x.internal.v1.AssignmentsRuntimeService.ClaimAssignmentRun:input_type -> n0x.internal.v1.ClaimAssignmentRunRequest
+	58, // 83: n0x.internal.v1.AssignmentsRuntimeService.RenewAssignmentInstanceToken:input_type -> n0x.internal.v1.RenewAssignmentInstanceTokenRequest
+	10, // 84: n0x.internal.v1.AuthorityService.BootstrapMembership:output_type -> n0x.internal.v1.BootstrapMembershipResponse
+	12, // 85: n0x.internal.v1.AuthorityService.UpdateMembership:output_type -> n0x.internal.v1.UpdateMembershipResponse
+	14, // 86: n0x.internal.v1.AuthorityService.GetAccessState:output_type -> n0x.internal.v1.GetAccessStateResponse
+	16, // 87: n0x.internal.v1.AuthorityService.ListBindings:output_type -> n0x.internal.v1.ListBindingsResponse
+	18, // 88: n0x.internal.v1.AuthorityService.Activate:output_type -> n0x.internal.v1.ActivateResponse
+	20, // 89: n0x.internal.v1.AuthorityService.UpdateCommercial:output_type -> n0x.internal.v1.UpdateCommercialResponse
+	62, // 90: n0x.internal.v1.AuthorityService.SyncAutonomyGrant:output_type -> n0x.internal.v1.SyncAutonomyGrantResponse
+	65, // 91: n0x.internal.v1.AuthorityService.PullInitiativeConversationOutbox:output_type -> n0x.internal.v1.PullInitiativeConversationOutboxResponse
+	67, // 92: n0x.internal.v1.AuthorityService.AckInitiativeConversationOutbox:output_type -> n0x.internal.v1.AckInitiativeConversationOutboxResponse
+	69, // 93: n0x.internal.v1.AuthorityService.CheckUserPermissions:output_type -> n0x.internal.v1.CheckUserPermissionsResponse
+	26, // 94: n0x.internal.v1.CatalogService.ConnectivityServices:output_type -> n0x.internal.v1.ConnectivityServicesResponse
+	28, // 95: n0x.internal.v1.CatalogService.Locations:output_type -> n0x.internal.v1.LocationsResponse
+	30, // 96: n0x.internal.v1.CatalogService.Federations:output_type -> n0x.internal.v1.FederationsResponse
+	32, // 97: n0x.internal.v1.PasswordService.SetPassword:output_type -> n0x.internal.v1.SetPasswordResponse
+	40, // 98: n0x.internal.v1.ProvisionService.Reserve:output_type -> n0x.internal.v1.ReserveResponse
+	42, // 99: n0x.internal.v1.ProvisionService.EnrollmentStatus:output_type -> n0x.internal.v1.EnrollmentStatusResponse
+	44, // 100: n0x.internal.v1.ProvisionService.EnrollmentBootstrap:output_type -> n0x.internal.v1.EnrollmentBootstrapResponse
+	46, // 101: n0x.internal.v1.ProvisionService.Prepare:output_type -> n0x.internal.v1.PrepareResponse
+	48, // 102: n0x.internal.v1.ProvisionService.Apply:output_type -> n0x.internal.v1.ApplyResponse
+	50, // 103: n0x.internal.v1.ProvisionService.Observe:output_type -> n0x.internal.v1.ObserveResponse
+	55, // 104: n0x.internal.v1.ProvisionService.IssueServiceAccountSVID:output_type -> n0x.internal.v1.IssueServiceAccountSVIDResponse
+	57, // 105: n0x.internal.v1.AssignmentsRuntimeService.ClaimAssignmentRun:output_type -> n0x.internal.v1.ClaimAssignmentRunResponse
+	59, // 106: n0x.internal.v1.AssignmentsRuntimeService.RenewAssignmentInstanceToken:output_type -> n0x.internal.v1.RenewAssignmentInstanceTokenResponse
+	84, // [84:107] is the sub-list for method output_type
+	61, // [61:84] is the sub-list for method input_type
+	61, // [61:61] is the sub-list for extension type_name
+	61, // [61:61] is the sub-list for extension extendee
+	0,  // [0:61] is the sub-list for field type_name
 }
 
 func init() { file_n0x_internal_v1_internal_proto_init() }
@@ -4201,8 +4812,8 @@ func file_n0x_internal_v1_internal_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_internal_v1_internal_proto_rawDesc), len(file_n0x_internal_v1_internal_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   61,
+			NumEnums:      2,
+			NumMessages:   69,
 			NumExtensions: 0,
 			NumServices:   5,
 		},

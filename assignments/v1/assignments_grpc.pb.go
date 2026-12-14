@@ -59,13 +59,19 @@ type AssignmentsServiceClient interface {
 	ConfigureAssignmentInstance(ctx context.Context, in *ConfigureAssignmentInstanceRequest, opts ...grpc.CallOption) (*ConfigureAssignmentInstanceResponse, error)
 	DeactivateAssignmentInstance(ctx context.Context, in *DeactivateAssignmentInstanceRequest, opts ...grpc.CallOption) (*DeactivateAssignmentInstanceResponse, error)
 	// Tenant admins only; the server records the authenticated human as trigger.
+	// PERSON_ONLY: never a delegated token or an AUTOMATE conversation.
 	TriggerAssignmentRun(ctx context.Context, in *TriggerAssignmentRunRequest, opts ...grpc.CallOption) (*TriggerAssignmentRunResponse, error)
 	ListAssignmentRuns(ctx context.Context, in *ListAssignmentRunsRequest, opts ...grpc.CallOption) (*ListAssignmentRunsResponse, error)
 	GetAssignmentRun(ctx context.Context, in *GetAssignmentRunRequest, opts ...grpc.CallOption) (*GetAssignmentRunResponse, error)
 	// Future authority-management surface; not implemented by the first release.
 	GetAssignmentMetrics(ctx context.Context, in *GetAssignmentMetricsRequest, opts ...grpc.CallOption) (*GetAssignmentMetricsResponse, error)
+	// Human callers only: a person reverses what an assignment changed.
+	// PERSON_ONLY: never a delegated token or an AUTOMATE conversation.
 	RevertAssignmentChange(ctx context.Context, in *RevertAssignmentChangeRequest, opts ...grpc.CallOption) (*RevertAssignmentChangeResponse, error)
 	// Supports allowlisted GOVERNED policy mutations (CreatePolicy, UpdatePolicy, RemovePolicy).
+	// Human callers only: accepting is the human approval of an assignment
+	// recommendation. PERSON_ONLY: never a delegated token or an AUTOMATE
+	// conversation.
 	AcceptRecommendation(ctx context.Context, in *AcceptRecommendationRequest, opts ...grpc.CallOption) (*AcceptRecommendationResponse, error)
 	CreateCustomAssignment(ctx context.Context, in *CreateCustomAssignmentRequest, opts ...grpc.CallOption) (*CreateCustomAssignmentResponse, error)
 	ListCustomAssignments(ctx context.Context, in *ListCustomAssignmentsRequest, opts ...grpc.CallOption) (*ListCustomAssignmentsResponse, error)
@@ -358,13 +364,19 @@ type AssignmentsServiceServer interface {
 	ConfigureAssignmentInstance(context.Context, *ConfigureAssignmentInstanceRequest) (*ConfigureAssignmentInstanceResponse, error)
 	DeactivateAssignmentInstance(context.Context, *DeactivateAssignmentInstanceRequest) (*DeactivateAssignmentInstanceResponse, error)
 	// Tenant admins only; the server records the authenticated human as trigger.
+	// PERSON_ONLY: never a delegated token or an AUTOMATE conversation.
 	TriggerAssignmentRun(context.Context, *TriggerAssignmentRunRequest) (*TriggerAssignmentRunResponse, error)
 	ListAssignmentRuns(context.Context, *ListAssignmentRunsRequest) (*ListAssignmentRunsResponse, error)
 	GetAssignmentRun(context.Context, *GetAssignmentRunRequest) (*GetAssignmentRunResponse, error)
 	// Future authority-management surface; not implemented by the first release.
 	GetAssignmentMetrics(context.Context, *GetAssignmentMetricsRequest) (*GetAssignmentMetricsResponse, error)
+	// Human callers only: a person reverses what an assignment changed.
+	// PERSON_ONLY: never a delegated token or an AUTOMATE conversation.
 	RevertAssignmentChange(context.Context, *RevertAssignmentChangeRequest) (*RevertAssignmentChangeResponse, error)
 	// Supports allowlisted GOVERNED policy mutations (CreatePolicy, UpdatePolicy, RemovePolicy).
+	// Human callers only: accepting is the human approval of an assignment
+	// recommendation. PERSON_ONLY: never a delegated token or an AUTOMATE
+	// conversation.
 	AcceptRecommendation(context.Context, *AcceptRecommendationRequest) (*AcceptRecommendationResponse, error)
 	CreateCustomAssignment(context.Context, *CreateCustomAssignmentRequest) (*CreateCustomAssignmentResponse, error)
 	ListCustomAssignments(context.Context, *ListCustomAssignmentsRequest) (*ListCustomAssignmentsResponse, error)

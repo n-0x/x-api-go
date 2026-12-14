@@ -35,10 +35,11 @@ const (
 	TriggerType_TRIGGER_TYPE_UNSPECIFIED TriggerType = 0
 	TriggerType_TRIGGER_TYPE_SCHEDULE    TriggerType = 1
 	TriggerType_TRIGGER_TYPE_ALERT       TriggerType = 2
-	TriggerType_TRIGGER_TYPE_WEBHOOK     TriggerType = 3
-	TriggerType_TRIGGER_TYPE_MANUAL      TriggerType = 4
-	TriggerType_TRIGGER_TYPE_SIGNAL      TriggerType = 5
-	TriggerType_TRIGGER_TYPE_BRIEFING    TriggerType = 6
+	// Deprecated: Marked as deprecated in n0x/assignments/v2/assignments.proto.
+	TriggerType_TRIGGER_TYPE_WEBHOOK  TriggerType = 3
+	TriggerType_TRIGGER_TYPE_MANUAL   TriggerType = 4
+	TriggerType_TRIGGER_TYPE_SIGNAL   TriggerType = 5
+	TriggerType_TRIGGER_TYPE_BRIEFING TriggerType = 6
 )
 
 // Enum value maps for TriggerType.
@@ -151,6 +152,64 @@ func (SignalEventKind) EnumDescriptor() ([]byte, []int) {
 	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{1}
 }
 
+type InvestigationOutcome int32
+
+const (
+	InvestigationOutcome_INVESTIGATION_OUTCOME_UNSPECIFIED         InvestigationOutcome = 0
+	InvestigationOutcome_INVESTIGATION_OUTCOME_SILENT              InvestigationOutcome = 1
+	InvestigationOutcome_INVESTIGATION_OUTCOME_INCOMPLETE_COVERAGE InvestigationOutcome = 2
+	InvestigationOutcome_INVESTIGATION_OUTCOME_FAILED              InvestigationOutcome = 3
+	InvestigationOutcome_INVESTIGATION_OUTCOME_SUPPRESSED          InvestigationOutcome = 4
+	InvestigationOutcome_INVESTIGATION_OUTCOME_ACTIONABLE          InvestigationOutcome = 5
+)
+
+// Enum value maps for InvestigationOutcome.
+var (
+	InvestigationOutcome_name = map[int32]string{
+		0: "INVESTIGATION_OUTCOME_UNSPECIFIED",
+		1: "INVESTIGATION_OUTCOME_SILENT",
+		2: "INVESTIGATION_OUTCOME_INCOMPLETE_COVERAGE",
+		3: "INVESTIGATION_OUTCOME_FAILED",
+		4: "INVESTIGATION_OUTCOME_SUPPRESSED",
+		5: "INVESTIGATION_OUTCOME_ACTIONABLE",
+	}
+	InvestigationOutcome_value = map[string]int32{
+		"INVESTIGATION_OUTCOME_UNSPECIFIED":         0,
+		"INVESTIGATION_OUTCOME_SILENT":              1,
+		"INVESTIGATION_OUTCOME_INCOMPLETE_COVERAGE": 2,
+		"INVESTIGATION_OUTCOME_FAILED":              3,
+		"INVESTIGATION_OUTCOME_SUPPRESSED":          4,
+		"INVESTIGATION_OUTCOME_ACTIONABLE":          5,
+	}
+)
+
+func (x InvestigationOutcome) Enum() *InvestigationOutcome {
+	p := new(InvestigationOutcome)
+	*p = x
+	return p
+}
+
+func (x InvestigationOutcome) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (InvestigationOutcome) Descriptor() protoreflect.EnumDescriptor {
+	return file_n0x_assignments_v2_assignments_proto_enumTypes[2].Descriptor()
+}
+
+func (InvestigationOutcome) Type() protoreflect.EnumType {
+	return &file_n0x_assignments_v2_assignments_proto_enumTypes[2]
+}
+
+func (x InvestigationOutcome) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use InvestigationOutcome.Descriptor instead.
+func (InvestigationOutcome) EnumDescriptor() ([]byte, []int) {
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{2}
+}
+
 type InitiativeKind int32
 
 const (
@@ -199,11 +258,11 @@ func (x InitiativeKind) String() string {
 }
 
 func (InitiativeKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assignments_v2_assignments_proto_enumTypes[2].Descriptor()
+	return file_n0x_assignments_v2_assignments_proto_enumTypes[3].Descriptor()
 }
 
 func (InitiativeKind) Type() protoreflect.EnumType {
-	return &file_n0x_assignments_v2_assignments_proto_enumTypes[2]
+	return &file_n0x_assignments_v2_assignments_proto_enumTypes[3]
 }
 
 func (x InitiativeKind) Number() protoreflect.EnumNumber {
@@ -212,7 +271,7 @@ func (x InitiativeKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use InitiativeKind.Descriptor instead.
 func (InitiativeKind) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{2}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{3}
 }
 
 type InitiativeUrgency int32
@@ -254,11 +313,11 @@ func (x InitiativeUrgency) String() string {
 }
 
 func (InitiativeUrgency) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assignments_v2_assignments_proto_enumTypes[3].Descriptor()
+	return file_n0x_assignments_v2_assignments_proto_enumTypes[4].Descriptor()
 }
 
 func (InitiativeUrgency) Type() protoreflect.EnumType {
-	return &file_n0x_assignments_v2_assignments_proto_enumTypes[3]
+	return &file_n0x_assignments_v2_assignments_proto_enumTypes[4]
 }
 
 func (x InitiativeUrgency) Number() protoreflect.EnumNumber {
@@ -267,7 +326,7 @@ func (x InitiativeUrgency) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use InitiativeUrgency.Descriptor instead.
 func (InitiativeUrgency) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{3}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{4}
 }
 
 type InitiativeState int32
@@ -318,11 +377,11 @@ func (x InitiativeState) String() string {
 }
 
 func (InitiativeState) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assignments_v2_assignments_proto_enumTypes[4].Descriptor()
+	return file_n0x_assignments_v2_assignments_proto_enumTypes[5].Descriptor()
 }
 
 func (InitiativeState) Type() protoreflect.EnumType {
-	return &file_n0x_assignments_v2_assignments_proto_enumTypes[4]
+	return &file_n0x_assignments_v2_assignments_proto_enumTypes[5]
 }
 
 func (x InitiativeState) Number() protoreflect.EnumNumber {
@@ -331,7 +390,7 @@ func (x InitiativeState) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use InitiativeState.Descriptor instead.
 func (InitiativeState) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{4}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{5}
 }
 
 type AutonomyLevel int32
@@ -373,11 +432,11 @@ func (x AutonomyLevel) String() string {
 }
 
 func (AutonomyLevel) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assignments_v2_assignments_proto_enumTypes[5].Descriptor()
+	return file_n0x_assignments_v2_assignments_proto_enumTypes[6].Descriptor()
 }
 
 func (AutonomyLevel) Type() protoreflect.EnumType {
-	return &file_n0x_assignments_v2_assignments_proto_enumTypes[5]
+	return &file_n0x_assignments_v2_assignments_proto_enumTypes[6]
 }
 
 func (x AutonomyLevel) Number() protoreflect.EnumNumber {
@@ -386,7 +445,117 @@ func (x AutonomyLevel) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AutonomyLevel.Descriptor instead.
 func (AutonomyLevel) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{5}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{6}
+}
+
+type MemoryVisibility int32
+
+const (
+	MemoryVisibility_MEMORY_VISIBILITY_UNSPECIFIED          MemoryVisibility = 0
+	MemoryVisibility_MEMORY_VISIBILITY_PRIVATE_CONVERSATION MemoryVisibility = 1
+	MemoryVisibility_MEMORY_VISIBILITY_SHARED_TENANT        MemoryVisibility = 2
+)
+
+// Enum value maps for MemoryVisibility.
+var (
+	MemoryVisibility_name = map[int32]string{
+		0: "MEMORY_VISIBILITY_UNSPECIFIED",
+		1: "MEMORY_VISIBILITY_PRIVATE_CONVERSATION",
+		2: "MEMORY_VISIBILITY_SHARED_TENANT",
+	}
+	MemoryVisibility_value = map[string]int32{
+		"MEMORY_VISIBILITY_UNSPECIFIED":          0,
+		"MEMORY_VISIBILITY_PRIVATE_CONVERSATION": 1,
+		"MEMORY_VISIBILITY_SHARED_TENANT":        2,
+	}
+)
+
+func (x MemoryVisibility) Enum() *MemoryVisibility {
+	p := new(MemoryVisibility)
+	*p = x
+	return p
+}
+
+func (x MemoryVisibility) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (MemoryVisibility) Descriptor() protoreflect.EnumDescriptor {
+	return file_n0x_assignments_v2_assignments_proto_enumTypes[7].Descriptor()
+}
+
+func (MemoryVisibility) Type() protoreflect.EnumType {
+	return &file_n0x_assignments_v2_assignments_proto_enumTypes[7]
+}
+
+func (x MemoryVisibility) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use MemoryVisibility.Descriptor instead.
+func (MemoryVisibility) EnumDescriptor() ([]byte, []int) {
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{7}
+}
+
+type DelegationProposalStatus int32
+
+const (
+	DelegationProposalStatus_DELEGATION_PROPOSAL_STATUS_UNSPECIFIED          DelegationProposalStatus = 0
+	DelegationProposalStatus_DELEGATION_PROPOSAL_STATUS_PENDING_CONFIRMATION DelegationProposalStatus = 1
+	DelegationProposalStatus_DELEGATION_PROPOSAL_STATUS_NEEDS_CLARIFICATION  DelegationProposalStatus = 2
+	DelegationProposalStatus_DELEGATION_PROPOSAL_STATUS_UNSUPPORTED          DelegationProposalStatus = 3
+	DelegationProposalStatus_DELEGATION_PROPOSAL_STATUS_CONFIRMED            DelegationProposalStatus = 4
+	DelegationProposalStatus_DELEGATION_PROPOSAL_STATUS_EXPIRED              DelegationProposalStatus = 5
+	DelegationProposalStatus_DELEGATION_PROPOSAL_STATUS_DISCARDED            DelegationProposalStatus = 6
+)
+
+// Enum value maps for DelegationProposalStatus.
+var (
+	DelegationProposalStatus_name = map[int32]string{
+		0: "DELEGATION_PROPOSAL_STATUS_UNSPECIFIED",
+		1: "DELEGATION_PROPOSAL_STATUS_PENDING_CONFIRMATION",
+		2: "DELEGATION_PROPOSAL_STATUS_NEEDS_CLARIFICATION",
+		3: "DELEGATION_PROPOSAL_STATUS_UNSUPPORTED",
+		4: "DELEGATION_PROPOSAL_STATUS_CONFIRMED",
+		5: "DELEGATION_PROPOSAL_STATUS_EXPIRED",
+		6: "DELEGATION_PROPOSAL_STATUS_DISCARDED",
+	}
+	DelegationProposalStatus_value = map[string]int32{
+		"DELEGATION_PROPOSAL_STATUS_UNSPECIFIED":          0,
+		"DELEGATION_PROPOSAL_STATUS_PENDING_CONFIRMATION": 1,
+		"DELEGATION_PROPOSAL_STATUS_NEEDS_CLARIFICATION":  2,
+		"DELEGATION_PROPOSAL_STATUS_UNSUPPORTED":          3,
+		"DELEGATION_PROPOSAL_STATUS_CONFIRMED":            4,
+		"DELEGATION_PROPOSAL_STATUS_EXPIRED":              5,
+		"DELEGATION_PROPOSAL_STATUS_DISCARDED":            6,
+	}
+)
+
+func (x DelegationProposalStatus) Enum() *DelegationProposalStatus {
+	p := new(DelegationProposalStatus)
+	*p = x
+	return p
+}
+
+func (x DelegationProposalStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (DelegationProposalStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_n0x_assignments_v2_assignments_proto_enumTypes[8].Descriptor()
+}
+
+func (DelegationProposalStatus) Type() protoreflect.EnumType {
+	return &file_n0x_assignments_v2_assignments_proto_enumTypes[8]
+}
+
+func (x DelegationProposalStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use DelegationProposalStatus.Descriptor instead.
+func (DelegationProposalStatus) EnumDescriptor() ([]byte, []int) {
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{8}
 }
 
 type MemoryEntryKind int32
@@ -398,6 +567,10 @@ const (
 	MemoryEntryKind_MEMORY_ENTRY_KIND_OPERATING_PREFERENCE MemoryEntryKind = 3
 	MemoryEntryKind_MEMORY_ENTRY_KIND_HUMAN_FEEDBACK       MemoryEntryKind = 4
 	MemoryEntryKind_MEMORY_ENTRY_KIND_BASELINE_FINGERPRINT MemoryEntryKind = 5
+	MemoryEntryKind_MEMORY_ENTRY_KIND_REJECTED_SUGGESTION  MemoryEntryKind = 6
+	MemoryEntryKind_MEMORY_ENTRY_KIND_DECISION_OUTCOME     MemoryEntryKind = 7
+	MemoryEntryKind_MEMORY_ENTRY_KIND_VERIFICATION_RESULT  MemoryEntryKind = 8
+	MemoryEntryKind_MEMORY_ENTRY_KIND_FOLLOW_UP            MemoryEntryKind = 9
 )
 
 // Enum value maps for MemoryEntryKind.
@@ -409,6 +582,10 @@ var (
 		3: "MEMORY_ENTRY_KIND_OPERATING_PREFERENCE",
 		4: "MEMORY_ENTRY_KIND_HUMAN_FEEDBACK",
 		5: "MEMORY_ENTRY_KIND_BASELINE_FINGERPRINT",
+		6: "MEMORY_ENTRY_KIND_REJECTED_SUGGESTION",
+		7: "MEMORY_ENTRY_KIND_DECISION_OUTCOME",
+		8: "MEMORY_ENTRY_KIND_VERIFICATION_RESULT",
+		9: "MEMORY_ENTRY_KIND_FOLLOW_UP",
 	}
 	MemoryEntryKind_value = map[string]int32{
 		"MEMORY_ENTRY_KIND_UNSPECIFIED":          0,
@@ -417,6 +594,10 @@ var (
 		"MEMORY_ENTRY_KIND_OPERATING_PREFERENCE": 3,
 		"MEMORY_ENTRY_KIND_HUMAN_FEEDBACK":       4,
 		"MEMORY_ENTRY_KIND_BASELINE_FINGERPRINT": 5,
+		"MEMORY_ENTRY_KIND_REJECTED_SUGGESTION":  6,
+		"MEMORY_ENTRY_KIND_DECISION_OUTCOME":     7,
+		"MEMORY_ENTRY_KIND_VERIFICATION_RESULT":  8,
+		"MEMORY_ENTRY_KIND_FOLLOW_UP":            9,
 	}
 )
 
@@ -431,11 +612,11 @@ func (x MemoryEntryKind) String() string {
 }
 
 func (MemoryEntryKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assignments_v2_assignments_proto_enumTypes[6].Descriptor()
+	return file_n0x_assignments_v2_assignments_proto_enumTypes[9].Descriptor()
 }
 
 func (MemoryEntryKind) Type() protoreflect.EnumType {
-	return &file_n0x_assignments_v2_assignments_proto_enumTypes[6]
+	return &file_n0x_assignments_v2_assignments_proto_enumTypes[9]
 }
 
 func (x MemoryEntryKind) Number() protoreflect.EnumNumber {
@@ -444,7 +625,7 @@ func (x MemoryEntryKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use MemoryEntryKind.Descriptor instead.
 func (MemoryEntryKind) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{6}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{9}
 }
 
 type OutreachChannelKind int32
@@ -489,11 +670,11 @@ func (x OutreachChannelKind) String() string {
 }
 
 func (OutreachChannelKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assignments_v2_assignments_proto_enumTypes[7].Descriptor()
+	return file_n0x_assignments_v2_assignments_proto_enumTypes[10].Descriptor()
 }
 
 func (OutreachChannelKind) Type() protoreflect.EnumType {
-	return &file_n0x_assignments_v2_assignments_proto_enumTypes[7]
+	return &file_n0x_assignments_v2_assignments_proto_enumTypes[10]
 }
 
 func (x OutreachChannelKind) Number() protoreflect.EnumNumber {
@@ -502,7 +683,7 @@ func (x OutreachChannelKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use OutreachChannelKind.Descriptor instead.
 func (OutreachChannelKind) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{7}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{10}
 }
 
 type SignalTriggerSpec struct {
@@ -767,6 +948,8 @@ func (x *AlertTriggerSpec) GetCooldown() *durationpb.Duration {
 }
 
 // Inbound webhook trigger specification (ADR 0034).
+//
+// Deprecated: Marked as deprecated in n0x/assignments/v2/assignments.proto.
 type WebhookTriggerSpec struct {
 	state        protoimpl.MessageState `protogen:"open.v1"`
 	WebhookId    string                 `protobuf:"bytes,1,opt,name=webhook_id,json=webhookId,proto3" json:"webhook_id,omitempty"`
@@ -988,6 +1171,7 @@ func (x *AssignmentTrigger) GetAlert() *AlertTriggerSpec {
 	return nil
 }
 
+// Deprecated: Marked as deprecated in n0x/assignments/v2/assignments.proto.
 func (x *AssignmentTrigger) GetWebhook() *WebhookTriggerSpec {
 	if x != nil {
 		if x, ok := x.Spec.(*AssignmentTrigger_Webhook); ok {
@@ -1042,6 +1226,7 @@ type AssignmentTrigger_Alert struct {
 }
 
 type AssignmentTrigger_Webhook struct {
+	// Deprecated: Marked as deprecated in n0x/assignments/v2/assignments.proto.
 	Webhook *WebhookTriggerSpec `protobuf:"bytes,10,opt,name=webhook,proto3,oneof"`
 }
 
@@ -1236,29 +1421,32 @@ func (*AssignmentChange_Effect) isAssignmentChange_Outcome() {}
 // Lightweight run metadata and counts for paginated listing (ADR 0041 D3).
 // Detailed per-step logs are retrieved separately via ListAssignmentRunStepLogs.
 type AssignmentRunSummary struct {
-	state               protoimpl.MessageState  `protogen:"open.v1"`
-	RunId               string                  `protobuf:"bytes,1,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
-	AccountId           string                  `protobuf:"bytes,2,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
-	TenantId            string                  `protobuf:"bytes,3,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
-	InstanceId          string                  `protobuf:"bytes,4,opt,name=instance_id,json=instanceId,proto3" json:"instance_id,omitempty"`
-	CharterId           string                  `protobuf:"bytes,5,opt,name=charter_id,json=charterId,proto3" json:"charter_id,omitempty"`
-	CharterVersion      string                  `protobuf:"bytes,6,opt,name=charter_version,json=charterVersion,proto3" json:"charter_version,omitempty"`
-	CatalogId           string                  `protobuf:"bytes,7,opt,name=catalog_id,json=catalogId,proto3" json:"catalog_id,omitempty"`
-	CatalogVersion      string                  `protobuf:"bytes,8,opt,name=catalog_version,json=catalogVersion,proto3" json:"catalog_version,omitempty"`
-	TriggerType         TriggerType             `protobuf:"varint,9,opt,name=trigger_type,json=triggerType,proto3,enum=n0x.assignments.v2.TriggerType" json:"trigger_type,omitempty"`
-	TriggerId           string                  `protobuf:"bytes,10,opt,name=trigger_id,json=triggerId,proto3" json:"trigger_id,omitempty"`
-	State               v11.AssignmentRunState  `protobuf:"varint,11,opt,name=state,proto3,enum=n0x.assignments.v1.AssignmentRunState" json:"state,omitempty"`
-	Result              v11.AssignmentRunResult `protobuf:"varint,12,opt,name=result,proto3,enum=n0x.assignments.v1.AssignmentRunResult" json:"result,omitempty"`
-	StepCount           uint32                  `protobuf:"varint,13,opt,name=step_count,json=stepCount,proto3" json:"step_count,omitempty"`
-	FindingCount        uint32                  `protobuf:"varint,14,opt,name=finding_count,json=findingCount,proto3" json:"finding_count,omitempty"`
-	RecommendationCount uint32                  `protobuf:"varint,15,opt,name=recommendation_count,json=recommendationCount,proto3" json:"recommendation_count,omitempty"`
-	ChangeCount         uint32                  `protobuf:"varint,16,opt,name=change_count,json=changeCount,proto3" json:"change_count,omitempty"`
-	StartedAt           *timestamppb.Timestamp  `protobuf:"bytes,17,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`
-	FinishedAt          *timestamppb.Timestamp  `protobuf:"bytes,18,opt,name=finished_at,json=finishedAt,proto3" json:"finished_at,omitempty"`
-	Error               string                  `protobuf:"bytes,19,opt,name=error,proto3" json:"error,omitempty"`
-	TaskId              string                  `protobuf:"bytes,20,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	state                     protoimpl.MessageState  `protogen:"open.v1"`
+	RunId                     string                  `protobuf:"bytes,1,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
+	AccountId                 string                  `protobuf:"bytes,2,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId                  string                  `protobuf:"bytes,3,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	InstanceId                string                  `protobuf:"bytes,4,opt,name=instance_id,json=instanceId,proto3" json:"instance_id,omitempty"`
+	CharterId                 string                  `protobuf:"bytes,5,opt,name=charter_id,json=charterId,proto3" json:"charter_id,omitempty"`
+	CharterVersion            string                  `protobuf:"bytes,6,opt,name=charter_version,json=charterVersion,proto3" json:"charter_version,omitempty"`
+	CatalogId                 string                  `protobuf:"bytes,7,opt,name=catalog_id,json=catalogId,proto3" json:"catalog_id,omitempty"`
+	CatalogVersion            string                  `protobuf:"bytes,8,opt,name=catalog_version,json=catalogVersion,proto3" json:"catalog_version,omitempty"`
+	TriggerType               TriggerType             `protobuf:"varint,9,opt,name=trigger_type,json=triggerType,proto3,enum=n0x.assignments.v2.TriggerType" json:"trigger_type,omitempty"`
+	TriggerId                 string                  `protobuf:"bytes,10,opt,name=trigger_id,json=triggerId,proto3" json:"trigger_id,omitempty"`
+	State                     v11.AssignmentRunState  `protobuf:"varint,11,opt,name=state,proto3,enum=n0x.assignments.v1.AssignmentRunState" json:"state,omitempty"`
+	Result                    v11.AssignmentRunResult `protobuf:"varint,12,opt,name=result,proto3,enum=n0x.assignments.v1.AssignmentRunResult" json:"result,omitempty"`
+	StepCount                 uint32                  `protobuf:"varint,13,opt,name=step_count,json=stepCount,proto3" json:"step_count,omitempty"`
+	FindingCount              uint32                  `protobuf:"varint,14,opt,name=finding_count,json=findingCount,proto3" json:"finding_count,omitempty"`
+	RecommendationCount       uint32                  `protobuf:"varint,15,opt,name=recommendation_count,json=recommendationCount,proto3" json:"recommendation_count,omitempty"`
+	ChangeCount               uint32                  `protobuf:"varint,16,opt,name=change_count,json=changeCount,proto3" json:"change_count,omitempty"`
+	StartedAt                 *timestamppb.Timestamp  `protobuf:"bytes,17,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`
+	FinishedAt                *timestamppb.Timestamp  `protobuf:"bytes,18,opt,name=finished_at,json=finishedAt,proto3" json:"finished_at,omitempty"`
+	Error                     string                  `protobuf:"bytes,19,opt,name=error,proto3" json:"error,omitempty"`
+	TaskId                    string                  `protobuf:"bytes,20,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	InvestigationOutcome      InvestigationOutcome    `protobuf:"varint,21,opt,name=investigation_outcome,json=investigationOutcome,proto3,enum=n0x.assignments.v2.InvestigationOutcome" json:"investigation_outcome,omitempty"`
+	MissingObservationSources []string                `protobuf:"bytes,22,rep,name=missing_observation_sources,json=missingObservationSources,proto3" json:"missing_observation_sources,omitempty"`
+	OutcomeDetailCode         string                  `protobuf:"bytes,23,opt,name=outcome_detail_code,json=outcomeDetailCode,proto3" json:"outcome_detail_code,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *AssignmentRunSummary) Reset() {
@@ -1431,6 +1619,27 @@ func (x *AssignmentRunSummary) GetTaskId() string {
 	return ""
 }
 
+func (x *AssignmentRunSummary) GetInvestigationOutcome() InvestigationOutcome {
+	if x != nil {
+		return x.InvestigationOutcome
+	}
+	return InvestigationOutcome_INVESTIGATION_OUTCOME_UNSPECIFIED
+}
+
+func (x *AssignmentRunSummary) GetMissingObservationSources() []string {
+	if x != nil {
+		return x.MissingObservationSources
+	}
+	return nil
+}
+
+func (x *AssignmentRunSummary) GetOutcomeDetailCode() string {
+	if x != nil {
+		return x.OutcomeDetailCode
+	}
+	return ""
+}
+
 type AssignmentRunStepLog struct {
 	state             protoimpl.MessageState             `protogen:"open.v1"`
 	StepId            string                             `protobuf:"bytes,1,opt,name=step_id,json=stepId,proto3" json:"step_id,omitempty"`
@@ -1439,12 +1648,13 @@ type AssignmentRunStepLog struct {
 	OccurredAt        *timestamppb.Timestamp             `protobuf:"bytes,4,opt,name=occurred_at,json=occurredAt,proto3" json:"occurred_at,omitempty"`
 	ObservedResources []*v11.AssignmentResourceReference `protobuf:"bytes,5,rep,name=observed_resources,json=observedResources,proto3" json:"observed_resources,omitempty"`
 	// Untrusted model narrative: never execute it or use it as authority or proof.
-	Observation   string              `protobuf:"bytes,6,opt,name=observation,proto3" json:"observation,omitempty"`
-	Decision      string              `protobuf:"bytes,7,opt,name=decision,proto3" json:"decision,omitempty"`
-	Changes       []*AssignmentChange `protobuf:"bytes,8,rep,name=changes,proto3" json:"changes,omitempty"`
-	Error         string              `protobuf:"bytes,9,opt,name=error,proto3" json:"error,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Observation          string               `protobuf:"bytes,6,opt,name=observation,proto3" json:"observation,omitempty"`
+	Decision             string               `protobuf:"bytes,7,opt,name=decision,proto3" json:"decision,omitempty"`
+	Changes              []*AssignmentChange  `protobuf:"bytes,8,rep,name=changes,proto3" json:"changes,omitempty"`
+	Error                string               `protobuf:"bytes,9,opt,name=error,proto3" json:"error,omitempty"`
+	InvestigationOutcome InvestigationOutcome `protobuf:"varint,10,opt,name=investigation_outcome,json=investigationOutcome,proto3,enum=n0x.assignments.v2.InvestigationOutcome" json:"investigation_outcome,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *AssignmentRunStepLog) Reset() {
@@ -1538,6 +1748,13 @@ func (x *AssignmentRunStepLog) GetError() string {
 		return x.Error
 	}
 	return ""
+}
+
+func (x *AssignmentRunStepLog) GetInvestigationOutcome() InvestigationOutcome {
+	if x != nil {
+		return x.InvestigationOutcome
+	}
+	return InvestigationOutcome_INVESTIGATION_OUTCOME_UNSPECIFIED
 }
 
 type ListAssignmentRunsRequest struct {
@@ -1965,6 +2182,400 @@ func (x *CreateAssignmentTriggerResponse) GetTrigger() *AssignmentTrigger {
 	return nil
 }
 
+type ListAssignmentTriggersRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId      string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	InstanceId    string                 `protobuf:"bytes,3,opt,name=instance_id,json=instanceId,proto3" json:"instance_id,omitempty"`
+	CharterId     string                 `protobuf:"bytes,4,opt,name=charter_id,json=charterId,proto3" json:"charter_id,omitempty"`
+	Type          TriggerType            `protobuf:"varint,5,opt,name=type,proto3,enum=n0x.assignments.v2.TriggerType" json:"type,omitempty"`
+	EnabledOnly   bool                   `protobuf:"varint,6,opt,name=enabled_only,json=enabledOnly,proto3" json:"enabled_only,omitempty"`
+	Page          *v2.PageRequest        `protobuf:"bytes,7,opt,name=page,proto3" json:"page,omitempty"`
+	ReadMask      *fieldmaskpb.FieldMask `protobuf:"bytes,8,opt,name=read_mask,json=readMask,proto3" json:"read_mask,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAssignmentTriggersRequest) Reset() {
+	*x = ListAssignmentTriggersRequest{}
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAssignmentTriggersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAssignmentTriggersRequest) ProtoMessage() {}
+
+func (x *ListAssignmentTriggersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAssignmentTriggersRequest.ProtoReflect.Descriptor instead.
+func (*ListAssignmentTriggersRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *ListAssignmentTriggersRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *ListAssignmentTriggersRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *ListAssignmentTriggersRequest) GetInstanceId() string {
+	if x != nil {
+		return x.InstanceId
+	}
+	return ""
+}
+
+func (x *ListAssignmentTriggersRequest) GetCharterId() string {
+	if x != nil {
+		return x.CharterId
+	}
+	return ""
+}
+
+func (x *ListAssignmentTriggersRequest) GetType() TriggerType {
+	if x != nil {
+		return x.Type
+	}
+	return TriggerType_TRIGGER_TYPE_UNSPECIFIED
+}
+
+func (x *ListAssignmentTriggersRequest) GetEnabledOnly() bool {
+	if x != nil {
+		return x.EnabledOnly
+	}
+	return false
+}
+
+func (x *ListAssignmentTriggersRequest) GetPage() *v2.PageRequest {
+	if x != nil {
+		return x.Page
+	}
+	return nil
+}
+
+func (x *ListAssignmentTriggersRequest) GetReadMask() *fieldmaskpb.FieldMask {
+	if x != nil {
+		return x.ReadMask
+	}
+	return nil
+}
+
+type ListAssignmentTriggersResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Triggers      []*AssignmentTrigger   `protobuf:"bytes,1,rep,name=triggers,proto3" json:"triggers,omitempty"`
+	Page          *v2.PageResponse       `protobuf:"bytes,2,opt,name=page,proto3" json:"page,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAssignmentTriggersResponse) Reset() {
+	*x = ListAssignmentTriggersResponse{}
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAssignmentTriggersResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAssignmentTriggersResponse) ProtoMessage() {}
+
+func (x *ListAssignmentTriggersResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAssignmentTriggersResponse.ProtoReflect.Descriptor instead.
+func (*ListAssignmentTriggersResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *ListAssignmentTriggersResponse) GetTriggers() []*AssignmentTrigger {
+	if x != nil {
+		return x.Triggers
+	}
+	return nil
+}
+
+func (x *ListAssignmentTriggersResponse) GetPage() *v2.PageResponse {
+	if x != nil {
+		return x.Page
+	}
+	return nil
+}
+
+type UpdateAssignmentTriggerRequest struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	AccountId  string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId   string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	Trigger    *AssignmentTrigger     `protobuf:"bytes,3,opt,name=trigger,proto3" json:"trigger,omitempty"`
+	UpdateMask *fieldmaskpb.FieldMask `protobuf:"bytes,4,opt,name=update_mask,json=updateMask,proto3" json:"update_mask,omitempty"`
+	// Mandatory 32-hex idempotency key (^[0-9a-f]{32}$).
+	RequestId     string `protobuf:"bytes,5,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	Reason        string `protobuf:"bytes,6,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateAssignmentTriggerRequest) Reset() {
+	*x = UpdateAssignmentTriggerRequest{}
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateAssignmentTriggerRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateAssignmentTriggerRequest) ProtoMessage() {}
+
+func (x *UpdateAssignmentTriggerRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateAssignmentTriggerRequest.ProtoReflect.Descriptor instead.
+func (*UpdateAssignmentTriggerRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *UpdateAssignmentTriggerRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *UpdateAssignmentTriggerRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *UpdateAssignmentTriggerRequest) GetTrigger() *AssignmentTrigger {
+	if x != nil {
+		return x.Trigger
+	}
+	return nil
+}
+
+func (x *UpdateAssignmentTriggerRequest) GetUpdateMask() *fieldmaskpb.FieldMask {
+	if x != nil {
+		return x.UpdateMask
+	}
+	return nil
+}
+
+func (x *UpdateAssignmentTriggerRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *UpdateAssignmentTriggerRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type UpdateAssignmentTriggerResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Trigger       *AssignmentTrigger     `protobuf:"bytes,1,opt,name=trigger,proto3" json:"trigger,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateAssignmentTriggerResponse) Reset() {
+	*x = UpdateAssignmentTriggerResponse{}
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateAssignmentTriggerResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateAssignmentTriggerResponse) ProtoMessage() {}
+
+func (x *UpdateAssignmentTriggerResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateAssignmentTriggerResponse.ProtoReflect.Descriptor instead.
+func (*UpdateAssignmentTriggerResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *UpdateAssignmentTriggerResponse) GetTrigger() *AssignmentTrigger {
+	if x != nil {
+		return x.Trigger
+	}
+	return nil
+}
+
+type DeleteAssignmentTriggerRequest struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	AccountId string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId  string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	TriggerId string                 `protobuf:"bytes,3,opt,name=trigger_id,json=triggerId,proto3" json:"trigger_id,omitempty"`
+	// Mandatory 32-hex idempotency key (^[0-9a-f]{32}$).
+	RequestId     string `protobuf:"bytes,4,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	Reason        string `protobuf:"bytes,5,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteAssignmentTriggerRequest) Reset() {
+	*x = DeleteAssignmentTriggerRequest{}
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteAssignmentTriggerRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteAssignmentTriggerRequest) ProtoMessage() {}
+
+func (x *DeleteAssignmentTriggerRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteAssignmentTriggerRequest.ProtoReflect.Descriptor instead.
+func (*DeleteAssignmentTriggerRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *DeleteAssignmentTriggerRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *DeleteAssignmentTriggerRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *DeleteAssignmentTriggerRequest) GetTriggerId() string {
+	if x != nil {
+		return x.TriggerId
+	}
+	return ""
+}
+
+func (x *DeleteAssignmentTriggerRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *DeleteAssignmentTriggerRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type DeleteAssignmentTriggerResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteAssignmentTriggerResponse) Reset() {
+	*x = DeleteAssignmentTriggerResponse{}
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteAssignmentTriggerResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteAssignmentTriggerResponse) ProtoMessage() {}
+
+func (x *DeleteAssignmentTriggerResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteAssignmentTriggerResponse.ProtoReflect.Descriptor instead.
+func (*DeleteAssignmentTriggerResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{20}
+}
+
 type ImpactSummary struct {
 	state                    protoimpl.MessageState `protogen:"open.v1"`
 	SimulatedFlowsChecked    uint64                 `protobuf:"varint,1,opt,name=simulated_flows_checked,json=simulatedFlowsChecked,proto3" json:"simulated_flows_checked,omitempty"`
@@ -1979,7 +2590,7 @@ type ImpactSummary struct {
 
 func (x *ImpactSummary) Reset() {
 	*x = ImpactSummary{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[15]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1991,7 +2602,7 @@ func (x *ImpactSummary) String() string {
 func (*ImpactSummary) ProtoMessage() {}
 
 func (x *ImpactSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[15]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2004,7 +2615,7 @@ func (x *ImpactSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImpactSummary.ProtoReflect.Descriptor instead.
 func (*ImpactSummary) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{15}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ImpactSummary) GetSimulatedFlowsChecked() uint64 {
@@ -2065,7 +2676,7 @@ type AutonomyProfile struct {
 
 func (x *AutonomyProfile) Reset() {
 	*x = AutonomyProfile{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[16]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2077,7 +2688,7 @@ func (x *AutonomyProfile) String() string {
 func (*AutonomyProfile) ProtoMessage() {}
 
 func (x *AutonomyProfile) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[16]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2090,7 +2701,7 @@ func (x *AutonomyProfile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AutonomyProfile.ProtoReflect.Descriptor instead.
 func (*AutonomyProfile) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{16}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *AutonomyProfile) GetInstanceId() string {
@@ -2168,7 +2779,7 @@ type AutonomyPromotionProposal struct {
 
 func (x *AutonomyPromotionProposal) Reset() {
 	*x = AutonomyPromotionProposal{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[17]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2180,7 +2791,7 @@ func (x *AutonomyPromotionProposal) String() string {
 func (*AutonomyPromotionProposal) ProtoMessage() {}
 
 func (x *AutonomyPromotionProposal) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[17]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2193,7 +2804,7 @@ func (x *AutonomyPromotionProposal) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AutonomyPromotionProposal.ProtoReflect.Descriptor instead.
 func (*AutonomyPromotionProposal) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{17}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *AutonomyPromotionProposal) GetProposalId() string {
@@ -2287,30 +2898,32 @@ type AssignmentInitiative struct {
 	// Untrusted model narrative: never execute it or use it as authority or proof.
 	Title string `protobuf:"bytes,10,opt,name=title,proto3" json:"title,omitempty"`
 	// Untrusted model narrative: never execute it or use it as authority or proof.
-	ExecutiveSummary  string                     `protobuf:"bytes,11,opt,name=executive_summary,json=executiveSummary,proto3" json:"executive_summary,omitempty"`
-	ConversationId    string                     `protobuf:"bytes,12,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
-	LatestRunId       string                     `protobuf:"bytes,13,opt,name=latest_run_id,json=latestRunId,proto3" json:"latest_run_id,omitempty"`
-	RunIds            []string                   `protobuf:"bytes,14,rep,name=run_ids,json=runIds,proto3" json:"run_ids,omitempty"`
-	FindingIds        []string                   `protobuf:"bytes,15,rep,name=finding_ids,json=findingIds,proto3" json:"finding_ids,omitempty"`
-	RecommendationIds []string                   `protobuf:"bytes,16,rep,name=recommendation_ids,json=recommendationIds,proto3" json:"recommendation_ids,omitempty"`
-	ChangeIds         []string                   `protobuf:"bytes,17,rep,name=change_ids,json=changeIds,proto3" json:"change_ids,omitempty"`
-	EvidenceArtifacts []*v12.CanvasArtifact      `protobuf:"bytes,18,rep,name=evidence_artifacts,json=evidenceArtifacts,proto3" json:"evidence_artifacts,omitempty"`
-	ImpactSummary     *ImpactSummary             `protobuf:"bytes,19,opt,name=impact_summary,json=impactSummary,proto3" json:"impact_summary,omitempty"`
-	AutonomyLevelUsed AutonomyLevel              `protobuf:"varint,20,opt,name=autonomy_level_used,json=autonomyLevelUsed,proto3,enum=n0x.assignments.v2.AutonomyLevel" json:"autonomy_level_used,omitempty"`
-	AutonomyProposal  *AutonomyPromotionProposal `protobuf:"bytes,21,opt,name=autonomy_proposal,json=autonomyProposal,proto3" json:"autonomy_proposal,omitempty"`
-	SnoozedUntil      *timestamppb.Timestamp     `protobuf:"bytes,22,opt,name=snoozed_until,json=snoozedUntil,proto3" json:"snoozed_until,omitempty"`
-	DismissedReason   string                     `protobuf:"bytes,23,opt,name=dismissed_reason,json=dismissedReason,proto3" json:"dismissed_reason,omitempty"`
-	Unread            bool                       `protobuf:"varint,24,opt,name=unread,proto3" json:"unread,omitempty"`
-	CreatedAt         *timestamppb.Timestamp     `protobuf:"bytes,25,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	UpdatedAt         *timestamppb.Timestamp     `protobuf:"bytes,26,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	LastActivityAt    *timestamppb.Timestamp     `protobuf:"bytes,27,opt,name=last_activity_at,json=lastActivityAt,proto3" json:"last_activity_at,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	ExecutiveSummary     string                     `protobuf:"bytes,11,opt,name=executive_summary,json=executiveSummary,proto3" json:"executive_summary,omitempty"`
+	ConversationId       string                     `protobuf:"bytes,12,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
+	LatestRunId          string                     `protobuf:"bytes,13,opt,name=latest_run_id,json=latestRunId,proto3" json:"latest_run_id,omitempty"`
+	RunIds               []string                   `protobuf:"bytes,14,rep,name=run_ids,json=runIds,proto3" json:"run_ids,omitempty"`
+	FindingIds           []string                   `protobuf:"bytes,15,rep,name=finding_ids,json=findingIds,proto3" json:"finding_ids,omitempty"`
+	RecommendationIds    []string                   `protobuf:"bytes,16,rep,name=recommendation_ids,json=recommendationIds,proto3" json:"recommendation_ids,omitempty"`
+	ChangeIds            []string                   `protobuf:"bytes,17,rep,name=change_ids,json=changeIds,proto3" json:"change_ids,omitempty"`
+	EvidenceArtifacts    []*v12.CanvasArtifact      `protobuf:"bytes,18,rep,name=evidence_artifacts,json=evidenceArtifacts,proto3" json:"evidence_artifacts,omitempty"`
+	ImpactSummary        *ImpactSummary             `protobuf:"bytes,19,opt,name=impact_summary,json=impactSummary,proto3" json:"impact_summary,omitempty"`
+	AutonomyLevelUsed    AutonomyLevel              `protobuf:"varint,20,opt,name=autonomy_level_used,json=autonomyLevelUsed,proto3,enum=n0x.assignments.v2.AutonomyLevel" json:"autonomy_level_used,omitempty"`
+	AutonomyProposal     *AutonomyPromotionProposal `protobuf:"bytes,21,opt,name=autonomy_proposal,json=autonomyProposal,proto3" json:"autonomy_proposal,omitempty"`
+	SnoozedUntil         *timestamppb.Timestamp     `protobuf:"bytes,22,opt,name=snoozed_until,json=snoozedUntil,proto3" json:"snoozed_until,omitempty"`
+	DismissedReason      string                     `protobuf:"bytes,23,opt,name=dismissed_reason,json=dismissedReason,proto3" json:"dismissed_reason,omitempty"`
+	Unread               bool                       `protobuf:"varint,24,opt,name=unread,proto3" json:"unread,omitempty"`
+	CreatedAt            *timestamppb.Timestamp     `protobuf:"bytes,25,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt            *timestamppb.Timestamp     `protobuf:"bytes,26,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	LastActivityAt       *timestamppb.Timestamp     `protobuf:"bytes,27,opt,name=last_activity_at,json=lastActivityAt,proto3" json:"last_activity_at,omitempty"`
+	DelegationProposalId string                     `protobuf:"bytes,28,opt,name=delegation_proposal_id,json=delegationProposalId,proto3" json:"delegation_proposal_id,omitempty"`
+	ObserverIdentityId   string                     `protobuf:"bytes,29,opt,name=observer_identity_id,json=observerIdentityId,proto3" json:"observer_identity_id,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *AssignmentInitiative) Reset() {
 	*x = AssignmentInitiative{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[18]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2322,7 +2935,7 @@ func (x *AssignmentInitiative) String() string {
 func (*AssignmentInitiative) ProtoMessage() {}
 
 func (x *AssignmentInitiative) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[18]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2335,7 +2948,7 @@ func (x *AssignmentInitiative) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignmentInitiative.ProtoReflect.Descriptor instead.
 func (*AssignmentInitiative) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{18}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *AssignmentInitiative) GetInitiativeId() string {
@@ -2527,6 +3140,494 @@ func (x *AssignmentInitiative) GetLastActivityAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *AssignmentInitiative) GetDelegationProposalId() string {
+	if x != nil {
+		return x.DelegationProposalId
+	}
+	return ""
+}
+
+func (x *AssignmentInitiative) GetObserverIdentityId() string {
+	if x != nil {
+		return x.ObserverIdentityId
+	}
+	return ""
+}
+
+type DelegationReadSpec struct {
+	state          protoimpl.MessageState    `protogen:"open.v1"`
+	Read           *v11.CustomAssignmentRead `protobuf:"bytes,1,opt,name=read,proto3" json:"read,omitempty"`
+	RelativeWindow *durationpb.Duration      `protobuf:"bytes,2,opt,name=relative_window,json=relativeWindow,proto3" json:"relative_window,omitempty"`
+	DisplayLabel   string                    `protobuf:"bytes,3,opt,name=display_label,json=displayLabel,proto3" json:"display_label,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *DelegationReadSpec) Reset() {
+	*x = DelegationReadSpec{}
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DelegationReadSpec) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DelegationReadSpec) ProtoMessage() {}
+
+func (x *DelegationReadSpec) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DelegationReadSpec.ProtoReflect.Descriptor instead.
+func (*DelegationReadSpec) Descriptor() ([]byte, []int) {
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *DelegationReadSpec) GetRead() *v11.CustomAssignmentRead {
+	if x != nil {
+		return x.Read
+	}
+	return nil
+}
+
+func (x *DelegationReadSpec) GetRelativeWindow() *durationpb.Duration {
+	if x != nil {
+		return x.RelativeWindow
+	}
+	return nil
+}
+
+func (x *DelegationReadSpec) GetDisplayLabel() string {
+	if x != nil {
+		return x.DisplayLabel
+	}
+	return ""
+}
+
+type DelegationProposal struct {
+	state                    protoimpl.MessageState             `protogen:"open.v1"`
+	ProposalId               string                             `protobuf:"bytes,1,opt,name=proposal_id,json=proposalId,proto3" json:"proposal_id,omitempty"`
+	AccountId                string                             `protobuf:"bytes,2,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId                 string                             `protobuf:"bytes,3,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	Version                  uint64                             `protobuf:"varint,4,opt,name=version,proto3" json:"version,omitempty"`
+	Status                   DelegationProposalStatus           `protobuf:"varint,5,opt,name=status,proto3,enum=n0x.assignments.v2.DelegationProposalStatus" json:"status,omitempty"`
+	CreatedByIdentityId      string                             `protobuf:"bytes,6,opt,name=created_by_identity_id,json=createdByIdentityId,proto3" json:"created_by_identity_id,omitempty"`
+	CreatedAt                *timestamppb.Timestamp             `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	ExpiresAt                *timestamppb.Timestamp             `protobuf:"bytes,8,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	ConfirmedInstanceId      string                             `protobuf:"bytes,9,opt,name=confirmed_instance_id,json=confirmedInstanceId,proto3" json:"confirmed_instance_id,omitempty"`
+	TargetInstanceId         string                             `protobuf:"bytes,10,opt,name=target_instance_id,json=targetInstanceId,proto3" json:"target_instance_id,omitempty"`
+	ExpectedInstanceRevision *uint64                            `protobuf:"varint,11,opt,name=expected_instance_revision,json=expectedInstanceRevision,proto3,oneof" json:"expected_instance_revision,omitempty"`
+	Title                    string                             `protobuf:"bytes,12,opt,name=title,proto3" json:"title,omitempty"`
+	Objective                string                             `protobuf:"bytes,13,opt,name=objective,proto3" json:"objective,omitempty"`
+	Reads                    []*DelegationReadSpec              `protobuf:"bytes,14,rep,name=reads,proto3" json:"reads,omitempty"`
+	TargetResources          []*v11.AssignmentResourceReference `protobuf:"bytes,15,rep,name=target_resources,json=targetResources,proto3" json:"target_resources,omitempty"`
+	Evaluator                *v11.CustomAssignmentEvaluator     `protobuf:"bytes,16,opt,name=evaluator,proto3" json:"evaluator,omitempty"`
+	TriggerType              TriggerType                        `protobuf:"varint,17,opt,name=trigger_type,json=triggerType,proto3,enum=n0x.assignments.v2.TriggerType" json:"trigger_type,omitempty"`
+	// Types that are valid to be assigned to TriggerSpec:
+	//
+	//	*DelegationProposal_Schedule
+	//	*DelegationProposal_Alert
+	//	*DelegationProposal_Signal
+	//	*DelegationProposal_Briefing
+	TriggerSpec            isDelegationProposal_TriggerSpec `protobuf_oneof:"trigger_spec"`
+	ProposedOperations     []string                         `protobuf:"bytes,22,rep,name=proposed_operations,json=proposedOperations,proto3" json:"proposed_operations,omitempty"`
+	DerivedPermissions     []string                         `protobuf:"bytes,23,rep,name=derived_permissions,json=derivedPermissions,proto3" json:"derived_permissions,omitempty"`
+	MaxAutonomyLevel       AutonomyLevel                    `protobuf:"varint,24,opt,name=max_autonomy_level,json=maxAutonomyLevel,proto3,enum=n0x.assignments.v2.AutonomyLevel" json:"max_autonomy_level,omitempty"`
+	ChangeLimit            *v11.AssignmentChangeLimit       `protobuf:"bytes,25,opt,name=change_limit,json=changeLimit,proto3" json:"change_limit,omitempty"`
+	NotificationPolicy     *OutreachRoutingPolicy           `protobuf:"bytes,26,opt,name=notification_policy,json=notificationPolicy,proto3" json:"notification_policy,omitempty"`
+	Visibility             MemoryVisibility                 `protobuf:"varint,27,opt,name=visibility,proto3,enum=n0x.assignments.v2.MemoryVisibility" json:"visibility,omitempty"`
+	PlainLanguageSummary   string                           `protobuf:"bytes,28,opt,name=plain_language_summary,json=plainLanguageSummary,proto3" json:"plain_language_summary,omitempty"`
+	PlainLanguageAuthority []string                         `protobuf:"bytes,29,rep,name=plain_language_authority,json=plainLanguageAuthority,proto3" json:"plain_language_authority,omitempty"`
+	ClarificationPrompt    string                           `protobuf:"bytes,30,opt,name=clarification_prompt,json=clarificationPrompt,proto3" json:"clarification_prompt,omitempty"`
+	UnsupportedReason      string                           `protobuf:"bytes,31,opt,name=unsupported_reason,json=unsupportedReason,proto3" json:"unsupported_reason,omitempty"`
+	OriginConversationId   string                           `protobuf:"bytes,32,opt,name=origin_conversation_id,json=originConversationId,proto3" json:"origin_conversation_id,omitempty"`
+	OriginTurnId           string                           `protobuf:"bytes,33,opt,name=origin_turn_id,json=originTurnId,proto3" json:"origin_turn_id,omitempty"`
+	OriginInitiativeId     string                           `protobuf:"bytes,34,opt,name=origin_initiative_id,json=originInitiativeId,proto3" json:"origin_initiative_id,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *DelegationProposal) Reset() {
+	*x = DelegationProposal{}
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DelegationProposal) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DelegationProposal) ProtoMessage() {}
+
+func (x *DelegationProposal) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DelegationProposal.ProtoReflect.Descriptor instead.
+func (*DelegationProposal) Descriptor() ([]byte, []int) {
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *DelegationProposal) GetProposalId() string {
+	if x != nil {
+		return x.ProposalId
+	}
+	return ""
+}
+
+func (x *DelegationProposal) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *DelegationProposal) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *DelegationProposal) GetVersion() uint64 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *DelegationProposal) GetStatus() DelegationProposalStatus {
+	if x != nil {
+		return x.Status
+	}
+	return DelegationProposalStatus_DELEGATION_PROPOSAL_STATUS_UNSPECIFIED
+}
+
+func (x *DelegationProposal) GetCreatedByIdentityId() string {
+	if x != nil {
+		return x.CreatedByIdentityId
+	}
+	return ""
+}
+
+func (x *DelegationProposal) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *DelegationProposal) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+func (x *DelegationProposal) GetConfirmedInstanceId() string {
+	if x != nil {
+		return x.ConfirmedInstanceId
+	}
+	return ""
+}
+
+func (x *DelegationProposal) GetTargetInstanceId() string {
+	if x != nil {
+		return x.TargetInstanceId
+	}
+	return ""
+}
+
+func (x *DelegationProposal) GetExpectedInstanceRevision() uint64 {
+	if x != nil && x.ExpectedInstanceRevision != nil {
+		return *x.ExpectedInstanceRevision
+	}
+	return 0
+}
+
+func (x *DelegationProposal) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *DelegationProposal) GetObjective() string {
+	if x != nil {
+		return x.Objective
+	}
+	return ""
+}
+
+func (x *DelegationProposal) GetReads() []*DelegationReadSpec {
+	if x != nil {
+		return x.Reads
+	}
+	return nil
+}
+
+func (x *DelegationProposal) GetTargetResources() []*v11.AssignmentResourceReference {
+	if x != nil {
+		return x.TargetResources
+	}
+	return nil
+}
+
+func (x *DelegationProposal) GetEvaluator() *v11.CustomAssignmentEvaluator {
+	if x != nil {
+		return x.Evaluator
+	}
+	return nil
+}
+
+func (x *DelegationProposal) GetTriggerType() TriggerType {
+	if x != nil {
+		return x.TriggerType
+	}
+	return TriggerType_TRIGGER_TYPE_UNSPECIFIED
+}
+
+func (x *DelegationProposal) GetTriggerSpec() isDelegationProposal_TriggerSpec {
+	if x != nil {
+		return x.TriggerSpec
+	}
+	return nil
+}
+
+func (x *DelegationProposal) GetSchedule() *ScheduleTriggerSpec {
+	if x != nil {
+		if x, ok := x.TriggerSpec.(*DelegationProposal_Schedule); ok {
+			return x.Schedule
+		}
+	}
+	return nil
+}
+
+func (x *DelegationProposal) GetAlert() *AlertTriggerSpec {
+	if x != nil {
+		if x, ok := x.TriggerSpec.(*DelegationProposal_Alert); ok {
+			return x.Alert
+		}
+	}
+	return nil
+}
+
+func (x *DelegationProposal) GetSignal() *SignalTriggerSpec {
+	if x != nil {
+		if x, ok := x.TriggerSpec.(*DelegationProposal_Signal); ok {
+			return x.Signal
+		}
+	}
+	return nil
+}
+
+func (x *DelegationProposal) GetBriefing() *BriefingScheduleSpec {
+	if x != nil {
+		if x, ok := x.TriggerSpec.(*DelegationProposal_Briefing); ok {
+			return x.Briefing
+		}
+	}
+	return nil
+}
+
+func (x *DelegationProposal) GetProposedOperations() []string {
+	if x != nil {
+		return x.ProposedOperations
+	}
+	return nil
+}
+
+func (x *DelegationProposal) GetDerivedPermissions() []string {
+	if x != nil {
+		return x.DerivedPermissions
+	}
+	return nil
+}
+
+func (x *DelegationProposal) GetMaxAutonomyLevel() AutonomyLevel {
+	if x != nil {
+		return x.MaxAutonomyLevel
+	}
+	return AutonomyLevel_AUTONOMY_LEVEL_UNSPECIFIED
+}
+
+func (x *DelegationProposal) GetChangeLimit() *v11.AssignmentChangeLimit {
+	if x != nil {
+		return x.ChangeLimit
+	}
+	return nil
+}
+
+func (x *DelegationProposal) GetNotificationPolicy() *OutreachRoutingPolicy {
+	if x != nil {
+		return x.NotificationPolicy
+	}
+	return nil
+}
+
+func (x *DelegationProposal) GetVisibility() MemoryVisibility {
+	if x != nil {
+		return x.Visibility
+	}
+	return MemoryVisibility_MEMORY_VISIBILITY_UNSPECIFIED
+}
+
+func (x *DelegationProposal) GetPlainLanguageSummary() string {
+	if x != nil {
+		return x.PlainLanguageSummary
+	}
+	return ""
+}
+
+func (x *DelegationProposal) GetPlainLanguageAuthority() []string {
+	if x != nil {
+		return x.PlainLanguageAuthority
+	}
+	return nil
+}
+
+func (x *DelegationProposal) GetClarificationPrompt() string {
+	if x != nil {
+		return x.ClarificationPrompt
+	}
+	return ""
+}
+
+func (x *DelegationProposal) GetUnsupportedReason() string {
+	if x != nil {
+		return x.UnsupportedReason
+	}
+	return ""
+}
+
+func (x *DelegationProposal) GetOriginConversationId() string {
+	if x != nil {
+		return x.OriginConversationId
+	}
+	return ""
+}
+
+func (x *DelegationProposal) GetOriginTurnId() string {
+	if x != nil {
+		return x.OriginTurnId
+	}
+	return ""
+}
+
+func (x *DelegationProposal) GetOriginInitiativeId() string {
+	if x != nil {
+		return x.OriginInitiativeId
+	}
+	return ""
+}
+
+type isDelegationProposal_TriggerSpec interface {
+	isDelegationProposal_TriggerSpec()
+}
+
+type DelegationProposal_Schedule struct {
+	Schedule *ScheduleTriggerSpec `protobuf:"bytes,18,opt,name=schedule,proto3,oneof"`
+}
+
+type DelegationProposal_Alert struct {
+	Alert *AlertTriggerSpec `protobuf:"bytes,19,opt,name=alert,proto3,oneof"`
+}
+
+type DelegationProposal_Signal struct {
+	Signal *SignalTriggerSpec `protobuf:"bytes,20,opt,name=signal,proto3,oneof"`
+}
+
+type DelegationProposal_Briefing struct {
+	Briefing *BriefingScheduleSpec `protobuf:"bytes,21,opt,name=briefing,proto3,oneof"`
+}
+
+func (*DelegationProposal_Schedule) isDelegationProposal_TriggerSpec() {}
+
+func (*DelegationProposal_Alert) isDelegationProposal_TriggerSpec() {}
+
+func (*DelegationProposal_Signal) isDelegationProposal_TriggerSpec() {}
+
+func (*DelegationProposal_Briefing) isDelegationProposal_TriggerSpec() {}
+
+type SuggestionRejection struct {
+	state                     protoimpl.MessageState `protogen:"open.v1"`
+	ResponsibilityFingerprint string                 `protobuf:"bytes,1,opt,name=responsibility_fingerprint,json=responsibilityFingerprint,proto3" json:"responsibility_fingerprint,omitempty"`
+	ConditionFingerprint      string                 `protobuf:"bytes,2,opt,name=condition_fingerprint,json=conditionFingerprint,proto3" json:"condition_fingerprint,omitempty"`
+	PatternSummary            string                 `protobuf:"bytes,3,opt,name=pattern_summary,json=patternSummary,proto3" json:"pattern_summary,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
+}
+
+func (x *SuggestionRejection) Reset() {
+	*x = SuggestionRejection{}
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SuggestionRejection) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SuggestionRejection) ProtoMessage() {}
+
+func (x *SuggestionRejection) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SuggestionRejection.ProtoReflect.Descriptor instead.
+func (*SuggestionRejection) Descriptor() ([]byte, []int) {
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *SuggestionRejection) GetResponsibilityFingerprint() string {
+	if x != nil {
+		return x.ResponsibilityFingerprint
+	}
+	return ""
+}
+
+func (x *SuggestionRejection) GetConditionFingerprint() string {
+	if x != nil {
+		return x.ConditionFingerprint
+	}
+	return ""
+}
+
+func (x *SuggestionRejection) GetPatternSummary() string {
+	if x != nil {
+		return x.PatternSummary
+	}
+	return ""
+}
+
 type MemoryScope struct {
 	state         protoimpl.MessageState             `protogen:"open.v1"`
 	Resources     []*v11.AssignmentResourceReference `protobuf:"bytes,1,rep,name=resources,proto3" json:"resources,omitempty"`
@@ -2539,7 +3640,7 @@ type MemoryScope struct {
 
 func (x *MemoryScope) Reset() {
 	*x = MemoryScope{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[19]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2551,7 +3652,7 @@ func (x *MemoryScope) String() string {
 func (*MemoryScope) ProtoMessage() {}
 
 func (x *MemoryScope) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[19]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2564,7 +3665,7 @@ func (x *MemoryScope) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MemoryScope.ProtoReflect.Descriptor instead.
 func (*MemoryScope) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{19}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *MemoryScope) GetResources() []*v11.AssignmentResourceReference {
@@ -2615,13 +3716,18 @@ type AssignmentMemoryEntry struct {
 	RevokedAt            *timestamppb.Timestamp `protobuf:"bytes,16,opt,name=revoked_at,json=revokedAt,proto3" json:"revoked_at,omitempty"`
 	RevokedByIdentityId  string                 `protobuf:"bytes,17,opt,name=revoked_by_identity_id,json=revokedByIdentityId,proto3" json:"revoked_by_identity_id,omitempty"`
 	CreatedAt            *timestamppb.Timestamp `protobuf:"bytes,18,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	Visibility           MemoryVisibility       `protobuf:"varint,19,opt,name=visibility,proto3,enum=n0x.assignments.v2.MemoryVisibility" json:"visibility,omitempty"`
+	SuggestionRejection  *SuggestionRejection   `protobuf:"bytes,20,opt,name=suggestion_rejection,json=suggestionRejection,proto3" json:"suggestion_rejection,omitempty"`
+	OriginRunId          string                 `protobuf:"bytes,21,opt,name=origin_run_id,json=originRunId,proto3" json:"origin_run_id,omitempty"`
+	OriginVerificationId string                 `protobuf:"bytes,22,opt,name=origin_verification_id,json=originVerificationId,proto3" json:"origin_verification_id,omitempty"`
+	DueAt                *timestamppb.Timestamp `protobuf:"bytes,23,opt,name=due_at,json=dueAt,proto3" json:"due_at,omitempty"`
 	unknownFields        protoimpl.UnknownFields
 	sizeCache            protoimpl.SizeCache
 }
 
 func (x *AssignmentMemoryEntry) Reset() {
 	*x = AssignmentMemoryEntry{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[20]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2633,7 +3739,7 @@ func (x *AssignmentMemoryEntry) String() string {
 func (*AssignmentMemoryEntry) ProtoMessage() {}
 
 func (x *AssignmentMemoryEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[20]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2646,7 +3752,7 @@ func (x *AssignmentMemoryEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignmentMemoryEntry.ProtoReflect.Descriptor instead.
 func (*AssignmentMemoryEntry) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{20}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *AssignmentMemoryEntry) GetMemoryId() string {
@@ -2775,6 +3881,41 @@ func (x *AssignmentMemoryEntry) GetCreatedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *AssignmentMemoryEntry) GetVisibility() MemoryVisibility {
+	if x != nil {
+		return x.Visibility
+	}
+	return MemoryVisibility_MEMORY_VISIBILITY_UNSPECIFIED
+}
+
+func (x *AssignmentMemoryEntry) GetSuggestionRejection() *SuggestionRejection {
+	if x != nil {
+		return x.SuggestionRejection
+	}
+	return nil
+}
+
+func (x *AssignmentMemoryEntry) GetOriginRunId() string {
+	if x != nil {
+		return x.OriginRunId
+	}
+	return ""
+}
+
+func (x *AssignmentMemoryEntry) GetOriginVerificationId() string {
+	if x != nil {
+		return x.OriginVerificationId
+	}
+	return ""
+}
+
+func (x *AssignmentMemoryEntry) GetDueAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.DueAt
+	}
+	return nil
+}
+
 type QuietHours struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Enabled       bool                   `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
@@ -2787,7 +3928,7 @@ type QuietHours struct {
 
 func (x *QuietHours) Reset() {
 	*x = QuietHours{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[21]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2799,7 +3940,7 @@ func (x *QuietHours) String() string {
 func (*QuietHours) ProtoMessage() {}
 
 func (x *QuietHours) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[21]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2812,7 +3953,7 @@ func (x *QuietHours) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuietHours.ProtoReflect.Descriptor instead.
 func (*QuietHours) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{21}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *QuietHours) GetEnabled() bool {
@@ -2855,7 +3996,7 @@ type OutreachRoutingPolicy struct {
 
 func (x *OutreachRoutingPolicy) Reset() {
 	*x = OutreachRoutingPolicy{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[22]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2867,7 +4008,7 @@ func (x *OutreachRoutingPolicy) String() string {
 func (*OutreachRoutingPolicy) ProtoMessage() {}
 
 func (x *OutreachRoutingPolicy) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[22]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2880,7 +4021,7 @@ func (x *OutreachRoutingPolicy) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OutreachRoutingPolicy.ProtoReflect.Descriptor instead.
 func (*OutreachRoutingPolicy) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{22}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *OutreachRoutingPolicy) GetMinUrgency() InitiativeUrgency {
@@ -2931,7 +4072,7 @@ type OutreachChannel struct {
 
 func (x *OutreachChannel) Reset() {
 	*x = OutreachChannel{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[23]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2943,7 +4084,7 @@ func (x *OutreachChannel) String() string {
 func (*OutreachChannel) ProtoMessage() {}
 
 func (x *OutreachChannel) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[23]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2956,7 +4097,7 @@ func (x *OutreachChannel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OutreachChannel.ProtoReflect.Descriptor instead.
 func (*OutreachChannel) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{23}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *OutreachChannel) GetChannelId() string {
@@ -3054,7 +4195,7 @@ type ListInitiativesRequest struct {
 
 func (x *ListInitiativesRequest) Reset() {
 	*x = ListInitiativesRequest{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[24]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3066,7 +4207,7 @@ func (x *ListInitiativesRequest) String() string {
 func (*ListInitiativesRequest) ProtoMessage() {}
 
 func (x *ListInitiativesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[24]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3079,7 +4220,7 @@ func (x *ListInitiativesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInitiativesRequest.ProtoReflect.Descriptor instead.
 func (*ListInitiativesRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{24}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ListInitiativesRequest) GetAccountId() string {
@@ -3164,7 +4305,7 @@ type ListInitiativesResponse struct {
 
 func (x *ListInitiativesResponse) Reset() {
 	*x = ListInitiativesResponse{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[25]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3176,7 +4317,7 @@ func (x *ListInitiativesResponse) String() string {
 func (*ListInitiativesResponse) ProtoMessage() {}
 
 func (x *ListInitiativesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[25]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3189,7 +4330,7 @@ func (x *ListInitiativesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInitiativesResponse.ProtoReflect.Descriptor instead.
 func (*ListInitiativesResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{25}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ListInitiativesResponse) GetInitiatives() []*AssignmentInitiative {
@@ -3232,7 +4373,7 @@ type GetInitiativeRequest struct {
 
 func (x *GetInitiativeRequest) Reset() {
 	*x = GetInitiativeRequest{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[26]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3244,7 +4385,7 @@ func (x *GetInitiativeRequest) String() string {
 func (*GetInitiativeRequest) ProtoMessage() {}
 
 func (x *GetInitiativeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[26]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3257,7 +4398,7 @@ func (x *GetInitiativeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInitiativeRequest.ProtoReflect.Descriptor instead.
 func (*GetInitiativeRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{26}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *GetInitiativeRequest) GetAccountId() string {
@@ -3297,7 +4438,7 @@ type GetInitiativeResponse struct {
 
 func (x *GetInitiativeResponse) Reset() {
 	*x = GetInitiativeResponse{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[27]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3309,7 +4450,7 @@ func (x *GetInitiativeResponse) String() string {
 func (*GetInitiativeResponse) ProtoMessage() {}
 
 func (x *GetInitiativeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[27]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3322,7 +4463,7 @@ func (x *GetInitiativeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInitiativeResponse.ProtoReflect.Descriptor instead.
 func (*GetInitiativeResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{27}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *GetInitiativeResponse) GetInitiative() *AssignmentInitiative {
@@ -3344,7 +4485,7 @@ type WatchInitiativesRequest struct {
 
 func (x *WatchInitiativesRequest) Reset() {
 	*x = WatchInitiativesRequest{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[28]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3356,7 +4497,7 @@ func (x *WatchInitiativesRequest) String() string {
 func (*WatchInitiativesRequest) ProtoMessage() {}
 
 func (x *WatchInitiativesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[28]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3369,7 +4510,7 @@ func (x *WatchInitiativesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchInitiativesRequest.ProtoReflect.Descriptor instead.
 func (*WatchInitiativesRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{28}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *WatchInitiativesRequest) GetAccountId() string {
@@ -3414,7 +4555,7 @@ type WatchInitiativesResponse struct {
 
 func (x *WatchInitiativesResponse) Reset() {
 	*x = WatchInitiativesResponse{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[29]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3426,7 +4567,7 @@ func (x *WatchInitiativesResponse) String() string {
 func (*WatchInitiativesResponse) ProtoMessage() {}
 
 func (x *WatchInitiativesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[29]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3439,7 +4580,7 @@ func (x *WatchInitiativesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchInitiativesResponse.ProtoReflect.Descriptor instead.
 func (*WatchInitiativesResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{29}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *WatchInitiativesResponse) GetInitiative() *AssignmentInitiative {
@@ -3497,7 +4638,7 @@ type MarkInitiativeReadRequest struct {
 
 func (x *MarkInitiativeReadRequest) Reset() {
 	*x = MarkInitiativeReadRequest{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[30]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3509,7 +4650,7 @@ func (x *MarkInitiativeReadRequest) String() string {
 func (*MarkInitiativeReadRequest) ProtoMessage() {}
 
 func (x *MarkInitiativeReadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[30]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3522,7 +4663,7 @@ func (x *MarkInitiativeReadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkInitiativeReadRequest.ProtoReflect.Descriptor instead.
 func (*MarkInitiativeReadRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{30}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *MarkInitiativeReadRequest) GetAccountId() string {
@@ -3569,7 +4710,7 @@ type MarkInitiativeReadResponse struct {
 
 func (x *MarkInitiativeReadResponse) Reset() {
 	*x = MarkInitiativeReadResponse{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[31]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3581,7 +4722,7 @@ func (x *MarkInitiativeReadResponse) String() string {
 func (*MarkInitiativeReadResponse) ProtoMessage() {}
 
 func (x *MarkInitiativeReadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[31]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3594,7 +4735,7 @@ func (x *MarkInitiativeReadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkInitiativeReadResponse.ProtoReflect.Descriptor instead.
 func (*MarkInitiativeReadResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{31}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *MarkInitiativeReadResponse) GetInitiative() *AssignmentInitiative {
@@ -3619,7 +4760,7 @@ type SnoozeInitiativeRequest struct {
 
 func (x *SnoozeInitiativeRequest) Reset() {
 	*x = SnoozeInitiativeRequest{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[32]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3631,7 +4772,7 @@ func (x *SnoozeInitiativeRequest) String() string {
 func (*SnoozeInitiativeRequest) ProtoMessage() {}
 
 func (x *SnoozeInitiativeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[32]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3644,7 +4785,7 @@ func (x *SnoozeInitiativeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SnoozeInitiativeRequest.ProtoReflect.Descriptor instead.
 func (*SnoozeInitiativeRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{32}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *SnoozeInitiativeRequest) GetAccountId() string {
@@ -3705,7 +4846,7 @@ type SnoozeInitiativeResponse struct {
 
 func (x *SnoozeInitiativeResponse) Reset() {
 	*x = SnoozeInitiativeResponse{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[33]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3717,7 +4858,7 @@ func (x *SnoozeInitiativeResponse) String() string {
 func (*SnoozeInitiativeResponse) ProtoMessage() {}
 
 func (x *SnoozeInitiativeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[33]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3730,7 +4871,7 @@ func (x *SnoozeInitiativeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SnoozeInitiativeResponse.ProtoReflect.Descriptor instead.
 func (*SnoozeInitiativeResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{33}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *SnoozeInitiativeResponse) GetInitiative() *AssignmentInitiative {
@@ -3755,7 +4896,7 @@ type DismissInitiativeRequest struct {
 
 func (x *DismissInitiativeRequest) Reset() {
 	*x = DismissInitiativeRequest{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[34]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3767,7 +4908,7 @@ func (x *DismissInitiativeRequest) String() string {
 func (*DismissInitiativeRequest) ProtoMessage() {}
 
 func (x *DismissInitiativeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[34]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3780,7 +4921,7 @@ func (x *DismissInitiativeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DismissInitiativeRequest.ProtoReflect.Descriptor instead.
 func (*DismissInitiativeRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{34}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *DismissInitiativeRequest) GetAccountId() string {
@@ -3842,7 +4983,7 @@ type DismissInitiativeResponse struct {
 
 func (x *DismissInitiativeResponse) Reset() {
 	*x = DismissInitiativeResponse{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[35]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3854,7 +4995,7 @@ func (x *DismissInitiativeResponse) String() string {
 func (*DismissInitiativeResponse) ProtoMessage() {}
 
 func (x *DismissInitiativeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[35]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3867,7 +5008,7 @@ func (x *DismissInitiativeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DismissInitiativeResponse.ProtoReflect.Descriptor instead.
 func (*DismissInitiativeResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{35}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *DismissInitiativeResponse) GetInitiative() *AssignmentInitiative {
@@ -3899,7 +5040,7 @@ type RespondAutonomyProposalRequest struct {
 
 func (x *RespondAutonomyProposalRequest) Reset() {
 	*x = RespondAutonomyProposalRequest{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[36]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3911,7 +5052,7 @@ func (x *RespondAutonomyProposalRequest) String() string {
 func (*RespondAutonomyProposalRequest) ProtoMessage() {}
 
 func (x *RespondAutonomyProposalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[36]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3924,7 +5065,7 @@ func (x *RespondAutonomyProposalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RespondAutonomyProposalRequest.ProtoReflect.Descriptor instead.
 func (*RespondAutonomyProposalRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{36}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *RespondAutonomyProposalRequest) GetAccountId() string {
@@ -3986,7 +5127,7 @@ type RespondAutonomyProposalResponse struct {
 
 func (x *RespondAutonomyProposalResponse) Reset() {
 	*x = RespondAutonomyProposalResponse{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[37]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3998,7 +5139,7 @@ func (x *RespondAutonomyProposalResponse) String() string {
 func (*RespondAutonomyProposalResponse) ProtoMessage() {}
 
 func (x *RespondAutonomyProposalResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[37]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4011,7 +5152,7 @@ func (x *RespondAutonomyProposalResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RespondAutonomyProposalResponse.ProtoReflect.Descriptor instead.
 func (*RespondAutonomyProposalResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{37}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *RespondAutonomyProposalResponse) GetInitiative() *AssignmentInitiative {
@@ -4039,7 +5180,7 @@ type GetAutonomyProfileRequest struct {
 
 func (x *GetAutonomyProfileRequest) Reset() {
 	*x = GetAutonomyProfileRequest{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[38]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4051,7 +5192,7 @@ func (x *GetAutonomyProfileRequest) String() string {
 func (*GetAutonomyProfileRequest) ProtoMessage() {}
 
 func (x *GetAutonomyProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[38]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4064,7 +5205,7 @@ func (x *GetAutonomyProfileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAutonomyProfileRequest.ProtoReflect.Descriptor instead.
 func (*GetAutonomyProfileRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{38}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *GetAutonomyProfileRequest) GetAccountId() string {
@@ -4097,7 +5238,7 @@ type GetAutonomyProfileResponse struct {
 
 func (x *GetAutonomyProfileResponse) Reset() {
 	*x = GetAutonomyProfileResponse{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[39]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4109,7 +5250,7 @@ func (x *GetAutonomyProfileResponse) String() string {
 func (*GetAutonomyProfileResponse) ProtoMessage() {}
 
 func (x *GetAutonomyProfileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[39]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4122,7 +5263,7 @@ func (x *GetAutonomyProfileResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAutonomyProfileResponse.ProtoReflect.Descriptor instead.
 func (*GetAutonomyProfileResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{39}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *GetAutonomyProfileResponse) GetProfile() *AutonomyProfile {
@@ -4151,7 +5292,7 @@ type UpdateAutonomyProfileRequest struct {
 
 func (x *UpdateAutonomyProfileRequest) Reset() {
 	*x = UpdateAutonomyProfileRequest{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[40]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4163,7 +5304,7 @@ func (x *UpdateAutonomyProfileRequest) String() string {
 func (*UpdateAutonomyProfileRequest) ProtoMessage() {}
 
 func (x *UpdateAutonomyProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[40]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4176,7 +5317,7 @@ func (x *UpdateAutonomyProfileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateAutonomyProfileRequest.ProtoReflect.Descriptor instead.
 func (*UpdateAutonomyProfileRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{40}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *UpdateAutonomyProfileRequest) GetAccountId() string {
@@ -4265,7 +5406,7 @@ type UpdateAutonomyProfileResponse struct {
 
 func (x *UpdateAutonomyProfileResponse) Reset() {
 	*x = UpdateAutonomyProfileResponse{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[41]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4277,7 +5418,7 @@ func (x *UpdateAutonomyProfileResponse) String() string {
 func (*UpdateAutonomyProfileResponse) ProtoMessage() {}
 
 func (x *UpdateAutonomyProfileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[41]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4290,7 +5431,7 @@ func (x *UpdateAutonomyProfileResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateAutonomyProfileResponse.ProtoReflect.Descriptor instead.
 func (*UpdateAutonomyProfileResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{41}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *UpdateAutonomyProfileResponse) GetProfile() *AutonomyProfile {
@@ -4300,23 +5441,282 @@ func (x *UpdateAutonomyProfileResponse) GetProfile() *AutonomyProfile {
 	return nil
 }
 
-type ListMemoryEntriesRequest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	AccountId      string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
-	TenantId       string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
-	InstanceId     string                 `protobuf:"bytes,3,opt,name=instance_id,json=instanceId,proto3" json:"instance_id,omitempty"`
-	Kind           MemoryEntryKind        `protobuf:"varint,4,opt,name=kind,proto3,enum=n0x.assignments.v2.MemoryEntryKind" json:"kind,omitempty"`
-	IncludeRevoked bool                   `protobuf:"varint,5,opt,name=include_revoked,json=includeRevoked,proto3" json:"include_revoked,omitempty"`
-	IncludeExpired bool                   `protobuf:"varint,6,opt,name=include_expired,json=includeExpired,proto3" json:"include_expired,omitempty"`
-	Page           *v2.PageRequest        `protobuf:"bytes,7,opt,name=page,proto3" json:"page,omitempty"`
-	ReadMask       *fieldmaskpb.FieldMask `protobuf:"bytes,8,opt,name=read_mask,json=readMask,proto3" json:"read_mask,omitempty"`
+type GetDelegationProposalRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId      string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	ProposalId    string                 `protobuf:"bytes,3,opt,name=proposal_id,json=proposalId,proto3" json:"proposal_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetDelegationProposalRequest) Reset() {
+	*x = GetDelegationProposalRequest{}
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetDelegationProposalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetDelegationProposalRequest) ProtoMessage() {}
+
+func (x *GetDelegationProposalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetDelegationProposalRequest.ProtoReflect.Descriptor instead.
+func (*GetDelegationProposalRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *GetDelegationProposalRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *GetDelegationProposalRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *GetDelegationProposalRequest) GetProposalId() string {
+	if x != nil {
+		return x.ProposalId
+	}
+	return ""
+}
+
+type GetDelegationProposalResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Proposal      *DelegationProposal    `protobuf:"bytes,1,opt,name=proposal,proto3" json:"proposal,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetDelegationProposalResponse) Reset() {
+	*x = GetDelegationProposalResponse{}
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetDelegationProposalResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetDelegationProposalResponse) ProtoMessage() {}
+
+func (x *GetDelegationProposalResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetDelegationProposalResponse.ProtoReflect.Descriptor instead.
+func (*GetDelegationProposalResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *GetDelegationProposalResponse) GetProposal() *DelegationProposal {
+	if x != nil {
+		return x.Proposal
+	}
+	return nil
+}
+
+type ConfirmDelegationRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	AccountId       string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId        string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	ProposalId      string                 `protobuf:"bytes,3,opt,name=proposal_id,json=proposalId,proto3" json:"proposal_id,omitempty"`
+	ExpectedVersion uint64                 `protobuf:"varint,4,opt,name=expected_version,json=expectedVersion,proto3" json:"expected_version,omitempty"`
+	// Mandatory 32-hex idempotency key (^[0-9a-f]{32}$).
+	RequestId     string `protobuf:"bytes,5,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	Reason        string `protobuf:"bytes,6,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ConfirmDelegationRequest) Reset() {
+	*x = ConfirmDelegationRequest{}
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConfirmDelegationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConfirmDelegationRequest) ProtoMessage() {}
+
+func (x *ConfirmDelegationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConfirmDelegationRequest.ProtoReflect.Descriptor instead.
+func (*ConfirmDelegationRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *ConfirmDelegationRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *ConfirmDelegationRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *ConfirmDelegationRequest) GetProposalId() string {
+	if x != nil {
+		return x.ProposalId
+	}
+	return ""
+}
+
+func (x *ConfirmDelegationRequest) GetExpectedVersion() uint64 {
+	if x != nil {
+		return x.ExpectedVersion
+	}
+	return 0
+}
+
+func (x *ConfirmDelegationRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *ConfirmDelegationRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type ConfirmDelegationResponse struct {
+	state          protoimpl.MessageState  `protogen:"open.v1"`
+	Proposal       *DelegationProposal     `protobuf:"bytes,1,opt,name=proposal,proto3" json:"proposal,omitempty"`
+	Instance       *v11.AssignmentInstance `protobuf:"bytes,2,opt,name=instance,proto3" json:"instance,omitempty"`
+	RevisionNumber uint64                  `protobuf:"varint,3,opt,name=revision_number,json=revisionNumber,proto3" json:"revision_number,omitempty"`
+	Triggers       []*AssignmentTrigger    `protobuf:"bytes,4,rep,name=triggers,proto3" json:"triggers,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
 
+func (x *ConfirmDelegationResponse) Reset() {
+	*x = ConfirmDelegationResponse{}
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConfirmDelegationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConfirmDelegationResponse) ProtoMessage() {}
+
+func (x *ConfirmDelegationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConfirmDelegationResponse.ProtoReflect.Descriptor instead.
+func (*ConfirmDelegationResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *ConfirmDelegationResponse) GetProposal() *DelegationProposal {
+	if x != nil {
+		return x.Proposal
+	}
+	return nil
+}
+
+func (x *ConfirmDelegationResponse) GetInstance() *v11.AssignmentInstance {
+	if x != nil {
+		return x.Instance
+	}
+	return nil
+}
+
+func (x *ConfirmDelegationResponse) GetRevisionNumber() uint64 {
+	if x != nil {
+		return x.RevisionNumber
+	}
+	return 0
+}
+
+func (x *ConfirmDelegationResponse) GetTriggers() []*AssignmentTrigger {
+	if x != nil {
+		return x.Triggers
+	}
+	return nil
+}
+
+type ListMemoryEntriesRequest struct {
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	AccountId            string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId             string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	InstanceId           string                 `protobuf:"bytes,3,opt,name=instance_id,json=instanceId,proto3" json:"instance_id,omitempty"`
+	Kind                 MemoryEntryKind        `protobuf:"varint,4,opt,name=kind,proto3,enum=n0x.assignments.v2.MemoryEntryKind" json:"kind,omitempty"`
+	IncludeRevoked       bool                   `protobuf:"varint,5,opt,name=include_revoked,json=includeRevoked,proto3" json:"include_revoked,omitempty"`
+	IncludeExpired       bool                   `protobuf:"varint,6,opt,name=include_expired,json=includeExpired,proto3" json:"include_expired,omitempty"`
+	Page                 *v2.PageRequest        `protobuf:"bytes,7,opt,name=page,proto3" json:"page,omitempty"`
+	ReadMask             *fieldmaskpb.FieldMask `protobuf:"bytes,8,opt,name=read_mask,json=readMask,proto3" json:"read_mask,omitempty"`
+	Visibility           MemoryVisibility       `protobuf:"varint,9,opt,name=visibility,proto3,enum=n0x.assignments.v2.MemoryVisibility" json:"visibility,omitempty"`
+	OriginConversationId string                 `protobuf:"bytes,10,opt,name=origin_conversation_id,json=originConversationId,proto3" json:"origin_conversation_id,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
 func (x *ListMemoryEntriesRequest) Reset() {
 	*x = ListMemoryEntriesRequest{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[42]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4328,7 +5728,7 @@ func (x *ListMemoryEntriesRequest) String() string {
 func (*ListMemoryEntriesRequest) ProtoMessage() {}
 
 func (x *ListMemoryEntriesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[42]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4341,7 +5741,7 @@ func (x *ListMemoryEntriesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMemoryEntriesRequest.ProtoReflect.Descriptor instead.
 func (*ListMemoryEntriesRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{42}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ListMemoryEntriesRequest) GetAccountId() string {
@@ -4400,6 +5800,20 @@ func (x *ListMemoryEntriesRequest) GetReadMask() *fieldmaskpb.FieldMask {
 	return nil
 }
 
+func (x *ListMemoryEntriesRequest) GetVisibility() MemoryVisibility {
+	if x != nil {
+		return x.Visibility
+	}
+	return MemoryVisibility_MEMORY_VISIBILITY_UNSPECIFIED
+}
+
+func (x *ListMemoryEntriesRequest) GetOriginConversationId() string {
+	if x != nil {
+		return x.OriginConversationId
+	}
+	return ""
+}
+
 type ListMemoryEntriesResponse struct {
 	state         protoimpl.MessageState   `protogen:"open.v1"`
 	Entries       []*AssignmentMemoryEntry `protobuf:"bytes,1,rep,name=entries,proto3" json:"entries,omitempty"`
@@ -4410,7 +5824,7 @@ type ListMemoryEntriesResponse struct {
 
 func (x *ListMemoryEntriesResponse) Reset() {
 	*x = ListMemoryEntriesResponse{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[43]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4422,7 +5836,7 @@ func (x *ListMemoryEntriesResponse) String() string {
 func (*ListMemoryEntriesResponse) ProtoMessage() {}
 
 func (x *ListMemoryEntriesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[43]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4435,7 +5849,7 @@ func (x *ListMemoryEntriesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMemoryEntriesResponse.ProtoReflect.Descriptor instead.
 func (*ListMemoryEntriesResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{43}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *ListMemoryEntriesResponse) GetEntries() []*AssignmentMemoryEntry {
@@ -4466,7 +5880,7 @@ type PutMemoryEntryRequest struct {
 
 func (x *PutMemoryEntryRequest) Reset() {
 	*x = PutMemoryEntryRequest{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[44]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4478,7 +5892,7 @@ func (x *PutMemoryEntryRequest) String() string {
 func (*PutMemoryEntryRequest) ProtoMessage() {}
 
 func (x *PutMemoryEntryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[44]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4491,7 +5905,7 @@ func (x *PutMemoryEntryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutMemoryEntryRequest.ProtoReflect.Descriptor instead.
 func (*PutMemoryEntryRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{44}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *PutMemoryEntryRequest) GetAccountId() string {
@@ -4531,7 +5945,7 @@ type PutMemoryEntryResponse struct {
 
 func (x *PutMemoryEntryResponse) Reset() {
 	*x = PutMemoryEntryResponse{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[45]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4543,7 +5957,7 @@ func (x *PutMemoryEntryResponse) String() string {
 func (*PutMemoryEntryResponse) ProtoMessage() {}
 
 func (x *PutMemoryEntryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[45]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4556,7 +5970,7 @@ func (x *PutMemoryEntryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutMemoryEntryResponse.ProtoReflect.Descriptor instead.
 func (*PutMemoryEntryResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{45}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *PutMemoryEntryResponse) GetEntry() *AssignmentMemoryEntry {
@@ -4581,7 +5995,7 @@ type ExtendMemoryEntryRequest struct {
 
 func (x *ExtendMemoryEntryRequest) Reset() {
 	*x = ExtendMemoryEntryRequest{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[46]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4593,7 +6007,7 @@ func (x *ExtendMemoryEntryRequest) String() string {
 func (*ExtendMemoryEntryRequest) ProtoMessage() {}
 
 func (x *ExtendMemoryEntryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[46]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4606,7 +6020,7 @@ func (x *ExtendMemoryEntryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExtendMemoryEntryRequest.ProtoReflect.Descriptor instead.
 func (*ExtendMemoryEntryRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{46}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *ExtendMemoryEntryRequest) GetAccountId() string {
@@ -4667,7 +6081,7 @@ type ExtendMemoryEntryResponse struct {
 
 func (x *ExtendMemoryEntryResponse) Reset() {
 	*x = ExtendMemoryEntryResponse{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[47]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4679,7 +6093,7 @@ func (x *ExtendMemoryEntryResponse) String() string {
 func (*ExtendMemoryEntryResponse) ProtoMessage() {}
 
 func (x *ExtendMemoryEntryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[47]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4692,7 +6106,7 @@ func (x *ExtendMemoryEntryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExtendMemoryEntryResponse.ProtoReflect.Descriptor instead.
 func (*ExtendMemoryEntryResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{47}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *ExtendMemoryEntryResponse) GetEntry() *AssignmentMemoryEntry {
@@ -4715,7 +6129,7 @@ type RevokeMemoryEntryRequest struct {
 
 func (x *RevokeMemoryEntryRequest) Reset() {
 	*x = RevokeMemoryEntryRequest{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[48]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4727,7 +6141,7 @@ func (x *RevokeMemoryEntryRequest) String() string {
 func (*RevokeMemoryEntryRequest) ProtoMessage() {}
 
 func (x *RevokeMemoryEntryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[48]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4740,7 +6154,7 @@ func (x *RevokeMemoryEntryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeMemoryEntryRequest.ProtoReflect.Descriptor instead.
 func (*RevokeMemoryEntryRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{48}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *RevokeMemoryEntryRequest) GetAccountId() string {
@@ -4787,7 +6201,7 @@ type RevokeMemoryEntryResponse struct {
 
 func (x *RevokeMemoryEntryResponse) Reset() {
 	*x = RevokeMemoryEntryResponse{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[49]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4799,7 +6213,7 @@ func (x *RevokeMemoryEntryResponse) String() string {
 func (*RevokeMemoryEntryResponse) ProtoMessage() {}
 
 func (x *RevokeMemoryEntryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[49]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4812,7 +6226,7 @@ func (x *RevokeMemoryEntryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeMemoryEntryResponse.ProtoReflect.Descriptor instead.
 func (*RevokeMemoryEntryResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{49}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *RevokeMemoryEntryResponse) GetEntry() *AssignmentMemoryEntry {
@@ -4835,7 +6249,7 @@ type ListOutreachChannelsRequest struct {
 
 func (x *ListOutreachChannelsRequest) Reset() {
 	*x = ListOutreachChannelsRequest{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[50]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4847,7 +6261,7 @@ func (x *ListOutreachChannelsRequest) String() string {
 func (*ListOutreachChannelsRequest) ProtoMessage() {}
 
 func (x *ListOutreachChannelsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[50]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4860,7 +6274,7 @@ func (x *ListOutreachChannelsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOutreachChannelsRequest.ProtoReflect.Descriptor instead.
 func (*ListOutreachChannelsRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{50}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *ListOutreachChannelsRequest) GetAccountId() string {
@@ -4908,7 +6322,7 @@ type ListOutreachChannelsResponse struct {
 
 func (x *ListOutreachChannelsResponse) Reset() {
 	*x = ListOutreachChannelsResponse{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[51]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4920,7 +6334,7 @@ func (x *ListOutreachChannelsResponse) String() string {
 func (*ListOutreachChannelsResponse) ProtoMessage() {}
 
 func (x *ListOutreachChannelsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[51]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4933,7 +6347,7 @@ func (x *ListOutreachChannelsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOutreachChannelsResponse.ProtoReflect.Descriptor instead.
 func (*ListOutreachChannelsResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{51}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *ListOutreachChannelsResponse) GetChannels() []*OutreachChannel {
@@ -4965,7 +6379,7 @@ type PutOutreachChannelRequest struct {
 
 func (x *PutOutreachChannelRequest) Reset() {
 	*x = PutOutreachChannelRequest{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[52]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4977,7 +6391,7 @@ func (x *PutOutreachChannelRequest) String() string {
 func (*PutOutreachChannelRequest) ProtoMessage() {}
 
 func (x *PutOutreachChannelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[52]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4990,7 +6404,7 @@ func (x *PutOutreachChannelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutOutreachChannelRequest.ProtoReflect.Descriptor instead.
 func (*PutOutreachChannelRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{52}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *PutOutreachChannelRequest) GetAccountId() string {
@@ -5037,7 +6451,7 @@ type PutOutreachChannelResponse struct {
 
 func (x *PutOutreachChannelResponse) Reset() {
 	*x = PutOutreachChannelResponse{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[53]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5049,7 +6463,7 @@ func (x *PutOutreachChannelResponse) String() string {
 func (*PutOutreachChannelResponse) ProtoMessage() {}
 
 func (x *PutOutreachChannelResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[53]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5062,7 +6476,7 @@ func (x *PutOutreachChannelResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutOutreachChannelResponse.ProtoReflect.Descriptor instead.
 func (*PutOutreachChannelResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{53}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *PutOutreachChannelResponse) GetChannel() *OutreachChannel {
@@ -5085,7 +6499,7 @@ type DeleteOutreachChannelRequest struct {
 
 func (x *DeleteOutreachChannelRequest) Reset() {
 	*x = DeleteOutreachChannelRequest{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[54]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5097,7 +6511,7 @@ func (x *DeleteOutreachChannelRequest) String() string {
 func (*DeleteOutreachChannelRequest) ProtoMessage() {}
 
 func (x *DeleteOutreachChannelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[54]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5110,7 +6524,7 @@ func (x *DeleteOutreachChannelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteOutreachChannelRequest.ProtoReflect.Descriptor instead.
 func (*DeleteOutreachChannelRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{54}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *DeleteOutreachChannelRequest) GetAccountId() string {
@@ -5156,7 +6570,7 @@ type DeleteOutreachChannelResponse struct {
 
 func (x *DeleteOutreachChannelResponse) Reset() {
 	*x = DeleteOutreachChannelResponse{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[55]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5168,7 +6582,7 @@ func (x *DeleteOutreachChannelResponse) String() string {
 func (*DeleteOutreachChannelResponse) ProtoMessage() {}
 
 func (x *DeleteOutreachChannelResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[55]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5181,7 +6595,7 @@ func (x *DeleteOutreachChannelResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteOutreachChannelResponse.ProtoReflect.Descriptor instead.
 func (*DeleteOutreachChannelResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{55}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{68}
 }
 
 type TestOutreachChannelRequest struct {
@@ -5196,7 +6610,7 @@ type TestOutreachChannelRequest struct {
 
 func (x *TestOutreachChannelRequest) Reset() {
 	*x = TestOutreachChannelRequest{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[56]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5208,7 +6622,7 @@ func (x *TestOutreachChannelRequest) String() string {
 func (*TestOutreachChannelRequest) ProtoMessage() {}
 
 func (x *TestOutreachChannelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[56]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5221,7 +6635,7 @@ func (x *TestOutreachChannelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TestOutreachChannelRequest.ProtoReflect.Descriptor instead.
 func (*TestOutreachChannelRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{56}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *TestOutreachChannelRequest) GetAccountId() string {
@@ -5263,7 +6677,7 @@ type TestOutreachChannelResponse struct {
 
 func (x *TestOutreachChannelResponse) Reset() {
 	*x = TestOutreachChannelResponse{}
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[57]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5275,7 +6689,7 @@ func (x *TestOutreachChannelResponse) String() string {
 func (*TestOutreachChannelResponse) ProtoMessage() {}
 
 func (x *TestOutreachChannelResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[57]
+	mi := &file_n0x_assignments_v2_assignments_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5288,7 +6702,7 @@ func (x *TestOutreachChannelResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TestOutreachChannelResponse.ProtoReflect.Descriptor instead.
 func (*TestOutreachChannelResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{57}
+	return file_n0x_assignments_v2_assignments_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *TestOutreachChannelResponse) GetDelivered() bool {
@@ -5337,7 +6751,7 @@ const file_n0x_assignments_v2_assignments_proto_rawDesc = "" +
 	"severities\x18\x02 \x03(\tR\n" +
 	"severities\x12!\n" +
 	"\falert_states\x18\x03 \x03(\tR\valertStates\x125\n" +
-	"\bcooldown\x18\x04 \x01(\v2\x19.google.protobuf.DurationR\bcooldown\"\xaf\x02\n" +
+	"\bcooldown\x18\x04 \x01(\v2\x19.google.protobuf.DurationR\bcooldown\"\xb3\x02\n" +
 	"\x12WebhookTriggerSpec\x12\x1d\n" +
 	"\n" +
 	"webhook_id\x18\x01 \x01(\tR\twebhookId\x12#\n" +
@@ -5347,7 +6761,7 @@ const file_n0x_assignments_v2_assignments_proto_rawDesc = "" +
 	"\x13signature_algorithm\x18\x04 \x01(\tR\x12signatureAlgorithm\x12&\n" +
 	"\x0fsigning_key_ref\x18\x05 \x01(\tR\rsigningKeyRef\x120\n" +
 	"\x14allowed_source_cidrs\x18\x06 \x03(\tR\x12allowedSourceCidrs\x12)\n" +
-	"\x10verify_signature\x18\a \x01(\bR\x0fverifySignature\"\xcd\x05\n" +
+	"\x10verify_signature\x18\a \x01(\bR\x0fverifySignature:\x02\x18\x01\"\xd1\x05\n" +
 	"\x11AssignmentTrigger\x12\x1d\n" +
 	"\n" +
 	"trigger_id\x18\x01 \x01(\tR\ttriggerId\x12\x1d\n" +
@@ -5361,9 +6775,9 @@ const file_n0x_assignments_v2_assignments_proto_rawDesc = "" +
 	"\x04type\x18\x06 \x01(\x0e2\x1f.n0x.assignments.v2.TriggerTypeR\x04type\x12\x18\n" +
 	"\aenabled\x18\a \x01(\bR\aenabled\x12E\n" +
 	"\bschedule\x18\b \x01(\v2'.n0x.assignments.v2.ScheduleTriggerSpecH\x00R\bschedule\x12<\n" +
-	"\x05alert\x18\t \x01(\v2$.n0x.assignments.v2.AlertTriggerSpecH\x00R\x05alert\x12B\n" +
+	"\x05alert\x18\t \x01(\v2$.n0x.assignments.v2.AlertTriggerSpecH\x00R\x05alert\x12F\n" +
 	"\awebhook\x18\n" +
-	" \x01(\v2&.n0x.assignments.v2.WebhookTriggerSpecH\x00R\awebhook\x12?\n" +
+	" \x01(\v2&.n0x.assignments.v2.WebhookTriggerSpecB\x02\x18\x01H\x00R\awebhook\x12?\n" +
 	"\x06signal\x18\r \x01(\v2%.n0x.assignments.v2.SignalTriggerSpecH\x00R\x06signal\x12F\n" +
 	"\bbriefing\x18\x0e \x01(\v2(.n0x.assignments.v2.BriefingScheduleSpecH\x00R\bbriefing\x129\n" +
 	"\n" +
@@ -5389,7 +6803,7 @@ const file_n0x_assignments_v2_assignments_proto_rawDesc = "" +
 	"\x16revert_revision_number\x18\f \x01(\x04H\x01R\x14revertRevisionNumber\x88\x01\x01\x12&\n" +
 	"\x0frevert_event_id\x18\r \x01(\tR\rrevertEventIdB\t\n" +
 	"\aoutcomeB\x19\n" +
-	"\x17_revert_revision_number\"\xbd\x06\n" +
+	"\x17_revert_revision_number\"\x8c\b\n" +
 	"\x14AssignmentRunSummary\x12\x15\n" +
 	"\x06run_id\x18\x01 \x01(\tR\x05runId\x12\x1d\n" +
 	"\n" +
@@ -5419,7 +6833,10 @@ const file_n0x_assignments_v2_assignments_proto_rawDesc = "" +
 	"\vfinished_at\x18\x12 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"finishedAt\x12\x14\n" +
 	"\x05error\x18\x13 \x01(\tR\x05error\x12\x17\n" +
-	"\atask_id\x18\x14 \x01(\tR\x06taskId\"\x93\x03\n" +
+	"\atask_id\x18\x14 \x01(\tR\x06taskId\x12]\n" +
+	"\x15investigation_outcome\x18\x15 \x01(\x0e2(.n0x.assignments.v2.InvestigationOutcomeR\x14investigationOutcome\x12>\n" +
+	"\x1bmissing_observation_sources\x18\x16 \x03(\tR\x19missingObservationSources\x12.\n" +
+	"\x13outcome_detail_code\x18\x17 \x01(\tR\x11outcomeDetailCode\"\xf2\x03\n" +
 	"\x14AssignmentRunStepLog\x12\x17\n" +
 	"\astep_id\x18\x01 \x01(\tR\x06stepId\x12\x15\n" +
 	"\x06run_id\x18\x02 \x01(\tR\x05runId\x12\x1a\n" +
@@ -5430,7 +6847,9 @@ const file_n0x_assignments_v2_assignments_proto_rawDesc = "" +
 	"\vobservation\x18\x06 \x01(\tR\vobservation\x12\x1a\n" +
 	"\bdecision\x18\a \x01(\tR\bdecision\x12>\n" +
 	"\achanges\x18\b \x03(\v2$.n0x.assignments.v2.AssignmentChangeR\achanges\x12\x14\n" +
-	"\x05error\x18\t \x01(\tR\x05error\"\xaa\x04\n" +
+	"\x05error\x18\t \x01(\tR\x05error\x12]\n" +
+	"\x15investigation_outcome\x18\n" +
+	" \x01(\x0e2(.n0x.assignments.v2.InvestigationOutcomeR\x14investigationOutcome\"\xaa\x04\n" +
 	"\x19ListAssignmentRunsRequest\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
@@ -5469,7 +6888,44 @@ const file_n0x_assignments_v2_assignments_proto_rawDesc = "" +
 	"\atrigger\x18\x04 \x01(\v2%.n0x.assignments.v2.AssignmentTriggerR\atrigger\x12\x16\n" +
 	"\x06reason\x18\x05 \x01(\tR\x06reason\"b\n" +
 	"\x1fCreateAssignmentTriggerResponse\x12?\n" +
-	"\atrigger\x18\x01 \x01(\v2%.n0x.assignments.v2.AssignmentTriggerR\atrigger\"\xe5\x02\n" +
+	"\atrigger\x18\x01 \x01(\v2%.n0x.assignments.v2.AssignmentTriggerR\atrigger\"\xdc\x02\n" +
+	"\x1dListAssignmentTriggersRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12\x1f\n" +
+	"\vinstance_id\x18\x03 \x01(\tR\n" +
+	"instanceId\x12\x1d\n" +
+	"\n" +
+	"charter_id\x18\x04 \x01(\tR\tcharterId\x123\n" +
+	"\x04type\x18\x05 \x01(\x0e2\x1f.n0x.assignments.v2.TriggerTypeR\x04type\x12!\n" +
+	"\fenabled_only\x18\x06 \x01(\bR\venabledOnly\x12.\n" +
+	"\x04page\x18\a \x01(\v2\x1a.n0x.common.v2.PageRequestR\x04page\x127\n" +
+	"\tread_mask\x18\b \x01(\v2\x1a.google.protobuf.FieldMaskR\breadMask\"\x94\x01\n" +
+	"\x1eListAssignmentTriggersResponse\x12A\n" +
+	"\btriggers\x18\x01 \x03(\v2%.n0x.assignments.v2.AssignmentTriggerR\btriggers\x12/\n" +
+	"\x04page\x18\x02 \x01(\v2\x1b.n0x.common.v2.PageResponseR\x04page\"\x91\x02\n" +
+	"\x1eUpdateAssignmentTriggerRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12?\n" +
+	"\atrigger\x18\x03 \x01(\v2%.n0x.assignments.v2.AssignmentTriggerR\atrigger\x12;\n" +
+	"\vupdate_mask\x18\x04 \x01(\v2\x1a.google.protobuf.FieldMaskR\n" +
+	"updateMask\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x05 \x01(\tR\trequestId\x12\x16\n" +
+	"\x06reason\x18\x06 \x01(\tR\x06reason\"b\n" +
+	"\x1fUpdateAssignmentTriggerResponse\x12?\n" +
+	"\atrigger\x18\x01 \x01(\v2%.n0x.assignments.v2.AssignmentTriggerR\atrigger\"\xb2\x01\n" +
+	"\x1eDeleteAssignmentTriggerRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12\x1d\n" +
+	"\n" +
+	"trigger_id\x18\x03 \x01(\tR\ttriggerId\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x04 \x01(\tR\trequestId\x12\x16\n" +
+	"\x06reason\x18\x05 \x01(\tR\x06reason\"!\n" +
+	"\x1fDeleteAssignmentTriggerResponse\"\xe5\x02\n" +
 	"\rImpactSummary\x126\n" +
 	"\x17simulated_flows_checked\x18\x01 \x01(\x04R\x15simulatedFlowsChecked\x128\n" +
 	"\x18affected_active_sessions\x18\x02 \x01(\x04R\x16affectedActiveSessions\x12/\n" +
@@ -5504,8 +6960,7 @@ const file_n0x_assignments_v2_assignments_proto_rawDesc = "" +
 	"\x0eaccuracy_ratio\x18\t \x01(\x01R\raccuracyRatio\x12!\n" +
 	"\frevert_count\x18\n" +
 	" \x01(\x04R\vrevertCount\x12\x14\n" +
-	"\x05state\x18\v \x01(\tR\x05state\"\xaa\n" +
-	"\n" +
+	"\x05state\x18\v \x01(\tR\x05state\"\x92\v\n" +
 	"\x14AssignmentInitiative\x12#\n" +
 	"\rinitiative_id\x18\x01 \x01(\tR\finitiativeId\x12\x1d\n" +
 	"\n" +
@@ -5541,12 +6996,66 @@ const file_n0x_assignments_v2_assignments_proto_rawDesc = "" +
 	"created_at\x18\x19 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
 	"updated_at\x18\x1a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12D\n" +
-	"\x10last_activity_at\x18\x1b \x01(\v2\x1a.google.protobuf.TimestampR\x0elastActivityAt\"\xbe\x01\n" +
+	"\x10last_activity_at\x18\x1b \x01(\v2\x1a.google.protobuf.TimestampR\x0elastActivityAt\x124\n" +
+	"\x16delegation_proposal_id\x18\x1c \x01(\tR\x14delegationProposalId\x120\n" +
+	"\x14observer_identity_id\x18\x1d \x01(\tR\x12observerIdentityId\"\xbb\x01\n" +
+	"\x12DelegationReadSpec\x12<\n" +
+	"\x04read\x18\x01 \x01(\v2(.n0x.assignments.v1.CustomAssignmentReadR\x04read\x12B\n" +
+	"\x0frelative_window\x18\x02 \x01(\v2\x19.google.protobuf.DurationR\x0erelativeWindow\x12#\n" +
+	"\rdisplay_label\x18\x03 \x01(\tR\fdisplayLabel\"\xc0\x0f\n" +
+	"\x12DelegationProposal\x12\x1f\n" +
+	"\vproposal_id\x18\x01 \x01(\tR\n" +
+	"proposalId\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x02 \x01(\tR\taccountId\x12\x1b\n" +
+	"\ttenant_id\x18\x03 \x01(\tR\btenantId\x12\x18\n" +
+	"\aversion\x18\x04 \x01(\x04R\aversion\x12D\n" +
+	"\x06status\x18\x05 \x01(\x0e2,.n0x.assignments.v2.DelegationProposalStatusR\x06status\x123\n" +
+	"\x16created_by_identity_id\x18\x06 \x01(\tR\x13createdByIdentityId\x129\n" +
+	"\n" +
+	"created_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
+	"\n" +
+	"expires_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x122\n" +
+	"\x15confirmed_instance_id\x18\t \x01(\tR\x13confirmedInstanceId\x12,\n" +
+	"\x12target_instance_id\x18\n" +
+	" \x01(\tR\x10targetInstanceId\x12A\n" +
+	"\x1aexpected_instance_revision\x18\v \x01(\x04H\x01R\x18expectedInstanceRevision\x88\x01\x01\x12\x14\n" +
+	"\x05title\x18\f \x01(\tR\x05title\x12\x1c\n" +
+	"\tobjective\x18\r \x01(\tR\tobjective\x12<\n" +
+	"\x05reads\x18\x0e \x03(\v2&.n0x.assignments.v2.DelegationReadSpecR\x05reads\x12Z\n" +
+	"\x10target_resources\x18\x0f \x03(\v2/.n0x.assignments.v1.AssignmentResourceReferenceR\x0ftargetResources\x12K\n" +
+	"\tevaluator\x18\x10 \x01(\v2-.n0x.assignments.v1.CustomAssignmentEvaluatorR\tevaluator\x12B\n" +
+	"\ftrigger_type\x18\x11 \x01(\x0e2\x1f.n0x.assignments.v2.TriggerTypeR\vtriggerType\x12E\n" +
+	"\bschedule\x18\x12 \x01(\v2'.n0x.assignments.v2.ScheduleTriggerSpecH\x00R\bschedule\x12<\n" +
+	"\x05alert\x18\x13 \x01(\v2$.n0x.assignments.v2.AlertTriggerSpecH\x00R\x05alert\x12?\n" +
+	"\x06signal\x18\x14 \x01(\v2%.n0x.assignments.v2.SignalTriggerSpecH\x00R\x06signal\x12F\n" +
+	"\bbriefing\x18\x15 \x01(\v2(.n0x.assignments.v2.BriefingScheduleSpecH\x00R\bbriefing\x12/\n" +
+	"\x13proposed_operations\x18\x16 \x03(\tR\x12proposedOperations\x12/\n" +
+	"\x13derived_permissions\x18\x17 \x03(\tR\x12derivedPermissions\x12O\n" +
+	"\x12max_autonomy_level\x18\x18 \x01(\x0e2!.n0x.assignments.v2.AutonomyLevelR\x10maxAutonomyLevel\x12L\n" +
+	"\fchange_limit\x18\x19 \x01(\v2).n0x.assignments.v1.AssignmentChangeLimitR\vchangeLimit\x12Z\n" +
+	"\x13notification_policy\x18\x1a \x01(\v2).n0x.assignments.v2.OutreachRoutingPolicyR\x12notificationPolicy\x12D\n" +
+	"\n" +
+	"visibility\x18\x1b \x01(\x0e2$.n0x.assignments.v2.MemoryVisibilityR\n" +
+	"visibility\x124\n" +
+	"\x16plain_language_summary\x18\x1c \x01(\tR\x14plainLanguageSummary\x128\n" +
+	"\x18plain_language_authority\x18\x1d \x03(\tR\x16plainLanguageAuthority\x121\n" +
+	"\x14clarification_prompt\x18\x1e \x01(\tR\x13clarificationPrompt\x12-\n" +
+	"\x12unsupported_reason\x18\x1f \x01(\tR\x11unsupportedReason\x124\n" +
+	"\x16origin_conversation_id\x18  \x01(\tR\x14originConversationId\x12$\n" +
+	"\x0eorigin_turn_id\x18! \x01(\tR\foriginTurnId\x120\n" +
+	"\x14origin_initiative_id\x18\" \x01(\tR\x12originInitiativeIdB\x0e\n" +
+	"\ftrigger_specB\x1d\n" +
+	"\x1b_expected_instance_revision\"\xb2\x01\n" +
+	"\x13SuggestionRejection\x12=\n" +
+	"\x1aresponsibility_fingerprint\x18\x01 \x01(\tR\x19responsibilityFingerprint\x123\n" +
+	"\x15condition_fingerprint\x18\x02 \x01(\tR\x14conditionFingerprint\x12'\n" +
+	"\x0fpattern_summary\x18\x03 \x01(\tR\x0epatternSummary\"\xbe\x01\n" +
 	"\vMemoryScope\x12M\n" +
 	"\tresources\x18\x01 \x03(\v2/.n0x.assignments.v1.AssignmentResourceReferenceR\tresources\x12#\n" +
 	"\rfinding_kinds\x18\x02 \x03(\tR\ffindingKinds\x12#\n" +
 	"\rtraffic_types\x18\x03 \x03(\tR\ftrafficTypes\x12\x16\n" +
-	"\x06labels\x18\x04 \x03(\tR\x06labels\"\xac\x06\n" +
+	"\x06labels\x18\x04 \x03(\tR\x06labels\"\xdb\b\n" +
 	"\x15AssignmentMemoryEntry\x12\x1b\n" +
 	"\tmemory_id\x18\x01 \x01(\tR\bmemoryId\x12\x1d\n" +
 	"\n" +
@@ -5571,7 +7080,14 @@ const file_n0x_assignments_v2_assignments_proto_rawDesc = "" +
 	"revoked_at\x18\x10 \x01(\v2\x1a.google.protobuf.TimestampR\trevokedAt\x123\n" +
 	"\x16revoked_by_identity_id\x18\x11 \x01(\tR\x13revokedByIdentityId\x129\n" +
 	"\n" +
-	"created_at\x18\x12 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"}\n" +
+	"created_at\x18\x12 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12D\n" +
+	"\n" +
+	"visibility\x18\x13 \x01(\x0e2$.n0x.assignments.v2.MemoryVisibilityR\n" +
+	"visibility\x12Z\n" +
+	"\x14suggestion_rejection\x18\x14 \x01(\v2'.n0x.assignments.v2.SuggestionRejectionR\x13suggestionRejection\x12\"\n" +
+	"\rorigin_run_id\x18\x15 \x01(\tR\voriginRunId\x124\n" +
+	"\x16origin_verification_id\x18\x16 \x01(\tR\x14originVerificationId\x121\n" +
+	"\x06due_at\x18\x17 \x01(\v2\x1a.google.protobuf.TimestampR\x05dueAt\"}\n" +
 	"\n" +
 	"QuietHours\x12\x18\n" +
 	"\aenabled\x18\x01 \x01(\bR\aenabled\x12\x1b\n" +
@@ -5739,7 +7255,30 @@ const file_n0x_assignments_v2_assignments_proto_rawDesc = "" +
 	"\x1b_min_accuracy_for_promotionB\x18\n" +
 	"\x16_circuit_breaker_floor\"^\n" +
 	"\x1dUpdateAutonomyProfileResponse\x12=\n" +
-	"\aprofile\x18\x01 \x01(\v2#.n0x.assignments.v2.AutonomyProfileR\aprofile\"\xeb\x02\n" +
+	"\aprofile\x18\x01 \x01(\v2#.n0x.assignments.v2.AutonomyProfileR\aprofile\"{\n" +
+	"\x1cGetDelegationProposalRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12\x1f\n" +
+	"\vproposal_id\x18\x03 \x01(\tR\n" +
+	"proposalId\"c\n" +
+	"\x1dGetDelegationProposalResponse\x12B\n" +
+	"\bproposal\x18\x01 \x01(\v2&.n0x.assignments.v2.DelegationProposalR\bproposal\"\xd9\x01\n" +
+	"\x18ConfirmDelegationRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12\x1f\n" +
+	"\vproposal_id\x18\x03 \x01(\tR\n" +
+	"proposalId\x12)\n" +
+	"\x10expected_version\x18\x04 \x01(\x04R\x0fexpectedVersion\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x05 \x01(\tR\trequestId\x12\x16\n" +
+	"\x06reason\x18\x06 \x01(\tR\x06reason\"\x8f\x02\n" +
+	"\x19ConfirmDelegationResponse\x12B\n" +
+	"\bproposal\x18\x01 \x01(\v2&.n0x.assignments.v2.DelegationProposalR\bproposal\x12B\n" +
+	"\binstance\x18\x02 \x01(\v2&.n0x.assignments.v1.AssignmentInstanceR\binstance\x12'\n" +
+	"\x0frevision_number\x18\x03 \x01(\x04R\x0erevisionNumber\x12A\n" +
+	"\btriggers\x18\x04 \x03(\v2%.n0x.assignments.v2.AssignmentTriggerR\btriggers\"\xe7\x03\n" +
 	"\x18ListMemoryEntriesRequest\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
@@ -5750,7 +7289,12 @@ const file_n0x_assignments_v2_assignments_proto_rawDesc = "" +
 	"\x0finclude_revoked\x18\x05 \x01(\bR\x0eincludeRevoked\x12'\n" +
 	"\x0finclude_expired\x18\x06 \x01(\bR\x0eincludeExpired\x12.\n" +
 	"\x04page\x18\a \x01(\v2\x1a.n0x.common.v2.PageRequestR\x04page\x127\n" +
-	"\tread_mask\x18\b \x01(\v2\x1a.google.protobuf.FieldMaskR\breadMask\"\x91\x01\n" +
+	"\tread_mask\x18\b \x01(\v2\x1a.google.protobuf.FieldMaskR\breadMask\x12D\n" +
+	"\n" +
+	"visibility\x18\t \x01(\x0e2$.n0x.assignments.v2.MemoryVisibilityR\n" +
+	"visibility\x124\n" +
+	"\x16origin_conversation_id\x18\n" +
+	" \x01(\tR\x14originConversationId\"\x91\x01\n" +
 	"\x19ListMemoryEntriesResponse\x12C\n" +
 	"\aentries\x18\x01 \x03(\v2).n0x.assignments.v2.AssignmentMemoryEntryR\aentries\x12/\n" +
 	"\x04page\x18\x02 \x01(\v2\x1b.n0x.common.v2.PageResponseR\x04page\"\xb3\x01\n" +
@@ -5827,12 +7371,12 @@ const file_n0x_assignments_v2_assignments_proto_rawDesc = "" +
 	"\x1bTestOutreachChannelResponse\x12\x1c\n" +
 	"\tdelivered\x18\x01 \x01(\bR\tdelivered\x12\x16\n" +
 	"\x06detail\x18\x02 \x01(\tR\x06detail\x127\n" +
-	"\ttested_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\btestedAt*\xc5\x01\n" +
+	"\ttested_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\btestedAt*\xc9\x01\n" +
 	"\vTriggerType\x12\x1c\n" +
 	"\x18TRIGGER_TYPE_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15TRIGGER_TYPE_SCHEDULE\x10\x01\x12\x16\n" +
-	"\x12TRIGGER_TYPE_ALERT\x10\x02\x12\x18\n" +
-	"\x14TRIGGER_TYPE_WEBHOOK\x10\x03\x12\x17\n" +
+	"\x12TRIGGER_TYPE_ALERT\x10\x02\x12\x1c\n" +
+	"\x14TRIGGER_TYPE_WEBHOOK\x10\x03\x1a\x02\b\x01\x12\x17\n" +
 	"\x13TRIGGER_TYPE_MANUAL\x10\x04\x12\x17\n" +
 	"\x13TRIGGER_TYPE_SIGNAL\x10\x05\x12\x19\n" +
 	"\x15TRIGGER_TYPE_BRIEFING\x10\x06*\xb0\x02\n" +
@@ -5843,7 +7387,14 @@ const file_n0x_assignments_v2_assignments_proto_rawDesc = "" +
 	"#SIGNAL_EVENT_KIND_WORKLOAD_ORPHANED\x10\x03\x12\"\n" +
 	"\x1eSIGNAL_EVENT_KIND_DENIAL_SPIKE\x10\x04\x12'\n" +
 	"#SIGNAL_EVENT_KIND_ANOMALOUS_L7_FLOW\x10\x05\x12*\n" +
-	"&SIGNAL_EVENT_KIND_POLICY_EXPIRING_SOON\x10\x06*\xb7\x02\n" +
+	"&SIGNAL_EVENT_KIND_POLICY_EXPIRING_SOON\x10\x06*\xfc\x01\n" +
+	"\x14InvestigationOutcome\x12%\n" +
+	"!INVESTIGATION_OUTCOME_UNSPECIFIED\x10\x00\x12 \n" +
+	"\x1cINVESTIGATION_OUTCOME_SILENT\x10\x01\x12-\n" +
+	")INVESTIGATION_OUTCOME_INCOMPLETE_COVERAGE\x10\x02\x12 \n" +
+	"\x1cINVESTIGATION_OUTCOME_FAILED\x10\x03\x12$\n" +
+	" INVESTIGATION_OUTCOME_SUPPRESSED\x10\x04\x12$\n" +
+	" INVESTIGATION_OUTCOME_ACTIONABLE\x10\x05*\xb7\x02\n" +
 	"\x0eInitiativeKind\x12\x1f\n" +
 	"\x1bINITIATIVE_KIND_UNSPECIFIED\x10\x00\x12%\n" +
 	"!INITIATIVE_KIND_INCIDENT_RESPONSE\x10\x01\x12'\n" +
@@ -5873,25 +7424,44 @@ const file_n0x_assignments_v2_assignments_proto_rawDesc = "" +
 	"\x19AUTONOMY_LEVEL_L0_OBSERVE\x10\x01\x12$\n" +
 	" AUTONOMY_LEVEL_L1_DRAFT_SIMULATE\x10\x02\x12\"\n" +
 	"\x1eAUTONOMY_LEVEL_L2_GUARDED_AUTO\x10\x03\x12$\n" +
-	" AUTONOMY_LEVEL_L3_AUTO_REMEDIATE\x10\x04*\xfe\x01\n" +
+	" AUTONOMY_LEVEL_L3_AUTO_REMEDIATE\x10\x04*\x86\x01\n" +
+	"\x10MemoryVisibility\x12!\n" +
+	"\x1dMEMORY_VISIBILITY_UNSPECIFIED\x10\x00\x12*\n" +
+	"&MEMORY_VISIBILITY_PRIVATE_CONVERSATION\x10\x01\x12#\n" +
+	"\x1fMEMORY_VISIBILITY_SHARED_TENANT\x10\x02*\xd7\x02\n" +
+	"\x18DelegationProposalStatus\x12*\n" +
+	"&DELEGATION_PROPOSAL_STATUS_UNSPECIFIED\x10\x00\x123\n" +
+	"/DELEGATION_PROPOSAL_STATUS_PENDING_CONFIRMATION\x10\x01\x122\n" +
+	".DELEGATION_PROPOSAL_STATUS_NEEDS_CLARIFICATION\x10\x02\x12*\n" +
+	"&DELEGATION_PROPOSAL_STATUS_UNSUPPORTED\x10\x03\x12(\n" +
+	"$DELEGATION_PROPOSAL_STATUS_CONFIRMED\x10\x04\x12&\n" +
+	"\"DELEGATION_PROPOSAL_STATUS_EXPIRED\x10\x05\x12(\n" +
+	"$DELEGATION_PROPOSAL_STATUS_DISCARDED\x10\x06*\x9d\x03\n" +
 	"\x0fMemoryEntryKind\x12!\n" +
 	"\x1dMEMORY_ENTRY_KIND_UNSPECIFIED\x10\x00\x12!\n" +
 	"\x1dMEMORY_ENTRY_KIND_SUPPRESSION\x10\x01\x12'\n" +
 	"#MEMORY_ENTRY_KIND_EXPECTED_BEHAVIOR\x10\x02\x12*\n" +
 	"&MEMORY_ENTRY_KIND_OPERATING_PREFERENCE\x10\x03\x12$\n" +
 	" MEMORY_ENTRY_KIND_HUMAN_FEEDBACK\x10\x04\x12*\n" +
-	"&MEMORY_ENTRY_KIND_BASELINE_FINGERPRINT\x10\x05*\x83\x02\n" +
+	"&MEMORY_ENTRY_KIND_BASELINE_FINGERPRINT\x10\x05\x12)\n" +
+	"%MEMORY_ENTRY_KIND_REJECTED_SUGGESTION\x10\x06\x12&\n" +
+	"\"MEMORY_ENTRY_KIND_DECISION_OUTCOME\x10\a\x12)\n" +
+	"%MEMORY_ENTRY_KIND_VERIFICATION_RESULT\x10\b\x12\x1f\n" +
+	"\x1bMEMORY_ENTRY_KIND_FOLLOW_UP\x10\t*\x83\x02\n" +
 	"\x13OutreachChannelKind\x12%\n" +
 	"!OUTREACH_CHANNEL_KIND_UNSPECIFIED\x10\x00\x12'\n" +
 	"#OUTREACH_CHANNEL_KIND_CONSOLE_INBOX\x10\x01\x12'\n" +
 	"#OUTREACH_CHANNEL_KIND_SLACK_WEBHOOK\x10\x02\x12'\n" +
 	"#OUTREACH_CHANNEL_KIND_TEAMS_WEBHOOK\x10\x03\x12)\n" +
 	"%OUTREACH_CHANNEL_KIND_GENERIC_WEBHOOK\x10\x04\x12\x1f\n" +
-	"\x1bOUTREACH_CHANNEL_KIND_EMAIL\x10\x052\x9c\x03\n" +
+	"\x1bOUTREACH_CHANNEL_KIND_EMAIL\x10\x052\xa7\x06\n" +
 	"\x15AssignmentsRunService\x12s\n" +
 	"\x12ListAssignmentRuns\x12-.n0x.assignments.v2.ListAssignmentRunsRequest\x1a..n0x.assignments.v2.ListAssignmentRunsResponse\x12\x88\x01\n" +
 	"\x19ListAssignmentRunStepLogs\x124.n0x.assignments.v2.ListAssignmentRunStepLogsRequest\x1a5.n0x.assignments.v2.ListAssignmentRunStepLogsResponse\x12\x82\x01\n" +
-	"\x17CreateAssignmentTrigger\x122.n0x.assignments.v2.CreateAssignmentTriggerRequest\x1a3.n0x.assignments.v2.CreateAssignmentTriggerResponse2\x91\x0e\n" +
+	"\x17CreateAssignmentTrigger\x122.n0x.assignments.v2.CreateAssignmentTriggerRequest\x1a3.n0x.assignments.v2.CreateAssignmentTriggerResponse\x12\x7f\n" +
+	"\x16ListAssignmentTriggers\x121.n0x.assignments.v2.ListAssignmentTriggersRequest\x1a2.n0x.assignments.v2.ListAssignmentTriggersResponse\x12\x82\x01\n" +
+	"\x17UpdateAssignmentTrigger\x122.n0x.assignments.v2.UpdateAssignmentTriggerRequest\x1a3.n0x.assignments.v2.UpdateAssignmentTriggerResponse\x12\x82\x01\n" +
+	"\x17DeleteAssignmentTrigger\x122.n0x.assignments.v2.DeleteAssignmentTriggerRequest\x1a3.n0x.assignments.v2.DeleteAssignmentTriggerResponse2\x8d\x11\n" +
 	"\x1cAssignmentsInitiativeService\x12\xe8\x01\n" +
 	"\x0fListInitiatives\x12*.n0x.assignments.v2.ListInitiativesRequest\x1a+.n0x.assignments.v2.ListInitiativesResponse\"|\xb2\xe1\x18x\b\x01\x12\x10assignments.read\x1abList proactive assignment initiatives filtered by instance, kind, urgency, state or unread status.\x12\xe2\x01\n" +
 	"\rGetInitiative\x12(.n0x.assignments.v2.GetInitiativeRequest\x1a).n0x.assignments.v2.GetInitiativeResponse\"|\xb2\xe1\x18x\b\x01\x12\x10assignments.read\x1abGet one assignment initiative with its evidence artifacts, impact summary and linked conversation.\x12\x89\x01\n" +
@@ -5901,7 +7471,9 @@ const file_n0x_assignments_v2_assignments_proto_rawDesc = "" +
 	"\x11DismissInitiative\x12,.n0x.assignments.v2.DismissInitiativeRequest\x1a-.n0x.assignments.v2.DismissInitiativeResponse\"h\xb2\xe1\x18d\b\x03\x12\x11assignments.write\x1aMDismiss an assignment initiative with a reason and optional suppression rule.\x12\x9d\x01\n" +
 	"\x17RespondAutonomyProposal\x122.n0x.assignments.v2.RespondAutonomyProposalRequest\x1a3.n0x.assignments.v2.RespondAutonomyProposalResponse\"\x19\xb2\xe1\x18\x15\b\x04\x12\x11assignments.write\x12\xe7\x01\n" +
 	"\x12GetAutonomyProfile\x12-.n0x.assignments.v2.GetAutonomyProfileRequest\x1a..n0x.assignments.v2.GetAutonomyProfileResponse\"r\xb2\xe1\x18n\b\x01\x12\x10assignments.read\x1aXGet the autonomy level, promotion thresholds and circuit-breaker state of an assignment.\x12\x97\x01\n" +
-	"\x15UpdateAutonomyProfile\x120.n0x.assignments.v2.UpdateAutonomyProfileRequest\x1a1.n0x.assignments.v2.UpdateAutonomyProfileResponse\"\x19\xb2\xe1\x18\x15\b\x04\x12\x11assignments.write2\x87\a\n" +
+	"\x15UpdateAutonomyProfile\x120.n0x.assignments.v2.UpdateAutonomyProfileRequest\x1a1.n0x.assignments.v2.UpdateAutonomyProfileResponse\"\x19\xb2\xe1\x18\x15\b\x04\x12\x11assignments.write\x12\xeb\x01\n" +
+	"\x15GetDelegationProposal\x120.n0x.assignments.v2.GetDelegationProposalRequest\x1a1.n0x.assignments.v2.GetDelegationProposalResponse\"m\xb2\xe1\x18i\b\x01\x12\x10assignments.read\x1aSGet a server-validated delegation proposal with plain-language scope and authority.\x12\x8b\x01\n" +
+	"\x11ConfirmDelegation\x12,.n0x.assignments.v2.ConfirmDelegationRequest\x1a-.n0x.assignments.v2.ConfirmDelegationResponse\"\x19\xb2\xe1\x18\x15\b\x04\x12\x11assignments.write2\x87\a\n" +
 	"\x18AssignmentsMemoryService\x12\xe1\x01\n" +
 	"\x11ListMemoryEntries\x12,.n0x.assignments.v2.ListMemoryEntriesRequest\x1a-.n0x.assignments.v2.ListMemoryEntriesResponse\"o\xb2\xe1\x18k\b\x01\x12\x10assignments.read\x1aUList assignment memory entries such as suppressions, expected behaviors and feedback.\x12\xdb\x01\n" +
 	"\x0ePutMemoryEntry\x12).n0x.assignments.v2.PutMemoryEntryRequest\x1a*.n0x.assignments.v2.PutMemoryEntryResponse\"r\xb2\xe1\x18n\b\x03\x12\x11assignments.write\x1aWCreate or update an assignment memory entry such as a suppression or expected behavior.\x12\xcf\x01\n" +
@@ -5925,247 +7497,311 @@ func file_n0x_assignments_v2_assignments_proto_rawDescGZIP() []byte {
 	return file_n0x_assignments_v2_assignments_proto_rawDescData
 }
 
-var file_n0x_assignments_v2_assignments_proto_enumTypes = make([]protoimpl.EnumInfo, 8)
-var file_n0x_assignments_v2_assignments_proto_msgTypes = make([]protoimpl.MessageInfo, 58)
+var file_n0x_assignments_v2_assignments_proto_enumTypes = make([]protoimpl.EnumInfo, 11)
+var file_n0x_assignments_v2_assignments_proto_msgTypes = make([]protoimpl.MessageInfo, 71)
 var file_n0x_assignments_v2_assignments_proto_goTypes = []any{
 	(TriggerType)(0),                          // 0: n0x.assignments.v2.TriggerType
 	(SignalEventKind)(0),                      // 1: n0x.assignments.v2.SignalEventKind
-	(InitiativeKind)(0),                       // 2: n0x.assignments.v2.InitiativeKind
-	(InitiativeUrgency)(0),                    // 3: n0x.assignments.v2.InitiativeUrgency
-	(InitiativeState)(0),                      // 4: n0x.assignments.v2.InitiativeState
-	(AutonomyLevel)(0),                        // 5: n0x.assignments.v2.AutonomyLevel
-	(MemoryEntryKind)(0),                      // 6: n0x.assignments.v2.MemoryEntryKind
-	(OutreachChannelKind)(0),                  // 7: n0x.assignments.v2.OutreachChannelKind
-	(*SignalTriggerSpec)(nil),                 // 8: n0x.assignments.v2.SignalTriggerSpec
-	(*BriefingScheduleSpec)(nil),              // 9: n0x.assignments.v2.BriefingScheduleSpec
-	(*ScheduleTriggerSpec)(nil),               // 10: n0x.assignments.v2.ScheduleTriggerSpec
-	(*AlertTriggerSpec)(nil),                  // 11: n0x.assignments.v2.AlertTriggerSpec
-	(*WebhookTriggerSpec)(nil),                // 12: n0x.assignments.v2.WebhookTriggerSpec
-	(*AssignmentTrigger)(nil),                 // 13: n0x.assignments.v2.AssignmentTrigger
-	(*AssignmentChange)(nil),                  // 14: n0x.assignments.v2.AssignmentChange
-	(*AssignmentRunSummary)(nil),              // 15: n0x.assignments.v2.AssignmentRunSummary
-	(*AssignmentRunStepLog)(nil),              // 16: n0x.assignments.v2.AssignmentRunStepLog
-	(*ListAssignmentRunsRequest)(nil),         // 17: n0x.assignments.v2.ListAssignmentRunsRequest
-	(*ListAssignmentRunsResponse)(nil),        // 18: n0x.assignments.v2.ListAssignmentRunsResponse
-	(*ListAssignmentRunStepLogsRequest)(nil),  // 19: n0x.assignments.v2.ListAssignmentRunStepLogsRequest
-	(*ListAssignmentRunStepLogsResponse)(nil), // 20: n0x.assignments.v2.ListAssignmentRunStepLogsResponse
-	(*CreateAssignmentTriggerRequest)(nil),    // 21: n0x.assignments.v2.CreateAssignmentTriggerRequest
-	(*CreateAssignmentTriggerResponse)(nil),   // 22: n0x.assignments.v2.CreateAssignmentTriggerResponse
-	(*ImpactSummary)(nil),                     // 23: n0x.assignments.v2.ImpactSummary
-	(*AutonomyProfile)(nil),                   // 24: n0x.assignments.v2.AutonomyProfile
-	(*AutonomyPromotionProposal)(nil),         // 25: n0x.assignments.v2.AutonomyPromotionProposal
-	(*AssignmentInitiative)(nil),              // 26: n0x.assignments.v2.AssignmentInitiative
-	(*MemoryScope)(nil),                       // 27: n0x.assignments.v2.MemoryScope
-	(*AssignmentMemoryEntry)(nil),             // 28: n0x.assignments.v2.AssignmentMemoryEntry
-	(*QuietHours)(nil),                        // 29: n0x.assignments.v2.QuietHours
-	(*OutreachRoutingPolicy)(nil),             // 30: n0x.assignments.v2.OutreachRoutingPolicy
-	(*OutreachChannel)(nil),                   // 31: n0x.assignments.v2.OutreachChannel
-	(*ListInitiativesRequest)(nil),            // 32: n0x.assignments.v2.ListInitiativesRequest
-	(*ListInitiativesResponse)(nil),           // 33: n0x.assignments.v2.ListInitiativesResponse
-	(*GetInitiativeRequest)(nil),              // 34: n0x.assignments.v2.GetInitiativeRequest
-	(*GetInitiativeResponse)(nil),             // 35: n0x.assignments.v2.GetInitiativeResponse
-	(*WatchInitiativesRequest)(nil),           // 36: n0x.assignments.v2.WatchInitiativesRequest
-	(*WatchInitiativesResponse)(nil),          // 37: n0x.assignments.v2.WatchInitiativesResponse
-	(*MarkInitiativeReadRequest)(nil),         // 38: n0x.assignments.v2.MarkInitiativeReadRequest
-	(*MarkInitiativeReadResponse)(nil),        // 39: n0x.assignments.v2.MarkInitiativeReadResponse
-	(*SnoozeInitiativeRequest)(nil),           // 40: n0x.assignments.v2.SnoozeInitiativeRequest
-	(*SnoozeInitiativeResponse)(nil),          // 41: n0x.assignments.v2.SnoozeInitiativeResponse
-	(*DismissInitiativeRequest)(nil),          // 42: n0x.assignments.v2.DismissInitiativeRequest
-	(*DismissInitiativeResponse)(nil),         // 43: n0x.assignments.v2.DismissInitiativeResponse
-	(*RespondAutonomyProposalRequest)(nil),    // 44: n0x.assignments.v2.RespondAutonomyProposalRequest
-	(*RespondAutonomyProposalResponse)(nil),   // 45: n0x.assignments.v2.RespondAutonomyProposalResponse
-	(*GetAutonomyProfileRequest)(nil),         // 46: n0x.assignments.v2.GetAutonomyProfileRequest
-	(*GetAutonomyProfileResponse)(nil),        // 47: n0x.assignments.v2.GetAutonomyProfileResponse
-	(*UpdateAutonomyProfileRequest)(nil),      // 48: n0x.assignments.v2.UpdateAutonomyProfileRequest
-	(*UpdateAutonomyProfileResponse)(nil),     // 49: n0x.assignments.v2.UpdateAutonomyProfileResponse
-	(*ListMemoryEntriesRequest)(nil),          // 50: n0x.assignments.v2.ListMemoryEntriesRequest
-	(*ListMemoryEntriesResponse)(nil),         // 51: n0x.assignments.v2.ListMemoryEntriesResponse
-	(*PutMemoryEntryRequest)(nil),             // 52: n0x.assignments.v2.PutMemoryEntryRequest
-	(*PutMemoryEntryResponse)(nil),            // 53: n0x.assignments.v2.PutMemoryEntryResponse
-	(*ExtendMemoryEntryRequest)(nil),          // 54: n0x.assignments.v2.ExtendMemoryEntryRequest
-	(*ExtendMemoryEntryResponse)(nil),         // 55: n0x.assignments.v2.ExtendMemoryEntryResponse
-	(*RevokeMemoryEntryRequest)(nil),          // 56: n0x.assignments.v2.RevokeMemoryEntryRequest
-	(*RevokeMemoryEntryResponse)(nil),         // 57: n0x.assignments.v2.RevokeMemoryEntryResponse
-	(*ListOutreachChannelsRequest)(nil),       // 58: n0x.assignments.v2.ListOutreachChannelsRequest
-	(*ListOutreachChannelsResponse)(nil),      // 59: n0x.assignments.v2.ListOutreachChannelsResponse
-	(*PutOutreachChannelRequest)(nil),         // 60: n0x.assignments.v2.PutOutreachChannelRequest
-	(*PutOutreachChannelResponse)(nil),        // 61: n0x.assignments.v2.PutOutreachChannelResponse
-	(*DeleteOutreachChannelRequest)(nil),      // 62: n0x.assignments.v2.DeleteOutreachChannelRequest
-	(*DeleteOutreachChannelResponse)(nil),     // 63: n0x.assignments.v2.DeleteOutreachChannelResponse
-	(*TestOutreachChannelRequest)(nil),        // 64: n0x.assignments.v2.TestOutreachChannelRequest
-	(*TestOutreachChannelResponse)(nil),       // 65: n0x.assignments.v2.TestOutreachChannelResponse
-	(*v1.ScopeSelector)(nil),                  // 66: n0x.playbook.v1.ScopeSelector
-	(*durationpb.Duration)(nil),               // 67: google.protobuf.Duration
-	(*timestamppb.Timestamp)(nil),             // 68: google.protobuf.Timestamp
-	(*v11.AssignmentAction)(nil),              // 69: n0x.assignments.v1.AssignmentAction
-	(*v11.AssignmentEffect)(nil),              // 70: n0x.assignments.v1.AssignmentEffect
-	(v11.AssignmentRunState)(0),               // 71: n0x.assignments.v1.AssignmentRunState
-	(v11.AssignmentRunResult)(0),              // 72: n0x.assignments.v1.AssignmentRunResult
-	(*v11.AssignmentResourceReference)(nil),   // 73: n0x.assignments.v1.AssignmentResourceReference
-	(*v2.PageRequest)(nil),                    // 74: n0x.common.v2.PageRequest
-	(*fieldmaskpb.FieldMask)(nil),             // 75: google.protobuf.FieldMask
-	(*v2.PageResponse)(nil),                   // 76: n0x.common.v2.PageResponse
-	(*v11.AssignmentChangeLimit)(nil),         // 77: n0x.assignments.v1.AssignmentChangeLimit
-	(*v12.CanvasArtifact)(nil),                // 78: n0x.assistant.v1.CanvasArtifact
+	(InvestigationOutcome)(0),                 // 2: n0x.assignments.v2.InvestigationOutcome
+	(InitiativeKind)(0),                       // 3: n0x.assignments.v2.InitiativeKind
+	(InitiativeUrgency)(0),                    // 4: n0x.assignments.v2.InitiativeUrgency
+	(InitiativeState)(0),                      // 5: n0x.assignments.v2.InitiativeState
+	(AutonomyLevel)(0),                        // 6: n0x.assignments.v2.AutonomyLevel
+	(MemoryVisibility)(0),                     // 7: n0x.assignments.v2.MemoryVisibility
+	(DelegationProposalStatus)(0),             // 8: n0x.assignments.v2.DelegationProposalStatus
+	(MemoryEntryKind)(0),                      // 9: n0x.assignments.v2.MemoryEntryKind
+	(OutreachChannelKind)(0),                  // 10: n0x.assignments.v2.OutreachChannelKind
+	(*SignalTriggerSpec)(nil),                 // 11: n0x.assignments.v2.SignalTriggerSpec
+	(*BriefingScheduleSpec)(nil),              // 12: n0x.assignments.v2.BriefingScheduleSpec
+	(*ScheduleTriggerSpec)(nil),               // 13: n0x.assignments.v2.ScheduleTriggerSpec
+	(*AlertTriggerSpec)(nil),                  // 14: n0x.assignments.v2.AlertTriggerSpec
+	(*WebhookTriggerSpec)(nil),                // 15: n0x.assignments.v2.WebhookTriggerSpec
+	(*AssignmentTrigger)(nil),                 // 16: n0x.assignments.v2.AssignmentTrigger
+	(*AssignmentChange)(nil),                  // 17: n0x.assignments.v2.AssignmentChange
+	(*AssignmentRunSummary)(nil),              // 18: n0x.assignments.v2.AssignmentRunSummary
+	(*AssignmentRunStepLog)(nil),              // 19: n0x.assignments.v2.AssignmentRunStepLog
+	(*ListAssignmentRunsRequest)(nil),         // 20: n0x.assignments.v2.ListAssignmentRunsRequest
+	(*ListAssignmentRunsResponse)(nil),        // 21: n0x.assignments.v2.ListAssignmentRunsResponse
+	(*ListAssignmentRunStepLogsRequest)(nil),  // 22: n0x.assignments.v2.ListAssignmentRunStepLogsRequest
+	(*ListAssignmentRunStepLogsResponse)(nil), // 23: n0x.assignments.v2.ListAssignmentRunStepLogsResponse
+	(*CreateAssignmentTriggerRequest)(nil),    // 24: n0x.assignments.v2.CreateAssignmentTriggerRequest
+	(*CreateAssignmentTriggerResponse)(nil),   // 25: n0x.assignments.v2.CreateAssignmentTriggerResponse
+	(*ListAssignmentTriggersRequest)(nil),     // 26: n0x.assignments.v2.ListAssignmentTriggersRequest
+	(*ListAssignmentTriggersResponse)(nil),    // 27: n0x.assignments.v2.ListAssignmentTriggersResponse
+	(*UpdateAssignmentTriggerRequest)(nil),    // 28: n0x.assignments.v2.UpdateAssignmentTriggerRequest
+	(*UpdateAssignmentTriggerResponse)(nil),   // 29: n0x.assignments.v2.UpdateAssignmentTriggerResponse
+	(*DeleteAssignmentTriggerRequest)(nil),    // 30: n0x.assignments.v2.DeleteAssignmentTriggerRequest
+	(*DeleteAssignmentTriggerResponse)(nil),   // 31: n0x.assignments.v2.DeleteAssignmentTriggerResponse
+	(*ImpactSummary)(nil),                     // 32: n0x.assignments.v2.ImpactSummary
+	(*AutonomyProfile)(nil),                   // 33: n0x.assignments.v2.AutonomyProfile
+	(*AutonomyPromotionProposal)(nil),         // 34: n0x.assignments.v2.AutonomyPromotionProposal
+	(*AssignmentInitiative)(nil),              // 35: n0x.assignments.v2.AssignmentInitiative
+	(*DelegationReadSpec)(nil),                // 36: n0x.assignments.v2.DelegationReadSpec
+	(*DelegationProposal)(nil),                // 37: n0x.assignments.v2.DelegationProposal
+	(*SuggestionRejection)(nil),               // 38: n0x.assignments.v2.SuggestionRejection
+	(*MemoryScope)(nil),                       // 39: n0x.assignments.v2.MemoryScope
+	(*AssignmentMemoryEntry)(nil),             // 40: n0x.assignments.v2.AssignmentMemoryEntry
+	(*QuietHours)(nil),                        // 41: n0x.assignments.v2.QuietHours
+	(*OutreachRoutingPolicy)(nil),             // 42: n0x.assignments.v2.OutreachRoutingPolicy
+	(*OutreachChannel)(nil),                   // 43: n0x.assignments.v2.OutreachChannel
+	(*ListInitiativesRequest)(nil),            // 44: n0x.assignments.v2.ListInitiativesRequest
+	(*ListInitiativesResponse)(nil),           // 45: n0x.assignments.v2.ListInitiativesResponse
+	(*GetInitiativeRequest)(nil),              // 46: n0x.assignments.v2.GetInitiativeRequest
+	(*GetInitiativeResponse)(nil),             // 47: n0x.assignments.v2.GetInitiativeResponse
+	(*WatchInitiativesRequest)(nil),           // 48: n0x.assignments.v2.WatchInitiativesRequest
+	(*WatchInitiativesResponse)(nil),          // 49: n0x.assignments.v2.WatchInitiativesResponse
+	(*MarkInitiativeReadRequest)(nil),         // 50: n0x.assignments.v2.MarkInitiativeReadRequest
+	(*MarkInitiativeReadResponse)(nil),        // 51: n0x.assignments.v2.MarkInitiativeReadResponse
+	(*SnoozeInitiativeRequest)(nil),           // 52: n0x.assignments.v2.SnoozeInitiativeRequest
+	(*SnoozeInitiativeResponse)(nil),          // 53: n0x.assignments.v2.SnoozeInitiativeResponse
+	(*DismissInitiativeRequest)(nil),          // 54: n0x.assignments.v2.DismissInitiativeRequest
+	(*DismissInitiativeResponse)(nil),         // 55: n0x.assignments.v2.DismissInitiativeResponse
+	(*RespondAutonomyProposalRequest)(nil),    // 56: n0x.assignments.v2.RespondAutonomyProposalRequest
+	(*RespondAutonomyProposalResponse)(nil),   // 57: n0x.assignments.v2.RespondAutonomyProposalResponse
+	(*GetAutonomyProfileRequest)(nil),         // 58: n0x.assignments.v2.GetAutonomyProfileRequest
+	(*GetAutonomyProfileResponse)(nil),        // 59: n0x.assignments.v2.GetAutonomyProfileResponse
+	(*UpdateAutonomyProfileRequest)(nil),      // 60: n0x.assignments.v2.UpdateAutonomyProfileRequest
+	(*UpdateAutonomyProfileResponse)(nil),     // 61: n0x.assignments.v2.UpdateAutonomyProfileResponse
+	(*GetDelegationProposalRequest)(nil),      // 62: n0x.assignments.v2.GetDelegationProposalRequest
+	(*GetDelegationProposalResponse)(nil),     // 63: n0x.assignments.v2.GetDelegationProposalResponse
+	(*ConfirmDelegationRequest)(nil),          // 64: n0x.assignments.v2.ConfirmDelegationRequest
+	(*ConfirmDelegationResponse)(nil),         // 65: n0x.assignments.v2.ConfirmDelegationResponse
+	(*ListMemoryEntriesRequest)(nil),          // 66: n0x.assignments.v2.ListMemoryEntriesRequest
+	(*ListMemoryEntriesResponse)(nil),         // 67: n0x.assignments.v2.ListMemoryEntriesResponse
+	(*PutMemoryEntryRequest)(nil),             // 68: n0x.assignments.v2.PutMemoryEntryRequest
+	(*PutMemoryEntryResponse)(nil),            // 69: n0x.assignments.v2.PutMemoryEntryResponse
+	(*ExtendMemoryEntryRequest)(nil),          // 70: n0x.assignments.v2.ExtendMemoryEntryRequest
+	(*ExtendMemoryEntryResponse)(nil),         // 71: n0x.assignments.v2.ExtendMemoryEntryResponse
+	(*RevokeMemoryEntryRequest)(nil),          // 72: n0x.assignments.v2.RevokeMemoryEntryRequest
+	(*RevokeMemoryEntryResponse)(nil),         // 73: n0x.assignments.v2.RevokeMemoryEntryResponse
+	(*ListOutreachChannelsRequest)(nil),       // 74: n0x.assignments.v2.ListOutreachChannelsRequest
+	(*ListOutreachChannelsResponse)(nil),      // 75: n0x.assignments.v2.ListOutreachChannelsResponse
+	(*PutOutreachChannelRequest)(nil),         // 76: n0x.assignments.v2.PutOutreachChannelRequest
+	(*PutOutreachChannelResponse)(nil),        // 77: n0x.assignments.v2.PutOutreachChannelResponse
+	(*DeleteOutreachChannelRequest)(nil),      // 78: n0x.assignments.v2.DeleteOutreachChannelRequest
+	(*DeleteOutreachChannelResponse)(nil),     // 79: n0x.assignments.v2.DeleteOutreachChannelResponse
+	(*TestOutreachChannelRequest)(nil),        // 80: n0x.assignments.v2.TestOutreachChannelRequest
+	(*TestOutreachChannelResponse)(nil),       // 81: n0x.assignments.v2.TestOutreachChannelResponse
+	(*v1.ScopeSelector)(nil),                  // 82: n0x.playbook.v1.ScopeSelector
+	(*durationpb.Duration)(nil),               // 83: google.protobuf.Duration
+	(*timestamppb.Timestamp)(nil),             // 84: google.protobuf.Timestamp
+	(*v11.AssignmentAction)(nil),              // 85: n0x.assignments.v1.AssignmentAction
+	(*v11.AssignmentEffect)(nil),              // 86: n0x.assignments.v1.AssignmentEffect
+	(v11.AssignmentRunState)(0),               // 87: n0x.assignments.v1.AssignmentRunState
+	(v11.AssignmentRunResult)(0),              // 88: n0x.assignments.v1.AssignmentRunResult
+	(*v11.AssignmentResourceReference)(nil),   // 89: n0x.assignments.v1.AssignmentResourceReference
+	(*v2.PageRequest)(nil),                    // 90: n0x.common.v2.PageRequest
+	(*fieldmaskpb.FieldMask)(nil),             // 91: google.protobuf.FieldMask
+	(*v2.PageResponse)(nil),                   // 92: n0x.common.v2.PageResponse
+	(*v11.AssignmentChangeLimit)(nil),         // 93: n0x.assignments.v1.AssignmentChangeLimit
+	(*v12.CanvasArtifact)(nil),                // 94: n0x.assistant.v1.CanvasArtifact
+	(*v11.CustomAssignmentRead)(nil),          // 95: n0x.assignments.v1.CustomAssignmentRead
+	(*v11.CustomAssignmentEvaluator)(nil),     // 96: n0x.assignments.v1.CustomAssignmentEvaluator
+	(*v11.AssignmentInstance)(nil),            // 97: n0x.assignments.v1.AssignmentInstance
 }
 var file_n0x_assignments_v2_assignments_proto_depIdxs = []int32{
 	1,   // 0: n0x.assignments.v2.SignalTriggerSpec.event_kinds:type_name -> n0x.assignments.v2.SignalEventKind
-	66,  // 1: n0x.assignments.v2.SignalTriggerSpec.scope:type_name -> n0x.playbook.v1.ScopeSelector
-	67,  // 2: n0x.assignments.v2.SignalTriggerSpec.debounce_window:type_name -> google.protobuf.Duration
-	67,  // 3: n0x.assignments.v2.SignalTriggerSpec.cooldown:type_name -> google.protobuf.Duration
-	2,   // 4: n0x.assignments.v2.BriefingScheduleSpec.include_kinds:type_name -> n0x.assignments.v2.InitiativeKind
-	67,  // 5: n0x.assignments.v2.AlertTriggerSpec.cooldown:type_name -> google.protobuf.Duration
+	82,  // 1: n0x.assignments.v2.SignalTriggerSpec.scope:type_name -> n0x.playbook.v1.ScopeSelector
+	83,  // 2: n0x.assignments.v2.SignalTriggerSpec.debounce_window:type_name -> google.protobuf.Duration
+	83,  // 3: n0x.assignments.v2.SignalTriggerSpec.cooldown:type_name -> google.protobuf.Duration
+	3,   // 4: n0x.assignments.v2.BriefingScheduleSpec.include_kinds:type_name -> n0x.assignments.v2.InitiativeKind
+	83,  // 5: n0x.assignments.v2.AlertTriggerSpec.cooldown:type_name -> google.protobuf.Duration
 	0,   // 6: n0x.assignments.v2.AssignmentTrigger.type:type_name -> n0x.assignments.v2.TriggerType
-	10,  // 7: n0x.assignments.v2.AssignmentTrigger.schedule:type_name -> n0x.assignments.v2.ScheduleTriggerSpec
-	11,  // 8: n0x.assignments.v2.AssignmentTrigger.alert:type_name -> n0x.assignments.v2.AlertTriggerSpec
-	12,  // 9: n0x.assignments.v2.AssignmentTrigger.webhook:type_name -> n0x.assignments.v2.WebhookTriggerSpec
-	8,   // 10: n0x.assignments.v2.AssignmentTrigger.signal:type_name -> n0x.assignments.v2.SignalTriggerSpec
-	9,   // 11: n0x.assignments.v2.AssignmentTrigger.briefing:type_name -> n0x.assignments.v2.BriefingScheduleSpec
-	68,  // 12: n0x.assignments.v2.AssignmentTrigger.created_at:type_name -> google.protobuf.Timestamp
-	68,  // 13: n0x.assignments.v2.AssignmentTrigger.updated_at:type_name -> google.protobuf.Timestamp
-	69,  // 14: n0x.assignments.v2.AssignmentChange.action:type_name -> n0x.assignments.v1.AssignmentAction
-	68,  // 15: n0x.assignments.v2.AssignmentChange.applied_at:type_name -> google.protobuf.Timestamp
-	70,  // 16: n0x.assignments.v2.AssignmentChange.effect:type_name -> n0x.assignments.v1.AssignmentEffect
-	68,  // 17: n0x.assignments.v2.AssignmentChange.reverted_at:type_name -> google.protobuf.Timestamp
+	13,  // 7: n0x.assignments.v2.AssignmentTrigger.schedule:type_name -> n0x.assignments.v2.ScheduleTriggerSpec
+	14,  // 8: n0x.assignments.v2.AssignmentTrigger.alert:type_name -> n0x.assignments.v2.AlertTriggerSpec
+	15,  // 9: n0x.assignments.v2.AssignmentTrigger.webhook:type_name -> n0x.assignments.v2.WebhookTriggerSpec
+	11,  // 10: n0x.assignments.v2.AssignmentTrigger.signal:type_name -> n0x.assignments.v2.SignalTriggerSpec
+	12,  // 11: n0x.assignments.v2.AssignmentTrigger.briefing:type_name -> n0x.assignments.v2.BriefingScheduleSpec
+	84,  // 12: n0x.assignments.v2.AssignmentTrigger.created_at:type_name -> google.protobuf.Timestamp
+	84,  // 13: n0x.assignments.v2.AssignmentTrigger.updated_at:type_name -> google.protobuf.Timestamp
+	85,  // 14: n0x.assignments.v2.AssignmentChange.action:type_name -> n0x.assignments.v1.AssignmentAction
+	84,  // 15: n0x.assignments.v2.AssignmentChange.applied_at:type_name -> google.protobuf.Timestamp
+	86,  // 16: n0x.assignments.v2.AssignmentChange.effect:type_name -> n0x.assignments.v1.AssignmentEffect
+	84,  // 17: n0x.assignments.v2.AssignmentChange.reverted_at:type_name -> google.protobuf.Timestamp
 	0,   // 18: n0x.assignments.v2.AssignmentRunSummary.trigger_type:type_name -> n0x.assignments.v2.TriggerType
-	71,  // 19: n0x.assignments.v2.AssignmentRunSummary.state:type_name -> n0x.assignments.v1.AssignmentRunState
-	72,  // 20: n0x.assignments.v2.AssignmentRunSummary.result:type_name -> n0x.assignments.v1.AssignmentRunResult
-	68,  // 21: n0x.assignments.v2.AssignmentRunSummary.started_at:type_name -> google.protobuf.Timestamp
-	68,  // 22: n0x.assignments.v2.AssignmentRunSummary.finished_at:type_name -> google.protobuf.Timestamp
-	68,  // 23: n0x.assignments.v2.AssignmentRunStepLog.occurred_at:type_name -> google.protobuf.Timestamp
-	73,  // 24: n0x.assignments.v2.AssignmentRunStepLog.observed_resources:type_name -> n0x.assignments.v1.AssignmentResourceReference
-	14,  // 25: n0x.assignments.v2.AssignmentRunStepLog.changes:type_name -> n0x.assignments.v2.AssignmentChange
-	71,  // 26: n0x.assignments.v2.ListAssignmentRunsRequest.state:type_name -> n0x.assignments.v1.AssignmentRunState
-	72,  // 27: n0x.assignments.v2.ListAssignmentRunsRequest.result:type_name -> n0x.assignments.v1.AssignmentRunResult
-	68,  // 28: n0x.assignments.v2.ListAssignmentRunsRequest.started_from:type_name -> google.protobuf.Timestamp
-	68,  // 29: n0x.assignments.v2.ListAssignmentRunsRequest.started_before:type_name -> google.protobuf.Timestamp
-	74,  // 30: n0x.assignments.v2.ListAssignmentRunsRequest.page:type_name -> n0x.common.v2.PageRequest
-	75,  // 31: n0x.assignments.v2.ListAssignmentRunsRequest.read_mask:type_name -> google.protobuf.FieldMask
-	15,  // 32: n0x.assignments.v2.ListAssignmentRunsResponse.runs:type_name -> n0x.assignments.v2.AssignmentRunSummary
-	76,  // 33: n0x.assignments.v2.ListAssignmentRunsResponse.page:type_name -> n0x.common.v2.PageResponse
-	74,  // 34: n0x.assignments.v2.ListAssignmentRunStepLogsRequest.page:type_name -> n0x.common.v2.PageRequest
-	75,  // 35: n0x.assignments.v2.ListAssignmentRunStepLogsRequest.read_mask:type_name -> google.protobuf.FieldMask
-	16,  // 36: n0x.assignments.v2.ListAssignmentRunStepLogsResponse.step_logs:type_name -> n0x.assignments.v2.AssignmentRunStepLog
-	76,  // 37: n0x.assignments.v2.ListAssignmentRunStepLogsResponse.page:type_name -> n0x.common.v2.PageResponse
-	13,  // 38: n0x.assignments.v2.CreateAssignmentTriggerRequest.trigger:type_name -> n0x.assignments.v2.AssignmentTrigger
-	13,  // 39: n0x.assignments.v2.CreateAssignmentTriggerResponse.trigger:type_name -> n0x.assignments.v2.AssignmentTrigger
-	68,  // 40: n0x.assignments.v2.ImpactSummary.simulated_at:type_name -> google.protobuf.Timestamp
-	5,   // 41: n0x.assignments.v2.AutonomyProfile.level:type_name -> n0x.assignments.v2.AutonomyLevel
-	68,  // 42: n0x.assignments.v2.AutonomyProfile.updated_at:type_name -> google.protobuf.Timestamp
-	5,   // 43: n0x.assignments.v2.AutonomyPromotionProposal.from_level:type_name -> n0x.assignments.v2.AutonomyLevel
-	5,   // 44: n0x.assignments.v2.AutonomyPromotionProposal.to_level:type_name -> n0x.assignments.v2.AutonomyLevel
-	77,  // 45: n0x.assignments.v2.AutonomyPromotionProposal.suggested_change_limit:type_name -> n0x.assignments.v1.AssignmentChangeLimit
-	2,   // 46: n0x.assignments.v2.AssignmentInitiative.kind:type_name -> n0x.assignments.v2.InitiativeKind
-	3,   // 47: n0x.assignments.v2.AssignmentInitiative.urgency:type_name -> n0x.assignments.v2.InitiativeUrgency
-	4,   // 48: n0x.assignments.v2.AssignmentInitiative.state:type_name -> n0x.assignments.v2.InitiativeState
-	78,  // 49: n0x.assignments.v2.AssignmentInitiative.evidence_artifacts:type_name -> n0x.assistant.v1.CanvasArtifact
-	23,  // 50: n0x.assignments.v2.AssignmentInitiative.impact_summary:type_name -> n0x.assignments.v2.ImpactSummary
-	5,   // 51: n0x.assignments.v2.AssignmentInitiative.autonomy_level_used:type_name -> n0x.assignments.v2.AutonomyLevel
-	25,  // 52: n0x.assignments.v2.AssignmentInitiative.autonomy_proposal:type_name -> n0x.assignments.v2.AutonomyPromotionProposal
-	68,  // 53: n0x.assignments.v2.AssignmentInitiative.snoozed_until:type_name -> google.protobuf.Timestamp
-	68,  // 54: n0x.assignments.v2.AssignmentInitiative.created_at:type_name -> google.protobuf.Timestamp
-	68,  // 55: n0x.assignments.v2.AssignmentInitiative.updated_at:type_name -> google.protobuf.Timestamp
-	68,  // 56: n0x.assignments.v2.AssignmentInitiative.last_activity_at:type_name -> google.protobuf.Timestamp
-	73,  // 57: n0x.assignments.v2.MemoryScope.resources:type_name -> n0x.assignments.v1.AssignmentResourceReference
-	6,   // 58: n0x.assignments.v2.AssignmentMemoryEntry.kind:type_name -> n0x.assignments.v2.MemoryEntryKind
-	27,  // 59: n0x.assignments.v2.AssignmentMemoryEntry.scope:type_name -> n0x.assignments.v2.MemoryScope
-	68,  // 60: n0x.assignments.v2.AssignmentMemoryEntry.last_hit_at:type_name -> google.protobuf.Timestamp
-	68,  // 61: n0x.assignments.v2.AssignmentMemoryEntry.expires_at:type_name -> google.protobuf.Timestamp
-	68,  // 62: n0x.assignments.v2.AssignmentMemoryEntry.revoked_at:type_name -> google.protobuf.Timestamp
-	68,  // 63: n0x.assignments.v2.AssignmentMemoryEntry.created_at:type_name -> google.protobuf.Timestamp
-	3,   // 64: n0x.assignments.v2.OutreachRoutingPolicy.min_urgency:type_name -> n0x.assignments.v2.InitiativeUrgency
-	29,  // 65: n0x.assignments.v2.OutreachRoutingPolicy.quiet_hours:type_name -> n0x.assignments.v2.QuietHours
-	7,   // 66: n0x.assignments.v2.OutreachChannel.kind:type_name -> n0x.assignments.v2.OutreachChannelKind
-	30,  // 67: n0x.assignments.v2.OutreachChannel.routing:type_name -> n0x.assignments.v2.OutreachRoutingPolicy
-	68,  // 68: n0x.assignments.v2.OutreachChannel.created_at:type_name -> google.protobuf.Timestamp
-	68,  // 69: n0x.assignments.v2.OutreachChannel.updated_at:type_name -> google.protobuf.Timestamp
-	2,   // 70: n0x.assignments.v2.ListInitiativesRequest.kind:type_name -> n0x.assignments.v2.InitiativeKind
-	3,   // 71: n0x.assignments.v2.ListInitiativesRequest.min_urgency:type_name -> n0x.assignments.v2.InitiativeUrgency
-	4,   // 72: n0x.assignments.v2.ListInitiativesRequest.states:type_name -> n0x.assignments.v2.InitiativeState
-	74,  // 73: n0x.assignments.v2.ListInitiativesRequest.page:type_name -> n0x.common.v2.PageRequest
-	75,  // 74: n0x.assignments.v2.ListInitiativesRequest.read_mask:type_name -> google.protobuf.FieldMask
-	26,  // 75: n0x.assignments.v2.ListInitiativesResponse.initiatives:type_name -> n0x.assignments.v2.AssignmentInitiative
-	76,  // 76: n0x.assignments.v2.ListInitiativesResponse.page:type_name -> n0x.common.v2.PageResponse
-	75,  // 77: n0x.assignments.v2.GetInitiativeRequest.read_mask:type_name -> google.protobuf.FieldMask
-	26,  // 78: n0x.assignments.v2.GetInitiativeResponse.initiative:type_name -> n0x.assignments.v2.AssignmentInitiative
-	26,  // 79: n0x.assignments.v2.WatchInitiativesResponse.initiative:type_name -> n0x.assignments.v2.AssignmentInitiative
-	68,  // 80: n0x.assignments.v2.WatchInitiativesResponse.checkpoint_at:type_name -> google.protobuf.Timestamp
-	26,  // 81: n0x.assignments.v2.MarkInitiativeReadResponse.initiative:type_name -> n0x.assignments.v2.AssignmentInitiative
-	68,  // 82: n0x.assignments.v2.SnoozeInitiativeRequest.until:type_name -> google.protobuf.Timestamp
-	67,  // 83: n0x.assignments.v2.SnoozeInitiativeRequest.duration:type_name -> google.protobuf.Duration
-	26,  // 84: n0x.assignments.v2.SnoozeInitiativeResponse.initiative:type_name -> n0x.assignments.v2.AssignmentInitiative
-	67,  // 85: n0x.assignments.v2.DismissInitiativeRequest.suppression_ttl:type_name -> google.protobuf.Duration
-	26,  // 86: n0x.assignments.v2.DismissInitiativeResponse.initiative:type_name -> n0x.assignments.v2.AssignmentInitiative
-	28,  // 87: n0x.assignments.v2.DismissInitiativeResponse.memory_entry:type_name -> n0x.assignments.v2.AssignmentMemoryEntry
-	26,  // 88: n0x.assignments.v2.RespondAutonomyProposalResponse.initiative:type_name -> n0x.assignments.v2.AssignmentInitiative
-	24,  // 89: n0x.assignments.v2.RespondAutonomyProposalResponse.profile:type_name -> n0x.assignments.v2.AutonomyProfile
-	24,  // 90: n0x.assignments.v2.GetAutonomyProfileResponse.profile:type_name -> n0x.assignments.v2.AutonomyProfile
-	5,   // 91: n0x.assignments.v2.UpdateAutonomyProfileRequest.level:type_name -> n0x.assignments.v2.AutonomyLevel
-	24,  // 92: n0x.assignments.v2.UpdateAutonomyProfileResponse.profile:type_name -> n0x.assignments.v2.AutonomyProfile
-	6,   // 93: n0x.assignments.v2.ListMemoryEntriesRequest.kind:type_name -> n0x.assignments.v2.MemoryEntryKind
-	74,  // 94: n0x.assignments.v2.ListMemoryEntriesRequest.page:type_name -> n0x.common.v2.PageRequest
-	75,  // 95: n0x.assignments.v2.ListMemoryEntriesRequest.read_mask:type_name -> google.protobuf.FieldMask
-	28,  // 96: n0x.assignments.v2.ListMemoryEntriesResponse.entries:type_name -> n0x.assignments.v2.AssignmentMemoryEntry
-	76,  // 97: n0x.assignments.v2.ListMemoryEntriesResponse.page:type_name -> n0x.common.v2.PageResponse
-	28,  // 98: n0x.assignments.v2.PutMemoryEntryRequest.entry:type_name -> n0x.assignments.v2.AssignmentMemoryEntry
-	28,  // 99: n0x.assignments.v2.PutMemoryEntryResponse.entry:type_name -> n0x.assignments.v2.AssignmentMemoryEntry
-	68,  // 100: n0x.assignments.v2.ExtendMemoryEntryRequest.expires_at:type_name -> google.protobuf.Timestamp
-	67,  // 101: n0x.assignments.v2.ExtendMemoryEntryRequest.extend_by:type_name -> google.protobuf.Duration
-	28,  // 102: n0x.assignments.v2.ExtendMemoryEntryResponse.entry:type_name -> n0x.assignments.v2.AssignmentMemoryEntry
-	28,  // 103: n0x.assignments.v2.RevokeMemoryEntryResponse.entry:type_name -> n0x.assignments.v2.AssignmentMemoryEntry
-	7,   // 104: n0x.assignments.v2.ListOutreachChannelsRequest.kind:type_name -> n0x.assignments.v2.OutreachChannelKind
-	74,  // 105: n0x.assignments.v2.ListOutreachChannelsRequest.page:type_name -> n0x.common.v2.PageRequest
-	75,  // 106: n0x.assignments.v2.ListOutreachChannelsRequest.read_mask:type_name -> google.protobuf.FieldMask
-	31,  // 107: n0x.assignments.v2.ListOutreachChannelsResponse.channels:type_name -> n0x.assignments.v2.OutreachChannel
-	76,  // 108: n0x.assignments.v2.ListOutreachChannelsResponse.page:type_name -> n0x.common.v2.PageResponse
-	31,  // 109: n0x.assignments.v2.PutOutreachChannelRequest.channel:type_name -> n0x.assignments.v2.OutreachChannel
-	31,  // 110: n0x.assignments.v2.PutOutreachChannelResponse.channel:type_name -> n0x.assignments.v2.OutreachChannel
-	68,  // 111: n0x.assignments.v2.TestOutreachChannelResponse.tested_at:type_name -> google.protobuf.Timestamp
-	17,  // 112: n0x.assignments.v2.AssignmentsRunService.ListAssignmentRuns:input_type -> n0x.assignments.v2.ListAssignmentRunsRequest
-	19,  // 113: n0x.assignments.v2.AssignmentsRunService.ListAssignmentRunStepLogs:input_type -> n0x.assignments.v2.ListAssignmentRunStepLogsRequest
-	21,  // 114: n0x.assignments.v2.AssignmentsRunService.CreateAssignmentTrigger:input_type -> n0x.assignments.v2.CreateAssignmentTriggerRequest
-	32,  // 115: n0x.assignments.v2.AssignmentsInitiativeService.ListInitiatives:input_type -> n0x.assignments.v2.ListInitiativesRequest
-	34,  // 116: n0x.assignments.v2.AssignmentsInitiativeService.GetInitiative:input_type -> n0x.assignments.v2.GetInitiativeRequest
-	36,  // 117: n0x.assignments.v2.AssignmentsInitiativeService.WatchInitiatives:input_type -> n0x.assignments.v2.WatchInitiativesRequest
-	38,  // 118: n0x.assignments.v2.AssignmentsInitiativeService.MarkInitiativeRead:input_type -> n0x.assignments.v2.MarkInitiativeReadRequest
-	40,  // 119: n0x.assignments.v2.AssignmentsInitiativeService.SnoozeInitiative:input_type -> n0x.assignments.v2.SnoozeInitiativeRequest
-	42,  // 120: n0x.assignments.v2.AssignmentsInitiativeService.DismissInitiative:input_type -> n0x.assignments.v2.DismissInitiativeRequest
-	44,  // 121: n0x.assignments.v2.AssignmentsInitiativeService.RespondAutonomyProposal:input_type -> n0x.assignments.v2.RespondAutonomyProposalRequest
-	46,  // 122: n0x.assignments.v2.AssignmentsInitiativeService.GetAutonomyProfile:input_type -> n0x.assignments.v2.GetAutonomyProfileRequest
-	48,  // 123: n0x.assignments.v2.AssignmentsInitiativeService.UpdateAutonomyProfile:input_type -> n0x.assignments.v2.UpdateAutonomyProfileRequest
-	50,  // 124: n0x.assignments.v2.AssignmentsMemoryService.ListMemoryEntries:input_type -> n0x.assignments.v2.ListMemoryEntriesRequest
-	52,  // 125: n0x.assignments.v2.AssignmentsMemoryService.PutMemoryEntry:input_type -> n0x.assignments.v2.PutMemoryEntryRequest
-	54,  // 126: n0x.assignments.v2.AssignmentsMemoryService.ExtendMemoryEntry:input_type -> n0x.assignments.v2.ExtendMemoryEntryRequest
-	56,  // 127: n0x.assignments.v2.AssignmentsMemoryService.RevokeMemoryEntry:input_type -> n0x.assignments.v2.RevokeMemoryEntryRequest
-	58,  // 128: n0x.assignments.v2.AssignmentsOutreachService.ListOutreachChannels:input_type -> n0x.assignments.v2.ListOutreachChannelsRequest
-	60,  // 129: n0x.assignments.v2.AssignmentsOutreachService.PutOutreachChannel:input_type -> n0x.assignments.v2.PutOutreachChannelRequest
-	62,  // 130: n0x.assignments.v2.AssignmentsOutreachService.DeleteOutreachChannel:input_type -> n0x.assignments.v2.DeleteOutreachChannelRequest
-	64,  // 131: n0x.assignments.v2.AssignmentsOutreachService.TestOutreachChannel:input_type -> n0x.assignments.v2.TestOutreachChannelRequest
-	18,  // 132: n0x.assignments.v2.AssignmentsRunService.ListAssignmentRuns:output_type -> n0x.assignments.v2.ListAssignmentRunsResponse
-	20,  // 133: n0x.assignments.v2.AssignmentsRunService.ListAssignmentRunStepLogs:output_type -> n0x.assignments.v2.ListAssignmentRunStepLogsResponse
-	22,  // 134: n0x.assignments.v2.AssignmentsRunService.CreateAssignmentTrigger:output_type -> n0x.assignments.v2.CreateAssignmentTriggerResponse
-	33,  // 135: n0x.assignments.v2.AssignmentsInitiativeService.ListInitiatives:output_type -> n0x.assignments.v2.ListInitiativesResponse
-	35,  // 136: n0x.assignments.v2.AssignmentsInitiativeService.GetInitiative:output_type -> n0x.assignments.v2.GetInitiativeResponse
-	37,  // 137: n0x.assignments.v2.AssignmentsInitiativeService.WatchInitiatives:output_type -> n0x.assignments.v2.WatchInitiativesResponse
-	39,  // 138: n0x.assignments.v2.AssignmentsInitiativeService.MarkInitiativeRead:output_type -> n0x.assignments.v2.MarkInitiativeReadResponse
-	41,  // 139: n0x.assignments.v2.AssignmentsInitiativeService.SnoozeInitiative:output_type -> n0x.assignments.v2.SnoozeInitiativeResponse
-	43,  // 140: n0x.assignments.v2.AssignmentsInitiativeService.DismissInitiative:output_type -> n0x.assignments.v2.DismissInitiativeResponse
-	45,  // 141: n0x.assignments.v2.AssignmentsInitiativeService.RespondAutonomyProposal:output_type -> n0x.assignments.v2.RespondAutonomyProposalResponse
-	47,  // 142: n0x.assignments.v2.AssignmentsInitiativeService.GetAutonomyProfile:output_type -> n0x.assignments.v2.GetAutonomyProfileResponse
-	49,  // 143: n0x.assignments.v2.AssignmentsInitiativeService.UpdateAutonomyProfile:output_type -> n0x.assignments.v2.UpdateAutonomyProfileResponse
-	51,  // 144: n0x.assignments.v2.AssignmentsMemoryService.ListMemoryEntries:output_type -> n0x.assignments.v2.ListMemoryEntriesResponse
-	53,  // 145: n0x.assignments.v2.AssignmentsMemoryService.PutMemoryEntry:output_type -> n0x.assignments.v2.PutMemoryEntryResponse
-	55,  // 146: n0x.assignments.v2.AssignmentsMemoryService.ExtendMemoryEntry:output_type -> n0x.assignments.v2.ExtendMemoryEntryResponse
-	57,  // 147: n0x.assignments.v2.AssignmentsMemoryService.RevokeMemoryEntry:output_type -> n0x.assignments.v2.RevokeMemoryEntryResponse
-	59,  // 148: n0x.assignments.v2.AssignmentsOutreachService.ListOutreachChannels:output_type -> n0x.assignments.v2.ListOutreachChannelsResponse
-	61,  // 149: n0x.assignments.v2.AssignmentsOutreachService.PutOutreachChannel:output_type -> n0x.assignments.v2.PutOutreachChannelResponse
-	63,  // 150: n0x.assignments.v2.AssignmentsOutreachService.DeleteOutreachChannel:output_type -> n0x.assignments.v2.DeleteOutreachChannelResponse
-	65,  // 151: n0x.assignments.v2.AssignmentsOutreachService.TestOutreachChannel:output_type -> n0x.assignments.v2.TestOutreachChannelResponse
-	132, // [132:152] is the sub-list for method output_type
-	112, // [112:132] is the sub-list for method input_type
-	112, // [112:112] is the sub-list for extension type_name
-	112, // [112:112] is the sub-list for extension extendee
-	0,   // [0:112] is the sub-list for field type_name
+	87,  // 19: n0x.assignments.v2.AssignmentRunSummary.state:type_name -> n0x.assignments.v1.AssignmentRunState
+	88,  // 20: n0x.assignments.v2.AssignmentRunSummary.result:type_name -> n0x.assignments.v1.AssignmentRunResult
+	84,  // 21: n0x.assignments.v2.AssignmentRunSummary.started_at:type_name -> google.protobuf.Timestamp
+	84,  // 22: n0x.assignments.v2.AssignmentRunSummary.finished_at:type_name -> google.protobuf.Timestamp
+	2,   // 23: n0x.assignments.v2.AssignmentRunSummary.investigation_outcome:type_name -> n0x.assignments.v2.InvestigationOutcome
+	84,  // 24: n0x.assignments.v2.AssignmentRunStepLog.occurred_at:type_name -> google.protobuf.Timestamp
+	89,  // 25: n0x.assignments.v2.AssignmentRunStepLog.observed_resources:type_name -> n0x.assignments.v1.AssignmentResourceReference
+	17,  // 26: n0x.assignments.v2.AssignmentRunStepLog.changes:type_name -> n0x.assignments.v2.AssignmentChange
+	2,   // 27: n0x.assignments.v2.AssignmentRunStepLog.investigation_outcome:type_name -> n0x.assignments.v2.InvestigationOutcome
+	87,  // 28: n0x.assignments.v2.ListAssignmentRunsRequest.state:type_name -> n0x.assignments.v1.AssignmentRunState
+	88,  // 29: n0x.assignments.v2.ListAssignmentRunsRequest.result:type_name -> n0x.assignments.v1.AssignmentRunResult
+	84,  // 30: n0x.assignments.v2.ListAssignmentRunsRequest.started_from:type_name -> google.protobuf.Timestamp
+	84,  // 31: n0x.assignments.v2.ListAssignmentRunsRequest.started_before:type_name -> google.protobuf.Timestamp
+	90,  // 32: n0x.assignments.v2.ListAssignmentRunsRequest.page:type_name -> n0x.common.v2.PageRequest
+	91,  // 33: n0x.assignments.v2.ListAssignmentRunsRequest.read_mask:type_name -> google.protobuf.FieldMask
+	18,  // 34: n0x.assignments.v2.ListAssignmentRunsResponse.runs:type_name -> n0x.assignments.v2.AssignmentRunSummary
+	92,  // 35: n0x.assignments.v2.ListAssignmentRunsResponse.page:type_name -> n0x.common.v2.PageResponse
+	90,  // 36: n0x.assignments.v2.ListAssignmentRunStepLogsRequest.page:type_name -> n0x.common.v2.PageRequest
+	91,  // 37: n0x.assignments.v2.ListAssignmentRunStepLogsRequest.read_mask:type_name -> google.protobuf.FieldMask
+	19,  // 38: n0x.assignments.v2.ListAssignmentRunStepLogsResponse.step_logs:type_name -> n0x.assignments.v2.AssignmentRunStepLog
+	92,  // 39: n0x.assignments.v2.ListAssignmentRunStepLogsResponse.page:type_name -> n0x.common.v2.PageResponse
+	16,  // 40: n0x.assignments.v2.CreateAssignmentTriggerRequest.trigger:type_name -> n0x.assignments.v2.AssignmentTrigger
+	16,  // 41: n0x.assignments.v2.CreateAssignmentTriggerResponse.trigger:type_name -> n0x.assignments.v2.AssignmentTrigger
+	0,   // 42: n0x.assignments.v2.ListAssignmentTriggersRequest.type:type_name -> n0x.assignments.v2.TriggerType
+	90,  // 43: n0x.assignments.v2.ListAssignmentTriggersRequest.page:type_name -> n0x.common.v2.PageRequest
+	91,  // 44: n0x.assignments.v2.ListAssignmentTriggersRequest.read_mask:type_name -> google.protobuf.FieldMask
+	16,  // 45: n0x.assignments.v2.ListAssignmentTriggersResponse.triggers:type_name -> n0x.assignments.v2.AssignmentTrigger
+	92,  // 46: n0x.assignments.v2.ListAssignmentTriggersResponse.page:type_name -> n0x.common.v2.PageResponse
+	16,  // 47: n0x.assignments.v2.UpdateAssignmentTriggerRequest.trigger:type_name -> n0x.assignments.v2.AssignmentTrigger
+	91,  // 48: n0x.assignments.v2.UpdateAssignmentTriggerRequest.update_mask:type_name -> google.protobuf.FieldMask
+	16,  // 49: n0x.assignments.v2.UpdateAssignmentTriggerResponse.trigger:type_name -> n0x.assignments.v2.AssignmentTrigger
+	84,  // 50: n0x.assignments.v2.ImpactSummary.simulated_at:type_name -> google.protobuf.Timestamp
+	6,   // 51: n0x.assignments.v2.AutonomyProfile.level:type_name -> n0x.assignments.v2.AutonomyLevel
+	84,  // 52: n0x.assignments.v2.AutonomyProfile.updated_at:type_name -> google.protobuf.Timestamp
+	6,   // 53: n0x.assignments.v2.AutonomyPromotionProposal.from_level:type_name -> n0x.assignments.v2.AutonomyLevel
+	6,   // 54: n0x.assignments.v2.AutonomyPromotionProposal.to_level:type_name -> n0x.assignments.v2.AutonomyLevel
+	93,  // 55: n0x.assignments.v2.AutonomyPromotionProposal.suggested_change_limit:type_name -> n0x.assignments.v1.AssignmentChangeLimit
+	3,   // 56: n0x.assignments.v2.AssignmentInitiative.kind:type_name -> n0x.assignments.v2.InitiativeKind
+	4,   // 57: n0x.assignments.v2.AssignmentInitiative.urgency:type_name -> n0x.assignments.v2.InitiativeUrgency
+	5,   // 58: n0x.assignments.v2.AssignmentInitiative.state:type_name -> n0x.assignments.v2.InitiativeState
+	94,  // 59: n0x.assignments.v2.AssignmentInitiative.evidence_artifacts:type_name -> n0x.assistant.v1.CanvasArtifact
+	32,  // 60: n0x.assignments.v2.AssignmentInitiative.impact_summary:type_name -> n0x.assignments.v2.ImpactSummary
+	6,   // 61: n0x.assignments.v2.AssignmentInitiative.autonomy_level_used:type_name -> n0x.assignments.v2.AutonomyLevel
+	34,  // 62: n0x.assignments.v2.AssignmentInitiative.autonomy_proposal:type_name -> n0x.assignments.v2.AutonomyPromotionProposal
+	84,  // 63: n0x.assignments.v2.AssignmentInitiative.snoozed_until:type_name -> google.protobuf.Timestamp
+	84,  // 64: n0x.assignments.v2.AssignmentInitiative.created_at:type_name -> google.protobuf.Timestamp
+	84,  // 65: n0x.assignments.v2.AssignmentInitiative.updated_at:type_name -> google.protobuf.Timestamp
+	84,  // 66: n0x.assignments.v2.AssignmentInitiative.last_activity_at:type_name -> google.protobuf.Timestamp
+	95,  // 67: n0x.assignments.v2.DelegationReadSpec.read:type_name -> n0x.assignments.v1.CustomAssignmentRead
+	83,  // 68: n0x.assignments.v2.DelegationReadSpec.relative_window:type_name -> google.protobuf.Duration
+	8,   // 69: n0x.assignments.v2.DelegationProposal.status:type_name -> n0x.assignments.v2.DelegationProposalStatus
+	84,  // 70: n0x.assignments.v2.DelegationProposal.created_at:type_name -> google.protobuf.Timestamp
+	84,  // 71: n0x.assignments.v2.DelegationProposal.expires_at:type_name -> google.protobuf.Timestamp
+	36,  // 72: n0x.assignments.v2.DelegationProposal.reads:type_name -> n0x.assignments.v2.DelegationReadSpec
+	89,  // 73: n0x.assignments.v2.DelegationProposal.target_resources:type_name -> n0x.assignments.v1.AssignmentResourceReference
+	96,  // 74: n0x.assignments.v2.DelegationProposal.evaluator:type_name -> n0x.assignments.v1.CustomAssignmentEvaluator
+	0,   // 75: n0x.assignments.v2.DelegationProposal.trigger_type:type_name -> n0x.assignments.v2.TriggerType
+	13,  // 76: n0x.assignments.v2.DelegationProposal.schedule:type_name -> n0x.assignments.v2.ScheduleTriggerSpec
+	14,  // 77: n0x.assignments.v2.DelegationProposal.alert:type_name -> n0x.assignments.v2.AlertTriggerSpec
+	11,  // 78: n0x.assignments.v2.DelegationProposal.signal:type_name -> n0x.assignments.v2.SignalTriggerSpec
+	12,  // 79: n0x.assignments.v2.DelegationProposal.briefing:type_name -> n0x.assignments.v2.BriefingScheduleSpec
+	6,   // 80: n0x.assignments.v2.DelegationProposal.max_autonomy_level:type_name -> n0x.assignments.v2.AutonomyLevel
+	93,  // 81: n0x.assignments.v2.DelegationProposal.change_limit:type_name -> n0x.assignments.v1.AssignmentChangeLimit
+	42,  // 82: n0x.assignments.v2.DelegationProposal.notification_policy:type_name -> n0x.assignments.v2.OutreachRoutingPolicy
+	7,   // 83: n0x.assignments.v2.DelegationProposal.visibility:type_name -> n0x.assignments.v2.MemoryVisibility
+	89,  // 84: n0x.assignments.v2.MemoryScope.resources:type_name -> n0x.assignments.v1.AssignmentResourceReference
+	9,   // 85: n0x.assignments.v2.AssignmentMemoryEntry.kind:type_name -> n0x.assignments.v2.MemoryEntryKind
+	39,  // 86: n0x.assignments.v2.AssignmentMemoryEntry.scope:type_name -> n0x.assignments.v2.MemoryScope
+	84,  // 87: n0x.assignments.v2.AssignmentMemoryEntry.last_hit_at:type_name -> google.protobuf.Timestamp
+	84,  // 88: n0x.assignments.v2.AssignmentMemoryEntry.expires_at:type_name -> google.protobuf.Timestamp
+	84,  // 89: n0x.assignments.v2.AssignmentMemoryEntry.revoked_at:type_name -> google.protobuf.Timestamp
+	84,  // 90: n0x.assignments.v2.AssignmentMemoryEntry.created_at:type_name -> google.protobuf.Timestamp
+	7,   // 91: n0x.assignments.v2.AssignmentMemoryEntry.visibility:type_name -> n0x.assignments.v2.MemoryVisibility
+	38,  // 92: n0x.assignments.v2.AssignmentMemoryEntry.suggestion_rejection:type_name -> n0x.assignments.v2.SuggestionRejection
+	84,  // 93: n0x.assignments.v2.AssignmentMemoryEntry.due_at:type_name -> google.protobuf.Timestamp
+	4,   // 94: n0x.assignments.v2.OutreachRoutingPolicy.min_urgency:type_name -> n0x.assignments.v2.InitiativeUrgency
+	41,  // 95: n0x.assignments.v2.OutreachRoutingPolicy.quiet_hours:type_name -> n0x.assignments.v2.QuietHours
+	10,  // 96: n0x.assignments.v2.OutreachChannel.kind:type_name -> n0x.assignments.v2.OutreachChannelKind
+	42,  // 97: n0x.assignments.v2.OutreachChannel.routing:type_name -> n0x.assignments.v2.OutreachRoutingPolicy
+	84,  // 98: n0x.assignments.v2.OutreachChannel.created_at:type_name -> google.protobuf.Timestamp
+	84,  // 99: n0x.assignments.v2.OutreachChannel.updated_at:type_name -> google.protobuf.Timestamp
+	3,   // 100: n0x.assignments.v2.ListInitiativesRequest.kind:type_name -> n0x.assignments.v2.InitiativeKind
+	4,   // 101: n0x.assignments.v2.ListInitiativesRequest.min_urgency:type_name -> n0x.assignments.v2.InitiativeUrgency
+	5,   // 102: n0x.assignments.v2.ListInitiativesRequest.states:type_name -> n0x.assignments.v2.InitiativeState
+	90,  // 103: n0x.assignments.v2.ListInitiativesRequest.page:type_name -> n0x.common.v2.PageRequest
+	91,  // 104: n0x.assignments.v2.ListInitiativesRequest.read_mask:type_name -> google.protobuf.FieldMask
+	35,  // 105: n0x.assignments.v2.ListInitiativesResponse.initiatives:type_name -> n0x.assignments.v2.AssignmentInitiative
+	92,  // 106: n0x.assignments.v2.ListInitiativesResponse.page:type_name -> n0x.common.v2.PageResponse
+	91,  // 107: n0x.assignments.v2.GetInitiativeRequest.read_mask:type_name -> google.protobuf.FieldMask
+	35,  // 108: n0x.assignments.v2.GetInitiativeResponse.initiative:type_name -> n0x.assignments.v2.AssignmentInitiative
+	35,  // 109: n0x.assignments.v2.WatchInitiativesResponse.initiative:type_name -> n0x.assignments.v2.AssignmentInitiative
+	84,  // 110: n0x.assignments.v2.WatchInitiativesResponse.checkpoint_at:type_name -> google.protobuf.Timestamp
+	35,  // 111: n0x.assignments.v2.MarkInitiativeReadResponse.initiative:type_name -> n0x.assignments.v2.AssignmentInitiative
+	84,  // 112: n0x.assignments.v2.SnoozeInitiativeRequest.until:type_name -> google.protobuf.Timestamp
+	83,  // 113: n0x.assignments.v2.SnoozeInitiativeRequest.duration:type_name -> google.protobuf.Duration
+	35,  // 114: n0x.assignments.v2.SnoozeInitiativeResponse.initiative:type_name -> n0x.assignments.v2.AssignmentInitiative
+	83,  // 115: n0x.assignments.v2.DismissInitiativeRequest.suppression_ttl:type_name -> google.protobuf.Duration
+	35,  // 116: n0x.assignments.v2.DismissInitiativeResponse.initiative:type_name -> n0x.assignments.v2.AssignmentInitiative
+	40,  // 117: n0x.assignments.v2.DismissInitiativeResponse.memory_entry:type_name -> n0x.assignments.v2.AssignmentMemoryEntry
+	35,  // 118: n0x.assignments.v2.RespondAutonomyProposalResponse.initiative:type_name -> n0x.assignments.v2.AssignmentInitiative
+	33,  // 119: n0x.assignments.v2.RespondAutonomyProposalResponse.profile:type_name -> n0x.assignments.v2.AutonomyProfile
+	33,  // 120: n0x.assignments.v2.GetAutonomyProfileResponse.profile:type_name -> n0x.assignments.v2.AutonomyProfile
+	6,   // 121: n0x.assignments.v2.UpdateAutonomyProfileRequest.level:type_name -> n0x.assignments.v2.AutonomyLevel
+	33,  // 122: n0x.assignments.v2.UpdateAutonomyProfileResponse.profile:type_name -> n0x.assignments.v2.AutonomyProfile
+	37,  // 123: n0x.assignments.v2.GetDelegationProposalResponse.proposal:type_name -> n0x.assignments.v2.DelegationProposal
+	37,  // 124: n0x.assignments.v2.ConfirmDelegationResponse.proposal:type_name -> n0x.assignments.v2.DelegationProposal
+	97,  // 125: n0x.assignments.v2.ConfirmDelegationResponse.instance:type_name -> n0x.assignments.v1.AssignmentInstance
+	16,  // 126: n0x.assignments.v2.ConfirmDelegationResponse.triggers:type_name -> n0x.assignments.v2.AssignmentTrigger
+	9,   // 127: n0x.assignments.v2.ListMemoryEntriesRequest.kind:type_name -> n0x.assignments.v2.MemoryEntryKind
+	90,  // 128: n0x.assignments.v2.ListMemoryEntriesRequest.page:type_name -> n0x.common.v2.PageRequest
+	91,  // 129: n0x.assignments.v2.ListMemoryEntriesRequest.read_mask:type_name -> google.protobuf.FieldMask
+	7,   // 130: n0x.assignments.v2.ListMemoryEntriesRequest.visibility:type_name -> n0x.assignments.v2.MemoryVisibility
+	40,  // 131: n0x.assignments.v2.ListMemoryEntriesResponse.entries:type_name -> n0x.assignments.v2.AssignmentMemoryEntry
+	92,  // 132: n0x.assignments.v2.ListMemoryEntriesResponse.page:type_name -> n0x.common.v2.PageResponse
+	40,  // 133: n0x.assignments.v2.PutMemoryEntryRequest.entry:type_name -> n0x.assignments.v2.AssignmentMemoryEntry
+	40,  // 134: n0x.assignments.v2.PutMemoryEntryResponse.entry:type_name -> n0x.assignments.v2.AssignmentMemoryEntry
+	84,  // 135: n0x.assignments.v2.ExtendMemoryEntryRequest.expires_at:type_name -> google.protobuf.Timestamp
+	83,  // 136: n0x.assignments.v2.ExtendMemoryEntryRequest.extend_by:type_name -> google.protobuf.Duration
+	40,  // 137: n0x.assignments.v2.ExtendMemoryEntryResponse.entry:type_name -> n0x.assignments.v2.AssignmentMemoryEntry
+	40,  // 138: n0x.assignments.v2.RevokeMemoryEntryResponse.entry:type_name -> n0x.assignments.v2.AssignmentMemoryEntry
+	10,  // 139: n0x.assignments.v2.ListOutreachChannelsRequest.kind:type_name -> n0x.assignments.v2.OutreachChannelKind
+	90,  // 140: n0x.assignments.v2.ListOutreachChannelsRequest.page:type_name -> n0x.common.v2.PageRequest
+	91,  // 141: n0x.assignments.v2.ListOutreachChannelsRequest.read_mask:type_name -> google.protobuf.FieldMask
+	43,  // 142: n0x.assignments.v2.ListOutreachChannelsResponse.channels:type_name -> n0x.assignments.v2.OutreachChannel
+	92,  // 143: n0x.assignments.v2.ListOutreachChannelsResponse.page:type_name -> n0x.common.v2.PageResponse
+	43,  // 144: n0x.assignments.v2.PutOutreachChannelRequest.channel:type_name -> n0x.assignments.v2.OutreachChannel
+	43,  // 145: n0x.assignments.v2.PutOutreachChannelResponse.channel:type_name -> n0x.assignments.v2.OutreachChannel
+	84,  // 146: n0x.assignments.v2.TestOutreachChannelResponse.tested_at:type_name -> google.protobuf.Timestamp
+	20,  // 147: n0x.assignments.v2.AssignmentsRunService.ListAssignmentRuns:input_type -> n0x.assignments.v2.ListAssignmentRunsRequest
+	22,  // 148: n0x.assignments.v2.AssignmentsRunService.ListAssignmentRunStepLogs:input_type -> n0x.assignments.v2.ListAssignmentRunStepLogsRequest
+	24,  // 149: n0x.assignments.v2.AssignmentsRunService.CreateAssignmentTrigger:input_type -> n0x.assignments.v2.CreateAssignmentTriggerRequest
+	26,  // 150: n0x.assignments.v2.AssignmentsRunService.ListAssignmentTriggers:input_type -> n0x.assignments.v2.ListAssignmentTriggersRequest
+	28,  // 151: n0x.assignments.v2.AssignmentsRunService.UpdateAssignmentTrigger:input_type -> n0x.assignments.v2.UpdateAssignmentTriggerRequest
+	30,  // 152: n0x.assignments.v2.AssignmentsRunService.DeleteAssignmentTrigger:input_type -> n0x.assignments.v2.DeleteAssignmentTriggerRequest
+	44,  // 153: n0x.assignments.v2.AssignmentsInitiativeService.ListInitiatives:input_type -> n0x.assignments.v2.ListInitiativesRequest
+	46,  // 154: n0x.assignments.v2.AssignmentsInitiativeService.GetInitiative:input_type -> n0x.assignments.v2.GetInitiativeRequest
+	48,  // 155: n0x.assignments.v2.AssignmentsInitiativeService.WatchInitiatives:input_type -> n0x.assignments.v2.WatchInitiativesRequest
+	50,  // 156: n0x.assignments.v2.AssignmentsInitiativeService.MarkInitiativeRead:input_type -> n0x.assignments.v2.MarkInitiativeReadRequest
+	52,  // 157: n0x.assignments.v2.AssignmentsInitiativeService.SnoozeInitiative:input_type -> n0x.assignments.v2.SnoozeInitiativeRequest
+	54,  // 158: n0x.assignments.v2.AssignmentsInitiativeService.DismissInitiative:input_type -> n0x.assignments.v2.DismissInitiativeRequest
+	56,  // 159: n0x.assignments.v2.AssignmentsInitiativeService.RespondAutonomyProposal:input_type -> n0x.assignments.v2.RespondAutonomyProposalRequest
+	58,  // 160: n0x.assignments.v2.AssignmentsInitiativeService.GetAutonomyProfile:input_type -> n0x.assignments.v2.GetAutonomyProfileRequest
+	60,  // 161: n0x.assignments.v2.AssignmentsInitiativeService.UpdateAutonomyProfile:input_type -> n0x.assignments.v2.UpdateAutonomyProfileRequest
+	62,  // 162: n0x.assignments.v2.AssignmentsInitiativeService.GetDelegationProposal:input_type -> n0x.assignments.v2.GetDelegationProposalRequest
+	64,  // 163: n0x.assignments.v2.AssignmentsInitiativeService.ConfirmDelegation:input_type -> n0x.assignments.v2.ConfirmDelegationRequest
+	66,  // 164: n0x.assignments.v2.AssignmentsMemoryService.ListMemoryEntries:input_type -> n0x.assignments.v2.ListMemoryEntriesRequest
+	68,  // 165: n0x.assignments.v2.AssignmentsMemoryService.PutMemoryEntry:input_type -> n0x.assignments.v2.PutMemoryEntryRequest
+	70,  // 166: n0x.assignments.v2.AssignmentsMemoryService.ExtendMemoryEntry:input_type -> n0x.assignments.v2.ExtendMemoryEntryRequest
+	72,  // 167: n0x.assignments.v2.AssignmentsMemoryService.RevokeMemoryEntry:input_type -> n0x.assignments.v2.RevokeMemoryEntryRequest
+	74,  // 168: n0x.assignments.v2.AssignmentsOutreachService.ListOutreachChannels:input_type -> n0x.assignments.v2.ListOutreachChannelsRequest
+	76,  // 169: n0x.assignments.v2.AssignmentsOutreachService.PutOutreachChannel:input_type -> n0x.assignments.v2.PutOutreachChannelRequest
+	78,  // 170: n0x.assignments.v2.AssignmentsOutreachService.DeleteOutreachChannel:input_type -> n0x.assignments.v2.DeleteOutreachChannelRequest
+	80,  // 171: n0x.assignments.v2.AssignmentsOutreachService.TestOutreachChannel:input_type -> n0x.assignments.v2.TestOutreachChannelRequest
+	21,  // 172: n0x.assignments.v2.AssignmentsRunService.ListAssignmentRuns:output_type -> n0x.assignments.v2.ListAssignmentRunsResponse
+	23,  // 173: n0x.assignments.v2.AssignmentsRunService.ListAssignmentRunStepLogs:output_type -> n0x.assignments.v2.ListAssignmentRunStepLogsResponse
+	25,  // 174: n0x.assignments.v2.AssignmentsRunService.CreateAssignmentTrigger:output_type -> n0x.assignments.v2.CreateAssignmentTriggerResponse
+	27,  // 175: n0x.assignments.v2.AssignmentsRunService.ListAssignmentTriggers:output_type -> n0x.assignments.v2.ListAssignmentTriggersResponse
+	29,  // 176: n0x.assignments.v2.AssignmentsRunService.UpdateAssignmentTrigger:output_type -> n0x.assignments.v2.UpdateAssignmentTriggerResponse
+	31,  // 177: n0x.assignments.v2.AssignmentsRunService.DeleteAssignmentTrigger:output_type -> n0x.assignments.v2.DeleteAssignmentTriggerResponse
+	45,  // 178: n0x.assignments.v2.AssignmentsInitiativeService.ListInitiatives:output_type -> n0x.assignments.v2.ListInitiativesResponse
+	47,  // 179: n0x.assignments.v2.AssignmentsInitiativeService.GetInitiative:output_type -> n0x.assignments.v2.GetInitiativeResponse
+	49,  // 180: n0x.assignments.v2.AssignmentsInitiativeService.WatchInitiatives:output_type -> n0x.assignments.v2.WatchInitiativesResponse
+	51,  // 181: n0x.assignments.v2.AssignmentsInitiativeService.MarkInitiativeRead:output_type -> n0x.assignments.v2.MarkInitiativeReadResponse
+	53,  // 182: n0x.assignments.v2.AssignmentsInitiativeService.SnoozeInitiative:output_type -> n0x.assignments.v2.SnoozeInitiativeResponse
+	55,  // 183: n0x.assignments.v2.AssignmentsInitiativeService.DismissInitiative:output_type -> n0x.assignments.v2.DismissInitiativeResponse
+	57,  // 184: n0x.assignments.v2.AssignmentsInitiativeService.RespondAutonomyProposal:output_type -> n0x.assignments.v2.RespondAutonomyProposalResponse
+	59,  // 185: n0x.assignments.v2.AssignmentsInitiativeService.GetAutonomyProfile:output_type -> n0x.assignments.v2.GetAutonomyProfileResponse
+	61,  // 186: n0x.assignments.v2.AssignmentsInitiativeService.UpdateAutonomyProfile:output_type -> n0x.assignments.v2.UpdateAutonomyProfileResponse
+	63,  // 187: n0x.assignments.v2.AssignmentsInitiativeService.GetDelegationProposal:output_type -> n0x.assignments.v2.GetDelegationProposalResponse
+	65,  // 188: n0x.assignments.v2.AssignmentsInitiativeService.ConfirmDelegation:output_type -> n0x.assignments.v2.ConfirmDelegationResponse
+	67,  // 189: n0x.assignments.v2.AssignmentsMemoryService.ListMemoryEntries:output_type -> n0x.assignments.v2.ListMemoryEntriesResponse
+	69,  // 190: n0x.assignments.v2.AssignmentsMemoryService.PutMemoryEntry:output_type -> n0x.assignments.v2.PutMemoryEntryResponse
+	71,  // 191: n0x.assignments.v2.AssignmentsMemoryService.ExtendMemoryEntry:output_type -> n0x.assignments.v2.ExtendMemoryEntryResponse
+	73,  // 192: n0x.assignments.v2.AssignmentsMemoryService.RevokeMemoryEntry:output_type -> n0x.assignments.v2.RevokeMemoryEntryResponse
+	75,  // 193: n0x.assignments.v2.AssignmentsOutreachService.ListOutreachChannels:output_type -> n0x.assignments.v2.ListOutreachChannelsResponse
+	77,  // 194: n0x.assignments.v2.AssignmentsOutreachService.PutOutreachChannel:output_type -> n0x.assignments.v2.PutOutreachChannelResponse
+	79,  // 195: n0x.assignments.v2.AssignmentsOutreachService.DeleteOutreachChannel:output_type -> n0x.assignments.v2.DeleteOutreachChannelResponse
+	81,  // 196: n0x.assignments.v2.AssignmentsOutreachService.TestOutreachChannel:output_type -> n0x.assignments.v2.TestOutreachChannelResponse
+	172, // [172:197] is the sub-list for method output_type
+	147, // [147:172] is the sub-list for method input_type
+	147, // [147:147] is the sub-list for extension type_name
+	147, // [147:147] is the sub-list for extension extendee
+	0,   // [0:147] is the sub-list for field type_name
 }
 
 func init() { file_n0x_assignments_v2_assignments_proto_init() }
@@ -6184,14 +7820,20 @@ func file_n0x_assignments_v2_assignments_proto_init() {
 		(*AssignmentChange_RevisionNumber)(nil),
 		(*AssignmentChange_Effect)(nil),
 	}
-	file_n0x_assignments_v2_assignments_proto_msgTypes[40].OneofWrappers = []any{}
+	file_n0x_assignments_v2_assignments_proto_msgTypes[26].OneofWrappers = []any{
+		(*DelegationProposal_Schedule)(nil),
+		(*DelegationProposal_Alert)(nil),
+		(*DelegationProposal_Signal)(nil),
+		(*DelegationProposal_Briefing)(nil),
+	}
+	file_n0x_assignments_v2_assignments_proto_msgTypes[49].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_assignments_v2_assignments_proto_rawDesc), len(file_n0x_assignments_v2_assignments_proto_rawDesc)),
-			NumEnums:      8,
-			NumMessages:   58,
+			NumEnums:      11,
+			NumMessages:   71,
 			NumExtensions: 0,
 			NumServices:   4,
 		},

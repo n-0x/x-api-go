@@ -19,13 +19,16 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	AuthorityService_BootstrapMembership_FullMethodName = "/n0x.internal.v1.AuthorityService/BootstrapMembership"
-	AuthorityService_UpdateMembership_FullMethodName    = "/n0x.internal.v1.AuthorityService/UpdateMembership"
-	AuthorityService_GetAccessState_FullMethodName      = "/n0x.internal.v1.AuthorityService/GetAccessState"
-	AuthorityService_ListBindings_FullMethodName        = "/n0x.internal.v1.AuthorityService/ListBindings"
-	AuthorityService_Activate_FullMethodName            = "/n0x.internal.v1.AuthorityService/Activate"
-	AuthorityService_UpdateCommercial_FullMethodName    = "/n0x.internal.v1.AuthorityService/UpdateCommercial"
-	AuthorityService_SyncAutonomyGrant_FullMethodName   = "/n0x.internal.v1.AuthorityService/SyncAutonomyGrant"
+	AuthorityService_BootstrapMembership_FullMethodName              = "/n0x.internal.v1.AuthorityService/BootstrapMembership"
+	AuthorityService_UpdateMembership_FullMethodName                 = "/n0x.internal.v1.AuthorityService/UpdateMembership"
+	AuthorityService_GetAccessState_FullMethodName                   = "/n0x.internal.v1.AuthorityService/GetAccessState"
+	AuthorityService_ListBindings_FullMethodName                     = "/n0x.internal.v1.AuthorityService/ListBindings"
+	AuthorityService_Activate_FullMethodName                         = "/n0x.internal.v1.AuthorityService/Activate"
+	AuthorityService_UpdateCommercial_FullMethodName                 = "/n0x.internal.v1.AuthorityService/UpdateCommercial"
+	AuthorityService_SyncAutonomyGrant_FullMethodName                = "/n0x.internal.v1.AuthorityService/SyncAutonomyGrant"
+	AuthorityService_PullInitiativeConversationOutbox_FullMethodName = "/n0x.internal.v1.AuthorityService/PullInitiativeConversationOutbox"
+	AuthorityService_AckInitiativeConversationOutbox_FullMethodName  = "/n0x.internal.v1.AuthorityService/AckInitiativeConversationOutbox"
+	AuthorityService_CheckUserPermissions_FullMethodName             = "/n0x.internal.v1.AuthorityService/CheckUserPermissions"
 )
 
 // AuthorityServiceClient is the client API for AuthorityService service.
@@ -39,6 +42,9 @@ type AuthorityServiceClient interface {
 	Activate(ctx context.Context, in *ActivateRequest, opts ...grpc.CallOption) (*ActivateResponse, error)
 	UpdateCommercial(ctx context.Context, in *UpdateCommercialRequest, opts ...grpc.CallOption) (*UpdateCommercialResponse, error)
 	SyncAutonomyGrant(ctx context.Context, in *SyncAutonomyGrantRequest, opts ...grpc.CallOption) (*SyncAutonomyGrantResponse, error)
+	PullInitiativeConversationOutbox(ctx context.Context, in *PullInitiativeConversationOutboxRequest, opts ...grpc.CallOption) (*PullInitiativeConversationOutboxResponse, error)
+	AckInitiativeConversationOutbox(ctx context.Context, in *AckInitiativeConversationOutboxRequest, opts ...grpc.CallOption) (*AckInitiativeConversationOutboxResponse, error)
+	CheckUserPermissions(ctx context.Context, in *CheckUserPermissionsRequest, opts ...grpc.CallOption) (*CheckUserPermissionsResponse, error)
 }
 
 type authorityServiceClient struct {
@@ -119,6 +125,36 @@ func (c *authorityServiceClient) SyncAutonomyGrant(ctx context.Context, in *Sync
 	return out, nil
 }
 
+func (c *authorityServiceClient) PullInitiativeConversationOutbox(ctx context.Context, in *PullInitiativeConversationOutboxRequest, opts ...grpc.CallOption) (*PullInitiativeConversationOutboxResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PullInitiativeConversationOutboxResponse)
+	err := c.cc.Invoke(ctx, AuthorityService_PullInitiativeConversationOutbox_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *authorityServiceClient) AckInitiativeConversationOutbox(ctx context.Context, in *AckInitiativeConversationOutboxRequest, opts ...grpc.CallOption) (*AckInitiativeConversationOutboxResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AckInitiativeConversationOutboxResponse)
+	err := c.cc.Invoke(ctx, AuthorityService_AckInitiativeConversationOutbox_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *authorityServiceClient) CheckUserPermissions(ctx context.Context, in *CheckUserPermissionsRequest, opts ...grpc.CallOption) (*CheckUserPermissionsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CheckUserPermissionsResponse)
+	err := c.cc.Invoke(ctx, AuthorityService_CheckUserPermissions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AuthorityServiceServer is the server API for AuthorityService service.
 // All implementations must embed UnimplementedAuthorityServiceServer
 // for forward compatibility.
@@ -130,6 +166,9 @@ type AuthorityServiceServer interface {
 	Activate(context.Context, *ActivateRequest) (*ActivateResponse, error)
 	UpdateCommercial(context.Context, *UpdateCommercialRequest) (*UpdateCommercialResponse, error)
 	SyncAutonomyGrant(context.Context, *SyncAutonomyGrantRequest) (*SyncAutonomyGrantResponse, error)
+	PullInitiativeConversationOutbox(context.Context, *PullInitiativeConversationOutboxRequest) (*PullInitiativeConversationOutboxResponse, error)
+	AckInitiativeConversationOutbox(context.Context, *AckInitiativeConversationOutboxRequest) (*AckInitiativeConversationOutboxResponse, error)
+	CheckUserPermissions(context.Context, *CheckUserPermissionsRequest) (*CheckUserPermissionsResponse, error)
 	mustEmbedUnimplementedAuthorityServiceServer()
 }
 
@@ -160,6 +199,15 @@ func (UnimplementedAuthorityServiceServer) UpdateCommercial(context.Context, *Up
 }
 func (UnimplementedAuthorityServiceServer) SyncAutonomyGrant(context.Context, *SyncAutonomyGrantRequest) (*SyncAutonomyGrantResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SyncAutonomyGrant not implemented")
+}
+func (UnimplementedAuthorityServiceServer) PullInitiativeConversationOutbox(context.Context, *PullInitiativeConversationOutboxRequest) (*PullInitiativeConversationOutboxResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PullInitiativeConversationOutbox not implemented")
+}
+func (UnimplementedAuthorityServiceServer) AckInitiativeConversationOutbox(context.Context, *AckInitiativeConversationOutboxRequest) (*AckInitiativeConversationOutboxResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AckInitiativeConversationOutbox not implemented")
+}
+func (UnimplementedAuthorityServiceServer) CheckUserPermissions(context.Context, *CheckUserPermissionsRequest) (*CheckUserPermissionsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CheckUserPermissions not implemented")
 }
 func (UnimplementedAuthorityServiceServer) mustEmbedUnimplementedAuthorityServiceServer() {}
 func (UnimplementedAuthorityServiceServer) testEmbeddedByValue()                          {}
@@ -308,6 +356,60 @@ func _AuthorityService_SyncAutonomyGrant_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AuthorityService_PullInitiativeConversationOutbox_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PullInitiativeConversationOutboxRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthorityServiceServer).PullInitiativeConversationOutbox(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AuthorityService_PullInitiativeConversationOutbox_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthorityServiceServer).PullInitiativeConversationOutbox(ctx, req.(*PullInitiativeConversationOutboxRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AuthorityService_AckInitiativeConversationOutbox_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AckInitiativeConversationOutboxRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthorityServiceServer).AckInitiativeConversationOutbox(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AuthorityService_AckInitiativeConversationOutbox_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthorityServiceServer).AckInitiativeConversationOutbox(ctx, req.(*AckInitiativeConversationOutboxRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AuthorityService_CheckUserPermissions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckUserPermissionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthorityServiceServer).CheckUserPermissions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AuthorityService_CheckUserPermissions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthorityServiceServer).CheckUserPermissions(ctx, req.(*CheckUserPermissionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AuthorityService_ServiceDesc is the grpc.ServiceDesc for AuthorityService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -342,6 +444,18 @@ var AuthorityService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SyncAutonomyGrant",
 			Handler:    _AuthorityService_SyncAutonomyGrant_Handler,
+		},
+		{
+			MethodName: "PullInitiativeConversationOutbox",
+			Handler:    _AuthorityService_PullInitiativeConversationOutbox_Handler,
+		},
+		{
+			MethodName: "AckInitiativeConversationOutbox",
+			Handler:    _AuthorityService_AckInitiativeConversationOutbox_Handler,
+		},
+		{
+			MethodName: "CheckUserPermissions",
+			Handler:    _AuthorityService_CheckUserPermissions_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
@@ -973,6 +1087,8 @@ const (
 //
 // Endpoint privado de resources, solo para el peer mTLS /system/assignments.
 // El runtime descubre trabajo y recibe credenciales cortas sin acceder a Mongo.
+//
+// Deprecated: Do not use.
 type AssignmentsRuntimeServiceClient interface {
 	// Una respuesta vacia significa que no hay trabajo pendiente.
 	ClaimAssignmentRun(ctx context.Context, in *ClaimAssignmentRunRequest, opts ...grpc.CallOption) (*ClaimAssignmentRunResponse, error)
@@ -985,6 +1101,7 @@ type assignmentsRuntimeServiceClient struct {
 	cc grpc.ClientConnInterface
 }
 
+// Deprecated: Do not use.
 func NewAssignmentsRuntimeServiceClient(cc grpc.ClientConnInterface) AssignmentsRuntimeServiceClient {
 	return &assignmentsRuntimeServiceClient{cc}
 }
@@ -1015,6 +1132,8 @@ func (c *assignmentsRuntimeServiceClient) RenewAssignmentInstanceToken(ctx conte
 //
 // Endpoint privado de resources, solo para el peer mTLS /system/assignments.
 // El runtime descubre trabajo y recibe credenciales cortas sin acceder a Mongo.
+//
+// Deprecated: Do not use.
 type AssignmentsRuntimeServiceServer interface {
 	// Una respuesta vacia significa que no hay trabajo pendiente.
 	ClaimAssignmentRun(context.Context, *ClaimAssignmentRunRequest) (*ClaimAssignmentRunResponse, error)
@@ -1048,6 +1167,7 @@ type UnsafeAssignmentsRuntimeServiceServer interface {
 	mustEmbedUnimplementedAssignmentsRuntimeServiceServer()
 }
 
+// Deprecated: Do not use.
 func RegisterAssignmentsRuntimeServiceServer(s grpc.ServiceRegistrar, srv AssignmentsRuntimeServiceServer) {
 	// If the following call pancis, it indicates UnimplementedAssignmentsRuntimeServiceServer was
 	// embedded by pointer and is nil.  This will cause panics if an

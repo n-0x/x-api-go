@@ -107,6 +107,8 @@ var (
 )
 
 // PlaybookServiceClient is a client for the n0x.playbook.v1.PlaybookService service.
+//
+// Deprecated: do not use.
 type PlaybookServiceClient interface {
 	ListPlaybooks(context.Context, *v1.ListPlaybooksRequest) (*v1.ListPlaybooksResponse, error)
 	CreateRoutine(context.Context, *v1.CreateRoutineRequest) (*v1.CreateRoutineResponse, error)
@@ -125,6 +127,8 @@ func NewPlaybookServiceClient(client *connect.Client) PlaybookServiceClient {
 }
 
 // PlaybookServiceHandler is an implementation of the n0x.playbook.v1.PlaybookService service.
+//
+// Deprecated: do not use.
 type PlaybookServiceHandler interface {
 	ListPlaybooks(context.Context, *v1.ListPlaybooksRequest) (*v1.ListPlaybooksResponse, error)
 	CreateRoutine(context.Context, *v1.CreateRoutineRequest) (*v1.CreateRoutineResponse, error)

@@ -22,6 +22,9 @@ const (
 	AssignmentsRunService_ListAssignmentRuns_FullMethodName        = "/n0x.assignments.v2.AssignmentsRunService/ListAssignmentRuns"
 	AssignmentsRunService_ListAssignmentRunStepLogs_FullMethodName = "/n0x.assignments.v2.AssignmentsRunService/ListAssignmentRunStepLogs"
 	AssignmentsRunService_CreateAssignmentTrigger_FullMethodName   = "/n0x.assignments.v2.AssignmentsRunService/CreateAssignmentTrigger"
+	AssignmentsRunService_ListAssignmentTriggers_FullMethodName    = "/n0x.assignments.v2.AssignmentsRunService/ListAssignmentTriggers"
+	AssignmentsRunService_UpdateAssignmentTrigger_FullMethodName   = "/n0x.assignments.v2.AssignmentsRunService/UpdateAssignmentTrigger"
+	AssignmentsRunService_DeleteAssignmentTrigger_FullMethodName   = "/n0x.assignments.v2.AssignmentsRunService/DeleteAssignmentTrigger"
 )
 
 // AssignmentsRunServiceClient is the client API for AssignmentsRunService service.
@@ -31,6 +34,9 @@ type AssignmentsRunServiceClient interface {
 	ListAssignmentRuns(ctx context.Context, in *ListAssignmentRunsRequest, opts ...grpc.CallOption) (*ListAssignmentRunsResponse, error)
 	ListAssignmentRunStepLogs(ctx context.Context, in *ListAssignmentRunStepLogsRequest, opts ...grpc.CallOption) (*ListAssignmentRunStepLogsResponse, error)
 	CreateAssignmentTrigger(ctx context.Context, in *CreateAssignmentTriggerRequest, opts ...grpc.CallOption) (*CreateAssignmentTriggerResponse, error)
+	ListAssignmentTriggers(ctx context.Context, in *ListAssignmentTriggersRequest, opts ...grpc.CallOption) (*ListAssignmentTriggersResponse, error)
+	UpdateAssignmentTrigger(ctx context.Context, in *UpdateAssignmentTriggerRequest, opts ...grpc.CallOption) (*UpdateAssignmentTriggerResponse, error)
+	DeleteAssignmentTrigger(ctx context.Context, in *DeleteAssignmentTriggerRequest, opts ...grpc.CallOption) (*DeleteAssignmentTriggerResponse, error)
 }
 
 type assignmentsRunServiceClient struct {
@@ -71,6 +77,36 @@ func (c *assignmentsRunServiceClient) CreateAssignmentTrigger(ctx context.Contex
 	return out, nil
 }
 
+func (c *assignmentsRunServiceClient) ListAssignmentTriggers(ctx context.Context, in *ListAssignmentTriggersRequest, opts ...grpc.CallOption) (*ListAssignmentTriggersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListAssignmentTriggersResponse)
+	err := c.cc.Invoke(ctx, AssignmentsRunService_ListAssignmentTriggers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assignmentsRunServiceClient) UpdateAssignmentTrigger(ctx context.Context, in *UpdateAssignmentTriggerRequest, opts ...grpc.CallOption) (*UpdateAssignmentTriggerResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateAssignmentTriggerResponse)
+	err := c.cc.Invoke(ctx, AssignmentsRunService_UpdateAssignmentTrigger_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assignmentsRunServiceClient) DeleteAssignmentTrigger(ctx context.Context, in *DeleteAssignmentTriggerRequest, opts ...grpc.CallOption) (*DeleteAssignmentTriggerResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteAssignmentTriggerResponse)
+	err := c.cc.Invoke(ctx, AssignmentsRunService_DeleteAssignmentTrigger_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AssignmentsRunServiceServer is the server API for AssignmentsRunService service.
 // All implementations must embed UnimplementedAssignmentsRunServiceServer
 // for forward compatibility.
@@ -78,6 +114,9 @@ type AssignmentsRunServiceServer interface {
 	ListAssignmentRuns(context.Context, *ListAssignmentRunsRequest) (*ListAssignmentRunsResponse, error)
 	ListAssignmentRunStepLogs(context.Context, *ListAssignmentRunStepLogsRequest) (*ListAssignmentRunStepLogsResponse, error)
 	CreateAssignmentTrigger(context.Context, *CreateAssignmentTriggerRequest) (*CreateAssignmentTriggerResponse, error)
+	ListAssignmentTriggers(context.Context, *ListAssignmentTriggersRequest) (*ListAssignmentTriggersResponse, error)
+	UpdateAssignmentTrigger(context.Context, *UpdateAssignmentTriggerRequest) (*UpdateAssignmentTriggerResponse, error)
+	DeleteAssignmentTrigger(context.Context, *DeleteAssignmentTriggerRequest) (*DeleteAssignmentTriggerResponse, error)
 	mustEmbedUnimplementedAssignmentsRunServiceServer()
 }
 
@@ -96,6 +135,15 @@ func (UnimplementedAssignmentsRunServiceServer) ListAssignmentRunStepLogs(contex
 }
 func (UnimplementedAssignmentsRunServiceServer) CreateAssignmentTrigger(context.Context, *CreateAssignmentTriggerRequest) (*CreateAssignmentTriggerResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateAssignmentTrigger not implemented")
+}
+func (UnimplementedAssignmentsRunServiceServer) ListAssignmentTriggers(context.Context, *ListAssignmentTriggersRequest) (*ListAssignmentTriggersResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAssignmentTriggers not implemented")
+}
+func (UnimplementedAssignmentsRunServiceServer) UpdateAssignmentTrigger(context.Context, *UpdateAssignmentTriggerRequest) (*UpdateAssignmentTriggerResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateAssignmentTrigger not implemented")
+}
+func (UnimplementedAssignmentsRunServiceServer) DeleteAssignmentTrigger(context.Context, *DeleteAssignmentTriggerRequest) (*DeleteAssignmentTriggerResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteAssignmentTrigger not implemented")
 }
 func (UnimplementedAssignmentsRunServiceServer) mustEmbedUnimplementedAssignmentsRunServiceServer() {}
 func (UnimplementedAssignmentsRunServiceServer) testEmbeddedByValue()                               {}
@@ -172,6 +220,60 @@ func _AssignmentsRunService_CreateAssignmentTrigger_Handler(srv interface{}, ctx
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AssignmentsRunService_ListAssignmentTriggers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAssignmentTriggersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssignmentsRunServiceServer).ListAssignmentTriggers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssignmentsRunService_ListAssignmentTriggers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssignmentsRunServiceServer).ListAssignmentTriggers(ctx, req.(*ListAssignmentTriggersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssignmentsRunService_UpdateAssignmentTrigger_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateAssignmentTriggerRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssignmentsRunServiceServer).UpdateAssignmentTrigger(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssignmentsRunService_UpdateAssignmentTrigger_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssignmentsRunServiceServer).UpdateAssignmentTrigger(ctx, req.(*UpdateAssignmentTriggerRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssignmentsRunService_DeleteAssignmentTrigger_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteAssignmentTriggerRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssignmentsRunServiceServer).DeleteAssignmentTrigger(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssignmentsRunService_DeleteAssignmentTrigger_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssignmentsRunServiceServer).DeleteAssignmentTrigger(ctx, req.(*DeleteAssignmentTriggerRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AssignmentsRunService_ServiceDesc is the grpc.ServiceDesc for AssignmentsRunService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -191,6 +293,18 @@ var AssignmentsRunService_ServiceDesc = grpc.ServiceDesc{
 			MethodName: "CreateAssignmentTrigger",
 			Handler:    _AssignmentsRunService_CreateAssignmentTrigger_Handler,
 		},
+		{
+			MethodName: "ListAssignmentTriggers",
+			Handler:    _AssignmentsRunService_ListAssignmentTriggers_Handler,
+		},
+		{
+			MethodName: "UpdateAssignmentTrigger",
+			Handler:    _AssignmentsRunService_UpdateAssignmentTrigger_Handler,
+		},
+		{
+			MethodName: "DeleteAssignmentTrigger",
+			Handler:    _AssignmentsRunService_DeleteAssignmentTrigger_Handler,
+		},
 	},
 	Streams:  []grpc.StreamDesc{},
 	Metadata: "n0x/assignments/v2/assignments.proto",
@@ -206,6 +320,8 @@ const (
 	AssignmentsInitiativeService_RespondAutonomyProposal_FullMethodName = "/n0x.assignments.v2.AssignmentsInitiativeService/RespondAutonomyProposal"
 	AssignmentsInitiativeService_GetAutonomyProfile_FullMethodName      = "/n0x.assignments.v2.AssignmentsInitiativeService/GetAutonomyProfile"
 	AssignmentsInitiativeService_UpdateAutonomyProfile_FullMethodName   = "/n0x.assignments.v2.AssignmentsInitiativeService/UpdateAutonomyProfile"
+	AssignmentsInitiativeService_GetDelegationProposal_FullMethodName   = "/n0x.assignments.v2.AssignmentsInitiativeService/GetDelegationProposal"
+	AssignmentsInitiativeService_ConfirmDelegation_FullMethodName       = "/n0x.assignments.v2.AssignmentsInitiativeService/ConfirmDelegation"
 )
 
 // AssignmentsInitiativeServiceClient is the client API for AssignmentsInitiativeService service.
@@ -221,6 +337,8 @@ type AssignmentsInitiativeServiceClient interface {
 	RespondAutonomyProposal(ctx context.Context, in *RespondAutonomyProposalRequest, opts ...grpc.CallOption) (*RespondAutonomyProposalResponse, error)
 	GetAutonomyProfile(ctx context.Context, in *GetAutonomyProfileRequest, opts ...grpc.CallOption) (*GetAutonomyProfileResponse, error)
 	UpdateAutonomyProfile(ctx context.Context, in *UpdateAutonomyProfileRequest, opts ...grpc.CallOption) (*UpdateAutonomyProfileResponse, error)
+	GetDelegationProposal(ctx context.Context, in *GetDelegationProposalRequest, opts ...grpc.CallOption) (*GetDelegationProposalResponse, error)
+	ConfirmDelegation(ctx context.Context, in *ConfirmDelegationRequest, opts ...grpc.CallOption) (*ConfirmDelegationResponse, error)
 }
 
 type assignmentsInitiativeServiceClient struct {
@@ -330,6 +448,26 @@ func (c *assignmentsInitiativeServiceClient) UpdateAutonomyProfile(ctx context.C
 	return out, nil
 }
 
+func (c *assignmentsInitiativeServiceClient) GetDelegationProposal(ctx context.Context, in *GetDelegationProposalRequest, opts ...grpc.CallOption) (*GetDelegationProposalResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetDelegationProposalResponse)
+	err := c.cc.Invoke(ctx, AssignmentsInitiativeService_GetDelegationProposal_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *assignmentsInitiativeServiceClient) ConfirmDelegation(ctx context.Context, in *ConfirmDelegationRequest, opts ...grpc.CallOption) (*ConfirmDelegationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ConfirmDelegationResponse)
+	err := c.cc.Invoke(ctx, AssignmentsInitiativeService_ConfirmDelegation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AssignmentsInitiativeServiceServer is the server API for AssignmentsInitiativeService service.
 // All implementations must embed UnimplementedAssignmentsInitiativeServiceServer
 // for forward compatibility.
@@ -343,6 +481,8 @@ type AssignmentsInitiativeServiceServer interface {
 	RespondAutonomyProposal(context.Context, *RespondAutonomyProposalRequest) (*RespondAutonomyProposalResponse, error)
 	GetAutonomyProfile(context.Context, *GetAutonomyProfileRequest) (*GetAutonomyProfileResponse, error)
 	UpdateAutonomyProfile(context.Context, *UpdateAutonomyProfileRequest) (*UpdateAutonomyProfileResponse, error)
+	GetDelegationProposal(context.Context, *GetDelegationProposalRequest) (*GetDelegationProposalResponse, error)
+	ConfirmDelegation(context.Context, *ConfirmDelegationRequest) (*ConfirmDelegationResponse, error)
 	mustEmbedUnimplementedAssignmentsInitiativeServiceServer()
 }
 
@@ -379,6 +519,12 @@ func (UnimplementedAssignmentsInitiativeServiceServer) GetAutonomyProfile(contex
 }
 func (UnimplementedAssignmentsInitiativeServiceServer) UpdateAutonomyProfile(context.Context, *UpdateAutonomyProfileRequest) (*UpdateAutonomyProfileResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateAutonomyProfile not implemented")
+}
+func (UnimplementedAssignmentsInitiativeServiceServer) GetDelegationProposal(context.Context, *GetDelegationProposalRequest) (*GetDelegationProposalResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetDelegationProposal not implemented")
+}
+func (UnimplementedAssignmentsInitiativeServiceServer) ConfirmDelegation(context.Context, *ConfirmDelegationRequest) (*ConfirmDelegationResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ConfirmDelegation not implemented")
 }
 func (UnimplementedAssignmentsInitiativeServiceServer) mustEmbedUnimplementedAssignmentsInitiativeServiceServer() {
 }
@@ -557,6 +703,42 @@ func _AssignmentsInitiativeService_UpdateAutonomyProfile_Handler(srv interface{}
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AssignmentsInitiativeService_GetDelegationProposal_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetDelegationProposalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssignmentsInitiativeServiceServer).GetDelegationProposal(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssignmentsInitiativeService_GetDelegationProposal_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssignmentsInitiativeServiceServer).GetDelegationProposal(ctx, req.(*GetDelegationProposalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AssignmentsInitiativeService_ConfirmDelegation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ConfirmDelegationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AssignmentsInitiativeServiceServer).ConfirmDelegation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AssignmentsInitiativeService_ConfirmDelegation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AssignmentsInitiativeServiceServer).ConfirmDelegation(ctx, req.(*ConfirmDelegationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AssignmentsInitiativeService_ServiceDesc is the grpc.ServiceDesc for AssignmentsInitiativeService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -595,6 +777,14 @@ var AssignmentsInitiativeService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateAutonomyProfile",
 			Handler:    _AssignmentsInitiativeService_UpdateAutonomyProfile_Handler,
+		},
+		{
+			MethodName: "GetDelegationProposal",
+			Handler:    _AssignmentsInitiativeService_GetDelegationProposal_Handler,
+		},
+		{
+			MethodName: "ConfirmDelegation",
+			Handler:    _AssignmentsInitiativeService_ConfirmDelegation_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{

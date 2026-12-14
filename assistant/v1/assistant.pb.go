@@ -24,6 +24,55 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type ConversationVisibility int32
+
+const (
+	ConversationVisibility_CONVERSATION_VISIBILITY_UNSPECIFIED   ConversationVisibility = 0
+	ConversationVisibility_CONVERSATION_VISIBILITY_PRIVATE       ConversationVisibility = 1
+	ConversationVisibility_CONVERSATION_VISIBILITY_SHARED_TENANT ConversationVisibility = 2
+)
+
+// Enum value maps for ConversationVisibility.
+var (
+	ConversationVisibility_name = map[int32]string{
+		0: "CONVERSATION_VISIBILITY_UNSPECIFIED",
+		1: "CONVERSATION_VISIBILITY_PRIVATE",
+		2: "CONVERSATION_VISIBILITY_SHARED_TENANT",
+	}
+	ConversationVisibility_value = map[string]int32{
+		"CONVERSATION_VISIBILITY_UNSPECIFIED":   0,
+		"CONVERSATION_VISIBILITY_PRIVATE":       1,
+		"CONVERSATION_VISIBILITY_SHARED_TENANT": 2,
+	}
+)
+
+func (x ConversationVisibility) Enum() *ConversationVisibility {
+	p := new(ConversationVisibility)
+	*p = x
+	return p
+}
+
+func (x ConversationVisibility) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ConversationVisibility) Descriptor() protoreflect.EnumDescriptor {
+	return file_n0x_assistant_v1_assistant_proto_enumTypes[0].Descriptor()
+}
+
+func (ConversationVisibility) Type() protoreflect.EnumType {
+	return &file_n0x_assistant_v1_assistant_proto_enumTypes[0]
+}
+
+func (x ConversationVisibility) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ConversationVisibility.Descriptor instead.
+func (ConversationVisibility) EnumDescriptor() ([]byte, []int) {
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{0}
+}
+
 type ConversationOriginKind int32
 
 const (
@@ -57,11 +106,11 @@ func (x ConversationOriginKind) String() string {
 }
 
 func (ConversationOriginKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assistant_v1_assistant_proto_enumTypes[0].Descriptor()
+	return file_n0x_assistant_v1_assistant_proto_enumTypes[1].Descriptor()
 }
 
 func (ConversationOriginKind) Type() protoreflect.EnumType {
-	return &file_n0x_assistant_v1_assistant_proto_enumTypes[0]
+	return &file_n0x_assistant_v1_assistant_proto_enumTypes[1]
 }
 
 func (x ConversationOriginKind) Number() protoreflect.EnumNumber {
@@ -70,7 +119,7 @@ func (x ConversationOriginKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ConversationOriginKind.Descriptor instead.
 func (ConversationOriginKind) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{0}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{1}
 }
 
 type AssistantTool int32
@@ -106,11 +155,11 @@ func (x AssistantTool) String() string {
 }
 
 func (AssistantTool) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assistant_v1_assistant_proto_enumTypes[1].Descriptor()
+	return file_n0x_assistant_v1_assistant_proto_enumTypes[2].Descriptor()
 }
 
 func (AssistantTool) Type() protoreflect.EnumType {
-	return &file_n0x_assistant_v1_assistant_proto_enumTypes[1]
+	return &file_n0x_assistant_v1_assistant_proto_enumTypes[2]
 }
 
 func (x AssistantTool) Number() protoreflect.EnumNumber {
@@ -119,7 +168,7 @@ func (x AssistantTool) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AssistantTool.Descriptor instead.
 func (AssistantTool) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{1}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{2}
 }
 
 type ToolOutcome int32
@@ -165,11 +214,11 @@ func (x ToolOutcome) String() string {
 }
 
 func (ToolOutcome) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assistant_v1_assistant_proto_enumTypes[2].Descriptor()
+	return file_n0x_assistant_v1_assistant_proto_enumTypes[3].Descriptor()
 }
 
 func (ToolOutcome) Type() protoreflect.EnumType {
-	return &file_n0x_assistant_v1_assistant_proto_enumTypes[2]
+	return &file_n0x_assistant_v1_assistant_proto_enumTypes[3]
 }
 
 func (x ToolOutcome) Number() protoreflect.EnumNumber {
@@ -178,7 +227,7 @@ func (x ToolOutcome) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ToolOutcome.Descriptor instead.
 func (ToolOutcome) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{2}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{3}
 }
 
 // Forma de spec_json para cada tipo. Los nombres de metric y range son los de
@@ -209,6 +258,13 @@ const (
 	// {"node_ids":[...],"metric":"... or empty"}
 	CanvasArtifactKind_CANVAS_ARTIFACT_KIND_ALERTS CanvasArtifactKind = 10
 	// {"operation":"full method name of a READ operation","request":{...},"columns":["dotted.field.path",...]}
+	// operation es un metodo de un servicio expuesto con
+	// (n0x.catalog.v1.operation) kind READ; otro tipo, un metodo sin la opcion
+	// o fuera del catalogo se rechaza. request nunca lleva account_id,
+	// tenant_id, network_id ni partition_id, a ninguna profundidad, ni un
+	// n0x.authority.v1.Scope: el manager rechaza el spec que los traiga y el
+	// navegador los toma de la conversacion, nunca del spec. Otros campos
+	// llamados scope (filtros de flujo) no son alcance de tenant.
 	CanvasArtifactKind_CANVAS_ARTIFACT_KIND_QUERY_VIEW CanvasArtifactKind = 11
 	// {"text":"plain text, at most 400 code points","tone":"info|warning"}
 	CanvasArtifactKind_CANVAS_ARTIFACT_KIND_NOTE CanvasArtifactKind = 12
@@ -267,11 +323,11 @@ func (x CanvasArtifactKind) String() string {
 }
 
 func (CanvasArtifactKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assistant_v1_assistant_proto_enumTypes[3].Descriptor()
+	return file_n0x_assistant_v1_assistant_proto_enumTypes[4].Descriptor()
 }
 
 func (CanvasArtifactKind) Type() protoreflect.EnumType {
-	return &file_n0x_assistant_v1_assistant_proto_enumTypes[3]
+	return &file_n0x_assistant_v1_assistant_proto_enumTypes[4]
 }
 
 func (x CanvasArtifactKind) Number() protoreflect.EnumNumber {
@@ -280,7 +336,7 @@ func (x CanvasArtifactKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CanvasArtifactKind.Descriptor instead.
 func (CanvasArtifactKind) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{3}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{4}
 }
 
 type CanvasArtifactRole int32
@@ -322,11 +378,11 @@ func (x CanvasArtifactRole) String() string {
 }
 
 func (CanvasArtifactRole) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assistant_v1_assistant_proto_enumTypes[4].Descriptor()
+	return file_n0x_assistant_v1_assistant_proto_enumTypes[5].Descriptor()
 }
 
 func (CanvasArtifactRole) Type() protoreflect.EnumType {
-	return &file_n0x_assistant_v1_assistant_proto_enumTypes[4]
+	return &file_n0x_assistant_v1_assistant_proto_enumTypes[5]
 }
 
 func (x CanvasArtifactRole) Number() protoreflect.EnumNumber {
@@ -335,7 +391,7 @@ func (x CanvasArtifactRole) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CanvasArtifactRole.Descriptor instead.
 func (CanvasArtifactRole) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{4}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{5}
 }
 
 type ProposedChangeStatus int32
@@ -381,11 +437,11 @@ func (x ProposedChangeStatus) String() string {
 }
 
 func (ProposedChangeStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assistant_v1_assistant_proto_enumTypes[5].Descriptor()
+	return file_n0x_assistant_v1_assistant_proto_enumTypes[6].Descriptor()
 }
 
 func (ProposedChangeStatus) Type() protoreflect.EnumType {
-	return &file_n0x_assistant_v1_assistant_proto_enumTypes[5]
+	return &file_n0x_assistant_v1_assistant_proto_enumTypes[6]
 }
 
 func (x ProposedChangeStatus) Number() protoreflect.EnumNumber {
@@ -394,7 +450,7 @@ func (x ProposedChangeStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ProposedChangeStatus.Descriptor instead.
 func (ProposedChangeStatus) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{5}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{6}
 }
 
 type AutonomyMode int32
@@ -402,7 +458,10 @@ type AutonomyMode int32
 const (
 	AutonomyMode_AUTONOMY_MODE_UNSPECIFIED AutonomyMode = 0
 	AutonomyMode_AUTONOMY_MODE_CONFIRM     AutonomyMode = 1
-	AutonomyMode_AUTONOMY_MODE_AUTOMATE    AutonomyMode = 2
+	// Ejecuta sin tarjeta solo operaciones GOVERNED y EFFECT del catalogo.
+	// PERSON_ONLY y EXCLUDED se rechazan igual que en CONFIRM: el token
+	// delegado de la conversacion nunca las invoca.
+	AutonomyMode_AUTONOMY_MODE_AUTOMATE AutonomyMode = 2
 )
 
 // Enum value maps for AutonomyMode.
@@ -430,11 +489,11 @@ func (x AutonomyMode) String() string {
 }
 
 func (AutonomyMode) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assistant_v1_assistant_proto_enumTypes[6].Descriptor()
+	return file_n0x_assistant_v1_assistant_proto_enumTypes[7].Descriptor()
 }
 
 func (AutonomyMode) Type() protoreflect.EnumType {
-	return &file_n0x_assistant_v1_assistant_proto_enumTypes[6]
+	return &file_n0x_assistant_v1_assistant_proto_enumTypes[7]
 }
 
 func (x AutonomyMode) Number() protoreflect.EnumNumber {
@@ -443,7 +502,7 @@ func (x AutonomyMode) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AutonomyMode.Descriptor instead.
 func (AutonomyMode) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{6}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{7}
 }
 
 type VerificationCheckKind int32
@@ -488,11 +547,11 @@ func (x VerificationCheckKind) String() string {
 }
 
 func (VerificationCheckKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assistant_v1_assistant_proto_enumTypes[7].Descriptor()
+	return file_n0x_assistant_v1_assistant_proto_enumTypes[8].Descriptor()
 }
 
 func (VerificationCheckKind) Type() protoreflect.EnumType {
-	return &file_n0x_assistant_v1_assistant_proto_enumTypes[7]
+	return &file_n0x_assistant_v1_assistant_proto_enumTypes[8]
 }
 
 func (x VerificationCheckKind) Number() protoreflect.EnumNumber {
@@ -501,7 +560,7 @@ func (x VerificationCheckKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use VerificationCheckKind.Descriptor instead.
 func (VerificationCheckKind) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{7}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{8}
 }
 
 type VerificationExpectedVerdict int32
@@ -540,11 +599,11 @@ func (x VerificationExpectedVerdict) String() string {
 }
 
 func (VerificationExpectedVerdict) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assistant_v1_assistant_proto_enumTypes[8].Descriptor()
+	return file_n0x_assistant_v1_assistant_proto_enumTypes[9].Descriptor()
 }
 
 func (VerificationExpectedVerdict) Type() protoreflect.EnumType {
-	return &file_n0x_assistant_v1_assistant_proto_enumTypes[8]
+	return &file_n0x_assistant_v1_assistant_proto_enumTypes[9]
 }
 
 func (x VerificationExpectedVerdict) Number() protoreflect.EnumNumber {
@@ -553,7 +612,7 @@ func (x VerificationExpectedVerdict) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use VerificationExpectedVerdict.Descriptor instead.
 func (VerificationExpectedVerdict) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{8}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{9}
 }
 
 type VerificationStatus int32
@@ -595,11 +654,11 @@ func (x VerificationStatus) String() string {
 }
 
 func (VerificationStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_assistant_v1_assistant_proto_enumTypes[9].Descriptor()
+	return file_n0x_assistant_v1_assistant_proto_enumTypes[10].Descriptor()
 }
 
 func (VerificationStatus) Type() protoreflect.EnumType {
-	return &file_n0x_assistant_v1_assistant_proto_enumTypes[9]
+	return &file_n0x_assistant_v1_assistant_proto_enumTypes[10]
 }
 
 func (x VerificationStatus) Number() protoreflect.EnumNumber {
@@ -608,7 +667,7 @@ func (x VerificationStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use VerificationStatus.Descriptor instead.
 func (VerificationStatus) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{9}
+	return file_n0x_assistant_v1_assistant_proto_rawDescGZIP(), []int{10}
 }
 
 type Conversation struct {
@@ -629,11 +688,12 @@ type Conversation struct {
 	// proposal_full o effects_full. Los cambios nuevos nunca se copian al
 	// Proposal antiguo: una consola en v0.6.0 no debe ver una tarjeta que no
 	// sabe aplicar.
-	Changes         []*ProposedChange     `protobuf:"bytes,12,rep,name=changes,proto3" json:"changes,omitempty"`
-	AutonomyMode    AutonomyMode          `protobuf:"varint,13,opt,name=autonomy_mode,json=autonomyMode,proto3,enum=n0x.assistant.v1.AutonomyMode" json:"autonomy_mode,omitempty"`
-	AutonomyGrantId string                `protobuf:"bytes,14,opt,name=autonomy_grant_id,json=autonomyGrantId,proto3" json:"autonomy_grant_id,omitempty"`
-	Verifications   []*VerificationRecord `protobuf:"bytes,15,rep,name=verifications,proto3" json:"verifications,omitempty"`
-	Origin          *ConversationOrigin   `protobuf:"bytes,16,opt,name=origin,proto3" json:"origin,omitempty"`
+	Changes         []*ProposedChange      `protobuf:"bytes,12,rep,name=changes,proto3" json:"changes,omitempty"`
+	AutonomyMode    AutonomyMode           `protobuf:"varint,13,opt,name=autonomy_mode,json=autonomyMode,proto3,enum=n0x.assistant.v1.AutonomyMode" json:"autonomy_mode,omitempty"`
+	AutonomyGrantId string                 `protobuf:"bytes,14,opt,name=autonomy_grant_id,json=autonomyGrantId,proto3" json:"autonomy_grant_id,omitempty"`
+	Verifications   []*VerificationRecord  `protobuf:"bytes,15,rep,name=verifications,proto3" json:"verifications,omitempty"`
+	Origin          *ConversationOrigin    `protobuf:"bytes,16,opt,name=origin,proto3" json:"origin,omitempty"`
+	Visibility      ConversationVisibility `protobuf:"varint,17,opt,name=visibility,proto3,enum=n0x.assistant.v1.ConversationVisibility" json:"visibility,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -780,6 +840,13 @@ func (x *Conversation) GetOrigin() *ConversationOrigin {
 	return nil
 }
 
+func (x *Conversation) GetVisibility() ConversationVisibility {
+	if x != nil {
+		return x.Visibility
+	}
+	return ConversationVisibility_CONVERSATION_VISIBILITY_UNSPECIFIED
+}
+
 type ConversationOrigin struct {
 	state                protoimpl.MessageState `protogen:"open.v1"`
 	Kind                 ConversationOriginKind `protobuf:"varint,1,opt,name=kind,proto3,enum=n0x.assistant.v1.ConversationOriginKind" json:"kind,omitempty"`
@@ -870,10 +937,11 @@ type Message struct {
 	Activity []*ToolActivity `protobuf:"bytes,7,rep,name=activity,proto3" json:"activity,omitempty"`
 	// Como activity: solo en el mensaje del asistente que cierra un turno
 	// completado, en orden.
-	Canvas        []*CanvasArtifact `protobuf:"bytes,8,rep,name=canvas,proto3" json:"canvas,omitempty"`
-	Metrics       *TurnMetrics      `protobuf:"bytes,9,opt,name=metrics,proto3" json:"metrics,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Canvas               []*CanvasArtifact `protobuf:"bytes,8,rep,name=canvas,proto3" json:"canvas,omitempty"`
+	Metrics              *TurnMetrics      `protobuf:"bytes,9,opt,name=metrics,proto3" json:"metrics,omitempty"`
+	DelegationProposalId string            `protobuf:"bytes,10,opt,name=delegation_proposal_id,json=delegationProposalId,proto3" json:"delegation_proposal_id,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *Message) Reset() {
@@ -967,6 +1035,13 @@ func (x *Message) GetMetrics() *TurnMetrics {
 		return x.Metrics
 	}
 	return nil
+}
+
+func (x *Message) GetDelegationProposalId() string {
+	if x != nil {
+		return x.DelegationProposalId
+	}
+	return ""
 }
 
 type Turn struct {
@@ -3066,7 +3141,7 @@ var File_n0x_assistant_v1_assistant_proto protoreflect.FileDescriptor
 
 const file_n0x_assistant_v1_assistant_proto_rawDesc = "" +
 	"\n" +
-	" n0x/assistant/v1/assistant.proto\x12\x10n0x.assistant.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cn0x/catalog/v1/catalog.proto\"\xeb\x05\n" +
+	" n0x/assistant/v1/assistant.proto\x12\x10n0x.assistant.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cn0x/catalog/v1/catalog.proto\"\xb5\x06\n" +
 	"\fConversation\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
 	"\n" +
@@ -3087,14 +3162,17 @@ const file_n0x_assistant_v1_assistant_proto_rawDesc = "" +
 	"\rautonomy_mode\x18\r \x01(\x0e2\x1e.n0x.assistant.v1.AutonomyModeR\fautonomyMode\x12*\n" +
 	"\x11autonomy_grant_id\x18\x0e \x01(\tR\x0fautonomyGrantId\x12J\n" +
 	"\rverifications\x18\x0f \x03(\v2$.n0x.assistant.v1.VerificationRecordR\rverifications\x12<\n" +
-	"\x06origin\x18\x10 \x01(\v2$.n0x.assistant.v1.ConversationOriginR\x06origin\"\xe3\x01\n" +
+	"\x06origin\x18\x10 \x01(\v2$.n0x.assistant.v1.ConversationOriginR\x06origin\x12H\n" +
+	"\n" +
+	"visibility\x18\x11 \x01(\x0e2(.n0x.assistant.v1.ConversationVisibilityR\n" +
+	"visibility\"\xe3\x01\n" +
 	"\x12ConversationOrigin\x12<\n" +
 	"\x04kind\x18\x01 \x01(\x0e2(.n0x.assistant.v1.ConversationOriginKindR\x04kind\x124\n" +
 	"\x16assignment_instance_id\x18\x02 \x01(\tR\x14assignmentInstanceId\x12#\n" +
 	"\rinitiative_id\x18\x03 \x01(\tR\finitiativeId\x12\x1d\n" +
 	"\n" +
 	"charter_id\x18\x04 \x01(\tR\tcharterId\x12\x15\n" +
-	"\x06run_id\x18\x05 \x01(\tR\x05runId\"\xcf\x02\n" +
+	"\x06run_id\x18\x05 \x01(\tR\x05runId\"\x85\x03\n" +
 	"\aMessage\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04role\x18\x02 \x01(\tR\x04role\x12\x12\n" +
@@ -3105,7 +3183,9 @@ const file_n0x_assistant_v1_assistant_proto_rawDesc = "" +
 	"\x02at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\x02at\x12:\n" +
 	"\bactivity\x18\a \x03(\v2\x1e.n0x.assistant.v1.ToolActivityR\bactivity\x128\n" +
 	"\x06canvas\x18\b \x03(\v2 .n0x.assistant.v1.CanvasArtifactR\x06canvas\x127\n" +
-	"\ametrics\x18\t \x01(\v2\x1d.n0x.assistant.v1.TurnMetricsR\ametrics\"\x96\x02\n" +
+	"\ametrics\x18\t \x01(\v2\x1d.n0x.assistant.v1.TurnMetricsR\ametrics\x124\n" +
+	"\x16delegation_proposal_id\x18\n" +
+	" \x01(\tR\x14delegationProposalId\"\x96\x02\n" +
 	"\x04Turn\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06status\x18\x02 \x01(\tR\x06status\x12\x14\n" +
@@ -3281,7 +3361,11 @@ const file_n0x_assistant_v1_assistant_proto_rawDesc = "" +
 	"\x19WatchConversationResponse\x12B\n" +
 	"\fconversation\x18\x01 \x01(\v2\x1e.n0x.assistant.v1.ConversationR\fconversation\x12\x16\n" +
 	"\x06cursor\x18\x02 \x01(\tR\x06cursor\x12?\n" +
-	"\rcheckpoint_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\fcheckpointAt*\x9e\x01\n" +
+	"\rcheckpoint_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\fcheckpointAt*\x91\x01\n" +
+	"\x16ConversationVisibility\x12'\n" +
+	"#CONVERSATION_VISIBILITY_UNSPECIFIED\x10\x00\x12#\n" +
+	"\x1fCONVERSATION_VISIBILITY_PRIVATE\x10\x01\x12)\n" +
+	"%CONVERSATION_VISIBILITY_SHARED_TENANT\x10\x02*\x9e\x01\n" +
 	"\x16ConversationOriginKind\x12(\n" +
 	"$CONVERSATION_ORIGIN_KIND_UNSPECIFIED\x10\x00\x12&\n" +
 	"\"CONVERSATION_ORIGIN_KIND_USER_CHAT\x10\x01\x122\n" +
@@ -3369,131 +3453,133 @@ func file_n0x_assistant_v1_assistant_proto_rawDescGZIP() []byte {
 	return file_n0x_assistant_v1_assistant_proto_rawDescData
 }
 
-var file_n0x_assistant_v1_assistant_proto_enumTypes = make([]protoimpl.EnumInfo, 10)
+var file_n0x_assistant_v1_assistant_proto_enumTypes = make([]protoimpl.EnumInfo, 11)
 var file_n0x_assistant_v1_assistant_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
 var file_n0x_assistant_v1_assistant_proto_goTypes = []any{
-	(ConversationOriginKind)(0),           // 0: n0x.assistant.v1.ConversationOriginKind
-	(AssistantTool)(0),                    // 1: n0x.assistant.v1.AssistantTool
-	(ToolOutcome)(0),                      // 2: n0x.assistant.v1.ToolOutcome
-	(CanvasArtifactKind)(0),               // 3: n0x.assistant.v1.CanvasArtifactKind
-	(CanvasArtifactRole)(0),               // 4: n0x.assistant.v1.CanvasArtifactRole
-	(ProposedChangeStatus)(0),             // 5: n0x.assistant.v1.ProposedChangeStatus
-	(AutonomyMode)(0),                     // 6: n0x.assistant.v1.AutonomyMode
-	(VerificationCheckKind)(0),            // 7: n0x.assistant.v1.VerificationCheckKind
-	(VerificationExpectedVerdict)(0),      // 8: n0x.assistant.v1.VerificationExpectedVerdict
-	(VerificationStatus)(0),               // 9: n0x.assistant.v1.VerificationStatus
-	(*Conversation)(nil),                  // 10: n0x.assistant.v1.Conversation
-	(*ConversationOrigin)(nil),            // 11: n0x.assistant.v1.ConversationOrigin
-	(*Message)(nil),                       // 12: n0x.assistant.v1.Message
-	(*Turn)(nil),                          // 13: n0x.assistant.v1.Turn
-	(*TurnMetrics)(nil),                   // 14: n0x.assistant.v1.TurnMetrics
-	(*Proposal)(nil),                      // 15: n0x.assistant.v1.Proposal
-	(*ProposalCommand)(nil),               // 16: n0x.assistant.v1.ProposalCommand
-	(*ConversationContext)(nil),           // 17: n0x.assistant.v1.ConversationContext
-	(*ToolActivity)(nil),                  // 18: n0x.assistant.v1.ToolActivity
-	(*CanvasArtifact)(nil),                // 19: n0x.assistant.v1.CanvasArtifact
-	(*ProposedChange)(nil),                // 20: n0x.assistant.v1.ProposedChange
-	(*ProposedChangeOutcome)(nil),         // 21: n0x.assistant.v1.ProposedChangeOutcome
-	(*CreateConversationRequest)(nil),     // 22: n0x.assistant.v1.CreateConversationRequest
-	(*CreateConversationResponse)(nil),    // 23: n0x.assistant.v1.CreateConversationResponse
-	(*ListConversationsRequest)(nil),      // 24: n0x.assistant.v1.ListConversationsRequest
-	(*ListConversationsResponse)(nil),     // 25: n0x.assistant.v1.ListConversationsResponse
-	(*GetConversationRequest)(nil),        // 26: n0x.assistant.v1.GetConversationRequest
-	(*GetConversationResponse)(nil),       // 27: n0x.assistant.v1.GetConversationResponse
-	(*SendMessageRequest)(nil),            // 28: n0x.assistant.v1.SendMessageRequest
-	(*SendMessageResponse)(nil),           // 29: n0x.assistant.v1.SendMessageResponse
-	(*DeleteConversationRequest)(nil),     // 30: n0x.assistant.v1.DeleteConversationRequest
-	(*DeleteConversationResponse)(nil),    // 31: n0x.assistant.v1.DeleteConversationResponse
-	(*DismissProposalRequest)(nil),        // 32: n0x.assistant.v1.DismissProposalRequest
-	(*DismissProposalResponse)(nil),       // 33: n0x.assistant.v1.DismissProposalResponse
-	(*ReportProposalOutcomeRequest)(nil),  // 34: n0x.assistant.v1.ReportProposalOutcomeRequest
-	(*ReportProposalOutcomeResponse)(nil), // 35: n0x.assistant.v1.ReportProposalOutcomeResponse
-	(*VerificationSpec)(nil),              // 36: n0x.assistant.v1.VerificationSpec
-	(*VerificationRecord)(nil),            // 37: n0x.assistant.v1.VerificationRecord
-	(*SetAutonomyModeRequest)(nil),        // 38: n0x.assistant.v1.SetAutonomyModeRequest
-	(*SetAutonomyModeResponse)(nil),       // 39: n0x.assistant.v1.SetAutonomyModeResponse
-	(*WatchConversationRequest)(nil),      // 40: n0x.assistant.v1.WatchConversationRequest
-	(*WatchConversationResponse)(nil),     // 41: n0x.assistant.v1.WatchConversationResponse
-	(*timestamppb.Timestamp)(nil),         // 42: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),               // 43: google.protobuf.Struct
-	(v1.OperationKind)(0),                 // 44: n0x.catalog.v1.OperationKind
+	(ConversationVisibility)(0),           // 0: n0x.assistant.v1.ConversationVisibility
+	(ConversationOriginKind)(0),           // 1: n0x.assistant.v1.ConversationOriginKind
+	(AssistantTool)(0),                    // 2: n0x.assistant.v1.AssistantTool
+	(ToolOutcome)(0),                      // 3: n0x.assistant.v1.ToolOutcome
+	(CanvasArtifactKind)(0),               // 4: n0x.assistant.v1.CanvasArtifactKind
+	(CanvasArtifactRole)(0),               // 5: n0x.assistant.v1.CanvasArtifactRole
+	(ProposedChangeStatus)(0),             // 6: n0x.assistant.v1.ProposedChangeStatus
+	(AutonomyMode)(0),                     // 7: n0x.assistant.v1.AutonomyMode
+	(VerificationCheckKind)(0),            // 8: n0x.assistant.v1.VerificationCheckKind
+	(VerificationExpectedVerdict)(0),      // 9: n0x.assistant.v1.VerificationExpectedVerdict
+	(VerificationStatus)(0),               // 10: n0x.assistant.v1.VerificationStatus
+	(*Conversation)(nil),                  // 11: n0x.assistant.v1.Conversation
+	(*ConversationOrigin)(nil),            // 12: n0x.assistant.v1.ConversationOrigin
+	(*Message)(nil),                       // 13: n0x.assistant.v1.Message
+	(*Turn)(nil),                          // 14: n0x.assistant.v1.Turn
+	(*TurnMetrics)(nil),                   // 15: n0x.assistant.v1.TurnMetrics
+	(*Proposal)(nil),                      // 16: n0x.assistant.v1.Proposal
+	(*ProposalCommand)(nil),               // 17: n0x.assistant.v1.ProposalCommand
+	(*ConversationContext)(nil),           // 18: n0x.assistant.v1.ConversationContext
+	(*ToolActivity)(nil),                  // 19: n0x.assistant.v1.ToolActivity
+	(*CanvasArtifact)(nil),                // 20: n0x.assistant.v1.CanvasArtifact
+	(*ProposedChange)(nil),                // 21: n0x.assistant.v1.ProposedChange
+	(*ProposedChangeOutcome)(nil),         // 22: n0x.assistant.v1.ProposedChangeOutcome
+	(*CreateConversationRequest)(nil),     // 23: n0x.assistant.v1.CreateConversationRequest
+	(*CreateConversationResponse)(nil),    // 24: n0x.assistant.v1.CreateConversationResponse
+	(*ListConversationsRequest)(nil),      // 25: n0x.assistant.v1.ListConversationsRequest
+	(*ListConversationsResponse)(nil),     // 26: n0x.assistant.v1.ListConversationsResponse
+	(*GetConversationRequest)(nil),        // 27: n0x.assistant.v1.GetConversationRequest
+	(*GetConversationResponse)(nil),       // 28: n0x.assistant.v1.GetConversationResponse
+	(*SendMessageRequest)(nil),            // 29: n0x.assistant.v1.SendMessageRequest
+	(*SendMessageResponse)(nil),           // 30: n0x.assistant.v1.SendMessageResponse
+	(*DeleteConversationRequest)(nil),     // 31: n0x.assistant.v1.DeleteConversationRequest
+	(*DeleteConversationResponse)(nil),    // 32: n0x.assistant.v1.DeleteConversationResponse
+	(*DismissProposalRequest)(nil),        // 33: n0x.assistant.v1.DismissProposalRequest
+	(*DismissProposalResponse)(nil),       // 34: n0x.assistant.v1.DismissProposalResponse
+	(*ReportProposalOutcomeRequest)(nil),  // 35: n0x.assistant.v1.ReportProposalOutcomeRequest
+	(*ReportProposalOutcomeResponse)(nil), // 36: n0x.assistant.v1.ReportProposalOutcomeResponse
+	(*VerificationSpec)(nil),              // 37: n0x.assistant.v1.VerificationSpec
+	(*VerificationRecord)(nil),            // 38: n0x.assistant.v1.VerificationRecord
+	(*SetAutonomyModeRequest)(nil),        // 39: n0x.assistant.v1.SetAutonomyModeRequest
+	(*SetAutonomyModeResponse)(nil),       // 40: n0x.assistant.v1.SetAutonomyModeResponse
+	(*WatchConversationRequest)(nil),      // 41: n0x.assistant.v1.WatchConversationRequest
+	(*WatchConversationResponse)(nil),     // 42: n0x.assistant.v1.WatchConversationResponse
+	(*timestamppb.Timestamp)(nil),         // 43: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),               // 44: google.protobuf.Struct
+	(v1.OperationKind)(0),                 // 45: n0x.catalog.v1.OperationKind
 }
 var file_n0x_assistant_v1_assistant_proto_depIdxs = []int32{
-	12, // 0: n0x.assistant.v1.Conversation.messages:type_name -> n0x.assistant.v1.Message
-	13, // 1: n0x.assistant.v1.Conversation.turn:type_name -> n0x.assistant.v1.Turn
-	15, // 2: n0x.assistant.v1.Conversation.proposal:type_name -> n0x.assistant.v1.Proposal
-	42, // 3: n0x.assistant.v1.Conversation.created_at:type_name -> google.protobuf.Timestamp
-	42, // 4: n0x.assistant.v1.Conversation.updated_at:type_name -> google.protobuf.Timestamp
-	20, // 5: n0x.assistant.v1.Conversation.changes:type_name -> n0x.assistant.v1.ProposedChange
-	6,  // 6: n0x.assistant.v1.Conversation.autonomy_mode:type_name -> n0x.assistant.v1.AutonomyMode
-	37, // 7: n0x.assistant.v1.Conversation.verifications:type_name -> n0x.assistant.v1.VerificationRecord
-	11, // 8: n0x.assistant.v1.Conversation.origin:type_name -> n0x.assistant.v1.ConversationOrigin
-	0,  // 9: n0x.assistant.v1.ConversationOrigin.kind:type_name -> n0x.assistant.v1.ConversationOriginKind
-	42, // 10: n0x.assistant.v1.Message.at:type_name -> google.protobuf.Timestamp
-	18, // 11: n0x.assistant.v1.Message.activity:type_name -> n0x.assistant.v1.ToolActivity
-	19, // 12: n0x.assistant.v1.Message.canvas:type_name -> n0x.assistant.v1.CanvasArtifact
-	14, // 13: n0x.assistant.v1.Message.metrics:type_name -> n0x.assistant.v1.TurnMetrics
-	18, // 14: n0x.assistant.v1.Turn.activity:type_name -> n0x.assistant.v1.ToolActivity
-	19, // 15: n0x.assistant.v1.Turn.canvas:type_name -> n0x.assistant.v1.CanvasArtifact
-	14, // 16: n0x.assistant.v1.Turn.metrics:type_name -> n0x.assistant.v1.TurnMetrics
-	16, // 17: n0x.assistant.v1.Proposal.commands:type_name -> n0x.assistant.v1.ProposalCommand
-	43, // 18: n0x.assistant.v1.ProposalCommand.fields:type_name -> google.protobuf.Struct
-	1,  // 19: n0x.assistant.v1.ToolActivity.tool:type_name -> n0x.assistant.v1.AssistantTool
-	44, // 20: n0x.assistant.v1.ToolActivity.kind:type_name -> n0x.catalog.v1.OperationKind
-	2,  // 21: n0x.assistant.v1.ToolActivity.outcome:type_name -> n0x.assistant.v1.ToolOutcome
-	42, // 22: n0x.assistant.v1.ToolActivity.occurred_at:type_name -> google.protobuf.Timestamp
-	3,  // 23: n0x.assistant.v1.CanvasArtifact.kind:type_name -> n0x.assistant.v1.CanvasArtifactKind
-	4,  // 24: n0x.assistant.v1.CanvasArtifact.role:type_name -> n0x.assistant.v1.CanvasArtifactRole
-	42, // 25: n0x.assistant.v1.CanvasArtifact.created_at:type_name -> google.protobuf.Timestamp
-	44, // 26: n0x.assistant.v1.ProposedChange.kind:type_name -> n0x.catalog.v1.OperationKind
-	5,  // 27: n0x.assistant.v1.ProposedChange.status:type_name -> n0x.assistant.v1.ProposedChangeStatus
-	42, // 28: n0x.assistant.v1.ProposedChange.proposed_at:type_name -> google.protobuf.Timestamp
-	42, // 29: n0x.assistant.v1.ProposedChange.applied_at:type_name -> google.protobuf.Timestamp
-	5,  // 30: n0x.assistant.v1.ProposedChangeOutcome.status:type_name -> n0x.assistant.v1.ProposedChangeStatus
-	10, // 31: n0x.assistant.v1.CreateConversationResponse.conversation:type_name -> n0x.assistant.v1.Conversation
-	10, // 32: n0x.assistant.v1.ListConversationsResponse.conversations:type_name -> n0x.assistant.v1.Conversation
-	10, // 33: n0x.assistant.v1.GetConversationResponse.conversation:type_name -> n0x.assistant.v1.Conversation
-	17, // 34: n0x.assistant.v1.SendMessageRequest.context:type_name -> n0x.assistant.v1.ConversationContext
-	10, // 35: n0x.assistant.v1.SendMessageResponse.conversation:type_name -> n0x.assistant.v1.Conversation
-	10, // 36: n0x.assistant.v1.DismissProposalResponse.conversation:type_name -> n0x.assistant.v1.Conversation
-	21, // 37: n0x.assistant.v1.ReportProposalOutcomeRequest.outcomes:type_name -> n0x.assistant.v1.ProposedChangeOutcome
-	10, // 38: n0x.assistant.v1.ReportProposalOutcomeResponse.conversation:type_name -> n0x.assistant.v1.Conversation
-	8,  // 39: n0x.assistant.v1.VerificationSpec.expected_verdict:type_name -> n0x.assistant.v1.VerificationExpectedVerdict
-	7,  // 40: n0x.assistant.v1.VerificationSpec.checks:type_name -> n0x.assistant.v1.VerificationCheckKind
-	9,  // 41: n0x.assistant.v1.VerificationRecord.status:type_name -> n0x.assistant.v1.VerificationStatus
-	8,  // 42: n0x.assistant.v1.VerificationRecord.expected_verdict:type_name -> n0x.assistant.v1.VerificationExpectedVerdict
-	9,  // 43: n0x.assistant.v1.VerificationRecord.convergence_status:type_name -> n0x.assistant.v1.VerificationStatus
-	9,  // 44: n0x.assistant.v1.VerificationRecord.probe_status:type_name -> n0x.assistant.v1.VerificationStatus
-	9,  // 45: n0x.assistant.v1.VerificationRecord.flow_status:type_name -> n0x.assistant.v1.VerificationStatus
-	42, // 46: n0x.assistant.v1.VerificationRecord.verified_at:type_name -> google.protobuf.Timestamp
-	36, // 47: n0x.assistant.v1.VerificationRecord.spec:type_name -> n0x.assistant.v1.VerificationSpec
-	6,  // 48: n0x.assistant.v1.SetAutonomyModeRequest.mode:type_name -> n0x.assistant.v1.AutonomyMode
-	10, // 49: n0x.assistant.v1.SetAutonomyModeResponse.conversation:type_name -> n0x.assistant.v1.Conversation
-	10, // 50: n0x.assistant.v1.WatchConversationResponse.conversation:type_name -> n0x.assistant.v1.Conversation
-	42, // 51: n0x.assistant.v1.WatchConversationResponse.checkpoint_at:type_name -> google.protobuf.Timestamp
-	22, // 52: n0x.assistant.v1.AssistantService.CreateConversation:input_type -> n0x.assistant.v1.CreateConversationRequest
-	24, // 53: n0x.assistant.v1.AssistantService.ListConversations:input_type -> n0x.assistant.v1.ListConversationsRequest
-	26, // 54: n0x.assistant.v1.AssistantService.GetConversation:input_type -> n0x.assistant.v1.GetConversationRequest
-	28, // 55: n0x.assistant.v1.AssistantService.SendMessage:input_type -> n0x.assistant.v1.SendMessageRequest
-	32, // 56: n0x.assistant.v1.AssistantService.DismissProposal:input_type -> n0x.assistant.v1.DismissProposalRequest
-	30, // 57: n0x.assistant.v1.AssistantService.DeleteConversation:input_type -> n0x.assistant.v1.DeleteConversationRequest
-	34, // 58: n0x.assistant.v1.AssistantService.ReportProposalOutcome:input_type -> n0x.assistant.v1.ReportProposalOutcomeRequest
-	38, // 59: n0x.assistant.v1.AssistantService.SetAutonomyMode:input_type -> n0x.assistant.v1.SetAutonomyModeRequest
-	40, // 60: n0x.assistant.v1.AssistantService.WatchConversation:input_type -> n0x.assistant.v1.WatchConversationRequest
-	23, // 61: n0x.assistant.v1.AssistantService.CreateConversation:output_type -> n0x.assistant.v1.CreateConversationResponse
-	25, // 62: n0x.assistant.v1.AssistantService.ListConversations:output_type -> n0x.assistant.v1.ListConversationsResponse
-	27, // 63: n0x.assistant.v1.AssistantService.GetConversation:output_type -> n0x.assistant.v1.GetConversationResponse
-	29, // 64: n0x.assistant.v1.AssistantService.SendMessage:output_type -> n0x.assistant.v1.SendMessageResponse
-	33, // 65: n0x.assistant.v1.AssistantService.DismissProposal:output_type -> n0x.assistant.v1.DismissProposalResponse
-	31, // 66: n0x.assistant.v1.AssistantService.DeleteConversation:output_type -> n0x.assistant.v1.DeleteConversationResponse
-	35, // 67: n0x.assistant.v1.AssistantService.ReportProposalOutcome:output_type -> n0x.assistant.v1.ReportProposalOutcomeResponse
-	39, // 68: n0x.assistant.v1.AssistantService.SetAutonomyMode:output_type -> n0x.assistant.v1.SetAutonomyModeResponse
-	41, // 69: n0x.assistant.v1.AssistantService.WatchConversation:output_type -> n0x.assistant.v1.WatchConversationResponse
-	61, // [61:70] is the sub-list for method output_type
-	52, // [52:61] is the sub-list for method input_type
-	52, // [52:52] is the sub-list for extension type_name
-	52, // [52:52] is the sub-list for extension extendee
-	0,  // [0:52] is the sub-list for field type_name
+	13, // 0: n0x.assistant.v1.Conversation.messages:type_name -> n0x.assistant.v1.Message
+	14, // 1: n0x.assistant.v1.Conversation.turn:type_name -> n0x.assistant.v1.Turn
+	16, // 2: n0x.assistant.v1.Conversation.proposal:type_name -> n0x.assistant.v1.Proposal
+	43, // 3: n0x.assistant.v1.Conversation.created_at:type_name -> google.protobuf.Timestamp
+	43, // 4: n0x.assistant.v1.Conversation.updated_at:type_name -> google.protobuf.Timestamp
+	21, // 5: n0x.assistant.v1.Conversation.changes:type_name -> n0x.assistant.v1.ProposedChange
+	7,  // 6: n0x.assistant.v1.Conversation.autonomy_mode:type_name -> n0x.assistant.v1.AutonomyMode
+	38, // 7: n0x.assistant.v1.Conversation.verifications:type_name -> n0x.assistant.v1.VerificationRecord
+	12, // 8: n0x.assistant.v1.Conversation.origin:type_name -> n0x.assistant.v1.ConversationOrigin
+	0,  // 9: n0x.assistant.v1.Conversation.visibility:type_name -> n0x.assistant.v1.ConversationVisibility
+	1,  // 10: n0x.assistant.v1.ConversationOrigin.kind:type_name -> n0x.assistant.v1.ConversationOriginKind
+	43, // 11: n0x.assistant.v1.Message.at:type_name -> google.protobuf.Timestamp
+	19, // 12: n0x.assistant.v1.Message.activity:type_name -> n0x.assistant.v1.ToolActivity
+	20, // 13: n0x.assistant.v1.Message.canvas:type_name -> n0x.assistant.v1.CanvasArtifact
+	15, // 14: n0x.assistant.v1.Message.metrics:type_name -> n0x.assistant.v1.TurnMetrics
+	19, // 15: n0x.assistant.v1.Turn.activity:type_name -> n0x.assistant.v1.ToolActivity
+	20, // 16: n0x.assistant.v1.Turn.canvas:type_name -> n0x.assistant.v1.CanvasArtifact
+	15, // 17: n0x.assistant.v1.Turn.metrics:type_name -> n0x.assistant.v1.TurnMetrics
+	17, // 18: n0x.assistant.v1.Proposal.commands:type_name -> n0x.assistant.v1.ProposalCommand
+	44, // 19: n0x.assistant.v1.ProposalCommand.fields:type_name -> google.protobuf.Struct
+	2,  // 20: n0x.assistant.v1.ToolActivity.tool:type_name -> n0x.assistant.v1.AssistantTool
+	45, // 21: n0x.assistant.v1.ToolActivity.kind:type_name -> n0x.catalog.v1.OperationKind
+	3,  // 22: n0x.assistant.v1.ToolActivity.outcome:type_name -> n0x.assistant.v1.ToolOutcome
+	43, // 23: n0x.assistant.v1.ToolActivity.occurred_at:type_name -> google.protobuf.Timestamp
+	4,  // 24: n0x.assistant.v1.CanvasArtifact.kind:type_name -> n0x.assistant.v1.CanvasArtifactKind
+	5,  // 25: n0x.assistant.v1.CanvasArtifact.role:type_name -> n0x.assistant.v1.CanvasArtifactRole
+	43, // 26: n0x.assistant.v1.CanvasArtifact.created_at:type_name -> google.protobuf.Timestamp
+	45, // 27: n0x.assistant.v1.ProposedChange.kind:type_name -> n0x.catalog.v1.OperationKind
+	6,  // 28: n0x.assistant.v1.ProposedChange.status:type_name -> n0x.assistant.v1.ProposedChangeStatus
+	43, // 29: n0x.assistant.v1.ProposedChange.proposed_at:type_name -> google.protobuf.Timestamp
+	43, // 30: n0x.assistant.v1.ProposedChange.applied_at:type_name -> google.protobuf.Timestamp
+	6,  // 31: n0x.assistant.v1.ProposedChangeOutcome.status:type_name -> n0x.assistant.v1.ProposedChangeStatus
+	11, // 32: n0x.assistant.v1.CreateConversationResponse.conversation:type_name -> n0x.assistant.v1.Conversation
+	11, // 33: n0x.assistant.v1.ListConversationsResponse.conversations:type_name -> n0x.assistant.v1.Conversation
+	11, // 34: n0x.assistant.v1.GetConversationResponse.conversation:type_name -> n0x.assistant.v1.Conversation
+	18, // 35: n0x.assistant.v1.SendMessageRequest.context:type_name -> n0x.assistant.v1.ConversationContext
+	11, // 36: n0x.assistant.v1.SendMessageResponse.conversation:type_name -> n0x.assistant.v1.Conversation
+	11, // 37: n0x.assistant.v1.DismissProposalResponse.conversation:type_name -> n0x.assistant.v1.Conversation
+	22, // 38: n0x.assistant.v1.ReportProposalOutcomeRequest.outcomes:type_name -> n0x.assistant.v1.ProposedChangeOutcome
+	11, // 39: n0x.assistant.v1.ReportProposalOutcomeResponse.conversation:type_name -> n0x.assistant.v1.Conversation
+	9,  // 40: n0x.assistant.v1.VerificationSpec.expected_verdict:type_name -> n0x.assistant.v1.VerificationExpectedVerdict
+	8,  // 41: n0x.assistant.v1.VerificationSpec.checks:type_name -> n0x.assistant.v1.VerificationCheckKind
+	10, // 42: n0x.assistant.v1.VerificationRecord.status:type_name -> n0x.assistant.v1.VerificationStatus
+	9,  // 43: n0x.assistant.v1.VerificationRecord.expected_verdict:type_name -> n0x.assistant.v1.VerificationExpectedVerdict
+	10, // 44: n0x.assistant.v1.VerificationRecord.convergence_status:type_name -> n0x.assistant.v1.VerificationStatus
+	10, // 45: n0x.assistant.v1.VerificationRecord.probe_status:type_name -> n0x.assistant.v1.VerificationStatus
+	10, // 46: n0x.assistant.v1.VerificationRecord.flow_status:type_name -> n0x.assistant.v1.VerificationStatus
+	43, // 47: n0x.assistant.v1.VerificationRecord.verified_at:type_name -> google.protobuf.Timestamp
+	37, // 48: n0x.assistant.v1.VerificationRecord.spec:type_name -> n0x.assistant.v1.VerificationSpec
+	7,  // 49: n0x.assistant.v1.SetAutonomyModeRequest.mode:type_name -> n0x.assistant.v1.AutonomyMode
+	11, // 50: n0x.assistant.v1.SetAutonomyModeResponse.conversation:type_name -> n0x.assistant.v1.Conversation
+	11, // 51: n0x.assistant.v1.WatchConversationResponse.conversation:type_name -> n0x.assistant.v1.Conversation
+	43, // 52: n0x.assistant.v1.WatchConversationResponse.checkpoint_at:type_name -> google.protobuf.Timestamp
+	23, // 53: n0x.assistant.v1.AssistantService.CreateConversation:input_type -> n0x.assistant.v1.CreateConversationRequest
+	25, // 54: n0x.assistant.v1.AssistantService.ListConversations:input_type -> n0x.assistant.v1.ListConversationsRequest
+	27, // 55: n0x.assistant.v1.AssistantService.GetConversation:input_type -> n0x.assistant.v1.GetConversationRequest
+	29, // 56: n0x.assistant.v1.AssistantService.SendMessage:input_type -> n0x.assistant.v1.SendMessageRequest
+	33, // 57: n0x.assistant.v1.AssistantService.DismissProposal:input_type -> n0x.assistant.v1.DismissProposalRequest
+	31, // 58: n0x.assistant.v1.AssistantService.DeleteConversation:input_type -> n0x.assistant.v1.DeleteConversationRequest
+	35, // 59: n0x.assistant.v1.AssistantService.ReportProposalOutcome:input_type -> n0x.assistant.v1.ReportProposalOutcomeRequest
+	39, // 60: n0x.assistant.v1.AssistantService.SetAutonomyMode:input_type -> n0x.assistant.v1.SetAutonomyModeRequest
+	41, // 61: n0x.assistant.v1.AssistantService.WatchConversation:input_type -> n0x.assistant.v1.WatchConversationRequest
+	24, // 62: n0x.assistant.v1.AssistantService.CreateConversation:output_type -> n0x.assistant.v1.CreateConversationResponse
+	26, // 63: n0x.assistant.v1.AssistantService.ListConversations:output_type -> n0x.assistant.v1.ListConversationsResponse
+	28, // 64: n0x.assistant.v1.AssistantService.GetConversation:output_type -> n0x.assistant.v1.GetConversationResponse
+	30, // 65: n0x.assistant.v1.AssistantService.SendMessage:output_type -> n0x.assistant.v1.SendMessageResponse
+	34, // 66: n0x.assistant.v1.AssistantService.DismissProposal:output_type -> n0x.assistant.v1.DismissProposalResponse
+	32, // 67: n0x.assistant.v1.AssistantService.DeleteConversation:output_type -> n0x.assistant.v1.DeleteConversationResponse
+	36, // 68: n0x.assistant.v1.AssistantService.ReportProposalOutcome:output_type -> n0x.assistant.v1.ReportProposalOutcomeResponse
+	40, // 69: n0x.assistant.v1.AssistantService.SetAutonomyMode:output_type -> n0x.assistant.v1.SetAutonomyModeResponse
+	42, // 70: n0x.assistant.v1.AssistantService.WatchConversation:output_type -> n0x.assistant.v1.WatchConversationResponse
+	62, // [62:71] is the sub-list for method output_type
+	53, // [53:62] is the sub-list for method input_type
+	53, // [53:53] is the sub-list for extension type_name
+	53, // [53:53] is the sub-list for extension extendee
+	0,  // [0:53] is the sub-list for field type_name
 }
 
 func init() { file_n0x_assistant_v1_assistant_proto_init() }
@@ -3510,7 +3596,7 @@ func file_n0x_assistant_v1_assistant_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_assistant_v1_assistant_proto_rawDesc), len(file_n0x_assistant_v1_assistant_proto_rawDesc)),
-			NumEnums:      10,
+			NumEnums:      11,
 			NumMessages:   32,
 			NumExtensions: 0,
 			NumServices:   1,

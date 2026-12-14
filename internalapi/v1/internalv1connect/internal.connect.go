@@ -53,6 +53,15 @@ const (
 	// AuthorityServiceSyncAutonomyGrantProcedure is the procedure name of the AuthorityService's
 	// SyncAutonomyGrant RPC.
 	AuthorityServiceSyncAutonomyGrantProcedure = "/n0x.internal.v1.AuthorityService/SyncAutonomyGrant"
+	// AuthorityServicePullInitiativeConversationOutboxProcedure is the procedure name of the
+	// AuthorityService's PullInitiativeConversationOutbox RPC.
+	AuthorityServicePullInitiativeConversationOutboxProcedure = "/n0x.internal.v1.AuthorityService/PullInitiativeConversationOutbox"
+	// AuthorityServiceAckInitiativeConversationOutboxProcedure is the procedure name of the
+	// AuthorityService's AckInitiativeConversationOutbox RPC.
+	AuthorityServiceAckInitiativeConversationOutboxProcedure = "/n0x.internal.v1.AuthorityService/AckInitiativeConversationOutbox"
+	// AuthorityServiceCheckUserPermissionsProcedure is the procedure name of the AuthorityService's
+	// CheckUserPermissions RPC.
+	AuthorityServiceCheckUserPermissionsProcedure = "/n0x.internal.v1.AuthorityService/CheckUserPermissions"
 	// CatalogServiceConnectivityServicesProcedure is the procedure name of the CatalogService's
 	// ConnectivityServices RPC.
 	CatalogServiceConnectivityServicesProcedure = "/n0x.internal.v1.CatalogService/ConnectivityServices"
@@ -138,6 +147,27 @@ var (
 			Procedure:  AuthorityServiceSyncAutonomyGrantProcedure,
 		}
 	})
+	authorityServicePullInitiativeConversationOutboxSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_internal_v1_internal_proto.Services().ByName("AuthorityService").Methods().ByName("PullInitiativeConversationOutbox"),
+			Procedure:  AuthorityServicePullInitiativeConversationOutboxProcedure,
+		}
+	})
+	authorityServiceAckInitiativeConversationOutboxSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_internal_v1_internal_proto.Services().ByName("AuthorityService").Methods().ByName("AckInitiativeConversationOutbox"),
+			Procedure:  AuthorityServiceAckInitiativeConversationOutboxProcedure,
+		}
+	})
+	authorityServiceCheckUserPermissionsSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_internal_v1_internal_proto.Services().ByName("AuthorityService").Methods().ByName("CheckUserPermissions"),
+			Procedure:  AuthorityServiceCheckUserPermissionsProcedure,
+		}
+	})
 )
 
 // AuthorityServiceClient is a client for the n0x.internal.v1.AuthorityService service.
@@ -149,6 +179,9 @@ type AuthorityServiceClient interface {
 	Activate(context.Context, *v1.ActivateRequest) (*v1.ActivateResponse, error)
 	UpdateCommercial(context.Context, *v1.UpdateCommercialRequest) (*v1.UpdateCommercialResponse, error)
 	SyncAutonomyGrant(context.Context, *v1.SyncAutonomyGrantRequest) (*v1.SyncAutonomyGrantResponse, error)
+	PullInitiativeConversationOutbox(context.Context, *v1.PullInitiativeConversationOutboxRequest) (*v1.PullInitiativeConversationOutboxResponse, error)
+	AckInitiativeConversationOutbox(context.Context, *v1.AckInitiativeConversationOutboxRequest) (*v1.AckInitiativeConversationOutboxResponse, error)
+	CheckUserPermissions(context.Context, *v1.CheckUserPermissionsRequest) (*v1.CheckUserPermissionsResponse, error)
 }
 
 // NewAuthorityServiceClient constructs a client for the n0x.internal.v1.AuthorityService service.
@@ -166,6 +199,9 @@ type AuthorityServiceHandler interface {
 	Activate(context.Context, *v1.ActivateRequest) (*v1.ActivateResponse, error)
 	UpdateCommercial(context.Context, *v1.UpdateCommercialRequest) (*v1.UpdateCommercialResponse, error)
 	SyncAutonomyGrant(context.Context, *v1.SyncAutonomyGrantRequest) (*v1.SyncAutonomyGrantResponse, error)
+	PullInitiativeConversationOutbox(context.Context, *v1.PullInitiativeConversationOutboxRequest) (*v1.PullInitiativeConversationOutboxResponse, error)
+	AckInitiativeConversationOutbox(context.Context, *v1.AckInitiativeConversationOutboxRequest) (*v1.AckInitiativeConversationOutboxResponse, error)
+	CheckUserPermissions(context.Context, *v1.CheckUserPermissionsRequest) (*v1.CheckUserPermissionsResponse, error)
 }
 
 // RegisterAuthorityServiceHandler registers svc as the n0x.internal.v1.AuthorityService
@@ -180,6 +216,9 @@ func RegisterAuthorityServiceHandler(server *connect.Server, svc AuthorityServic
 		connect.Method{Spec: authorityServiceActivateSpec(), Handler: adapter.activate},
 		connect.Method{Spec: authorityServiceUpdateCommercialSpec(), Handler: adapter.updateCommercial},
 		connect.Method{Spec: authorityServiceSyncAutonomyGrantSpec(), Handler: adapter.syncAutonomyGrant},
+		connect.Method{Spec: authorityServicePullInitiativeConversationOutboxSpec(), Handler: adapter.pullInitiativeConversationOutbox},
+		connect.Method{Spec: authorityServiceAckInitiativeConversationOutboxSpec(), Handler: adapter.ackInitiativeConversationOutbox},
+		connect.Method{Spec: authorityServiceCheckUserPermissionsSpec(), Handler: adapter.checkUserPermissions},
 	)
 }
 
@@ -212,6 +251,18 @@ func (UnimplementedAuthorityServiceHandler) UpdateCommercial(context.Context, *v
 
 func (UnimplementedAuthorityServiceHandler) SyncAutonomyGrant(context.Context, *v1.SyncAutonomyGrantRequest) (*v1.SyncAutonomyGrantResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.internal.v1.AuthorityService.SyncAutonomyGrant is not implemented")
+}
+
+func (UnimplementedAuthorityServiceHandler) PullInitiativeConversationOutbox(context.Context, *v1.PullInitiativeConversationOutboxRequest) (*v1.PullInitiativeConversationOutboxResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.internal.v1.AuthorityService.PullInitiativeConversationOutbox is not implemented")
+}
+
+func (UnimplementedAuthorityServiceHandler) AckInitiativeConversationOutbox(context.Context, *v1.AckInitiativeConversationOutboxRequest) (*v1.AckInitiativeConversationOutboxResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.internal.v1.AuthorityService.AckInitiativeConversationOutbox is not implemented")
+}
+
+func (UnimplementedAuthorityServiceHandler) CheckUserPermissions(context.Context, *v1.CheckUserPermissionsRequest) (*v1.CheckUserPermissionsResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.internal.v1.AuthorityService.CheckUserPermissions is not implemented")
 }
 
 type authorityServiceClient struct {
@@ -269,6 +320,30 @@ func (c *authorityServiceClient) UpdateCommercial(ctx context.Context, req *v1.U
 func (c *authorityServiceClient) SyncAutonomyGrant(ctx context.Context, req *v1.SyncAutonomyGrantRequest) (*v1.SyncAutonomyGrantResponse, error) {
 	var res v1.SyncAutonomyGrantResponse
 	if err := c.client.CallUnary(ctx, authorityServiceSyncAutonomyGrantSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *authorityServiceClient) PullInitiativeConversationOutbox(ctx context.Context, req *v1.PullInitiativeConversationOutboxRequest) (*v1.PullInitiativeConversationOutboxResponse, error) {
+	var res v1.PullInitiativeConversationOutboxResponse
+	if err := c.client.CallUnary(ctx, authorityServicePullInitiativeConversationOutboxSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *authorityServiceClient) AckInitiativeConversationOutbox(ctx context.Context, req *v1.AckInitiativeConversationOutboxRequest) (*v1.AckInitiativeConversationOutboxResponse, error) {
+	var res v1.AckInitiativeConversationOutboxResponse
+	if err := c.client.CallUnary(ctx, authorityServiceAckInitiativeConversationOutboxSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *authorityServiceClient) CheckUserPermissions(ctx context.Context, req *v1.CheckUserPermissionsRequest) (*v1.CheckUserPermissionsResponse, error) {
+	var res v1.CheckUserPermissionsResponse
+	if err := c.client.CallUnary(ctx, authorityServiceCheckUserPermissionsSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -354,6 +429,42 @@ func (h authorityServiceHandler) syncAutonomyGrant(ctx context.Context, _ connec
 		return err
 	}
 	res, err := h.svc.SyncAutonomyGrant(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h authorityServiceHandler) pullInitiativeConversationOutbox(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.PullInitiativeConversationOutboxRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.PullInitiativeConversationOutbox(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h authorityServiceHandler) ackInitiativeConversationOutbox(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.AckInitiativeConversationOutboxRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.AckInitiativeConversationOutbox(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h authorityServiceHandler) checkUserPermissions(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.CheckUserPermissionsRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.CheckUserPermissions(ctx, &req)
 	if err != nil {
 		return err
 	}
@@ -859,6 +970,8 @@ var (
 
 // AssignmentsRuntimeServiceClient is a client for the n0x.internal.v1.AssignmentsRuntimeService
 // service.
+//
+// Deprecated: do not use.
 type AssignmentsRuntimeServiceClient interface {
 	// Una respuesta vacia significa que no hay trabajo pendiente.
 	ClaimAssignmentRun(context.Context, *v1.ClaimAssignmentRunRequest) (*v1.ClaimAssignmentRunResponse, error)
@@ -876,6 +989,8 @@ func NewAssignmentsRuntimeServiceClient(client *connect.Client) AssignmentsRunti
 
 // AssignmentsRuntimeServiceHandler is an implementation of the
 // n0x.internal.v1.AssignmentsRuntimeService service.
+//
+// Deprecated: do not use.
 type AssignmentsRuntimeServiceHandler interface {
 	// Una respuesta vacia significa que no hay trabajo pendiente.
 	ClaimAssignmentRun(context.Context, *v1.ClaimAssignmentRunRequest) (*v1.ClaimAssignmentRunResponse, error)
