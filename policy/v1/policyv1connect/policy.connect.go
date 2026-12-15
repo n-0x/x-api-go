@@ -263,6 +263,8 @@ type NetworkPolicyServiceClient interface {
 	CreateDraft(context.Context, *v1.CreateDraftRequest) (*v1.CreateDraftResponse, error)
 	PublishDraft(context.Context, *v1.PublishDraftRequest) (*v1.PublishDraftResponse, error)
 	DiscardDraft(context.Context, *v1.DiscardDraftRequest) (*v1.DiscardDraftResponse, error)
+	// Auto-apply under AUTO_SAFE is permitted ONLY when Compare(current, target)
+	// contains strictly REVISION_OBJECT_TYPE_POLICY changes at runtime (M2).
 	Revert(context.Context, *v1.RevertRequest) (*v1.RevertResponse, error)
 	Compare(context.Context, *v1.CompareRequest) (*v1.CompareResponse, error)
 	SimulatePolicy(context.Context, *v1.SimulatePolicyRequest) (*v1.SimulatePolicyResponse, error)
@@ -319,6 +321,8 @@ type NetworkPolicyServiceHandler interface {
 	CreateDraft(context.Context, *v1.CreateDraftRequest) (*v1.CreateDraftResponse, error)
 	PublishDraft(context.Context, *v1.PublishDraftRequest) (*v1.PublishDraftResponse, error)
 	DiscardDraft(context.Context, *v1.DiscardDraftRequest) (*v1.DiscardDraftResponse, error)
+	// Auto-apply under AUTO_SAFE is permitted ONLY when Compare(current, target)
+	// contains strictly REVISION_OBJECT_TYPE_POLICY changes at runtime (M2).
 	Revert(context.Context, *v1.RevertRequest) (*v1.RevertResponse, error)
 	Compare(context.Context, *v1.CompareRequest) (*v1.CompareResponse, error)
 	SimulatePolicy(context.Context, *v1.SimulatePolicyRequest) (*v1.SimulatePolicyResponse, error)

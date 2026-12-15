@@ -276,6 +276,61 @@ func (RevisionAuthorKind) EnumDescriptor() ([]byte, []int) {
 	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{4}
 }
 
+type RevisionOriginKind int32
+
+const (
+	RevisionOriginKind_REVISION_ORIGIN_KIND_UNSPECIFIED   RevisionOriginKind = 0
+	RevisionOriginKind_REVISION_ORIGIN_KIND_PRIVATE_CHAT  RevisionOriginKind = 1
+	RevisionOriginKind_REVISION_ORIGIN_KIND_SHARED_THREAD RevisionOriginKind = 2
+	RevisionOriginKind_REVISION_ORIGIN_KIND_DIRECTIVE     RevisionOriginKind = 3
+	RevisionOriginKind_REVISION_ORIGIN_KIND_INBOX         RevisionOriginKind = 4
+)
+
+// Enum value maps for RevisionOriginKind.
+var (
+	RevisionOriginKind_name = map[int32]string{
+		0: "REVISION_ORIGIN_KIND_UNSPECIFIED",
+		1: "REVISION_ORIGIN_KIND_PRIVATE_CHAT",
+		2: "REVISION_ORIGIN_KIND_SHARED_THREAD",
+		3: "REVISION_ORIGIN_KIND_DIRECTIVE",
+		4: "REVISION_ORIGIN_KIND_INBOX",
+	}
+	RevisionOriginKind_value = map[string]int32{
+		"REVISION_ORIGIN_KIND_UNSPECIFIED":   0,
+		"REVISION_ORIGIN_KIND_PRIVATE_CHAT":  1,
+		"REVISION_ORIGIN_KIND_SHARED_THREAD": 2,
+		"REVISION_ORIGIN_KIND_DIRECTIVE":     3,
+		"REVISION_ORIGIN_KIND_INBOX":         4,
+	}
+)
+
+func (x RevisionOriginKind) Enum() *RevisionOriginKind {
+	p := new(RevisionOriginKind)
+	*p = x
+	return p
+}
+
+func (x RevisionOriginKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RevisionOriginKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_n0x_policy_v1_policy_proto_enumTypes[5].Descriptor()
+}
+
+func (RevisionOriginKind) Type() protoreflect.EnumType {
+	return &file_n0x_policy_v1_policy_proto_enumTypes[5]
+}
+
+func (x RevisionOriginKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RevisionOriginKind.Descriptor instead.
+func (RevisionOriginKind) EnumDescriptor() ([]byte, []int) {
+	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{5}
+}
+
 type RevisionObjectType int32
 
 const (
@@ -286,7 +341,7 @@ const (
 	RevisionObjectType_REVISION_OBJECT_TYPE_GROUP           RevisionObjectType = 4
 	RevisionObjectType_REVISION_OBJECT_TYPE_IDENTITY        RevisionObjectType = 5
 	RevisionObjectType_REVISION_OBJECT_TYPE_TENANT_SETTINGS RevisionObjectType = 6
-	RevisionObjectType_REVISION_OBJECT_TYPE_ASSIGNMENTS     RevisionObjectType = 7
+	RevisionObjectType_REVISION_OBJECT_TYPE_AGENT_DIRECTIVE RevisionObjectType = 8
 )
 
 // Enum value maps for RevisionObjectType.
@@ -299,7 +354,7 @@ var (
 		4: "REVISION_OBJECT_TYPE_GROUP",
 		5: "REVISION_OBJECT_TYPE_IDENTITY",
 		6: "REVISION_OBJECT_TYPE_TENANT_SETTINGS",
-		7: "REVISION_OBJECT_TYPE_ASSIGNMENTS",
+		8: "REVISION_OBJECT_TYPE_AGENT_DIRECTIVE",
 	}
 	RevisionObjectType_value = map[string]int32{
 		"REVISION_OBJECT_TYPE_UNSPECIFIED":     0,
@@ -309,7 +364,7 @@ var (
 		"REVISION_OBJECT_TYPE_GROUP":           4,
 		"REVISION_OBJECT_TYPE_IDENTITY":        5,
 		"REVISION_OBJECT_TYPE_TENANT_SETTINGS": 6,
-		"REVISION_OBJECT_TYPE_ASSIGNMENTS":     7,
+		"REVISION_OBJECT_TYPE_AGENT_DIRECTIVE": 8,
 	}
 )
 
@@ -324,11 +379,11 @@ func (x RevisionObjectType) String() string {
 }
 
 func (RevisionObjectType) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_policy_v1_policy_proto_enumTypes[5].Descriptor()
+	return file_n0x_policy_v1_policy_proto_enumTypes[6].Descriptor()
 }
 
 func (RevisionObjectType) Type() protoreflect.EnumType {
-	return &file_n0x_policy_v1_policy_proto_enumTypes[5]
+	return &file_n0x_policy_v1_policy_proto_enumTypes[6]
 }
 
 func (x RevisionObjectType) Number() protoreflect.EnumNumber {
@@ -337,7 +392,7 @@ func (x RevisionObjectType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RevisionObjectType.Descriptor instead.
 func (RevisionObjectType) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{5}
+	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{6}
 }
 
 type RevisionChangeKind int32
@@ -376,11 +431,11 @@ func (x RevisionChangeKind) String() string {
 }
 
 func (RevisionChangeKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_policy_v1_policy_proto_enumTypes[6].Descriptor()
+	return file_n0x_policy_v1_policy_proto_enumTypes[7].Descriptor()
 }
 
 func (RevisionChangeKind) Type() protoreflect.EnumType {
-	return &file_n0x_policy_v1_policy_proto_enumTypes[6]
+	return &file_n0x_policy_v1_policy_proto_enumTypes[7]
 }
 
 func (x RevisionChangeKind) Number() protoreflect.EnumNumber {
@@ -389,7 +444,7 @@ func (x RevisionChangeKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RevisionChangeKind.Descriptor instead.
 func (RevisionChangeKind) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{6}
+	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{7}
 }
 
 type EnforcementPointKind int32
@@ -428,11 +483,11 @@ func (x EnforcementPointKind) String() string {
 }
 
 func (EnforcementPointKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_policy_v1_policy_proto_enumTypes[7].Descriptor()
+	return file_n0x_policy_v1_policy_proto_enumTypes[8].Descriptor()
 }
 
 func (EnforcementPointKind) Type() protoreflect.EnumType {
-	return &file_n0x_policy_v1_policy_proto_enumTypes[7]
+	return &file_n0x_policy_v1_policy_proto_enumTypes[8]
 }
 
 func (x EnforcementPointKind) Number() protoreflect.EnumNumber {
@@ -441,7 +496,7 @@ func (x EnforcementPointKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use EnforcementPointKind.Descriptor instead.
 func (EnforcementPointKind) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{7}
+	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{8}
 }
 
 type EnforcementStatus int32
@@ -480,11 +535,11 @@ func (x EnforcementStatus) String() string {
 }
 
 func (EnforcementStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_policy_v1_policy_proto_enumTypes[8].Descriptor()
+	return file_n0x_policy_v1_policy_proto_enumTypes[9].Descriptor()
 }
 
 func (EnforcementStatus) Type() protoreflect.EnumType {
-	return &file_n0x_policy_v1_policy_proto_enumTypes[8]
+	return &file_n0x_policy_v1_policy_proto_enumTypes[9]
 }
 
 func (x EnforcementStatus) Number() protoreflect.EnumNumber {
@@ -493,7 +548,7 @@ func (x EnforcementStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use EnforcementStatus.Descriptor instead.
 func (EnforcementStatus) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{8}
+	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{9}
 }
 
 type RevisionState int32
@@ -538,11 +593,11 @@ func (x RevisionState) String() string {
 }
 
 func (RevisionState) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_policy_v1_policy_proto_enumTypes[9].Descriptor()
+	return file_n0x_policy_v1_policy_proto_enumTypes[10].Descriptor()
 }
 
 func (RevisionState) Type() protoreflect.EnumType {
-	return &file_n0x_policy_v1_policy_proto_enumTypes[9]
+	return &file_n0x_policy_v1_policy_proto_enumTypes[10]
 }
 
 func (x RevisionState) Number() protoreflect.EnumNumber {
@@ -551,7 +606,7 @@ func (x RevisionState) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RevisionState.Descriptor instead.
 func (RevisionState) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{9}
+	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{10}
 }
 
 type PolicyWarningCode int32
@@ -602,11 +657,11 @@ func (x PolicyWarningCode) String() string {
 }
 
 func (PolicyWarningCode) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_policy_v1_policy_proto_enumTypes[10].Descriptor()
+	return file_n0x_policy_v1_policy_proto_enumTypes[11].Descriptor()
 }
 
 func (PolicyWarningCode) Type() protoreflect.EnumType {
-	return &file_n0x_policy_v1_policy_proto_enumTypes[10]
+	return &file_n0x_policy_v1_policy_proto_enumTypes[11]
 }
 
 func (x PolicyWarningCode) Number() protoreflect.EnumNumber {
@@ -615,7 +670,7 @@ func (x PolicyWarningCode) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PolicyWarningCode.Descriptor instead.
 func (PolicyWarningCode) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{10}
+	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{11}
 }
 
 type AccessMechanism int32
@@ -660,11 +715,11 @@ func (x AccessMechanism) String() string {
 }
 
 func (AccessMechanism) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_policy_v1_policy_proto_enumTypes[11].Descriptor()
+	return file_n0x_policy_v1_policy_proto_enumTypes[12].Descriptor()
 }
 
 func (AccessMechanism) Type() protoreflect.EnumType {
-	return &file_n0x_policy_v1_policy_proto_enumTypes[11]
+	return &file_n0x_policy_v1_policy_proto_enumTypes[12]
 }
 
 func (x AccessMechanism) Number() protoreflect.EnumNumber {
@@ -673,7 +728,7 @@ func (x AccessMechanism) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AccessMechanism.Descriptor instead.
 func (AccessMechanism) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{11}
+	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{12}
 }
 
 type AccessMissingReason int32
@@ -747,11 +802,11 @@ func (x AccessMissingReason) String() string {
 }
 
 func (AccessMissingReason) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_policy_v1_policy_proto_enumTypes[12].Descriptor()
+	return file_n0x_policy_v1_policy_proto_enumTypes[13].Descriptor()
 }
 
 func (AccessMissingReason) Type() protoreflect.EnumType {
-	return &file_n0x_policy_v1_policy_proto_enumTypes[12]
+	return &file_n0x_policy_v1_policy_proto_enumTypes[13]
 }
 
 func (x AccessMissingReason) Number() protoreflect.EnumNumber {
@@ -760,7 +815,7 @@ func (x AccessMissingReason) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AccessMissingReason.Descriptor instead.
 func (AccessMissingReason) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{12}
+	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{13}
 }
 
 type ExpectedVerdict int32
@@ -796,11 +851,11 @@ func (x ExpectedVerdict) String() string {
 }
 
 func (ExpectedVerdict) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_policy_v1_policy_proto_enumTypes[13].Descriptor()
+	return file_n0x_policy_v1_policy_proto_enumTypes[14].Descriptor()
 }
 
 func (ExpectedVerdict) Type() protoreflect.EnumType {
-	return &file_n0x_policy_v1_policy_proto_enumTypes[13]
+	return &file_n0x_policy_v1_policy_proto_enumTypes[14]
 }
 
 func (x ExpectedVerdict) Number() protoreflect.EnumNumber {
@@ -809,7 +864,7 @@ func (x ExpectedVerdict) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ExpectedVerdict.Descriptor instead.
 func (ExpectedVerdict) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{13}
+	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{14}
 }
 
 type SynthesisStrategy int32
@@ -845,11 +900,11 @@ func (x SynthesisStrategy) String() string {
 }
 
 func (SynthesisStrategy) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_policy_v1_policy_proto_enumTypes[14].Descriptor()
+	return file_n0x_policy_v1_policy_proto_enumTypes[15].Descriptor()
 }
 
 func (SynthesisStrategy) Type() protoreflect.EnumType {
-	return &file_n0x_policy_v1_policy_proto_enumTypes[14]
+	return &file_n0x_policy_v1_policy_proto_enumTypes[15]
 }
 
 func (x SynthesisStrategy) Number() protoreflect.EnumNumber {
@@ -858,7 +913,7 @@ func (x SynthesisStrategy) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SynthesisStrategy.Descriptor instead.
 func (SynthesisStrategy) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{14}
+	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{15}
 }
 
 type SynthesisConflictCode int32
@@ -907,11 +962,11 @@ func (x SynthesisConflictCode) String() string {
 }
 
 func (SynthesisConflictCode) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_policy_v1_policy_proto_enumTypes[15].Descriptor()
+	return file_n0x_policy_v1_policy_proto_enumTypes[16].Descriptor()
 }
 
 func (SynthesisConflictCode) Type() protoreflect.EnumType {
-	return &file_n0x_policy_v1_policy_proto_enumTypes[15]
+	return &file_n0x_policy_v1_policy_proto_enumTypes[16]
 }
 
 func (x SynthesisConflictCode) Number() protoreflect.EnumNumber {
@@ -920,7 +975,7 @@ func (x SynthesisConflictCode) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SynthesisConflictCode.Descriptor instead.
 func (SynthesisConflictCode) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{15}
+	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{16}
 }
 
 type ConnectivityProbeVerdict int32
@@ -959,11 +1014,11 @@ func (x ConnectivityProbeVerdict) String() string {
 }
 
 func (ConnectivityProbeVerdict) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_policy_v1_policy_proto_enumTypes[16].Descriptor()
+	return file_n0x_policy_v1_policy_proto_enumTypes[17].Descriptor()
 }
 
 func (ConnectivityProbeVerdict) Type() protoreflect.EnumType {
-	return &file_n0x_policy_v1_policy_proto_enumTypes[16]
+	return &file_n0x_policy_v1_policy_proto_enumTypes[17]
 }
 
 func (x ConnectivityProbeVerdict) Number() protoreflect.EnumNumber {
@@ -972,7 +1027,7 @@ func (x ConnectivityProbeVerdict) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ConnectivityProbeVerdict.Descriptor instead.
 func (ConnectivityProbeVerdict) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{16}
+	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{17}
 }
 
 type PairFlowVerdict int32
@@ -1011,11 +1066,11 @@ func (x PairFlowVerdict) String() string {
 }
 
 func (PairFlowVerdict) Descriptor() protoreflect.EnumDescriptor {
-	return file_n0x_policy_v1_policy_proto_enumTypes[17].Descriptor()
+	return file_n0x_policy_v1_policy_proto_enumTypes[18].Descriptor()
 }
 
 func (PairFlowVerdict) Type() protoreflect.EnumType {
-	return &file_n0x_policy_v1_policy_proto_enumTypes[17]
+	return &file_n0x_policy_v1_policy_proto_enumTypes[18]
 }
 
 func (x PairFlowVerdict) Number() protoreflect.EnumNumber {
@@ -1024,7 +1079,7 @@ func (x PairFlowVerdict) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PairFlowVerdict.Descriptor instead.
 func (PairFlowVerdict) EnumDescriptor() ([]byte, []int) {
-	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{17}
+	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{18}
 }
 
 type PortRange struct {
@@ -1995,17 +2050,23 @@ func (x *RevisionAuthor) GetKind() RevisionAuthorKind {
 	return RevisionAuthorKind_REVISION_AUTHOR_KIND_UNSPECIFIED
 }
 
+// Structured attribution for agent-originated revisions. Private thread IDs,
+// turn IDs, and untrusted chat narratives are strictly forbidden here (M4);
+// use opaque action_id + AgentChatService.ResolveActionOrigin for owner lookup.
 type RevisionOrigin struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	InstanceId       string                 `protobuf:"bytes,1,opt,name=instance_id,json=instanceId,proto3" json:"instance_id,omitempty"`
-	RunId            string                 `protobuf:"bytes,2,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
-	StepId           string                 `protobuf:"bytes,3,opt,name=step_id,json=stepId,proto3" json:"step_id,omitempty"`
-	RecommendationId string                 `protobuf:"bytes,4,opt,name=recommendation_id,json=recommendationId,proto3" json:"recommendation_id,omitempty"`
-	ConversationId   string                 `protobuf:"bytes,5,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
-	TurnId           string                 `protobuf:"bytes,6,opt,name=turn_id,json=turnId,proto3" json:"turn_id,omitempty"`
-	AutonomyGrantId  string                 `protobuf:"bytes,7,opt,name=autonomy_grant_id,json=autonomyGrantId,proto3" json:"autonomy_grant_id,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	ActionId              string                 `protobuf:"bytes,8,opt,name=action_id,json=actionId,proto3" json:"action_id,omitempty"`
+	ReceiptId             string                 `protobuf:"bytes,9,opt,name=receipt_id,json=receiptId,proto3" json:"receipt_id,omitempty"`
+	ProposalId            string                 `protobuf:"bytes,10,opt,name=proposal_id,json=proposalId,proto3" json:"proposal_id,omitempty"`
+	DirectiveId           string                 `protobuf:"bytes,11,opt,name=directive_id,json=directiveId,proto3" json:"directive_id,omitempty"`
+	DirectiveVersion      uint64                 `protobuf:"varint,12,opt,name=directive_version,json=directiveVersion,proto3" json:"directive_version,omitempty"`
+	ActivityId            string                 `protobuf:"bytes,13,opt,name=activity_id,json=activityId,proto3" json:"activity_id,omitempty"`
+	ActionProfileId       string                 `protobuf:"bytes,14,opt,name=action_profile_id,json=actionProfileId,proto3" json:"action_profile_id,omitempty"`
+	ActionProfileVersion  uint64                 `protobuf:"varint,15,opt,name=action_profile_version,json=actionProfileVersion,proto3" json:"action_profile_version,omitempty"`
+	AccountableIdentityId string                 `protobuf:"bytes,16,opt,name=accountable_identity_id,json=accountableIdentityId,proto3" json:"accountable_identity_id,omitempty"`
+	OriginKind            RevisionOriginKind     `protobuf:"varint,17,opt,name=origin_kind,json=originKind,proto3,enum=n0x.policy.v1.RevisionOriginKind" json:"origin_kind,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
 }
 
 func (x *RevisionOrigin) Reset() {
@@ -2038,53 +2099,74 @@ func (*RevisionOrigin) Descriptor() ([]byte, []int) {
 	return file_n0x_policy_v1_policy_proto_rawDescGZIP(), []int{13}
 }
 
-func (x *RevisionOrigin) GetInstanceId() string {
+func (x *RevisionOrigin) GetActionId() string {
 	if x != nil {
-		return x.InstanceId
+		return x.ActionId
 	}
 	return ""
 }
 
-func (x *RevisionOrigin) GetRunId() string {
+func (x *RevisionOrigin) GetReceiptId() string {
 	if x != nil {
-		return x.RunId
+		return x.ReceiptId
 	}
 	return ""
 }
 
-func (x *RevisionOrigin) GetStepId() string {
+func (x *RevisionOrigin) GetProposalId() string {
 	if x != nil {
-		return x.StepId
+		return x.ProposalId
 	}
 	return ""
 }
 
-func (x *RevisionOrigin) GetRecommendationId() string {
+func (x *RevisionOrigin) GetDirectiveId() string {
 	if x != nil {
-		return x.RecommendationId
+		return x.DirectiveId
 	}
 	return ""
 }
 
-func (x *RevisionOrigin) GetConversationId() string {
+func (x *RevisionOrigin) GetDirectiveVersion() uint64 {
 	if x != nil {
-		return x.ConversationId
+		return x.DirectiveVersion
+	}
+	return 0
+}
+
+func (x *RevisionOrigin) GetActivityId() string {
+	if x != nil {
+		return x.ActivityId
 	}
 	return ""
 }
 
-func (x *RevisionOrigin) GetTurnId() string {
+func (x *RevisionOrigin) GetActionProfileId() string {
 	if x != nil {
-		return x.TurnId
+		return x.ActionProfileId
 	}
 	return ""
 }
 
-func (x *RevisionOrigin) GetAutonomyGrantId() string {
+func (x *RevisionOrigin) GetActionProfileVersion() uint64 {
 	if x != nil {
-		return x.AutonomyGrantId
+		return x.ActionProfileVersion
+	}
+	return 0
+}
+
+func (x *RevisionOrigin) GetAccountableIdentityId() string {
+	if x != nil {
+		return x.AccountableIdentityId
 	}
 	return ""
+}
+
+func (x *RevisionOrigin) GetOriginKind() RevisionOriginKind {
+	if x != nil {
+		return x.OriginKind
+	}
+	return RevisionOriginKind_REVISION_ORIGIN_KIND_UNSPECIFIED
 }
 
 type RevisionChange struct {
@@ -6132,8 +6214,10 @@ type SimulatePolicyResponse struct {
 	FailedTests          []*PolicyTestFailure      `protobuf:"bytes,3,rep,name=failed_tests,json=failedTests,proto3" json:"failed_tests,omitempty"`
 	Warnings             []*PolicyWarning          `protobuf:"bytes,4,rep,name=warnings,proto3" json:"warnings,omitempty"`
 	LayerRecommendations []*LayerRecommendation    `protobuf:"bytes,5,rep,name=layer_recommendations,json=layerRecommendations,proto3" json:"layer_recommendations,omitempty"`
-	unknownFields        protoimpl.UnknownFields
-	sizeCache            protoimpl.SizeCache
+	// Widening blast-radius report computed over candidate_overlay (M1).
+	BlastRadius   *BlastRadiusReport `protobuf:"bytes,6,opt,name=blast_radius,json=blastRadius,proto3" json:"blast_radius,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SimulatePolicyResponse) Reset() {
@@ -6197,6 +6281,13 @@ func (x *SimulatePolicyResponse) GetWarnings() []*PolicyWarning {
 func (x *SimulatePolicyResponse) GetLayerRecommendations() []*LayerRecommendation {
 	if x != nil {
 		return x.LayerRecommendations
+	}
+	return nil
+}
+
+func (x *SimulatePolicyResponse) GetBlastRadius() *BlastRadiusReport {
+	if x != nil {
+		return x.BlastRadius
 	}
 	return nil
 }
@@ -7516,16 +7607,23 @@ const file_n0x_policy_v1_policy_proto_rawDesc = "" +
 	"\x0eRevisionAuthor\x12\x1f\n" +
 	"\videntity_id\x18\x01 \x01(\tR\n" +
 	"identityId\x125\n" +
-	"\x04kind\x18\x02 \x01(\x0e2!.n0x.policy.v1.RevisionAuthorKindR\x04kind\"\xfc\x01\n" +
-	"\x0eRevisionOrigin\x12\x1f\n" +
-	"\vinstance_id\x18\x01 \x01(\tR\n" +
-	"instanceId\x12\x15\n" +
-	"\x06run_id\x18\x02 \x01(\tR\x05runId\x12\x17\n" +
-	"\astep_id\x18\x03 \x01(\tR\x06stepId\x12+\n" +
-	"\x11recommendation_id\x18\x04 \x01(\tR\x10recommendationId\x12'\n" +
-	"\x0fconversation_id\x18\x05 \x01(\tR\x0econversationId\x12\x17\n" +
-	"\aturn_id\x18\x06 \x01(\tR\x06turnId\x12*\n" +
-	"\x11autonomy_grant_id\x18\a \x01(\tR\x0fautonomyGrantId\"\xea\x03\n" +
+	"\x04kind\x18\x02 \x01(\x0e2!.n0x.policy.v1.RevisionAuthorKindR\x04kind\"\xc4\x04\n" +
+	"\x0eRevisionOrigin\x12\x1b\n" +
+	"\taction_id\x18\b \x01(\tR\bactionId\x12\x1d\n" +
+	"\n" +
+	"receipt_id\x18\t \x01(\tR\treceiptId\x12\x1f\n" +
+	"\vproposal_id\x18\n" +
+	" \x01(\tR\n" +
+	"proposalId\x12!\n" +
+	"\fdirective_id\x18\v \x01(\tR\vdirectiveId\x12+\n" +
+	"\x11directive_version\x18\f \x01(\x04R\x10directiveVersion\x12\x1f\n" +
+	"\vactivity_id\x18\r \x01(\tR\n" +
+	"activityId\x12*\n" +
+	"\x11action_profile_id\x18\x0e \x01(\tR\x0factionProfileId\x124\n" +
+	"\x16action_profile_version\x18\x0f \x01(\x04R\x14actionProfileVersion\x126\n" +
+	"\x17accountable_identity_id\x18\x10 \x01(\tR\x15accountableIdentityId\x12B\n" +
+	"\vorigin_kind\x18\x11 \x01(\x0e2!.n0x.policy.v1.RevisionOriginKindR\n" +
+	"originKindJ\x04\b\x01\x10\x02J\x04\b\x02\x10\x03J\x04\b\x03\x10\x04J\x04\b\x04\x10\x05J\x04\b\x05\x10\x06J\x04\b\x06\x10\aJ\x04\b\a\x10\bR\vinstance_idR\x06run_idR\astep_idR\x11recommendation_idR\x0fconversation_idR\aturn_idR\x11autonomy_grant_id\"\xea\x03\n" +
 	"\x0eRevisionChange\x12\x1b\n" +
 	"\tchange_id\x18\x01 \x01(\tR\bchangeId\x12B\n" +
 	"\vobject_type\x18\x02 \x01(\x0e2!.n0x.policy.v1.RevisionObjectTypeR\n" +
@@ -7892,13 +7990,14 @@ const file_n0x_policy_v1_policy_proto_rawDesc = "" +
 	"\x15draft_revision_number\x18\x04 \x01(\x04H\x00R\x13draftRevisionNumber\x88\x01\x01\x12I\n" +
 	"\x11candidate_overlay\x18\x05 \x01(\v2\x1c.n0x.policy.v1.PolicyOverlayR\x10candidateOverlay\x126\n" +
 	"\x17include_test_evaluation\x18\x06 \x01(\bR\x15includeTestEvaluationB\x18\n" +
-	"\x16_draft_revision_number\"\xda\x02\n" +
+	"\x16_draft_revision_number\"\x9f\x03\n" +
 	"\x16SimulatePolicyResponse\x12?\n" +
 	"\aresults\x18\x01 \x03(\v2%.n0x.policy.v1.PolicySimulationResultR\aresults\x12'\n" +
 	"\x0frevision_number\x18\x02 \x01(\x04R\x0erevisionNumber\x12C\n" +
 	"\ffailed_tests\x18\x03 \x03(\v2 .n0x.policy.v1.PolicyTestFailureR\vfailedTests\x128\n" +
 	"\bwarnings\x18\x04 \x03(\v2\x1c.n0x.policy.v1.PolicyWarningR\bwarnings\x12W\n" +
-	"\x15layer_recommendations\x18\x05 \x03(\v2\".n0x.policy.v1.LayerRecommendationR\x14layerRecommendations\"\xec\x03\n" +
+	"\x15layer_recommendations\x18\x05 \x03(\v2\".n0x.policy.v1.LayerRecommendationR\x14layerRecommendations\x12C\n" +
+	"\fblast_radius\x18\x06 \x01(\v2 .n0x.policy.v1.BlastRadiusReportR\vblastRadius\"\xec\x03\n" +
 	"\x1cSynthesizePolicyDraftRequest\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
@@ -8043,7 +8142,13 @@ const file_n0x_policy_v1_policy_proto_rawDesc = "" +
 	"\x12RevisionAuthorKind\x12$\n" +
 	" REVISION_AUTHOR_KIND_UNSPECIFIED\x10\x00\x12\x1f\n" +
 	"\x1bREVISION_AUTHOR_KIND_PERSON\x10\x01\x12(\n" +
-	"$REVISION_AUTHOR_KIND_SERVICE_ACCOUNT\x10\x02*\xb7\x02\n" +
+	"$REVISION_AUTHOR_KIND_SERVICE_ACCOUNT\x10\x02*\xcd\x01\n" +
+	"\x12RevisionOriginKind\x12$\n" +
+	" REVISION_ORIGIN_KIND_UNSPECIFIED\x10\x00\x12%\n" +
+	"!REVISION_ORIGIN_KIND_PRIVATE_CHAT\x10\x01\x12&\n" +
+	"\"REVISION_ORIGIN_KIND_SHARED_THREAD\x10\x02\x12\"\n" +
+	"\x1eREVISION_ORIGIN_KIND_DIRECTIVE\x10\x03\x12\x1e\n" +
+	"\x1aREVISION_ORIGIN_KIND_INBOX\x10\x04*\xe3\x02\n" +
 	"\x12RevisionObjectType\x12$\n" +
 	" REVISION_OBJECT_TYPE_UNSPECIFIED\x10\x00\x12\x1f\n" +
 	"\x1bREVISION_OBJECT_TYPE_POLICY\x10\x01\x12$\n" +
@@ -8051,8 +8156,8 @@ const file_n0x_policy_v1_policy_proto_rawDesc = "" +
 	"\x1dREVISION_OBJECT_TYPE_WORKLOAD\x10\x03\x12\x1e\n" +
 	"\x1aREVISION_OBJECT_TYPE_GROUP\x10\x04\x12!\n" +
 	"\x1dREVISION_OBJECT_TYPE_IDENTITY\x10\x05\x12(\n" +
-	"$REVISION_OBJECT_TYPE_TENANT_SETTINGS\x10\x06\x12$\n" +
-	" REVISION_OBJECT_TYPE_ASSIGNMENTS\x10\a*\x9e\x01\n" +
+	"$REVISION_OBJECT_TYPE_TENANT_SETTINGS\x10\x06\x12(\n" +
+	"$REVISION_OBJECT_TYPE_AGENT_DIRECTIVE\x10\b\"\x04\b\a\x10\a* REVISION_OBJECT_TYPE_ASSIGNMENTS*\x9e\x01\n" +
 	"\x12RevisionChangeKind\x12$\n" +
 	" REVISION_CHANGE_KIND_UNSPECIFIED\x10\x00\x12\x1e\n" +
 	"\x1aREVISION_CHANGE_KIND_ADDED\x10\x01\x12 \n" +
@@ -8133,26 +8238,26 @@ const file_n0x_policy_v1_policy_proto_rawDesc = "" +
 	"\x1dPAIR_FLOW_VERDICT_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\x19PAIR_FLOW_VERDICT_ALLOWED\x10\x01\x12\x1c\n" +
 	"\x18PAIR_FLOW_VERDICT_DENIED\x10\x02\x12)\n" +
-	"%PAIR_FLOW_VERDICT_NO_BASELINE_TRAFFIC\x10\x032\xea\x1e\n" +
+	"%PAIR_FLOW_VERDICT_NO_BASELINE_TRAFFIC\x10\x032\xfc\x1e\n" +
 	"\x14NetworkPolicyService\x12\xce\x01\n" +
 	"\fListPolicies\x12\".n0x.policy.v1.ListPoliciesRequest\x1a#.n0x.policy.v1.ListPoliciesResponse\"u\xb2\xe1\x18q\b\x01\x12\rpolicies.read\x1a^List network and guardrail policies, optionally filtered by effect or including an open draft.\x12\xb4\x01\n" +
-	"\tGetPolicy\x12\x1f.n0x.policy.v1.GetPolicyRequest\x1a .n0x.policy.v1.GetPolicyResponse\"d\xb2\xe1\x18`\b\x01\x12\rpolicies.read\x1aMGet one network or guardrail policy with its rules, selectors and conditions.\x12\xca\x01\n" +
-	"\fCreatePolicy\x12\".n0x.policy.v1.CreatePolicyRequest\x1a#.n0x.policy.v1.CreatePolicyResponse\"q\xb2\xe1\x18m\b\x02\x12\x0epolicies.write\x1aYCreate an allow network policy or deny guardrail governing traffic to nodes or workloads.\x12\xc7\x01\n" +
-	"\fUpdatePolicy\x12\".n0x.policy.v1.UpdatePolicyRequest\x1a#.n0x.policy.v1.UpdatePolicyResponse\"n\xb2\xe1\x18j\b\x02\x12\x0epolicies.write\x1aVUpdate an existing network or guardrail policy, its selectors, services or conditions.\x12\xb3\x01\n" +
-	"\fRemovePolicy\x12\".n0x.policy.v1.RemovePolicyRequest\x1a#.n0x.policy.v1.RemovePolicyResponse\"Z\xb2\xe1\x18V\b\x02\x12\x0epolicies.write\x1aBRemove a network or guardrail policy so its rules no longer apply.\x12\xda\x01\n" +
-	"\x10ApplyPolicyBatch\x12&.n0x.policy.v1.ApplyPolicyBatchRequest\x1a'.n0x.policy.v1.ApplyPolicyBatchResponse\"u\xb2\xe1\x18q\b\x02\x12\x0epolicies.write\x1a]Atomically upsert and remove multiple network or guardrail policies in one revision or draft.\x12\x84\x01\n" +
+	"\tGetPolicy\x12\x1f.n0x.policy.v1.GetPolicyRequest\x1a .n0x.policy.v1.GetPolicyResponse\"d\xb2\xe1\x18`\b\x01\x12\rpolicies.read\x1aMGet one network or guardrail policy with its rules, selectors and conditions.\x12\xcc\x01\n" +
+	"\fCreatePolicy\x12\".n0x.policy.v1.CreatePolicyRequest\x1a#.n0x.policy.v1.CreatePolicyResponse\"s\xb2\xe1\x18o\b\x02\x12\x0epolicies.write\x1aYCreate an allow network policy or deny guardrail governing traffic to nodes or workloads. \x01\x12\xc9\x01\n" +
+	"\fUpdatePolicy\x12\".n0x.policy.v1.UpdatePolicyRequest\x1a#.n0x.policy.v1.UpdatePolicyResponse\"p\xb2\xe1\x18l\b\x02\x12\x0epolicies.write\x1aVUpdate an existing network or guardrail policy, its selectors, services or conditions. \x01\x12\xb5\x01\n" +
+	"\fRemovePolicy\x12\".n0x.policy.v1.RemovePolicyRequest\x1a#.n0x.policy.v1.RemovePolicyResponse\"\\\xb2\xe1\x18X\b\x02\x12\x0epolicies.write\x1aBRemove a network or guardrail policy so its rules no longer apply. \x01\x12\xdc\x01\n" +
+	"\x10ApplyPolicyBatch\x12&.n0x.policy.v1.ApplyPolicyBatchRequest\x1a'.n0x.policy.v1.ApplyPolicyBatchResponse\"w\xb2\xe1\x18s\b\x02\x12\x0epolicies.write\x1a]Atomically upsert and remove multiple network or guardrail policies in one revision or draft. \x01\x12\x84\x01\n" +
 	"\x13SetPolicyProtection\x12).n0x.policy.v1.SetPolicyProtectionRequest\x1a*.n0x.policy.v1.SetPolicyProtectionResponse\"\x16\xb2\xe1\x18\x12\b\x04\x12\x0epolicies.write\x12\xd0\x01\n" +
 	"\rListRevisions\x12#.n0x.policy.v1.ListRevisionsRequest\x1a$.n0x.policy.v1.ListRevisionsResponse\"t\xb2\xe1\x18p\b\x01\x12\rpolicies.read\x1a]List configuration revisions, drafts and published changes with author and enforcement state.\x12\xc3\x01\n" +
-	"\vGetRevision\x12!.n0x.policy.v1.GetRevisionRequest\x1a\".n0x.policy.v1.GetRevisionResponse\"m\xb2\xe1\x18i\b\x01\x12\rpolicies.read\x1aVGet one revision with its changes, warnings and enforcement status per node and proxy.\x12\x9f\x01\n" +
-	"\vCreateDraft\x12!.n0x.policy.v1.CreateDraftRequest\x1a\".n0x.policy.v1.CreateDraftResponse\"I\xb2\xe1\x18E\b\x03\x12\x0epolicies.write\x1a1Create a candidate network policy draft revision.\x12o\n" +
-	"\fPublishDraft\x12\".n0x.policy.v1.PublishDraftRequest\x1a#.n0x.policy.v1.PublishDraftResponse\"\x16\xb2\xe1\x18\x12\b\x04\x12\x0epolicies.write\x12\xa7\x01\n" +
-	"\fDiscardDraft\x12\".n0x.policy.v1.DiscardDraftRequest\x1a#.n0x.policy.v1.DiscardDraftResponse\"N\xb2\xe1\x18J\b\x02\x12\x0epolicies.write\x1a6Discard pending changes in the candidate policy draft.\x12\x98\x01\n" +
-	"\x06Revert\x12\x1c.n0x.policy.v1.RevertRequest\x1a\x1d.n0x.policy.v1.RevertResponse\"Q\xb2\xe1\x18M\b\x02\x12\x0epolicies.write\x1a9Stage a candidate policy revert from an earlier revision.\x12\xb4\x01\n" +
+	"\vGetRevision\x12!.n0x.policy.v1.GetRevisionRequest\x1a\".n0x.policy.v1.GetRevisionResponse\"m\xb2\xe1\x18i\b\x01\x12\rpolicies.read\x1aVGet one revision with its changes, warnings and enforcement status per node and proxy.\x12\xa1\x01\n" +
+	"\vCreateDraft\x12!.n0x.policy.v1.CreateDraftRequest\x1a\".n0x.policy.v1.CreateDraftResponse\"K\xb2\xe1\x18G\b\x03\x12\x0epolicies.write\x1a1Create a candidate network policy draft revision. \x02\x12o\n" +
+	"\fPublishDraft\x12\".n0x.policy.v1.PublishDraftRequest\x1a#.n0x.policy.v1.PublishDraftResponse\"\x16\xb2\xe1\x18\x12\b\x04\x12\x0epolicies.write\x12\xa9\x01\n" +
+	"\fDiscardDraft\x12\".n0x.policy.v1.DiscardDraftRequest\x1a#.n0x.policy.v1.DiscardDraftResponse\"P\xb2\xe1\x18L\b\x02\x12\x0epolicies.write\x1a6Discard pending changes in the candidate policy draft. \x03\x12\x9a\x01\n" +
+	"\x06Revert\x12\x1c.n0x.policy.v1.RevertRequest\x1a\x1d.n0x.policy.v1.RevertResponse\"S\xb2\xe1\x18O\b\x02\x12\x0epolicies.write\x1a9Stage a candidate policy revert from an earlier revision. \x01\x12\xb4\x01\n" +
 	"\aCompare\x12\x1d.n0x.policy.v1.CompareRequest\x1a\x1e.n0x.policy.v1.CompareResponse\"j\xb2\xe1\x18f\b\x01\x12\rpolicies.read\x1aSCompare two revisions and list what policies, labels or tests changed between them.\x12\xcc\x01\n" +
-	"\x0eSimulatePolicy\x12$.n0x.policy.v1.SimulatePolicyRequest\x1a%.n0x.policy.v1.SimulatePolicyResponse\"m\xb2\xe1\x18i\b\x01\x12\rpolicies.read\x1aVSimulate one or more connectivity probes against compiled published or draft policies.\x12\xcd\x01\n" +
-	"\x15SynthesizePolicyDraft\x12+.n0x.policy.v1.SynthesizePolicyDraftRequest\x1a,.n0x.policy.v1.SynthesizePolicyDraftResponse\"Y\xb2\xe1\x18U\b\x02\x12\x0epolicies.write\x1aASynthesize candidate policy draft rules from connectivity probes.\x12\xc3\x01\n" +
-	"\x0fListPolicyTests\x12%.n0x.policy.v1.ListPolicyTestsRequest\x1a&.n0x.policy.v1.ListPolicyTestsResponse\"a\xb2\xe1\x18]\b\x01\x12\rpolicies.read\x1aJList persistent policy test assertions enforced before publishing changes.\x12\xcb\x01\n" +
-	"\x10CreatePolicyTest\x12&.n0x.policy.v1.CreatePolicyTestRequest\x1a'.n0x.policy.v1.CreatePolicyTestResponse\"f\xb2\xe1\x18b\b\x02\x12\x0epolicies.write\x1aNAdd a persistent allow or deny test assertion to the tenant policy test suite.\x12{\n" +
+	"\x0eSimulatePolicy\x12$.n0x.policy.v1.SimulatePolicyRequest\x1a%.n0x.policy.v1.SimulatePolicyResponse\"m\xb2\xe1\x18i\b\x01\x12\rpolicies.read\x1aVSimulate one or more connectivity probes against compiled published or draft policies.\x12\xcf\x01\n" +
+	"\x15SynthesizePolicyDraft\x12+.n0x.policy.v1.SynthesizePolicyDraftRequest\x1a,.n0x.policy.v1.SynthesizePolicyDraftResponse\"[\xb2\xe1\x18W\b\x02\x12\x0epolicies.write\x1aASynthesize candidate policy draft rules from connectivity probes. \x02\x12\xc3\x01\n" +
+	"\x0fListPolicyTests\x12%.n0x.policy.v1.ListPolicyTestsRequest\x1a&.n0x.policy.v1.ListPolicyTestsResponse\"a\xb2\xe1\x18]\b\x01\x12\rpolicies.read\x1aJList persistent policy test assertions enforced before publishing changes.\x12\xcd\x01\n" +
+	"\x10CreatePolicyTest\x12&.n0x.policy.v1.CreatePolicyTestRequest\x1a'.n0x.policy.v1.CreatePolicyTestResponse\"h\xb2\xe1\x18d\b\x02\x12\x0epolicies.write\x1aNAdd a persistent allow or deny test assertion to the tenant policy test suite. \x02\x12{\n" +
 	"\x10UpdatePolicyTest\x12&.n0x.policy.v1.UpdatePolicyTestRequest\x1a'.n0x.policy.v1.UpdatePolicyTestResponse\"\x16\xb2\xe1\x18\x12\b\x04\x12\x0epolicies.write\x12{\n" +
 	"\x10RemovePolicyTest\x12&.n0x.policy.v1.RemovePolicyTestRequest\x1a'.n0x.policy.v1.RemovePolicyTestResponse\"\x16\xb2\xe1\x18\x12\b\x04\x12\x0epolicies.write\x12\xd0\x01\n" +
 	"\x14RunConnectivityProbe\x12*.n0x.policy.v1.RunConnectivityProbeRequest\x1a+.n0x.policy.v1.RunConnectivityProbeResponse\"_\xb2\xe1\x18[\b\x01\x12\n" +
@@ -8171,7 +8276,7 @@ func file_n0x_policy_v1_policy_proto_rawDescGZIP() []byte {
 	return file_n0x_policy_v1_policy_proto_rawDescData
 }
 
-var file_n0x_policy_v1_policy_proto_enumTypes = make([]protoimpl.EnumInfo, 18)
+var file_n0x_policy_v1_policy_proto_enumTypes = make([]protoimpl.EnumInfo, 19)
 var file_n0x_policy_v1_policy_proto_msgTypes = make([]protoimpl.MessageInfo, 87)
 var file_n0x_policy_v1_policy_proto_goTypes = []any{
 	(PolicyEffect)(0),                     // 0: n0x.policy.v1.PolicyEffect
@@ -8179,308 +8284,311 @@ var file_n0x_policy_v1_policy_proto_goTypes = []any{
 	(AccessLayer)(0),                      // 2: n0x.policy.v1.AccessLayer
 	(NetworkProtocol)(0),                  // 3: n0x.policy.v1.NetworkProtocol
 	(RevisionAuthorKind)(0),               // 4: n0x.policy.v1.RevisionAuthorKind
-	(RevisionObjectType)(0),               // 5: n0x.policy.v1.RevisionObjectType
-	(RevisionChangeKind)(0),               // 6: n0x.policy.v1.RevisionChangeKind
-	(EnforcementPointKind)(0),             // 7: n0x.policy.v1.EnforcementPointKind
-	(EnforcementStatus)(0),                // 8: n0x.policy.v1.EnforcementStatus
-	(RevisionState)(0),                    // 9: n0x.policy.v1.RevisionState
-	(PolicyWarningCode)(0),                // 10: n0x.policy.v1.PolicyWarningCode
-	(AccessMechanism)(0),                  // 11: n0x.policy.v1.AccessMechanism
-	(AccessMissingReason)(0),              // 12: n0x.policy.v1.AccessMissingReason
-	(ExpectedVerdict)(0),                  // 13: n0x.policy.v1.ExpectedVerdict
-	(SynthesisStrategy)(0),                // 14: n0x.policy.v1.SynthesisStrategy
-	(SynthesisConflictCode)(0),            // 15: n0x.policy.v1.SynthesisConflictCode
-	(ConnectivityProbeVerdict)(0),         // 16: n0x.policy.v1.ConnectivityProbeVerdict
-	(PairFlowVerdict)(0),                  // 17: n0x.policy.v1.PairFlowVerdict
-	(*PortRange)(nil),                     // 18: n0x.policy.v1.PortRange
-	(*NetworkService)(nil),                // 19: n0x.policy.v1.NetworkService
-	(*HttpMatch)(nil),                     // 20: n0x.policy.v1.HttpMatch
-	(*IdentityExclusion)(nil),             // 21: n0x.policy.v1.IdentityExclusion
-	(*IdentitySelector)(nil),              // 22: n0x.policy.v1.IdentitySelector
-	(*WorkloadExclusion)(nil),             // 23: n0x.policy.v1.WorkloadExclusion
-	(*WorkloadSelector)(nil),              // 24: n0x.policy.v1.WorkloadSelector
-	(*NodeDestination)(nil),               // 25: n0x.policy.v1.NodeDestination
-	(*WorkloadDestination)(nil),           // 26: n0x.policy.v1.WorkloadDestination
-	(*PolicyConditions)(nil),              // 27: n0x.policy.v1.PolicyConditions
-	(*PolicyRule)(nil),                    // 28: n0x.policy.v1.PolicyRule
-	(*NetworkPolicy)(nil),                 // 29: n0x.policy.v1.NetworkPolicy
-	(*RevisionAuthor)(nil),                // 30: n0x.policy.v1.RevisionAuthor
-	(*RevisionOrigin)(nil),                // 31: n0x.policy.v1.RevisionOrigin
-	(*RevisionChange)(nil),                // 32: n0x.policy.v1.RevisionChange
-	(*EnforcementPoint)(nil),              // 33: n0x.policy.v1.EnforcementPoint
-	(*TestSuiteOverride)(nil),             // 34: n0x.policy.v1.TestSuiteOverride
-	(*Revision)(nil),                      // 35: n0x.policy.v1.Revision
-	(*PolicyWarning)(nil),                 // 36: n0x.policy.v1.PolicyWarning
-	(*LayerRecommendation)(nil),           // 37: n0x.policy.v1.LayerRecommendation
-	(*AccessMissing)(nil),                 // 38: n0x.policy.v1.AccessMissing
-	(*AccessDenial)(nil),                  // 39: n0x.policy.v1.AccessDenial
-	(*NodeProbeTarget)(nil),               // 40: n0x.policy.v1.NodeProbeTarget
-	(*WorkloadProbeTarget)(nil),           // 41: n0x.policy.v1.WorkloadProbeTarget
-	(*PolicyProbe)(nil),                   // 42: n0x.policy.v1.PolicyProbe
-	(*PolicyMatchRef)(nil),                // 43: n0x.policy.v1.PolicyMatchRef
-	(*PolicySimulationResult)(nil),        // 44: n0x.policy.v1.PolicySimulationResult
-	(*PolicyTestCase)(nil),                // 45: n0x.policy.v1.PolicyTestCase
-	(*PolicyTestFailure)(nil),             // 46: n0x.policy.v1.PolicyTestFailure
-	(*SynthesisProbe)(nil),                // 47: n0x.policy.v1.SynthesisProbe
-	(*BlastRadiusPair)(nil),               // 48: n0x.policy.v1.BlastRadiusPair
-	(*BlastRadiusReport)(nil),             // 49: n0x.policy.v1.BlastRadiusReport
-	(*SynthesisConflict)(nil),             // 50: n0x.policy.v1.SynthesisConflict
-	(*SynthesisCandidate)(nil),            // 51: n0x.policy.v1.SynthesisCandidate
-	(*ListPoliciesRequest)(nil),           // 52: n0x.policy.v1.ListPoliciesRequest
-	(*ListPoliciesResponse)(nil),          // 53: n0x.policy.v1.ListPoliciesResponse
-	(*GetPolicyRequest)(nil),              // 54: n0x.policy.v1.GetPolicyRequest
-	(*GetPolicyResponse)(nil),             // 55: n0x.policy.v1.GetPolicyResponse
-	(*CreatePolicyRequest)(nil),           // 56: n0x.policy.v1.CreatePolicyRequest
-	(*CreatePolicyResponse)(nil),          // 57: n0x.policy.v1.CreatePolicyResponse
-	(*UpdatePolicyRequest)(nil),           // 58: n0x.policy.v1.UpdatePolicyRequest
-	(*UpdatePolicyResponse)(nil),          // 59: n0x.policy.v1.UpdatePolicyResponse
-	(*RemovePolicyRequest)(nil),           // 60: n0x.policy.v1.RemovePolicyRequest
-	(*RemovePolicyResponse)(nil),          // 61: n0x.policy.v1.RemovePolicyResponse
-	(*PolicyUpsert)(nil),                  // 62: n0x.policy.v1.PolicyUpsert
-	(*PolicyRemoval)(nil),                 // 63: n0x.policy.v1.PolicyRemoval
-	(*ApplyPolicyBatchRequest)(nil),       // 64: n0x.policy.v1.ApplyPolicyBatchRequest
-	(*ApplyPolicyBatchResponse)(nil),      // 65: n0x.policy.v1.ApplyPolicyBatchResponse
-	(*SetPolicyProtectionRequest)(nil),    // 66: n0x.policy.v1.SetPolicyProtectionRequest
-	(*SetPolicyProtectionResponse)(nil),   // 67: n0x.policy.v1.SetPolicyProtectionResponse
-	(*ListRevisionsRequest)(nil),          // 68: n0x.policy.v1.ListRevisionsRequest
-	(*ListRevisionsResponse)(nil),         // 69: n0x.policy.v1.ListRevisionsResponse
-	(*GetRevisionRequest)(nil),            // 70: n0x.policy.v1.GetRevisionRequest
-	(*GetRevisionResponse)(nil),           // 71: n0x.policy.v1.GetRevisionResponse
-	(*CreateDraftRequest)(nil),            // 72: n0x.policy.v1.CreateDraftRequest
-	(*CreateDraftResponse)(nil),           // 73: n0x.policy.v1.CreateDraftResponse
-	(*PublishDraftRequest)(nil),           // 74: n0x.policy.v1.PublishDraftRequest
-	(*PublishDraftResponse)(nil),          // 75: n0x.policy.v1.PublishDraftResponse
-	(*DiscardDraftRequest)(nil),           // 76: n0x.policy.v1.DiscardDraftRequest
-	(*DiscardDraftResponse)(nil),          // 77: n0x.policy.v1.DiscardDraftResponse
-	(*RevisionChangeReference)(nil),       // 78: n0x.policy.v1.RevisionChangeReference
-	(*RevertRequest)(nil),                 // 79: n0x.policy.v1.RevertRequest
-	(*RevertResponse)(nil),                // 80: n0x.policy.v1.RevertResponse
-	(*CompareRequest)(nil),                // 81: n0x.policy.v1.CompareRequest
-	(*CompareResponse)(nil),               // 82: n0x.policy.v1.CompareResponse
-	(*PolicyOverlay)(nil),                 // 83: n0x.policy.v1.PolicyOverlay
-	(*SimulatePolicyRequest)(nil),         // 84: n0x.policy.v1.SimulatePolicyRequest
-	(*SimulatePolicyResponse)(nil),        // 85: n0x.policy.v1.SimulatePolicyResponse
-	(*SynthesizePolicyDraftRequest)(nil),  // 86: n0x.policy.v1.SynthesizePolicyDraftRequest
-	(*SynthesizePolicyDraftResponse)(nil), // 87: n0x.policy.v1.SynthesizePolicyDraftResponse
-	(*ListPolicyTestsRequest)(nil),        // 88: n0x.policy.v1.ListPolicyTestsRequest
-	(*ListPolicyTestsResponse)(nil),       // 89: n0x.policy.v1.ListPolicyTestsResponse
-	(*CreatePolicyTestRequest)(nil),       // 90: n0x.policy.v1.CreatePolicyTestRequest
-	(*CreatePolicyTestResponse)(nil),      // 91: n0x.policy.v1.CreatePolicyTestResponse
-	(*UpdatePolicyTestRequest)(nil),       // 92: n0x.policy.v1.UpdatePolicyTestRequest
-	(*UpdatePolicyTestResponse)(nil),      // 93: n0x.policy.v1.UpdatePolicyTestResponse
-	(*RemovePolicyTestRequest)(nil),       // 94: n0x.policy.v1.RemovePolicyTestRequest
-	(*RemovePolicyTestResponse)(nil),      // 95: n0x.policy.v1.RemovePolicyTestResponse
-	(*RunConnectivityProbeRequest)(nil),   // 96: n0x.policy.v1.RunConnectivityProbeRequest
-	(*RunConnectivityProbeResponse)(nil),  // 97: n0x.policy.v1.RunConnectivityProbeResponse
-	(*WatchPairFlowRequest)(nil),          // 98: n0x.policy.v1.WatchPairFlowRequest
-	(*LivePairFlowSample)(nil),            // 99: n0x.policy.v1.LivePairFlowSample
-	(*WatchPairFlowResponse)(nil),         // 100: n0x.policy.v1.WatchPairFlowResponse
-	nil,                                   // 101: n0x.policy.v1.IdentityExclusion.MatchLabelsEntry
-	nil,                                   // 102: n0x.policy.v1.IdentitySelector.MatchLabelsEntry
-	nil,                                   // 103: n0x.policy.v1.WorkloadExclusion.MatchLabelsEntry
-	nil,                                   // 104: n0x.policy.v1.WorkloadSelector.MatchLabelsEntry
-	(*timestamppb.Timestamp)(nil),         // 105: google.protobuf.Timestamp
+	(RevisionOriginKind)(0),               // 5: n0x.policy.v1.RevisionOriginKind
+	(RevisionObjectType)(0),               // 6: n0x.policy.v1.RevisionObjectType
+	(RevisionChangeKind)(0),               // 7: n0x.policy.v1.RevisionChangeKind
+	(EnforcementPointKind)(0),             // 8: n0x.policy.v1.EnforcementPointKind
+	(EnforcementStatus)(0),                // 9: n0x.policy.v1.EnforcementStatus
+	(RevisionState)(0),                    // 10: n0x.policy.v1.RevisionState
+	(PolicyWarningCode)(0),                // 11: n0x.policy.v1.PolicyWarningCode
+	(AccessMechanism)(0),                  // 12: n0x.policy.v1.AccessMechanism
+	(AccessMissingReason)(0),              // 13: n0x.policy.v1.AccessMissingReason
+	(ExpectedVerdict)(0),                  // 14: n0x.policy.v1.ExpectedVerdict
+	(SynthesisStrategy)(0),                // 15: n0x.policy.v1.SynthesisStrategy
+	(SynthesisConflictCode)(0),            // 16: n0x.policy.v1.SynthesisConflictCode
+	(ConnectivityProbeVerdict)(0),         // 17: n0x.policy.v1.ConnectivityProbeVerdict
+	(PairFlowVerdict)(0),                  // 18: n0x.policy.v1.PairFlowVerdict
+	(*PortRange)(nil),                     // 19: n0x.policy.v1.PortRange
+	(*NetworkService)(nil),                // 20: n0x.policy.v1.NetworkService
+	(*HttpMatch)(nil),                     // 21: n0x.policy.v1.HttpMatch
+	(*IdentityExclusion)(nil),             // 22: n0x.policy.v1.IdentityExclusion
+	(*IdentitySelector)(nil),              // 23: n0x.policy.v1.IdentitySelector
+	(*WorkloadExclusion)(nil),             // 24: n0x.policy.v1.WorkloadExclusion
+	(*WorkloadSelector)(nil),              // 25: n0x.policy.v1.WorkloadSelector
+	(*NodeDestination)(nil),               // 26: n0x.policy.v1.NodeDestination
+	(*WorkloadDestination)(nil),           // 27: n0x.policy.v1.WorkloadDestination
+	(*PolicyConditions)(nil),              // 28: n0x.policy.v1.PolicyConditions
+	(*PolicyRule)(nil),                    // 29: n0x.policy.v1.PolicyRule
+	(*NetworkPolicy)(nil),                 // 30: n0x.policy.v1.NetworkPolicy
+	(*RevisionAuthor)(nil),                // 31: n0x.policy.v1.RevisionAuthor
+	(*RevisionOrigin)(nil),                // 32: n0x.policy.v1.RevisionOrigin
+	(*RevisionChange)(nil),                // 33: n0x.policy.v1.RevisionChange
+	(*EnforcementPoint)(nil),              // 34: n0x.policy.v1.EnforcementPoint
+	(*TestSuiteOverride)(nil),             // 35: n0x.policy.v1.TestSuiteOverride
+	(*Revision)(nil),                      // 36: n0x.policy.v1.Revision
+	(*PolicyWarning)(nil),                 // 37: n0x.policy.v1.PolicyWarning
+	(*LayerRecommendation)(nil),           // 38: n0x.policy.v1.LayerRecommendation
+	(*AccessMissing)(nil),                 // 39: n0x.policy.v1.AccessMissing
+	(*AccessDenial)(nil),                  // 40: n0x.policy.v1.AccessDenial
+	(*NodeProbeTarget)(nil),               // 41: n0x.policy.v1.NodeProbeTarget
+	(*WorkloadProbeTarget)(nil),           // 42: n0x.policy.v1.WorkloadProbeTarget
+	(*PolicyProbe)(nil),                   // 43: n0x.policy.v1.PolicyProbe
+	(*PolicyMatchRef)(nil),                // 44: n0x.policy.v1.PolicyMatchRef
+	(*PolicySimulationResult)(nil),        // 45: n0x.policy.v1.PolicySimulationResult
+	(*PolicyTestCase)(nil),                // 46: n0x.policy.v1.PolicyTestCase
+	(*PolicyTestFailure)(nil),             // 47: n0x.policy.v1.PolicyTestFailure
+	(*SynthesisProbe)(nil),                // 48: n0x.policy.v1.SynthesisProbe
+	(*BlastRadiusPair)(nil),               // 49: n0x.policy.v1.BlastRadiusPair
+	(*BlastRadiusReport)(nil),             // 50: n0x.policy.v1.BlastRadiusReport
+	(*SynthesisConflict)(nil),             // 51: n0x.policy.v1.SynthesisConflict
+	(*SynthesisCandidate)(nil),            // 52: n0x.policy.v1.SynthesisCandidate
+	(*ListPoliciesRequest)(nil),           // 53: n0x.policy.v1.ListPoliciesRequest
+	(*ListPoliciesResponse)(nil),          // 54: n0x.policy.v1.ListPoliciesResponse
+	(*GetPolicyRequest)(nil),              // 55: n0x.policy.v1.GetPolicyRequest
+	(*GetPolicyResponse)(nil),             // 56: n0x.policy.v1.GetPolicyResponse
+	(*CreatePolicyRequest)(nil),           // 57: n0x.policy.v1.CreatePolicyRequest
+	(*CreatePolicyResponse)(nil),          // 58: n0x.policy.v1.CreatePolicyResponse
+	(*UpdatePolicyRequest)(nil),           // 59: n0x.policy.v1.UpdatePolicyRequest
+	(*UpdatePolicyResponse)(nil),          // 60: n0x.policy.v1.UpdatePolicyResponse
+	(*RemovePolicyRequest)(nil),           // 61: n0x.policy.v1.RemovePolicyRequest
+	(*RemovePolicyResponse)(nil),          // 62: n0x.policy.v1.RemovePolicyResponse
+	(*PolicyUpsert)(nil),                  // 63: n0x.policy.v1.PolicyUpsert
+	(*PolicyRemoval)(nil),                 // 64: n0x.policy.v1.PolicyRemoval
+	(*ApplyPolicyBatchRequest)(nil),       // 65: n0x.policy.v1.ApplyPolicyBatchRequest
+	(*ApplyPolicyBatchResponse)(nil),      // 66: n0x.policy.v1.ApplyPolicyBatchResponse
+	(*SetPolicyProtectionRequest)(nil),    // 67: n0x.policy.v1.SetPolicyProtectionRequest
+	(*SetPolicyProtectionResponse)(nil),   // 68: n0x.policy.v1.SetPolicyProtectionResponse
+	(*ListRevisionsRequest)(nil),          // 69: n0x.policy.v1.ListRevisionsRequest
+	(*ListRevisionsResponse)(nil),         // 70: n0x.policy.v1.ListRevisionsResponse
+	(*GetRevisionRequest)(nil),            // 71: n0x.policy.v1.GetRevisionRequest
+	(*GetRevisionResponse)(nil),           // 72: n0x.policy.v1.GetRevisionResponse
+	(*CreateDraftRequest)(nil),            // 73: n0x.policy.v1.CreateDraftRequest
+	(*CreateDraftResponse)(nil),           // 74: n0x.policy.v1.CreateDraftResponse
+	(*PublishDraftRequest)(nil),           // 75: n0x.policy.v1.PublishDraftRequest
+	(*PublishDraftResponse)(nil),          // 76: n0x.policy.v1.PublishDraftResponse
+	(*DiscardDraftRequest)(nil),           // 77: n0x.policy.v1.DiscardDraftRequest
+	(*DiscardDraftResponse)(nil),          // 78: n0x.policy.v1.DiscardDraftResponse
+	(*RevisionChangeReference)(nil),       // 79: n0x.policy.v1.RevisionChangeReference
+	(*RevertRequest)(nil),                 // 80: n0x.policy.v1.RevertRequest
+	(*RevertResponse)(nil),                // 81: n0x.policy.v1.RevertResponse
+	(*CompareRequest)(nil),                // 82: n0x.policy.v1.CompareRequest
+	(*CompareResponse)(nil),               // 83: n0x.policy.v1.CompareResponse
+	(*PolicyOverlay)(nil),                 // 84: n0x.policy.v1.PolicyOverlay
+	(*SimulatePolicyRequest)(nil),         // 85: n0x.policy.v1.SimulatePolicyRequest
+	(*SimulatePolicyResponse)(nil),        // 86: n0x.policy.v1.SimulatePolicyResponse
+	(*SynthesizePolicyDraftRequest)(nil),  // 87: n0x.policy.v1.SynthesizePolicyDraftRequest
+	(*SynthesizePolicyDraftResponse)(nil), // 88: n0x.policy.v1.SynthesizePolicyDraftResponse
+	(*ListPolicyTestsRequest)(nil),        // 89: n0x.policy.v1.ListPolicyTestsRequest
+	(*ListPolicyTestsResponse)(nil),       // 90: n0x.policy.v1.ListPolicyTestsResponse
+	(*CreatePolicyTestRequest)(nil),       // 91: n0x.policy.v1.CreatePolicyTestRequest
+	(*CreatePolicyTestResponse)(nil),      // 92: n0x.policy.v1.CreatePolicyTestResponse
+	(*UpdatePolicyTestRequest)(nil),       // 93: n0x.policy.v1.UpdatePolicyTestRequest
+	(*UpdatePolicyTestResponse)(nil),      // 94: n0x.policy.v1.UpdatePolicyTestResponse
+	(*RemovePolicyTestRequest)(nil),       // 95: n0x.policy.v1.RemovePolicyTestRequest
+	(*RemovePolicyTestResponse)(nil),      // 96: n0x.policy.v1.RemovePolicyTestResponse
+	(*RunConnectivityProbeRequest)(nil),   // 97: n0x.policy.v1.RunConnectivityProbeRequest
+	(*RunConnectivityProbeResponse)(nil),  // 98: n0x.policy.v1.RunConnectivityProbeResponse
+	(*WatchPairFlowRequest)(nil),          // 99: n0x.policy.v1.WatchPairFlowRequest
+	(*LivePairFlowSample)(nil),            // 100: n0x.policy.v1.LivePairFlowSample
+	(*WatchPairFlowResponse)(nil),         // 101: n0x.policy.v1.WatchPairFlowResponse
+	nil,                                   // 102: n0x.policy.v1.IdentityExclusion.MatchLabelsEntry
+	nil,                                   // 103: n0x.policy.v1.IdentitySelector.MatchLabelsEntry
+	nil,                                   // 104: n0x.policy.v1.WorkloadExclusion.MatchLabelsEntry
+	nil,                                   // 105: n0x.policy.v1.WorkloadSelector.MatchLabelsEntry
+	(*timestamppb.Timestamp)(nil),         // 106: google.protobuf.Timestamp
 }
 var file_n0x_policy_v1_policy_proto_depIdxs = []int32{
 	3,   // 0: n0x.policy.v1.NetworkService.protocol:type_name -> n0x.policy.v1.NetworkProtocol
-	18,  // 1: n0x.policy.v1.NetworkService.port_range:type_name -> n0x.policy.v1.PortRange
-	101, // 2: n0x.policy.v1.IdentityExclusion.match_labels:type_name -> n0x.policy.v1.IdentityExclusion.MatchLabelsEntry
-	102, // 3: n0x.policy.v1.IdentitySelector.match_labels:type_name -> n0x.policy.v1.IdentitySelector.MatchLabelsEntry
-	21,  // 4: n0x.policy.v1.IdentitySelector.except:type_name -> n0x.policy.v1.IdentityExclusion
-	103, // 5: n0x.policy.v1.WorkloadExclusion.match_labels:type_name -> n0x.policy.v1.WorkloadExclusion.MatchLabelsEntry
-	104, // 6: n0x.policy.v1.WorkloadSelector.match_labels:type_name -> n0x.policy.v1.WorkloadSelector.MatchLabelsEntry
-	23,  // 7: n0x.policy.v1.WorkloadSelector.except:type_name -> n0x.policy.v1.WorkloadExclusion
-	22,  // 8: n0x.policy.v1.NodeDestination.targets:type_name -> n0x.policy.v1.IdentitySelector
-	19,  // 9: n0x.policy.v1.NodeDestination.services:type_name -> n0x.policy.v1.NetworkService
-	24,  // 10: n0x.policy.v1.WorkloadDestination.targets:type_name -> n0x.policy.v1.WorkloadSelector
-	20,  // 11: n0x.policy.v1.WorkloadDestination.http_match:type_name -> n0x.policy.v1.HttpMatch
-	105, // 12: n0x.policy.v1.PolicyConditions.expires_at:type_name -> google.protobuf.Timestamp
-	22,  // 13: n0x.policy.v1.PolicyRule.sources:type_name -> n0x.policy.v1.IdentitySelector
-	25,  // 14: n0x.policy.v1.PolicyRule.node:type_name -> n0x.policy.v1.NodeDestination
-	26,  // 15: n0x.policy.v1.PolicyRule.workload:type_name -> n0x.policy.v1.WorkloadDestination
+	19,  // 1: n0x.policy.v1.NetworkService.port_range:type_name -> n0x.policy.v1.PortRange
+	102, // 2: n0x.policy.v1.IdentityExclusion.match_labels:type_name -> n0x.policy.v1.IdentityExclusion.MatchLabelsEntry
+	103, // 3: n0x.policy.v1.IdentitySelector.match_labels:type_name -> n0x.policy.v1.IdentitySelector.MatchLabelsEntry
+	22,  // 4: n0x.policy.v1.IdentitySelector.except:type_name -> n0x.policy.v1.IdentityExclusion
+	104, // 5: n0x.policy.v1.WorkloadExclusion.match_labels:type_name -> n0x.policy.v1.WorkloadExclusion.MatchLabelsEntry
+	105, // 6: n0x.policy.v1.WorkloadSelector.match_labels:type_name -> n0x.policy.v1.WorkloadSelector.MatchLabelsEntry
+	24,  // 7: n0x.policy.v1.WorkloadSelector.except:type_name -> n0x.policy.v1.WorkloadExclusion
+	23,  // 8: n0x.policy.v1.NodeDestination.targets:type_name -> n0x.policy.v1.IdentitySelector
+	20,  // 9: n0x.policy.v1.NodeDestination.services:type_name -> n0x.policy.v1.NetworkService
+	25,  // 10: n0x.policy.v1.WorkloadDestination.targets:type_name -> n0x.policy.v1.WorkloadSelector
+	21,  // 11: n0x.policy.v1.WorkloadDestination.http_match:type_name -> n0x.policy.v1.HttpMatch
+	106, // 12: n0x.policy.v1.PolicyConditions.expires_at:type_name -> google.protobuf.Timestamp
+	23,  // 13: n0x.policy.v1.PolicyRule.sources:type_name -> n0x.policy.v1.IdentitySelector
+	26,  // 14: n0x.policy.v1.PolicyRule.node:type_name -> n0x.policy.v1.NodeDestination
+	27,  // 15: n0x.policy.v1.PolicyRule.workload:type_name -> n0x.policy.v1.WorkloadDestination
 	2,   // 16: n0x.policy.v1.PolicyRule.layer:type_name -> n0x.policy.v1.AccessLayer
-	27,  // 17: n0x.policy.v1.PolicyRule.conditions:type_name -> n0x.policy.v1.PolicyConditions
+	28,  // 17: n0x.policy.v1.PolicyRule.conditions:type_name -> n0x.policy.v1.PolicyConditions
 	0,   // 18: n0x.policy.v1.NetworkPolicy.effect:type_name -> n0x.policy.v1.PolicyEffect
-	27,  // 19: n0x.policy.v1.NetworkPolicy.conditions:type_name -> n0x.policy.v1.PolicyConditions
-	28,  // 20: n0x.policy.v1.NetworkPolicy.rules:type_name -> n0x.policy.v1.PolicyRule
-	105, // 21: n0x.policy.v1.NetworkPolicy.created_at:type_name -> google.protobuf.Timestamp
-	105, // 22: n0x.policy.v1.NetworkPolicy.updated_at:type_name -> google.protobuf.Timestamp
+	28,  // 19: n0x.policy.v1.NetworkPolicy.conditions:type_name -> n0x.policy.v1.PolicyConditions
+	29,  // 20: n0x.policy.v1.NetworkPolicy.rules:type_name -> n0x.policy.v1.PolicyRule
+	106, // 21: n0x.policy.v1.NetworkPolicy.created_at:type_name -> google.protobuf.Timestamp
+	106, // 22: n0x.policy.v1.NetworkPolicy.updated_at:type_name -> google.protobuf.Timestamp
 	4,   // 23: n0x.policy.v1.RevisionAuthor.kind:type_name -> n0x.policy.v1.RevisionAuthorKind
-	5,   // 24: n0x.policy.v1.RevisionChange.object_type:type_name -> n0x.policy.v1.RevisionObjectType
-	6,   // 25: n0x.policy.v1.RevisionChange.kind:type_name -> n0x.policy.v1.RevisionChangeKind
-	105, // 26: n0x.policy.v1.RevisionChange.before_expires_at:type_name -> google.protobuf.Timestamp
-	105, // 27: n0x.policy.v1.RevisionChange.after_expires_at:type_name -> google.protobuf.Timestamp
-	31,  // 28: n0x.policy.v1.RevisionChange.origin:type_name -> n0x.policy.v1.RevisionOrigin
-	7,   // 29: n0x.policy.v1.EnforcementPoint.kind:type_name -> n0x.policy.v1.EnforcementPointKind
-	8,   // 30: n0x.policy.v1.EnforcementPoint.status:type_name -> n0x.policy.v1.EnforcementStatus
-	105, // 31: n0x.policy.v1.EnforcementPoint.confirmed_at:type_name -> google.protobuf.Timestamp
-	30,  // 32: n0x.policy.v1.Revision.author:type_name -> n0x.policy.v1.RevisionAuthor
-	32,  // 33: n0x.policy.v1.Revision.changes:type_name -> n0x.policy.v1.RevisionChange
-	33,  // 34: n0x.policy.v1.Revision.enforcement_points:type_name -> n0x.policy.v1.EnforcementPoint
-	9,   // 35: n0x.policy.v1.Revision.state:type_name -> n0x.policy.v1.RevisionState
-	31,  // 36: n0x.policy.v1.Revision.origin:type_name -> n0x.policy.v1.RevisionOrigin
-	105, // 37: n0x.policy.v1.Revision.created_at:type_name -> google.protobuf.Timestamp
-	105, // 38: n0x.policy.v1.Revision.published_at:type_name -> google.protobuf.Timestamp
-	34,  // 39: n0x.policy.v1.Revision.test_suite_override:type_name -> n0x.policy.v1.TestSuiteOverride
-	10,  // 40: n0x.policy.v1.PolicyWarning.code:type_name -> n0x.policy.v1.PolicyWarningCode
-	2,   // 41: n0x.policy.v1.LayerRecommendation.recommended_layer:type_name -> n0x.policy.v1.AccessLayer
-	12,  // 42: n0x.policy.v1.AccessMissing.reason:type_name -> n0x.policy.v1.AccessMissingReason
-	105, // 43: n0x.policy.v1.AccessMissing.expired_at:type_name -> google.protobuf.Timestamp
-	105, // 44: n0x.policy.v1.AccessDenial.occurred_at:type_name -> google.protobuf.Timestamp
-	38,  // 45: n0x.policy.v1.AccessDenial.missing:type_name -> n0x.policy.v1.AccessMissing
-	3,   // 46: n0x.policy.v1.NodeProbeTarget.protocol:type_name -> n0x.policy.v1.NetworkProtocol
-	40,  // 47: n0x.policy.v1.PolicyProbe.node:type_name -> n0x.policy.v1.NodeProbeTarget
-	41,  // 48: n0x.policy.v1.PolicyProbe.workload:type_name -> n0x.policy.v1.WorkloadProbeTarget
-	2,   // 49: n0x.policy.v1.PolicyProbe.layer:type_name -> n0x.policy.v1.AccessLayer
-	0,   // 50: n0x.policy.v1.PolicyMatchRef.effect:type_name -> n0x.policy.v1.PolicyEffect
-	2,   // 51: n0x.policy.v1.PolicySimulationResult.layer:type_name -> n0x.policy.v1.AccessLayer
-	11,  // 52: n0x.policy.v1.PolicySimulationResult.mechanism:type_name -> n0x.policy.v1.AccessMechanism
-	43,  // 53: n0x.policy.v1.PolicySimulationResult.matching_allow_policies:type_name -> n0x.policy.v1.PolicyMatchRef
-	43,  // 54: n0x.policy.v1.PolicySimulationResult.matching_deny_policies:type_name -> n0x.policy.v1.PolicyMatchRef
-	38,  // 55: n0x.policy.v1.PolicySimulationResult.missing:type_name -> n0x.policy.v1.AccessMissing
-	37,  // 56: n0x.policy.v1.PolicySimulationResult.layer_recommendation:type_name -> n0x.policy.v1.LayerRecommendation
-	39,  // 57: n0x.policy.v1.PolicySimulationResult.last_denial:type_name -> n0x.policy.v1.AccessDenial
-	33,  // 58: n0x.policy.v1.PolicySimulationResult.enforcement_points:type_name -> n0x.policy.v1.EnforcementPoint
-	42,  // 59: n0x.policy.v1.PolicyTestCase.probe:type_name -> n0x.policy.v1.PolicyProbe
-	13,  // 60: n0x.policy.v1.PolicyTestCase.expected:type_name -> n0x.policy.v1.ExpectedVerdict
-	105, // 61: n0x.policy.v1.PolicyTestCase.created_at:type_name -> google.protobuf.Timestamp
-	105, // 62: n0x.policy.v1.PolicyTestCase.updated_at:type_name -> google.protobuf.Timestamp
-	13,  // 63: n0x.policy.v1.PolicyTestFailure.expected:type_name -> n0x.policy.v1.ExpectedVerdict
-	42,  // 64: n0x.policy.v1.SynthesisProbe.probe:type_name -> n0x.policy.v1.PolicyProbe
-	13,  // 65: n0x.policy.v1.SynthesisProbe.expected:type_name -> n0x.policy.v1.ExpectedVerdict
-	48,  // 66: n0x.policy.v1.BlastRadiusReport.extra_pairs:type_name -> n0x.policy.v1.BlastRadiusPair
-	15,  // 67: n0x.policy.v1.SynthesisConflict.code:type_name -> n0x.policy.v1.SynthesisConflictCode
-	37,  // 68: n0x.policy.v1.SynthesisConflict.layer_recommendation:type_name -> n0x.policy.v1.LayerRecommendation
-	29,  // 69: n0x.policy.v1.SynthesisCandidate.policy:type_name -> n0x.policy.v1.NetworkPolicy
-	49,  // 70: n0x.policy.v1.SynthesisCandidate.blast_radius:type_name -> n0x.policy.v1.BlastRadiusReport
-	0,   // 71: n0x.policy.v1.ListPoliciesRequest.effect:type_name -> n0x.policy.v1.PolicyEffect
-	29,  // 72: n0x.policy.v1.ListPoliciesResponse.policies:type_name -> n0x.policy.v1.NetworkPolicy
-	29,  // 73: n0x.policy.v1.GetPolicyResponse.policy:type_name -> n0x.policy.v1.NetworkPolicy
-	29,  // 74: n0x.policy.v1.CreatePolicyRequest.policy:type_name -> n0x.policy.v1.NetworkPolicy
-	31,  // 75: n0x.policy.v1.CreatePolicyRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
-	29,  // 76: n0x.policy.v1.CreatePolicyResponse.policy:type_name -> n0x.policy.v1.NetworkPolicy
-	36,  // 77: n0x.policy.v1.CreatePolicyResponse.warnings:type_name -> n0x.policy.v1.PolicyWarning
-	37,  // 78: n0x.policy.v1.CreatePolicyResponse.layer_recommendations:type_name -> n0x.policy.v1.LayerRecommendation
-	46,  // 79: n0x.policy.v1.CreatePolicyResponse.failed_tests:type_name -> n0x.policy.v1.PolicyTestFailure
-	29,  // 80: n0x.policy.v1.UpdatePolicyRequest.policy:type_name -> n0x.policy.v1.NetworkPolicy
-	31,  // 81: n0x.policy.v1.UpdatePolicyRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
-	29,  // 82: n0x.policy.v1.UpdatePolicyResponse.policy:type_name -> n0x.policy.v1.NetworkPolicy
-	36,  // 83: n0x.policy.v1.UpdatePolicyResponse.warnings:type_name -> n0x.policy.v1.PolicyWarning
-	37,  // 84: n0x.policy.v1.UpdatePolicyResponse.layer_recommendations:type_name -> n0x.policy.v1.LayerRecommendation
-	46,  // 85: n0x.policy.v1.UpdatePolicyResponse.failed_tests:type_name -> n0x.policy.v1.PolicyTestFailure
-	31,  // 86: n0x.policy.v1.RemovePolicyRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
-	36,  // 87: n0x.policy.v1.RemovePolicyResponse.warnings:type_name -> n0x.policy.v1.PolicyWarning
-	46,  // 88: n0x.policy.v1.RemovePolicyResponse.failed_tests:type_name -> n0x.policy.v1.PolicyTestFailure
-	29,  // 89: n0x.policy.v1.PolicyUpsert.policy:type_name -> n0x.policy.v1.NetworkPolicy
-	62,  // 90: n0x.policy.v1.ApplyPolicyBatchRequest.upserts:type_name -> n0x.policy.v1.PolicyUpsert
-	63,  // 91: n0x.policy.v1.ApplyPolicyBatchRequest.removals:type_name -> n0x.policy.v1.PolicyRemoval
-	31,  // 92: n0x.policy.v1.ApplyPolicyBatchRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
-	35,  // 93: n0x.policy.v1.ApplyPolicyBatchResponse.revision:type_name -> n0x.policy.v1.Revision
-	29,  // 94: n0x.policy.v1.ApplyPolicyBatchResponse.policies:type_name -> n0x.policy.v1.NetworkPolicy
-	36,  // 95: n0x.policy.v1.ApplyPolicyBatchResponse.warnings:type_name -> n0x.policy.v1.PolicyWarning
-	37,  // 96: n0x.policy.v1.ApplyPolicyBatchResponse.layer_recommendations:type_name -> n0x.policy.v1.LayerRecommendation
-	46,  // 97: n0x.policy.v1.ApplyPolicyBatchResponse.failed_tests:type_name -> n0x.policy.v1.PolicyTestFailure
-	31,  // 98: n0x.policy.v1.SetPolicyProtectionRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
-	29,  // 99: n0x.policy.v1.SetPolicyProtectionResponse.policy:type_name -> n0x.policy.v1.NetworkPolicy
-	9,   // 100: n0x.policy.v1.ListRevisionsRequest.state:type_name -> n0x.policy.v1.RevisionState
-	5,   // 101: n0x.policy.v1.ListRevisionsRequest.object_type:type_name -> n0x.policy.v1.RevisionObjectType
-	35,  // 102: n0x.policy.v1.ListRevisionsResponse.revisions:type_name -> n0x.policy.v1.Revision
-	35,  // 103: n0x.policy.v1.GetRevisionResponse.revision:type_name -> n0x.policy.v1.Revision
-	36,  // 104: n0x.policy.v1.GetRevisionResponse.warnings:type_name -> n0x.policy.v1.PolicyWarning
-	37,  // 105: n0x.policy.v1.GetRevisionResponse.layer_recommendations:type_name -> n0x.policy.v1.LayerRecommendation
-	31,  // 106: n0x.policy.v1.CreateDraftRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
-	35,  // 107: n0x.policy.v1.CreateDraftResponse.revision:type_name -> n0x.policy.v1.Revision
-	35,  // 108: n0x.policy.v1.PublishDraftResponse.revision:type_name -> n0x.policy.v1.Revision
-	36,  // 109: n0x.policy.v1.PublishDraftResponse.warnings:type_name -> n0x.policy.v1.PolicyWarning
-	37,  // 110: n0x.policy.v1.PublishDraftResponse.layer_recommendations:type_name -> n0x.policy.v1.LayerRecommendation
-	46,  // 111: n0x.policy.v1.PublishDraftResponse.failed_tests:type_name -> n0x.policy.v1.PolicyTestFailure
-	78,  // 112: n0x.policy.v1.RevertRequest.change:type_name -> n0x.policy.v1.RevisionChangeReference
-	31,  // 113: n0x.policy.v1.RevertRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
-	35,  // 114: n0x.policy.v1.RevertResponse.revision:type_name -> n0x.policy.v1.Revision
-	36,  // 115: n0x.policy.v1.RevertResponse.warnings:type_name -> n0x.policy.v1.PolicyWarning
-	37,  // 116: n0x.policy.v1.RevertResponse.layer_recommendations:type_name -> n0x.policy.v1.LayerRecommendation
-	32,  // 117: n0x.policy.v1.CompareResponse.changes:type_name -> n0x.policy.v1.RevisionChange
-	29,  // 118: n0x.policy.v1.PolicyOverlay.upsert_policies:type_name -> n0x.policy.v1.NetworkPolicy
-	42,  // 119: n0x.policy.v1.SimulatePolicyRequest.probes:type_name -> n0x.policy.v1.PolicyProbe
-	83,  // 120: n0x.policy.v1.SimulatePolicyRequest.candidate_overlay:type_name -> n0x.policy.v1.PolicyOverlay
-	44,  // 121: n0x.policy.v1.SimulatePolicyResponse.results:type_name -> n0x.policy.v1.PolicySimulationResult
-	46,  // 122: n0x.policy.v1.SimulatePolicyResponse.failed_tests:type_name -> n0x.policy.v1.PolicyTestFailure
-	36,  // 123: n0x.policy.v1.SimulatePolicyResponse.warnings:type_name -> n0x.policy.v1.PolicyWarning
-	37,  // 124: n0x.policy.v1.SimulatePolicyResponse.layer_recommendations:type_name -> n0x.policy.v1.LayerRecommendation
-	47,  // 125: n0x.policy.v1.SynthesizePolicyDraftRequest.probes:type_name -> n0x.policy.v1.SynthesisProbe
-	14,  // 126: n0x.policy.v1.SynthesizePolicyDraftRequest.strategy:type_name -> n0x.policy.v1.SynthesisStrategy
-	31,  // 127: n0x.policy.v1.SynthesizePolicyDraftRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
-	1,   // 128: n0x.policy.v1.SynthesizePolicyDraftRequest.apply_mode:type_name -> n0x.policy.v1.ApplyMode
-	51,  // 129: n0x.policy.v1.SynthesizePolicyDraftResponse.candidates:type_name -> n0x.policy.v1.SynthesisCandidate
-	50,  // 130: n0x.policy.v1.SynthesizePolicyDraftResponse.conflicts:type_name -> n0x.policy.v1.SynthesisConflict
-	36,  // 131: n0x.policy.v1.SynthesizePolicyDraftResponse.warnings:type_name -> n0x.policy.v1.PolicyWarning
-	46,  // 132: n0x.policy.v1.SynthesizePolicyDraftResponse.failed_tests:type_name -> n0x.policy.v1.PolicyTestFailure
-	45,  // 133: n0x.policy.v1.ListPolicyTestsResponse.tests:type_name -> n0x.policy.v1.PolicyTestCase
-	45,  // 134: n0x.policy.v1.CreatePolicyTestRequest.test:type_name -> n0x.policy.v1.PolicyTestCase
-	31,  // 135: n0x.policy.v1.CreatePolicyTestRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
-	45,  // 136: n0x.policy.v1.CreatePolicyTestResponse.test:type_name -> n0x.policy.v1.PolicyTestCase
-	45,  // 137: n0x.policy.v1.UpdatePolicyTestRequest.test:type_name -> n0x.policy.v1.PolicyTestCase
-	31,  // 138: n0x.policy.v1.UpdatePolicyTestRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
-	45,  // 139: n0x.policy.v1.UpdatePolicyTestResponse.test:type_name -> n0x.policy.v1.PolicyTestCase
-	31,  // 140: n0x.policy.v1.RemovePolicyTestRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
-	3,   // 141: n0x.policy.v1.RunConnectivityProbeRequest.protocol:type_name -> n0x.policy.v1.NetworkProtocol
-	16,  // 142: n0x.policy.v1.RunConnectivityProbeResponse.verdict:type_name -> n0x.policy.v1.ConnectivityProbeVerdict
-	33,  // 143: n0x.policy.v1.RunConnectivityProbeResponse.enforcement_points:type_name -> n0x.policy.v1.EnforcementPoint
-	105, // 144: n0x.policy.v1.RunConnectivityProbeResponse.completed_at:type_name -> google.protobuf.Timestamp
-	3,   // 145: n0x.policy.v1.WatchPairFlowRequest.protocol:type_name -> n0x.policy.v1.NetworkProtocol
-	105, // 146: n0x.policy.v1.LivePairFlowSample.observed_at:type_name -> google.protobuf.Timestamp
-	17,  // 147: n0x.policy.v1.LivePairFlowSample.verdict:type_name -> n0x.policy.v1.PairFlowVerdict
-	99,  // 148: n0x.policy.v1.WatchPairFlowResponse.samples:type_name -> n0x.policy.v1.LivePairFlowSample
-	105, // 149: n0x.policy.v1.WatchPairFlowResponse.checkpoint_at:type_name -> google.protobuf.Timestamp
-	52,  // 150: n0x.policy.v1.NetworkPolicyService.ListPolicies:input_type -> n0x.policy.v1.ListPoliciesRequest
-	54,  // 151: n0x.policy.v1.NetworkPolicyService.GetPolicy:input_type -> n0x.policy.v1.GetPolicyRequest
-	56,  // 152: n0x.policy.v1.NetworkPolicyService.CreatePolicy:input_type -> n0x.policy.v1.CreatePolicyRequest
-	58,  // 153: n0x.policy.v1.NetworkPolicyService.UpdatePolicy:input_type -> n0x.policy.v1.UpdatePolicyRequest
-	60,  // 154: n0x.policy.v1.NetworkPolicyService.RemovePolicy:input_type -> n0x.policy.v1.RemovePolicyRequest
-	64,  // 155: n0x.policy.v1.NetworkPolicyService.ApplyPolicyBatch:input_type -> n0x.policy.v1.ApplyPolicyBatchRequest
-	66,  // 156: n0x.policy.v1.NetworkPolicyService.SetPolicyProtection:input_type -> n0x.policy.v1.SetPolicyProtectionRequest
-	68,  // 157: n0x.policy.v1.NetworkPolicyService.ListRevisions:input_type -> n0x.policy.v1.ListRevisionsRequest
-	70,  // 158: n0x.policy.v1.NetworkPolicyService.GetRevision:input_type -> n0x.policy.v1.GetRevisionRequest
-	72,  // 159: n0x.policy.v1.NetworkPolicyService.CreateDraft:input_type -> n0x.policy.v1.CreateDraftRequest
-	74,  // 160: n0x.policy.v1.NetworkPolicyService.PublishDraft:input_type -> n0x.policy.v1.PublishDraftRequest
-	76,  // 161: n0x.policy.v1.NetworkPolicyService.DiscardDraft:input_type -> n0x.policy.v1.DiscardDraftRequest
-	79,  // 162: n0x.policy.v1.NetworkPolicyService.Revert:input_type -> n0x.policy.v1.RevertRequest
-	81,  // 163: n0x.policy.v1.NetworkPolicyService.Compare:input_type -> n0x.policy.v1.CompareRequest
-	84,  // 164: n0x.policy.v1.NetworkPolicyService.SimulatePolicy:input_type -> n0x.policy.v1.SimulatePolicyRequest
-	86,  // 165: n0x.policy.v1.NetworkPolicyService.SynthesizePolicyDraft:input_type -> n0x.policy.v1.SynthesizePolicyDraftRequest
-	88,  // 166: n0x.policy.v1.NetworkPolicyService.ListPolicyTests:input_type -> n0x.policy.v1.ListPolicyTestsRequest
-	90,  // 167: n0x.policy.v1.NetworkPolicyService.CreatePolicyTest:input_type -> n0x.policy.v1.CreatePolicyTestRequest
-	92,  // 168: n0x.policy.v1.NetworkPolicyService.UpdatePolicyTest:input_type -> n0x.policy.v1.UpdatePolicyTestRequest
-	94,  // 169: n0x.policy.v1.NetworkPolicyService.RemovePolicyTest:input_type -> n0x.policy.v1.RemovePolicyTestRequest
-	96,  // 170: n0x.policy.v1.NetworkPolicyService.RunConnectivityProbe:input_type -> n0x.policy.v1.RunConnectivityProbeRequest
-	98,  // 171: n0x.policy.v1.NetworkPolicyService.WatchPairFlow:input_type -> n0x.policy.v1.WatchPairFlowRequest
-	53,  // 172: n0x.policy.v1.NetworkPolicyService.ListPolicies:output_type -> n0x.policy.v1.ListPoliciesResponse
-	55,  // 173: n0x.policy.v1.NetworkPolicyService.GetPolicy:output_type -> n0x.policy.v1.GetPolicyResponse
-	57,  // 174: n0x.policy.v1.NetworkPolicyService.CreatePolicy:output_type -> n0x.policy.v1.CreatePolicyResponse
-	59,  // 175: n0x.policy.v1.NetworkPolicyService.UpdatePolicy:output_type -> n0x.policy.v1.UpdatePolicyResponse
-	61,  // 176: n0x.policy.v1.NetworkPolicyService.RemovePolicy:output_type -> n0x.policy.v1.RemovePolicyResponse
-	65,  // 177: n0x.policy.v1.NetworkPolicyService.ApplyPolicyBatch:output_type -> n0x.policy.v1.ApplyPolicyBatchResponse
-	67,  // 178: n0x.policy.v1.NetworkPolicyService.SetPolicyProtection:output_type -> n0x.policy.v1.SetPolicyProtectionResponse
-	69,  // 179: n0x.policy.v1.NetworkPolicyService.ListRevisions:output_type -> n0x.policy.v1.ListRevisionsResponse
-	71,  // 180: n0x.policy.v1.NetworkPolicyService.GetRevision:output_type -> n0x.policy.v1.GetRevisionResponse
-	73,  // 181: n0x.policy.v1.NetworkPolicyService.CreateDraft:output_type -> n0x.policy.v1.CreateDraftResponse
-	75,  // 182: n0x.policy.v1.NetworkPolicyService.PublishDraft:output_type -> n0x.policy.v1.PublishDraftResponse
-	77,  // 183: n0x.policy.v1.NetworkPolicyService.DiscardDraft:output_type -> n0x.policy.v1.DiscardDraftResponse
-	80,  // 184: n0x.policy.v1.NetworkPolicyService.Revert:output_type -> n0x.policy.v1.RevertResponse
-	82,  // 185: n0x.policy.v1.NetworkPolicyService.Compare:output_type -> n0x.policy.v1.CompareResponse
-	85,  // 186: n0x.policy.v1.NetworkPolicyService.SimulatePolicy:output_type -> n0x.policy.v1.SimulatePolicyResponse
-	87,  // 187: n0x.policy.v1.NetworkPolicyService.SynthesizePolicyDraft:output_type -> n0x.policy.v1.SynthesizePolicyDraftResponse
-	89,  // 188: n0x.policy.v1.NetworkPolicyService.ListPolicyTests:output_type -> n0x.policy.v1.ListPolicyTestsResponse
-	91,  // 189: n0x.policy.v1.NetworkPolicyService.CreatePolicyTest:output_type -> n0x.policy.v1.CreatePolicyTestResponse
-	93,  // 190: n0x.policy.v1.NetworkPolicyService.UpdatePolicyTest:output_type -> n0x.policy.v1.UpdatePolicyTestResponse
-	95,  // 191: n0x.policy.v1.NetworkPolicyService.RemovePolicyTest:output_type -> n0x.policy.v1.RemovePolicyTestResponse
-	97,  // 192: n0x.policy.v1.NetworkPolicyService.RunConnectivityProbe:output_type -> n0x.policy.v1.RunConnectivityProbeResponse
-	100, // 193: n0x.policy.v1.NetworkPolicyService.WatchPairFlow:output_type -> n0x.policy.v1.WatchPairFlowResponse
-	172, // [172:194] is the sub-list for method output_type
-	150, // [150:172] is the sub-list for method input_type
-	150, // [150:150] is the sub-list for extension type_name
-	150, // [150:150] is the sub-list for extension extendee
-	0,   // [0:150] is the sub-list for field type_name
+	5,   // 24: n0x.policy.v1.RevisionOrigin.origin_kind:type_name -> n0x.policy.v1.RevisionOriginKind
+	6,   // 25: n0x.policy.v1.RevisionChange.object_type:type_name -> n0x.policy.v1.RevisionObjectType
+	7,   // 26: n0x.policy.v1.RevisionChange.kind:type_name -> n0x.policy.v1.RevisionChangeKind
+	106, // 27: n0x.policy.v1.RevisionChange.before_expires_at:type_name -> google.protobuf.Timestamp
+	106, // 28: n0x.policy.v1.RevisionChange.after_expires_at:type_name -> google.protobuf.Timestamp
+	32,  // 29: n0x.policy.v1.RevisionChange.origin:type_name -> n0x.policy.v1.RevisionOrigin
+	8,   // 30: n0x.policy.v1.EnforcementPoint.kind:type_name -> n0x.policy.v1.EnforcementPointKind
+	9,   // 31: n0x.policy.v1.EnforcementPoint.status:type_name -> n0x.policy.v1.EnforcementStatus
+	106, // 32: n0x.policy.v1.EnforcementPoint.confirmed_at:type_name -> google.protobuf.Timestamp
+	31,  // 33: n0x.policy.v1.Revision.author:type_name -> n0x.policy.v1.RevisionAuthor
+	33,  // 34: n0x.policy.v1.Revision.changes:type_name -> n0x.policy.v1.RevisionChange
+	34,  // 35: n0x.policy.v1.Revision.enforcement_points:type_name -> n0x.policy.v1.EnforcementPoint
+	10,  // 36: n0x.policy.v1.Revision.state:type_name -> n0x.policy.v1.RevisionState
+	32,  // 37: n0x.policy.v1.Revision.origin:type_name -> n0x.policy.v1.RevisionOrigin
+	106, // 38: n0x.policy.v1.Revision.created_at:type_name -> google.protobuf.Timestamp
+	106, // 39: n0x.policy.v1.Revision.published_at:type_name -> google.protobuf.Timestamp
+	35,  // 40: n0x.policy.v1.Revision.test_suite_override:type_name -> n0x.policy.v1.TestSuiteOverride
+	11,  // 41: n0x.policy.v1.PolicyWarning.code:type_name -> n0x.policy.v1.PolicyWarningCode
+	2,   // 42: n0x.policy.v1.LayerRecommendation.recommended_layer:type_name -> n0x.policy.v1.AccessLayer
+	13,  // 43: n0x.policy.v1.AccessMissing.reason:type_name -> n0x.policy.v1.AccessMissingReason
+	106, // 44: n0x.policy.v1.AccessMissing.expired_at:type_name -> google.protobuf.Timestamp
+	106, // 45: n0x.policy.v1.AccessDenial.occurred_at:type_name -> google.protobuf.Timestamp
+	39,  // 46: n0x.policy.v1.AccessDenial.missing:type_name -> n0x.policy.v1.AccessMissing
+	3,   // 47: n0x.policy.v1.NodeProbeTarget.protocol:type_name -> n0x.policy.v1.NetworkProtocol
+	41,  // 48: n0x.policy.v1.PolicyProbe.node:type_name -> n0x.policy.v1.NodeProbeTarget
+	42,  // 49: n0x.policy.v1.PolicyProbe.workload:type_name -> n0x.policy.v1.WorkloadProbeTarget
+	2,   // 50: n0x.policy.v1.PolicyProbe.layer:type_name -> n0x.policy.v1.AccessLayer
+	0,   // 51: n0x.policy.v1.PolicyMatchRef.effect:type_name -> n0x.policy.v1.PolicyEffect
+	2,   // 52: n0x.policy.v1.PolicySimulationResult.layer:type_name -> n0x.policy.v1.AccessLayer
+	12,  // 53: n0x.policy.v1.PolicySimulationResult.mechanism:type_name -> n0x.policy.v1.AccessMechanism
+	44,  // 54: n0x.policy.v1.PolicySimulationResult.matching_allow_policies:type_name -> n0x.policy.v1.PolicyMatchRef
+	44,  // 55: n0x.policy.v1.PolicySimulationResult.matching_deny_policies:type_name -> n0x.policy.v1.PolicyMatchRef
+	39,  // 56: n0x.policy.v1.PolicySimulationResult.missing:type_name -> n0x.policy.v1.AccessMissing
+	38,  // 57: n0x.policy.v1.PolicySimulationResult.layer_recommendation:type_name -> n0x.policy.v1.LayerRecommendation
+	40,  // 58: n0x.policy.v1.PolicySimulationResult.last_denial:type_name -> n0x.policy.v1.AccessDenial
+	34,  // 59: n0x.policy.v1.PolicySimulationResult.enforcement_points:type_name -> n0x.policy.v1.EnforcementPoint
+	43,  // 60: n0x.policy.v1.PolicyTestCase.probe:type_name -> n0x.policy.v1.PolicyProbe
+	14,  // 61: n0x.policy.v1.PolicyTestCase.expected:type_name -> n0x.policy.v1.ExpectedVerdict
+	106, // 62: n0x.policy.v1.PolicyTestCase.created_at:type_name -> google.protobuf.Timestamp
+	106, // 63: n0x.policy.v1.PolicyTestCase.updated_at:type_name -> google.protobuf.Timestamp
+	14,  // 64: n0x.policy.v1.PolicyTestFailure.expected:type_name -> n0x.policy.v1.ExpectedVerdict
+	43,  // 65: n0x.policy.v1.SynthesisProbe.probe:type_name -> n0x.policy.v1.PolicyProbe
+	14,  // 66: n0x.policy.v1.SynthesisProbe.expected:type_name -> n0x.policy.v1.ExpectedVerdict
+	49,  // 67: n0x.policy.v1.BlastRadiusReport.extra_pairs:type_name -> n0x.policy.v1.BlastRadiusPair
+	16,  // 68: n0x.policy.v1.SynthesisConflict.code:type_name -> n0x.policy.v1.SynthesisConflictCode
+	38,  // 69: n0x.policy.v1.SynthesisConflict.layer_recommendation:type_name -> n0x.policy.v1.LayerRecommendation
+	30,  // 70: n0x.policy.v1.SynthesisCandidate.policy:type_name -> n0x.policy.v1.NetworkPolicy
+	50,  // 71: n0x.policy.v1.SynthesisCandidate.blast_radius:type_name -> n0x.policy.v1.BlastRadiusReport
+	0,   // 72: n0x.policy.v1.ListPoliciesRequest.effect:type_name -> n0x.policy.v1.PolicyEffect
+	30,  // 73: n0x.policy.v1.ListPoliciesResponse.policies:type_name -> n0x.policy.v1.NetworkPolicy
+	30,  // 74: n0x.policy.v1.GetPolicyResponse.policy:type_name -> n0x.policy.v1.NetworkPolicy
+	30,  // 75: n0x.policy.v1.CreatePolicyRequest.policy:type_name -> n0x.policy.v1.NetworkPolicy
+	32,  // 76: n0x.policy.v1.CreatePolicyRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
+	30,  // 77: n0x.policy.v1.CreatePolicyResponse.policy:type_name -> n0x.policy.v1.NetworkPolicy
+	37,  // 78: n0x.policy.v1.CreatePolicyResponse.warnings:type_name -> n0x.policy.v1.PolicyWarning
+	38,  // 79: n0x.policy.v1.CreatePolicyResponse.layer_recommendations:type_name -> n0x.policy.v1.LayerRecommendation
+	47,  // 80: n0x.policy.v1.CreatePolicyResponse.failed_tests:type_name -> n0x.policy.v1.PolicyTestFailure
+	30,  // 81: n0x.policy.v1.UpdatePolicyRequest.policy:type_name -> n0x.policy.v1.NetworkPolicy
+	32,  // 82: n0x.policy.v1.UpdatePolicyRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
+	30,  // 83: n0x.policy.v1.UpdatePolicyResponse.policy:type_name -> n0x.policy.v1.NetworkPolicy
+	37,  // 84: n0x.policy.v1.UpdatePolicyResponse.warnings:type_name -> n0x.policy.v1.PolicyWarning
+	38,  // 85: n0x.policy.v1.UpdatePolicyResponse.layer_recommendations:type_name -> n0x.policy.v1.LayerRecommendation
+	47,  // 86: n0x.policy.v1.UpdatePolicyResponse.failed_tests:type_name -> n0x.policy.v1.PolicyTestFailure
+	32,  // 87: n0x.policy.v1.RemovePolicyRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
+	37,  // 88: n0x.policy.v1.RemovePolicyResponse.warnings:type_name -> n0x.policy.v1.PolicyWarning
+	47,  // 89: n0x.policy.v1.RemovePolicyResponse.failed_tests:type_name -> n0x.policy.v1.PolicyTestFailure
+	30,  // 90: n0x.policy.v1.PolicyUpsert.policy:type_name -> n0x.policy.v1.NetworkPolicy
+	63,  // 91: n0x.policy.v1.ApplyPolicyBatchRequest.upserts:type_name -> n0x.policy.v1.PolicyUpsert
+	64,  // 92: n0x.policy.v1.ApplyPolicyBatchRequest.removals:type_name -> n0x.policy.v1.PolicyRemoval
+	32,  // 93: n0x.policy.v1.ApplyPolicyBatchRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
+	36,  // 94: n0x.policy.v1.ApplyPolicyBatchResponse.revision:type_name -> n0x.policy.v1.Revision
+	30,  // 95: n0x.policy.v1.ApplyPolicyBatchResponse.policies:type_name -> n0x.policy.v1.NetworkPolicy
+	37,  // 96: n0x.policy.v1.ApplyPolicyBatchResponse.warnings:type_name -> n0x.policy.v1.PolicyWarning
+	38,  // 97: n0x.policy.v1.ApplyPolicyBatchResponse.layer_recommendations:type_name -> n0x.policy.v1.LayerRecommendation
+	47,  // 98: n0x.policy.v1.ApplyPolicyBatchResponse.failed_tests:type_name -> n0x.policy.v1.PolicyTestFailure
+	32,  // 99: n0x.policy.v1.SetPolicyProtectionRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
+	30,  // 100: n0x.policy.v1.SetPolicyProtectionResponse.policy:type_name -> n0x.policy.v1.NetworkPolicy
+	10,  // 101: n0x.policy.v1.ListRevisionsRequest.state:type_name -> n0x.policy.v1.RevisionState
+	6,   // 102: n0x.policy.v1.ListRevisionsRequest.object_type:type_name -> n0x.policy.v1.RevisionObjectType
+	36,  // 103: n0x.policy.v1.ListRevisionsResponse.revisions:type_name -> n0x.policy.v1.Revision
+	36,  // 104: n0x.policy.v1.GetRevisionResponse.revision:type_name -> n0x.policy.v1.Revision
+	37,  // 105: n0x.policy.v1.GetRevisionResponse.warnings:type_name -> n0x.policy.v1.PolicyWarning
+	38,  // 106: n0x.policy.v1.GetRevisionResponse.layer_recommendations:type_name -> n0x.policy.v1.LayerRecommendation
+	32,  // 107: n0x.policy.v1.CreateDraftRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
+	36,  // 108: n0x.policy.v1.CreateDraftResponse.revision:type_name -> n0x.policy.v1.Revision
+	36,  // 109: n0x.policy.v1.PublishDraftResponse.revision:type_name -> n0x.policy.v1.Revision
+	37,  // 110: n0x.policy.v1.PublishDraftResponse.warnings:type_name -> n0x.policy.v1.PolicyWarning
+	38,  // 111: n0x.policy.v1.PublishDraftResponse.layer_recommendations:type_name -> n0x.policy.v1.LayerRecommendation
+	47,  // 112: n0x.policy.v1.PublishDraftResponse.failed_tests:type_name -> n0x.policy.v1.PolicyTestFailure
+	79,  // 113: n0x.policy.v1.RevertRequest.change:type_name -> n0x.policy.v1.RevisionChangeReference
+	32,  // 114: n0x.policy.v1.RevertRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
+	36,  // 115: n0x.policy.v1.RevertResponse.revision:type_name -> n0x.policy.v1.Revision
+	37,  // 116: n0x.policy.v1.RevertResponse.warnings:type_name -> n0x.policy.v1.PolicyWarning
+	38,  // 117: n0x.policy.v1.RevertResponse.layer_recommendations:type_name -> n0x.policy.v1.LayerRecommendation
+	33,  // 118: n0x.policy.v1.CompareResponse.changes:type_name -> n0x.policy.v1.RevisionChange
+	30,  // 119: n0x.policy.v1.PolicyOverlay.upsert_policies:type_name -> n0x.policy.v1.NetworkPolicy
+	43,  // 120: n0x.policy.v1.SimulatePolicyRequest.probes:type_name -> n0x.policy.v1.PolicyProbe
+	84,  // 121: n0x.policy.v1.SimulatePolicyRequest.candidate_overlay:type_name -> n0x.policy.v1.PolicyOverlay
+	45,  // 122: n0x.policy.v1.SimulatePolicyResponse.results:type_name -> n0x.policy.v1.PolicySimulationResult
+	47,  // 123: n0x.policy.v1.SimulatePolicyResponse.failed_tests:type_name -> n0x.policy.v1.PolicyTestFailure
+	37,  // 124: n0x.policy.v1.SimulatePolicyResponse.warnings:type_name -> n0x.policy.v1.PolicyWarning
+	38,  // 125: n0x.policy.v1.SimulatePolicyResponse.layer_recommendations:type_name -> n0x.policy.v1.LayerRecommendation
+	50,  // 126: n0x.policy.v1.SimulatePolicyResponse.blast_radius:type_name -> n0x.policy.v1.BlastRadiusReport
+	48,  // 127: n0x.policy.v1.SynthesizePolicyDraftRequest.probes:type_name -> n0x.policy.v1.SynthesisProbe
+	15,  // 128: n0x.policy.v1.SynthesizePolicyDraftRequest.strategy:type_name -> n0x.policy.v1.SynthesisStrategy
+	32,  // 129: n0x.policy.v1.SynthesizePolicyDraftRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
+	1,   // 130: n0x.policy.v1.SynthesizePolicyDraftRequest.apply_mode:type_name -> n0x.policy.v1.ApplyMode
+	52,  // 131: n0x.policy.v1.SynthesizePolicyDraftResponse.candidates:type_name -> n0x.policy.v1.SynthesisCandidate
+	51,  // 132: n0x.policy.v1.SynthesizePolicyDraftResponse.conflicts:type_name -> n0x.policy.v1.SynthesisConflict
+	37,  // 133: n0x.policy.v1.SynthesizePolicyDraftResponse.warnings:type_name -> n0x.policy.v1.PolicyWarning
+	47,  // 134: n0x.policy.v1.SynthesizePolicyDraftResponse.failed_tests:type_name -> n0x.policy.v1.PolicyTestFailure
+	46,  // 135: n0x.policy.v1.ListPolicyTestsResponse.tests:type_name -> n0x.policy.v1.PolicyTestCase
+	46,  // 136: n0x.policy.v1.CreatePolicyTestRequest.test:type_name -> n0x.policy.v1.PolicyTestCase
+	32,  // 137: n0x.policy.v1.CreatePolicyTestRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
+	46,  // 138: n0x.policy.v1.CreatePolicyTestResponse.test:type_name -> n0x.policy.v1.PolicyTestCase
+	46,  // 139: n0x.policy.v1.UpdatePolicyTestRequest.test:type_name -> n0x.policy.v1.PolicyTestCase
+	32,  // 140: n0x.policy.v1.UpdatePolicyTestRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
+	46,  // 141: n0x.policy.v1.UpdatePolicyTestResponse.test:type_name -> n0x.policy.v1.PolicyTestCase
+	32,  // 142: n0x.policy.v1.RemovePolicyTestRequest.origin:type_name -> n0x.policy.v1.RevisionOrigin
+	3,   // 143: n0x.policy.v1.RunConnectivityProbeRequest.protocol:type_name -> n0x.policy.v1.NetworkProtocol
+	17,  // 144: n0x.policy.v1.RunConnectivityProbeResponse.verdict:type_name -> n0x.policy.v1.ConnectivityProbeVerdict
+	34,  // 145: n0x.policy.v1.RunConnectivityProbeResponse.enforcement_points:type_name -> n0x.policy.v1.EnforcementPoint
+	106, // 146: n0x.policy.v1.RunConnectivityProbeResponse.completed_at:type_name -> google.protobuf.Timestamp
+	3,   // 147: n0x.policy.v1.WatchPairFlowRequest.protocol:type_name -> n0x.policy.v1.NetworkProtocol
+	106, // 148: n0x.policy.v1.LivePairFlowSample.observed_at:type_name -> google.protobuf.Timestamp
+	18,  // 149: n0x.policy.v1.LivePairFlowSample.verdict:type_name -> n0x.policy.v1.PairFlowVerdict
+	100, // 150: n0x.policy.v1.WatchPairFlowResponse.samples:type_name -> n0x.policy.v1.LivePairFlowSample
+	106, // 151: n0x.policy.v1.WatchPairFlowResponse.checkpoint_at:type_name -> google.protobuf.Timestamp
+	53,  // 152: n0x.policy.v1.NetworkPolicyService.ListPolicies:input_type -> n0x.policy.v1.ListPoliciesRequest
+	55,  // 153: n0x.policy.v1.NetworkPolicyService.GetPolicy:input_type -> n0x.policy.v1.GetPolicyRequest
+	57,  // 154: n0x.policy.v1.NetworkPolicyService.CreatePolicy:input_type -> n0x.policy.v1.CreatePolicyRequest
+	59,  // 155: n0x.policy.v1.NetworkPolicyService.UpdatePolicy:input_type -> n0x.policy.v1.UpdatePolicyRequest
+	61,  // 156: n0x.policy.v1.NetworkPolicyService.RemovePolicy:input_type -> n0x.policy.v1.RemovePolicyRequest
+	65,  // 157: n0x.policy.v1.NetworkPolicyService.ApplyPolicyBatch:input_type -> n0x.policy.v1.ApplyPolicyBatchRequest
+	67,  // 158: n0x.policy.v1.NetworkPolicyService.SetPolicyProtection:input_type -> n0x.policy.v1.SetPolicyProtectionRequest
+	69,  // 159: n0x.policy.v1.NetworkPolicyService.ListRevisions:input_type -> n0x.policy.v1.ListRevisionsRequest
+	71,  // 160: n0x.policy.v1.NetworkPolicyService.GetRevision:input_type -> n0x.policy.v1.GetRevisionRequest
+	73,  // 161: n0x.policy.v1.NetworkPolicyService.CreateDraft:input_type -> n0x.policy.v1.CreateDraftRequest
+	75,  // 162: n0x.policy.v1.NetworkPolicyService.PublishDraft:input_type -> n0x.policy.v1.PublishDraftRequest
+	77,  // 163: n0x.policy.v1.NetworkPolicyService.DiscardDraft:input_type -> n0x.policy.v1.DiscardDraftRequest
+	80,  // 164: n0x.policy.v1.NetworkPolicyService.Revert:input_type -> n0x.policy.v1.RevertRequest
+	82,  // 165: n0x.policy.v1.NetworkPolicyService.Compare:input_type -> n0x.policy.v1.CompareRequest
+	85,  // 166: n0x.policy.v1.NetworkPolicyService.SimulatePolicy:input_type -> n0x.policy.v1.SimulatePolicyRequest
+	87,  // 167: n0x.policy.v1.NetworkPolicyService.SynthesizePolicyDraft:input_type -> n0x.policy.v1.SynthesizePolicyDraftRequest
+	89,  // 168: n0x.policy.v1.NetworkPolicyService.ListPolicyTests:input_type -> n0x.policy.v1.ListPolicyTestsRequest
+	91,  // 169: n0x.policy.v1.NetworkPolicyService.CreatePolicyTest:input_type -> n0x.policy.v1.CreatePolicyTestRequest
+	93,  // 170: n0x.policy.v1.NetworkPolicyService.UpdatePolicyTest:input_type -> n0x.policy.v1.UpdatePolicyTestRequest
+	95,  // 171: n0x.policy.v1.NetworkPolicyService.RemovePolicyTest:input_type -> n0x.policy.v1.RemovePolicyTestRequest
+	97,  // 172: n0x.policy.v1.NetworkPolicyService.RunConnectivityProbe:input_type -> n0x.policy.v1.RunConnectivityProbeRequest
+	99,  // 173: n0x.policy.v1.NetworkPolicyService.WatchPairFlow:input_type -> n0x.policy.v1.WatchPairFlowRequest
+	54,  // 174: n0x.policy.v1.NetworkPolicyService.ListPolicies:output_type -> n0x.policy.v1.ListPoliciesResponse
+	56,  // 175: n0x.policy.v1.NetworkPolicyService.GetPolicy:output_type -> n0x.policy.v1.GetPolicyResponse
+	58,  // 176: n0x.policy.v1.NetworkPolicyService.CreatePolicy:output_type -> n0x.policy.v1.CreatePolicyResponse
+	60,  // 177: n0x.policy.v1.NetworkPolicyService.UpdatePolicy:output_type -> n0x.policy.v1.UpdatePolicyResponse
+	62,  // 178: n0x.policy.v1.NetworkPolicyService.RemovePolicy:output_type -> n0x.policy.v1.RemovePolicyResponse
+	66,  // 179: n0x.policy.v1.NetworkPolicyService.ApplyPolicyBatch:output_type -> n0x.policy.v1.ApplyPolicyBatchResponse
+	68,  // 180: n0x.policy.v1.NetworkPolicyService.SetPolicyProtection:output_type -> n0x.policy.v1.SetPolicyProtectionResponse
+	70,  // 181: n0x.policy.v1.NetworkPolicyService.ListRevisions:output_type -> n0x.policy.v1.ListRevisionsResponse
+	72,  // 182: n0x.policy.v1.NetworkPolicyService.GetRevision:output_type -> n0x.policy.v1.GetRevisionResponse
+	74,  // 183: n0x.policy.v1.NetworkPolicyService.CreateDraft:output_type -> n0x.policy.v1.CreateDraftResponse
+	76,  // 184: n0x.policy.v1.NetworkPolicyService.PublishDraft:output_type -> n0x.policy.v1.PublishDraftResponse
+	78,  // 185: n0x.policy.v1.NetworkPolicyService.DiscardDraft:output_type -> n0x.policy.v1.DiscardDraftResponse
+	81,  // 186: n0x.policy.v1.NetworkPolicyService.Revert:output_type -> n0x.policy.v1.RevertResponse
+	83,  // 187: n0x.policy.v1.NetworkPolicyService.Compare:output_type -> n0x.policy.v1.CompareResponse
+	86,  // 188: n0x.policy.v1.NetworkPolicyService.SimulatePolicy:output_type -> n0x.policy.v1.SimulatePolicyResponse
+	88,  // 189: n0x.policy.v1.NetworkPolicyService.SynthesizePolicyDraft:output_type -> n0x.policy.v1.SynthesizePolicyDraftResponse
+	90,  // 190: n0x.policy.v1.NetworkPolicyService.ListPolicyTests:output_type -> n0x.policy.v1.ListPolicyTestsResponse
+	92,  // 191: n0x.policy.v1.NetworkPolicyService.CreatePolicyTest:output_type -> n0x.policy.v1.CreatePolicyTestResponse
+	94,  // 192: n0x.policy.v1.NetworkPolicyService.UpdatePolicyTest:output_type -> n0x.policy.v1.UpdatePolicyTestResponse
+	96,  // 193: n0x.policy.v1.NetworkPolicyService.RemovePolicyTest:output_type -> n0x.policy.v1.RemovePolicyTestResponse
+	98,  // 194: n0x.policy.v1.NetworkPolicyService.RunConnectivityProbe:output_type -> n0x.policy.v1.RunConnectivityProbeResponse
+	101, // 195: n0x.policy.v1.NetworkPolicyService.WatchPairFlow:output_type -> n0x.policy.v1.WatchPairFlowResponse
+	174, // [174:196] is the sub-list for method output_type
+	152, // [152:174] is the sub-list for method input_type
+	152, // [152:152] is the sub-list for extension type_name
+	152, // [152:152] is the sub-list for extension extendee
+	0,   // [0:152] is the sub-list for field type_name
 }
 
 func init() { file_n0x_policy_v1_policy_proto_init() }
@@ -8527,7 +8635,7 @@ func file_n0x_policy_v1_policy_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_policy_v1_policy_proto_rawDesc), len(file_n0x_policy_v1_policy_proto_rawDesc)),
-			NumEnums:      18,
+			NumEnums:      19,
 			NumMessages:   87,
 			NumExtensions: 0,
 			NumServices:   1,

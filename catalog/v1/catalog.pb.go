@@ -22,28 +22,29 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Que puede hacer el asistente con una operacion (diseno del asistente, 4.2).
-// Lo fija el contrato; ni el asistente ni el modelo lo deciden.
+// Que puede hacer el agente con una operacion.
+// Lo fija el contrato; ni el agente ni el modelo lo deciden.
 type OperationKind int32
 
 const (
 	// Sin clasificar: los consumidores lo tratan como EXCLUDED. CI lo rechaza
 	// en servicios expuestos.
 	OperationKind_OPERATION_KIND_UNSPECIFIED OperationKind = 0
-	// No cambia estado. call la ejecuta con el token delegado del usuario.
+	// No cambia estado. Se ejecuta con el token delegado de solo lectura del usuario
+	// o con el token de despertar de solo lectura del agente.
 	OperationKind_OPERATION_KIND_READ OperationKind = 1
-	// Cambia estado y su peticion acepta draft_revision_number. call la anota
-	// en la propuesta de la conversacion; nunca la ejecuta.
+	// Cambia estado y su peticion acepta draft_revision_number. Pasa siempre por
+	// la puerta Sentinel en control-resources (simula y aplica o crea propuesta en Inbox).
 	OperationKind_OPERATION_KIND_GOVERNED OperationKind = 2
-	// Cambia estado sin borrador. call la anota como tarjeta pendiente de
-	// confirmar; nunca la ejecuta.
+	// Cambia estado sin borrador. Nunca se auto-aplica en Auto (safe); siempre
+	// requiere confirmacion humana en Inbox.
 	OperationKind_OPERATION_KIND_EFFECT OperationKind = 3
-	// Solo una persona, desde la consola. No aparece en search; call la rechaza.
-	// Tampoco la ejecuta AUTOMATE ni ningun token delegado, de asignacion o de
-	// clave de API. Un RPC documentado como solo para personas es PERSON_ONLY
+	// Solo una persona, desde la consola. No aparece en search; el agente la rechaza.
+	// Tampoco la ejecuta ningun token delegado, de despertar o de clave de API.
+	// Un RPC documentado como solo para personas es PERSON_ONLY
 	// (PERSON_ONLY_OPERATIONS en scripts/check-catalog.mjs).
 	OperationKind_OPERATION_KIND_PERSON_ONLY OperationKind = 4
-	// Fuera del asistente. No aparece en search; call la rechaza.
+	// Fuera del agente. No aparece en search; el agente la rechaza.
 	OperationKind_OPERATION_KIND_EXCLUDED OperationKind = 5
 )
 
@@ -94,6 +95,67 @@ func (OperationKind) EnumDescriptor() ([]byte, []int) {
 	return file_n0x_catalog_v1_catalog_proto_rawDescGZIP(), []int{0}
 }
 
+// Matriz fail-closed de capacidad de simulacion para operaciones GOVERNED y EFFECT (M2).
+// CI exige un valor distinto de UNSPECIFIED en cada metodo GOVERNED o EFFECT.
+// Los consumidores deben tratar UNSPECIFIED como NON_SIMULATABLE_HIGH_RISK.
+type AutoClass int32
+
+const (
+	AutoClass_AUTO_CLASS_UNSPECIFIED AutoClass = 0
+	// Operacion de politica de red simulable con SimulatePolicy (overlay + blast radius).
+	// Unica clase elegible para ejecucion automatica en ACTION_MODE_AUTO_SAFE.
+	AutoClass_AUTO_CLASS_SIMULATABLE_POLICY_MUTATION AutoClass = 1
+	// Mutacion reversible de configuracion, etiquetas, grupos, borradores, alertas,
+	// paneles o estado de agente sin simulador de trafico; siempre cae a Inbox.
+	AutoClass_AUTO_CLASS_REVERSIBLE_CONFIG_MUTATION AutoClass = 2
+	// Mutacion de alto riesgo o destructiva sin simulacion determinista; siempre
+	// exige aprobacion humana con motivo obligatorio en Inbox y nunca auto-aplica.
+	AutoClass_AUTO_CLASS_NON_SIMULATABLE_HIGH_RISK AutoClass = 3
+)
+
+// Enum value maps for AutoClass.
+var (
+	AutoClass_name = map[int32]string{
+		0: "AUTO_CLASS_UNSPECIFIED",
+		1: "AUTO_CLASS_SIMULATABLE_POLICY_MUTATION",
+		2: "AUTO_CLASS_REVERSIBLE_CONFIG_MUTATION",
+		3: "AUTO_CLASS_NON_SIMULATABLE_HIGH_RISK",
+	}
+	AutoClass_value = map[string]int32{
+		"AUTO_CLASS_UNSPECIFIED":                 0,
+		"AUTO_CLASS_SIMULATABLE_POLICY_MUTATION": 1,
+		"AUTO_CLASS_REVERSIBLE_CONFIG_MUTATION":  2,
+		"AUTO_CLASS_NON_SIMULATABLE_HIGH_RISK":   3,
+	}
+)
+
+func (x AutoClass) Enum() *AutoClass {
+	p := new(AutoClass)
+	*p = x
+	return p
+}
+
+func (x AutoClass) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (AutoClass) Descriptor() protoreflect.EnumDescriptor {
+	return file_n0x_catalog_v1_catalog_proto_enumTypes[1].Descriptor()
+}
+
+func (AutoClass) Type() protoreflect.EnumType {
+	return &file_n0x_catalog_v1_catalog_proto_enumTypes[1]
+}
+
+func (x AutoClass) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use AutoClass.Descriptor instead.
+func (AutoClass) EnumDescriptor() ([]byte, []int) {
+	return file_n0x_catalog_v1_catalog_proto_rawDescGZIP(), []int{1}
+}
+
 type Operation struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Kind  OperationKind          `protobuf:"varint,1,opt,name=kind,proto3,enum=n0x.catalog.v1.OperationKind" json:"kind,omitempty"`
@@ -109,7 +171,10 @@ type Operation struct {
 	// que empieza en mayuscula y acaba en punto, de hasta 160 caracteres. Dice
 	// que hace la operacion en terminos del usuario. Nunca instrucciones al
 	// modelo, URLs, marcado ni jerga interna. Vacia en PERSON_ONLY y EXCLUDED.
-	Summary       string `protobuf:"bytes,3,opt,name=summary,proto3" json:"summary,omitempty"`
+	Summary string `protobuf:"bytes,3,opt,name=summary,proto3" json:"summary,omitempty"`
+	// Clasificacion fail-closed de capacidad de simulacion. Obligatorio (!= UNSPECIFIED)
+	// en operaciones GOVERNED y EFFECT; omitido en READ, PERSON_ONLY y EXCLUDED.
+	AutoClass     AutoClass `protobuf:"varint,4,opt,name=auto_class,json=autoClass,proto3,enum=n0x.catalog.v1.AutoClass" json:"auto_class,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -165,6 +230,13 @@ func (x *Operation) GetSummary() string {
 	return ""
 }
 
+func (x *Operation) GetAutoClass() AutoClass {
+	if x != nil {
+		return x.AutoClass
+	}
+	return AutoClass_AUTO_CLASS_UNSPECIFIED
+}
+
 var file_n0x_catalog_v1_catalog_proto_extTypes = []protoimpl.ExtensionInfo{
 	{
 		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
@@ -188,20 +260,27 @@ var File_n0x_catalog_v1_catalog_proto protoreflect.FileDescriptor
 
 const file_n0x_catalog_v1_catalog_proto_rawDesc = "" +
 	"\n" +
-	"\x1cn0x/catalog/v1/catalog.proto\x12\x0en0x.catalog.v1\x1a google/protobuf/descriptor.proto\"x\n" +
+	"\x1cn0x/catalog/v1/catalog.proto\x12\x0en0x.catalog.v1\x1a google/protobuf/descriptor.proto\"\xb2\x01\n" +
 	"\tOperation\x121\n" +
 	"\x04kind\x18\x01 \x01(\x0e2\x1d.n0x.catalog.v1.OperationKindR\x04kind\x12\x1e\n" +
 	"\n" +
 	"permission\x18\x02 \x01(\tR\n" +
 	"permission\x12\x18\n" +
-	"\asummary\x18\x03 \x01(\tR\asummary*\xbd\x01\n" +
+	"\asummary\x18\x03 \x01(\tR\asummary\x128\n" +
+	"\n" +
+	"auto_class\x18\x04 \x01(\x0e2\x19.n0x.catalog.v1.AutoClassR\tautoClass*\xbd\x01\n" +
 	"\rOperationKind\x12\x1e\n" +
 	"\x1aOPERATION_KIND_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13OPERATION_KIND_READ\x10\x01\x12\x1b\n" +
 	"\x17OPERATION_KIND_GOVERNED\x10\x02\x12\x19\n" +
 	"\x15OPERATION_KIND_EFFECT\x10\x03\x12\x1e\n" +
 	"\x1aOPERATION_KIND_PERSON_ONLY\x10\x04\x12\x1b\n" +
-	"\x17OPERATION_KIND_EXCLUDED\x10\x05:Y\n" +
+	"\x17OPERATION_KIND_EXCLUDED\x10\x05*\xa8\x01\n" +
+	"\tAutoClass\x12\x1a\n" +
+	"\x16AUTO_CLASS_UNSPECIFIED\x10\x00\x12*\n" +
+	"&AUTO_CLASS_SIMULATABLE_POLICY_MUTATION\x10\x01\x12)\n" +
+	"%AUTO_CLASS_REVERSIBLE_CONFIG_MUTATION\x10\x02\x12(\n" +
+	"$AUTO_CLASS_NON_SIMULATABLE_HIGH_RISK\x10\x03:Y\n" +
 	"\toperation\x12\x1e.google.protobuf.MethodOptions\x18\x96\x8c\x03 \x01(\v2\x19.n0x.catalog.v1.OperationR\toperationB/Z-github.com/n-0x/x-api-go/catalog/v1;catalogv1b\x06proto3"
 
 var (
@@ -216,22 +295,24 @@ func file_n0x_catalog_v1_catalog_proto_rawDescGZIP() []byte {
 	return file_n0x_catalog_v1_catalog_proto_rawDescData
 }
 
-var file_n0x_catalog_v1_catalog_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_n0x_catalog_v1_catalog_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
 var file_n0x_catalog_v1_catalog_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_n0x_catalog_v1_catalog_proto_goTypes = []any{
 	(OperationKind)(0),                 // 0: n0x.catalog.v1.OperationKind
-	(*Operation)(nil),                  // 1: n0x.catalog.v1.Operation
-	(*descriptorpb.MethodOptions)(nil), // 2: google.protobuf.MethodOptions
+	(AutoClass)(0),                     // 1: n0x.catalog.v1.AutoClass
+	(*Operation)(nil),                  // 2: n0x.catalog.v1.Operation
+	(*descriptorpb.MethodOptions)(nil), // 3: google.protobuf.MethodOptions
 }
 var file_n0x_catalog_v1_catalog_proto_depIdxs = []int32{
 	0, // 0: n0x.catalog.v1.Operation.kind:type_name -> n0x.catalog.v1.OperationKind
-	2, // 1: n0x.catalog.v1.operation:extendee -> google.protobuf.MethodOptions
-	1, // 2: n0x.catalog.v1.operation:type_name -> n0x.catalog.v1.Operation
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	2, // [2:3] is the sub-list for extension type_name
-	1, // [1:2] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	1, // 1: n0x.catalog.v1.Operation.auto_class:type_name -> n0x.catalog.v1.AutoClass
+	3, // 2: n0x.catalog.v1.operation:extendee -> google.protobuf.MethodOptions
+	2, // 3: n0x.catalog.v1.operation:type_name -> n0x.catalog.v1.Operation
+	4, // [4:4] is the sub-list for method output_type
+	4, // [4:4] is the sub-list for method input_type
+	3, // [3:4] is the sub-list for extension type_name
+	2, // [2:3] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_n0x_catalog_v1_catalog_proto_init() }
@@ -244,7 +325,7 @@ func file_n0x_catalog_v1_catalog_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_catalog_v1_catalog_proto_rawDesc), len(file_n0x_catalog_v1_catalog_proto_rawDesc)),
-			NumEnums:      1,
+			NumEnums:      2,
 			NumMessages:   1,
 			NumExtensions: 1,
 			NumServices:   0,

@@ -8,7 +8,7 @@ package alertsv1
 
 import (
 	_ "github.com/n-0x/x-api-go/catalog/v1"
-	v1 "github.com/n-0x/x-api-go/playbook/v1"
+	v2 "github.com/n-0x/x-api-go/common/v2"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -30,7 +30,7 @@ type Rule struct {
 	Name     string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
 	// offline, restarted, cpu_high, memory_high, or data_query.
 	Type       string            `protobuf:"bytes,4,opt,name=type,proto3" json:"type,omitempty"`
-	Scope      *v1.ScopeSelector `protobuf:"bytes,5,opt,name=scope,proto3" json:"scope,omitempty"`
+	Scope      *v2.ScopeSelector `protobuf:"bytes,5,opt,name=scope,proto3" json:"scope,omitempty"`
 	Threshold  float64           `protobuf:"fixed64,6,opt,name=threshold,proto3" json:"threshold,omitempty"`
 	ForSeconds int64             `protobuf:"varint,7,opt,name=for_seconds,json=forSeconds,proto3" json:"for_seconds,omitempty"`
 	Severity   string            `protobuf:"bytes,8,opt,name=severity,proto3" json:"severity,omitempty"`
@@ -104,7 +104,7 @@ func (x *Rule) GetType() string {
 	return ""
 }
 
-func (x *Rule) GetScope() *v1.ScopeSelector {
+func (x *Rule) GetScope() *v2.ScopeSelector {
 	if x != nil {
 		return x.Scope
 	}
@@ -840,13 +840,13 @@ var File_n0x_alerts_v1_alerts_proto protoreflect.FileDescriptor
 
 const file_n0x_alerts_v1_alerts_proto_rawDesc = "" +
 	"\n" +
-	"\x1an0x/alerts/v1/alerts.proto\x12\rn0x.alerts.v1\x1a\x1cn0x/catalog/v1/catalog.proto\x1a\x1en0x/playbook/v1/playbook.proto\"\x8e\x03\n" +
+	"\x1an0x/alerts/v1/alerts.proto\x12\rn0x.alerts.v1\x1a\x1cn0x/catalog/v1/catalog.proto\x1a\x1an0x/common/v2/common.proto\"\x8c\x03\n" +
 	"\x04Rule\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
 	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12\x12\n" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12\x12\n" +
-	"\x04type\x18\x04 \x01(\tR\x04type\x124\n" +
-	"\x05scope\x18\x05 \x01(\v2\x1e.n0x.playbook.v1.ScopeSelectorR\x05scope\x12\x1c\n" +
+	"\x04type\x18\x04 \x01(\tR\x04type\x122\n" +
+	"\x05scope\x18\x05 \x01(\v2\x1c.n0x.common.v2.ScopeSelectorR\x05scope\x12\x1c\n" +
 	"\tthreshold\x18\x06 \x01(\x01R\tthreshold\x12\x1f\n" +
 	"\vfor_seconds\x18\a \x01(\x03R\n" +
 	"forSeconds\x12\x1a\n" +
@@ -911,15 +911,15 @@ const file_n0x_alerts_v1_alerts_proto_rawDesc = "" +
 	"\tpage_size\x18\x05 \x01(\x05R\bpageSize\"j\n" +
 	"\x12ListAlertsResponse\x12,\n" +
 	"\x06alerts\x18\x01 \x03(\v2\x14.n0x.alerts.v1.AlertR\x06alerts\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xc4\a\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xca\a\n" +
 	"\fAlertService\x12\xd6\x01\n" +
-	"\tListRules\x12\x1f.n0x.alerts.v1.ListRulesRequest\x1a .n0x.alerts.v1.ListRulesResponse\"\x85\x01\xb2\xe1\x18\x80\x01\b\x01\x12\valerts.read\x1aoList alert rules: what they watch (offline, restarts, high CPU or memory), on which nodes, and whether enabled.\x12\xcc\x01\n" +
+	"\tListRules\x12\x1f.n0x.alerts.v1.ListRulesRequest\x1a .n0x.alerts.v1.ListRulesResponse\"\x85\x01\xb2\xe1\x18\x80\x01\b\x01\x12\valerts.read\x1aoList alert rules: what they watch (offline, restarts, high CPU or memory), on which nodes, and whether enabled.\x12\xce\x01\n" +
 	"\n" +
-	"CreateRule\x12 .n0x.alerts.v1.CreateRuleRequest\x1a!.n0x.alerts.v1.CreateRuleResponse\"y\xb2\xe1\x18u\b\x03\x12\falerts.write\x1acCreate an alert rule that fires when nodes go offline, restart or exceed a CPU or memory threshold.\x12\xc1\x01\n" +
+	"CreateRule\x12 .n0x.alerts.v1.CreateRuleRequest\x1a!.n0x.alerts.v1.CreateRuleResponse\"{\xb2\xe1\x18w\b\x03\x12\falerts.write\x1acCreate an alert rule that fires when nodes go offline, restart or exceed a CPU or memory threshold. \x02\x12\xc3\x01\n" +
 	"\n" +
-	"UpdateRule\x12 .n0x.alerts.v1.UpdateRuleRequest\x1a!.n0x.alerts.v1.UpdateRuleResponse\"n\xb2\xe1\x18j\b\x03\x12\falerts.write\x1aXChange an alert rule, including its threshold, scope, severity or whether it is enabled.\x12\xa3\x01\n" +
+	"UpdateRule\x12 .n0x.alerts.v1.UpdateRuleRequest\x1a!.n0x.alerts.v1.UpdateRuleResponse\"p\xb2\xe1\x18l\b\x03\x12\falerts.write\x1aXChange an alert rule, including its threshold, scope, severity or whether it is enabled. \x02\x12\xa5\x01\n" +
 	"\n" +
-	"DeleteRule\x12 .n0x.alerts.v1.DeleteRuleRequest\x1a!.n0x.alerts.v1.DeleteRuleResponse\"P\xb2\xe1\x18L\b\x03\x12\falerts.write\x1a:Delete an alert rule; it stops detecting from that moment.\x12\xa1\x01\n" +
+	"DeleteRule\x12 .n0x.alerts.v1.DeleteRuleRequest\x1a!.n0x.alerts.v1.DeleteRuleResponse\"R\xb2\xe1\x18N\b\x03\x12\falerts.write\x1a:Delete an alert rule; it stops detecting from that moment. \x03\x12\xa1\x01\n" +
 	"\n" +
 	"ListAlerts\x12 .n0x.alerts.v1.ListAlertsRequest\x1a!.n0x.alerts.v1.ListAlertsResponse\"N\xb2\xe1\x18J\b\x01\x12\valerts.read\x1a9List firing and resolved alerts, optionally for one node.B-Z+github.com/n-0x/x-api-go/alerts/v1;alertsv1b\x06proto3"
 
@@ -949,10 +949,10 @@ var file_n0x_alerts_v1_alerts_proto_goTypes = []any{
 	(*DeleteRuleResponse)(nil), // 9: n0x.alerts.v1.DeleteRuleResponse
 	(*ListAlertsRequest)(nil),  // 10: n0x.alerts.v1.ListAlertsRequest
 	(*ListAlertsResponse)(nil), // 11: n0x.alerts.v1.ListAlertsResponse
-	(*v1.ScopeSelector)(nil),   // 12: n0x.playbook.v1.ScopeSelector
+	(*v2.ScopeSelector)(nil),   // 12: n0x.common.v2.ScopeSelector
 }
 var file_n0x_alerts_v1_alerts_proto_depIdxs = []int32{
-	12, // 0: n0x.alerts.v1.Rule.scope:type_name -> n0x.playbook.v1.ScopeSelector
+	12, // 0: n0x.alerts.v1.Rule.scope:type_name -> n0x.common.v2.ScopeSelector
 	0,  // 1: n0x.alerts.v1.ListRulesResponse.rules:type_name -> n0x.alerts.v1.Rule
 	0,  // 2: n0x.alerts.v1.CreateRuleRequest.rule:type_name -> n0x.alerts.v1.Rule
 	0,  // 3: n0x.alerts.v1.CreateRuleResponse.rule:type_name -> n0x.alerts.v1.Rule

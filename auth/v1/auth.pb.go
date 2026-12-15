@@ -693,23 +693,20 @@ func (x *DelegatedAccess) GetParentJti() string {
 	return ""
 }
 
+// Delegated agent actor metadata. Delegated tokens from interactive chat
+// (kind "agent_chat") are strictly restricted to OPERATION_KIND_READ RPCs on
+// exposed services; all mutations pass through AgentBridgeService.EvaluateAndApply
+// or direct human calls. Private thread_id and turn_id are strictly forbidden
+// on delegated tokens (M3, M4).
 type DelegatedActor struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	Kind      string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
-	RoutineId string                 `protobuf:"bytes,2,opt,name=routine_id,json=routineId,proto3" json:"routine_id,omitempty"`
-	RunId     string                 `protobuf:"bytes,3,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
-	// Actor de conversacion del asistente (kind "assistant", el mismo que usan
-	// las rutinas): la conversacion y el turno que pidieron el token. Van
-	// juntos y excluyen routine_id y run_id; un actor lleva una pareja o la
-	// otra, nunca las dos ni ninguna. Con conversation_id, resources solo
-	// admite metodos con (n0x.catalog.v1.operation).kind = OPERATION_KIND_READ
-	// en servicios expuestos; cualquier otro, incluido uno sin la opcion,
-	// devuelve PermissionDenied aunque el techo de permisos lo cubra.
-	ConversationId  string `protobuf:"bytes,4,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
-	TurnId          string `protobuf:"bytes,5,opt,name=turn_id,json=turnId,proto3" json:"turn_id,omitempty"`
-	AutonomyGrantId string `protobuf:"bytes,6,opt,name=autonomy_grant_id,json=autonomyGrantId,proto3" json:"autonomy_grant_id,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Kind  string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
+	// Opaque correlation handle; never a private thread_id or turn_id.
+	ActionId      string `protobuf:"bytes,7,opt,name=action_id,json=actionId,proto3" json:"action_id,omitempty"`
+	DirectiveId   string `protobuf:"bytes,8,opt,name=directive_id,json=directiveId,proto3" json:"directive_id,omitempty"`
+	WakeupId      string `protobuf:"bytes,9,opt,name=wakeup_id,json=wakeupId,proto3" json:"wakeup_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *DelegatedActor) Reset() {
@@ -749,37 +746,23 @@ func (x *DelegatedActor) GetKind() string {
 	return ""
 }
 
-func (x *DelegatedActor) GetRoutineId() string {
+func (x *DelegatedActor) GetActionId() string {
 	if x != nil {
-		return x.RoutineId
+		return x.ActionId
 	}
 	return ""
 }
 
-func (x *DelegatedActor) GetRunId() string {
+func (x *DelegatedActor) GetDirectiveId() string {
 	if x != nil {
-		return x.RunId
+		return x.DirectiveId
 	}
 	return ""
 }
 
-func (x *DelegatedActor) GetConversationId() string {
+func (x *DelegatedActor) GetWakeupId() string {
 	if x != nil {
-		return x.ConversationId
-	}
-	return ""
-}
-
-func (x *DelegatedActor) GetTurnId() string {
-	if x != nil {
-		return x.TurnId
-	}
-	return ""
-}
-
-func (x *DelegatedActor) GetAutonomyGrantId() string {
-	if x != nil {
-		return x.AutonomyGrantId
+		return x.WakeupId
 	}
 	return ""
 }
@@ -2645,15 +2628,13 @@ const file_n0x_auth_v1_auth_proto_rawDesc = "" +
 	"\vpermissions\x18\x0f \x03(\tR\vpermissions\x121\n" +
 	"\x05scope\x18\x10 \x01(\v2\x1b.n0x.auth.v1.DelegatedScopeR\x05scope\x12\x1d\n" +
 	"\n" +
-	"parent_jti\x18\x11 \x01(\tR\tparentJti\"\xc8\x01\n" +
+	"parent_jti\x18\x11 \x01(\tR\tparentJti\"\xe0\x01\n" +
 	"\x0eDelegatedActor\x12\x12\n" +
-	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x1d\n" +
-	"\n" +
-	"routine_id\x18\x02 \x01(\tR\troutineId\x12\x15\n" +
-	"\x06run_id\x18\x03 \x01(\tR\x05runId\x12'\n" +
-	"\x0fconversation_id\x18\x04 \x01(\tR\x0econversationId\x12\x17\n" +
-	"\aturn_id\x18\x05 \x01(\tR\x06turnId\x12*\n" +
-	"\x11autonomy_grant_id\x18\x06 \x01(\tR\x0fautonomyGrantId\"V\n" +
+	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x1b\n" +
+	"\taction_id\x18\a \x01(\tR\bactionId\x12!\n" +
+	"\fdirective_id\x18\b \x01(\tR\vdirectiveId\x12\x1b\n" +
+	"\twakeup_id\x18\t \x01(\tR\bwakeupIdJ\x04\b\x02\x10\x03J\x04\b\x03\x10\x04J\x04\b\x04\x10\x05J\x04\b\x05\x10\x06J\x04\b\x06\x10\aR\n" +
+	"routine_idR\x06run_idR\x0fconversation_idR\aturn_idR\x11autonomy_grant_id\"V\n" +
 	"\x0eDelegatedScope\x12\x1b\n" +
 	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x12'\n" +
 	"\x0fincarnation_ids\x18\x02 \x03(\tR\x0eincarnationIds\"n\n" +

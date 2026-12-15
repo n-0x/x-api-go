@@ -2628,7 +2628,7 @@ const file_n0x_observability_v1_observability_proto_rawDesc = "" +
 	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12\x0e\n" +
 	"\x02id\x18\x03 \x01(\tR\x02id\x12)\n" +
 	"\x10expected_version\x18\x04 \x01(\tR\x0fexpectedVersion\"\x19\n" +
-	"\x17DeleteDashboardResponse2\xed\x11\n" +
+	"\x17DeleteDashboardResponse2\xf3\x11\n" +
 	"\x14ObservabilityService\x12\x88\x02\n" +
 	"\x12GetNodeDiagnostics\x12/.n0x.observability.v1.GetNodeDiagnosticsRequest\x1a0.n0x.observability.v1.GetNodeDiagnosticsResponse\"\x8e\x01\xb2\xe1\x18\x89\x01\b\x01\x12\n" +
 	"nodes.read\x1ayGet live host and overlay diagnostics for a node, including CPU, memory, processes, sockets, mounts, peers and top ports.\x12\xee\x01\n" +
@@ -2644,10 +2644,10 @@ const file_n0x_observability_v1_observability_proto_rawDesc = "" +
 	"\x0eListDashboards\x12+.n0x.observability.v1.ListDashboardsRequest\x1a,.n0x.observability.v1.ListDashboardsResponse\"S\xb2\xe1\x18O\b\x01\x12\n" +
 	"nodes.read\x1a?List saved observability dashboards configured for this tenant.\x12\xbb\x01\n" +
 	"\fGetDashboard\x12).n0x.observability.v1.GetDashboardRequest\x1a*.n0x.observability.v1.GetDashboardResponse\"T\xb2\xe1\x18P\b\x01\x12\n" +
-	"nodes.read\x1a@Get one saved observability dashboard and its panel definitions.\x12\xd6\x01\n" +
-	"\x0fCreateDashboard\x12,.n0x.observability.v1.CreateDashboardRequest\x1a-.n0x.observability.v1.CreateDashboardResponse\"f\xb2\xe1\x18b\b\x03\x12\vnodes.write\x1aQCreate a saved observability dashboard composed of declarative data query panels.\x12\xda\x01\n" +
-	"\x0fUpdateDashboard\x12,.n0x.observability.v1.UpdateDashboardRequest\x1a-.n0x.observability.v1.UpdateDashboardResponse\"j\xb2\xe1\x18f\b\x03\x12\vnodes.write\x1aUUpdate a saved observability dashboard title, description, variables or panel layout.\x12\xb8\x01\n" +
-	"\x0fDeleteDashboard\x12,.n0x.observability.v1.DeleteDashboardRequest\x1a-.n0x.observability.v1.DeleteDashboardResponse\"H\xb2\xe1\x18D\b\x03\x12\vnodes.write\x1a3Delete a saved observability dashboard permanently.B;Z9github.com/n-0x/x-api-go/observability/v1;observabilityv1b\x06proto3"
+	"nodes.read\x1a@Get one saved observability dashboard and its panel definitions.\x12\xd8\x01\n" +
+	"\x0fCreateDashboard\x12,.n0x.observability.v1.CreateDashboardRequest\x1a-.n0x.observability.v1.CreateDashboardResponse\"h\xb2\xe1\x18d\b\x03\x12\vnodes.write\x1aQCreate a saved observability dashboard composed of declarative data query panels. \x02\x12\xdc\x01\n" +
+	"\x0fUpdateDashboard\x12,.n0x.observability.v1.UpdateDashboardRequest\x1a-.n0x.observability.v1.UpdateDashboardResponse\"l\xb2\xe1\x18h\b\x03\x12\vnodes.write\x1aUUpdate a saved observability dashboard title, description, variables or panel layout. \x02\x12\xba\x01\n" +
+	"\x0fDeleteDashboard\x12,.n0x.observability.v1.DeleteDashboardRequest\x1a-.n0x.observability.v1.DeleteDashboardResponse\"J\xb2\xe1\x18F\b\x03\x12\vnodes.write\x1a3Delete a saved observability dashboard permanently. \x03B;Z9github.com/n-0x/x-api-go/observability/v1;observabilityv1b\x06proto3"
 
 var (
 	file_n0x_observability_v1_observability_proto_rawDescOnce sync.Once

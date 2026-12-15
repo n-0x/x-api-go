@@ -19,16 +19,13 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	AuthorityService_BootstrapMembership_FullMethodName              = "/n0x.internal.v1.AuthorityService/BootstrapMembership"
-	AuthorityService_UpdateMembership_FullMethodName                 = "/n0x.internal.v1.AuthorityService/UpdateMembership"
-	AuthorityService_GetAccessState_FullMethodName                   = "/n0x.internal.v1.AuthorityService/GetAccessState"
-	AuthorityService_ListBindings_FullMethodName                     = "/n0x.internal.v1.AuthorityService/ListBindings"
-	AuthorityService_Activate_FullMethodName                         = "/n0x.internal.v1.AuthorityService/Activate"
-	AuthorityService_UpdateCommercial_FullMethodName                 = "/n0x.internal.v1.AuthorityService/UpdateCommercial"
-	AuthorityService_SyncAutonomyGrant_FullMethodName                = "/n0x.internal.v1.AuthorityService/SyncAutonomyGrant"
-	AuthorityService_PullInitiativeConversationOutbox_FullMethodName = "/n0x.internal.v1.AuthorityService/PullInitiativeConversationOutbox"
-	AuthorityService_AckInitiativeConversationOutbox_FullMethodName  = "/n0x.internal.v1.AuthorityService/AckInitiativeConversationOutbox"
-	AuthorityService_CheckUserPermissions_FullMethodName             = "/n0x.internal.v1.AuthorityService/CheckUserPermissions"
+	AuthorityService_BootstrapMembership_FullMethodName  = "/n0x.internal.v1.AuthorityService/BootstrapMembership"
+	AuthorityService_UpdateMembership_FullMethodName     = "/n0x.internal.v1.AuthorityService/UpdateMembership"
+	AuthorityService_GetAccessState_FullMethodName       = "/n0x.internal.v1.AuthorityService/GetAccessState"
+	AuthorityService_ListBindings_FullMethodName         = "/n0x.internal.v1.AuthorityService/ListBindings"
+	AuthorityService_Activate_FullMethodName             = "/n0x.internal.v1.AuthorityService/Activate"
+	AuthorityService_UpdateCommercial_FullMethodName     = "/n0x.internal.v1.AuthorityService/UpdateCommercial"
+	AuthorityService_CheckUserPermissions_FullMethodName = "/n0x.internal.v1.AuthorityService/CheckUserPermissions"
 )
 
 // AuthorityServiceClient is the client API for AuthorityService service.
@@ -41,9 +38,6 @@ type AuthorityServiceClient interface {
 	ListBindings(ctx context.Context, in *ListBindingsRequest, opts ...grpc.CallOption) (*ListBindingsResponse, error)
 	Activate(ctx context.Context, in *ActivateRequest, opts ...grpc.CallOption) (*ActivateResponse, error)
 	UpdateCommercial(ctx context.Context, in *UpdateCommercialRequest, opts ...grpc.CallOption) (*UpdateCommercialResponse, error)
-	SyncAutonomyGrant(ctx context.Context, in *SyncAutonomyGrantRequest, opts ...grpc.CallOption) (*SyncAutonomyGrantResponse, error)
-	PullInitiativeConversationOutbox(ctx context.Context, in *PullInitiativeConversationOutboxRequest, opts ...grpc.CallOption) (*PullInitiativeConversationOutboxResponse, error)
-	AckInitiativeConversationOutbox(ctx context.Context, in *AckInitiativeConversationOutboxRequest, opts ...grpc.CallOption) (*AckInitiativeConversationOutboxResponse, error)
 	CheckUserPermissions(ctx context.Context, in *CheckUserPermissionsRequest, opts ...grpc.CallOption) (*CheckUserPermissionsResponse, error)
 }
 
@@ -115,36 +109,6 @@ func (c *authorityServiceClient) UpdateCommercial(ctx context.Context, in *Updat
 	return out, nil
 }
 
-func (c *authorityServiceClient) SyncAutonomyGrant(ctx context.Context, in *SyncAutonomyGrantRequest, opts ...grpc.CallOption) (*SyncAutonomyGrantResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SyncAutonomyGrantResponse)
-	err := c.cc.Invoke(ctx, AuthorityService_SyncAutonomyGrant_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *authorityServiceClient) PullInitiativeConversationOutbox(ctx context.Context, in *PullInitiativeConversationOutboxRequest, opts ...grpc.CallOption) (*PullInitiativeConversationOutboxResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(PullInitiativeConversationOutboxResponse)
-	err := c.cc.Invoke(ctx, AuthorityService_PullInitiativeConversationOutbox_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *authorityServiceClient) AckInitiativeConversationOutbox(ctx context.Context, in *AckInitiativeConversationOutboxRequest, opts ...grpc.CallOption) (*AckInitiativeConversationOutboxResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AckInitiativeConversationOutboxResponse)
-	err := c.cc.Invoke(ctx, AuthorityService_AckInitiativeConversationOutbox_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *authorityServiceClient) CheckUserPermissions(ctx context.Context, in *CheckUserPermissionsRequest, opts ...grpc.CallOption) (*CheckUserPermissionsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CheckUserPermissionsResponse)
@@ -165,9 +129,6 @@ type AuthorityServiceServer interface {
 	ListBindings(context.Context, *ListBindingsRequest) (*ListBindingsResponse, error)
 	Activate(context.Context, *ActivateRequest) (*ActivateResponse, error)
 	UpdateCommercial(context.Context, *UpdateCommercialRequest) (*UpdateCommercialResponse, error)
-	SyncAutonomyGrant(context.Context, *SyncAutonomyGrantRequest) (*SyncAutonomyGrantResponse, error)
-	PullInitiativeConversationOutbox(context.Context, *PullInitiativeConversationOutboxRequest) (*PullInitiativeConversationOutboxResponse, error)
-	AckInitiativeConversationOutbox(context.Context, *AckInitiativeConversationOutboxRequest) (*AckInitiativeConversationOutboxResponse, error)
 	CheckUserPermissions(context.Context, *CheckUserPermissionsRequest) (*CheckUserPermissionsResponse, error)
 	mustEmbedUnimplementedAuthorityServiceServer()
 }
@@ -196,15 +157,6 @@ func (UnimplementedAuthorityServiceServer) Activate(context.Context, *ActivateRe
 }
 func (UnimplementedAuthorityServiceServer) UpdateCommercial(context.Context, *UpdateCommercialRequest) (*UpdateCommercialResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateCommercial not implemented")
-}
-func (UnimplementedAuthorityServiceServer) SyncAutonomyGrant(context.Context, *SyncAutonomyGrantRequest) (*SyncAutonomyGrantResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method SyncAutonomyGrant not implemented")
-}
-func (UnimplementedAuthorityServiceServer) PullInitiativeConversationOutbox(context.Context, *PullInitiativeConversationOutboxRequest) (*PullInitiativeConversationOutboxResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method PullInitiativeConversationOutbox not implemented")
-}
-func (UnimplementedAuthorityServiceServer) AckInitiativeConversationOutbox(context.Context, *AckInitiativeConversationOutboxRequest) (*AckInitiativeConversationOutboxResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method AckInitiativeConversationOutbox not implemented")
 }
 func (UnimplementedAuthorityServiceServer) CheckUserPermissions(context.Context, *CheckUserPermissionsRequest) (*CheckUserPermissionsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CheckUserPermissions not implemented")
@@ -338,60 +290,6 @@ func _AuthorityService_UpdateCommercial_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
-func _AuthorityService_SyncAutonomyGrant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SyncAutonomyGrantRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(AuthorityServiceServer).SyncAutonomyGrant(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: AuthorityService_SyncAutonomyGrant_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(AuthorityServiceServer).SyncAutonomyGrant(ctx, req.(*SyncAutonomyGrantRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _AuthorityService_PullInitiativeConversationOutbox_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(PullInitiativeConversationOutboxRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(AuthorityServiceServer).PullInitiativeConversationOutbox(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: AuthorityService_PullInitiativeConversationOutbox_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(AuthorityServiceServer).PullInitiativeConversationOutbox(ctx, req.(*PullInitiativeConversationOutboxRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _AuthorityService_AckInitiativeConversationOutbox_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AckInitiativeConversationOutboxRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(AuthorityServiceServer).AckInitiativeConversationOutbox(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: AuthorityService_AckInitiativeConversationOutbox_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(AuthorityServiceServer).AckInitiativeConversationOutbox(ctx, req.(*AckInitiativeConversationOutboxRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _AuthorityService_CheckUserPermissions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CheckUserPermissionsRequest)
 	if err := dec(in); err != nil {
@@ -440,18 +338,6 @@ var AuthorityService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateCommercial",
 			Handler:    _AuthorityService_UpdateCommercial_Handler,
-		},
-		{
-			MethodName: "SyncAutonomyGrant",
-			Handler:    _AuthorityService_SyncAutonomyGrant_Handler,
-		},
-		{
-			MethodName: "PullInitiativeConversationOutbox",
-			Handler:    _AuthorityService_PullInitiativeConversationOutbox_Handler,
-		},
-		{
-			MethodName: "AckInitiativeConversationOutbox",
-			Handler:    _AuthorityService_AckInitiativeConversationOutbox_Handler,
 		},
 		{
 			MethodName: "CheckUserPermissions",
@@ -1077,158 +963,303 @@ var ProvisionService_ServiceDesc = grpc.ServiceDesc{
 }
 
 const (
-	AssignmentsRuntimeService_ClaimAssignmentRun_FullMethodName           = "/n0x.internal.v1.AssignmentsRuntimeService/ClaimAssignmentRun"
-	AssignmentsRuntimeService_RenewAssignmentInstanceToken_FullMethodName = "/n0x.internal.v1.AssignmentsRuntimeService/RenewAssignmentInstanceToken"
+	AgentBridgeService_ExecuteScopedRead_FullMethodName   = "/n0x.internal.v1.AgentBridgeService/ExecuteScopedRead"
+	AgentBridgeService_EvaluateAndApply_FullMethodName    = "/n0x.internal.v1.AgentBridgeService/EvaluateAndApply"
+	AgentBridgeService_ClaimAgentWakeup_FullMethodName    = "/n0x.internal.v1.AgentBridgeService/ClaimAgentWakeup"
+	AgentBridgeService_RenewAgentWakeup_FullMethodName    = "/n0x.internal.v1.AgentBridgeService/RenewAgentWakeup"
+	AgentBridgeService_CompleteAgentWakeup_FullMethodName = "/n0x.internal.v1.AgentBridgeService/CompleteAgentWakeup"
+	AgentBridgeService_PublishHeartbeat_FullMethodName    = "/n0x.internal.v1.AgentBridgeService/PublishHeartbeat"
 )
 
-// AssignmentsRuntimeServiceClient is the client API for AssignmentsRuntimeService service.
+// AgentBridgeServiceClient is the client API for AgentBridgeService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// Endpoint privado de resources, solo para el peer mTLS /system/assignments.
-// El runtime descubre trabajo y recibe credenciales cortas sin acceder a Mongo.
-//
-// Deprecated: Do not use.
-type AssignmentsRuntimeServiceClient interface {
-	// Una respuesta vacia significa que no hay trabajo pendiente.
-	ClaimAssignmentRun(ctx context.Context, in *ClaimAssignmentRunRequest, opts ...grpc.CallOption) (*ClaimAssignmentRunResponse, error)
-	// Exige el peer mTLS /system/assignments y el Bearer vigente de la ejecucion
-	// reclamada mediante ClaimAssignmentRun. Extiende la validez del token y el lease.
-	RenewAssignmentInstanceToken(ctx context.Context, in *RenewAssignmentInstanceTokenRequest, opts ...grpc.CallOption) (*RenewAssignmentInstanceTokenResponse, error)
+// Private mTLS bridge hosted on control-resources with strict per-method SPIFFE
+// peer allowlisting (M5):
+//   - ExecuteScopedRead, EvaluateAndApply: /system/manager and /system/agent-worker
+//   - ClaimAgentWakeup, RenewAgentWakeup, CompleteAgentWakeup, PublishHeartbeat:
+//     /system/agent-worker ONLY.
+type AgentBridgeServiceClient interface {
+	ExecuteScopedRead(ctx context.Context, in *ExecuteScopedReadRequest, opts ...grpc.CallOption) (*ExecuteScopedReadResponse, error)
+	EvaluateAndApply(ctx context.Context, in *EvaluateAndApplyRequest, opts ...grpc.CallOption) (*EvaluateAndApplyResponse, error)
+	ClaimAgentWakeup(ctx context.Context, in *ClaimAgentWakeupRequest, opts ...grpc.CallOption) (*ClaimAgentWakeupResponse, error)
+	RenewAgentWakeup(ctx context.Context, in *RenewAgentWakeupRequest, opts ...grpc.CallOption) (*RenewAgentWakeupResponse, error)
+	CompleteAgentWakeup(ctx context.Context, in *CompleteAgentWakeupRequest, opts ...grpc.CallOption) (*CompleteAgentWakeupResponse, error)
+	PublishHeartbeat(ctx context.Context, in *PublishHeartbeatRequest, opts ...grpc.CallOption) (*PublishHeartbeatResponse, error)
 }
 
-type assignmentsRuntimeServiceClient struct {
+type agentBridgeServiceClient struct {
 	cc grpc.ClientConnInterface
 }
 
-// Deprecated: Do not use.
-func NewAssignmentsRuntimeServiceClient(cc grpc.ClientConnInterface) AssignmentsRuntimeServiceClient {
-	return &assignmentsRuntimeServiceClient{cc}
+func NewAgentBridgeServiceClient(cc grpc.ClientConnInterface) AgentBridgeServiceClient {
+	return &agentBridgeServiceClient{cc}
 }
 
-func (c *assignmentsRuntimeServiceClient) ClaimAssignmentRun(ctx context.Context, in *ClaimAssignmentRunRequest, opts ...grpc.CallOption) (*ClaimAssignmentRunResponse, error) {
+func (c *agentBridgeServiceClient) ExecuteScopedRead(ctx context.Context, in *ExecuteScopedReadRequest, opts ...grpc.CallOption) (*ExecuteScopedReadResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ClaimAssignmentRunResponse)
-	err := c.cc.Invoke(ctx, AssignmentsRuntimeService_ClaimAssignmentRun_FullMethodName, in, out, cOpts...)
+	out := new(ExecuteScopedReadResponse)
+	err := c.cc.Invoke(ctx, AgentBridgeService_ExecuteScopedRead_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *assignmentsRuntimeServiceClient) RenewAssignmentInstanceToken(ctx context.Context, in *RenewAssignmentInstanceTokenRequest, opts ...grpc.CallOption) (*RenewAssignmentInstanceTokenResponse, error) {
+func (c *agentBridgeServiceClient) EvaluateAndApply(ctx context.Context, in *EvaluateAndApplyRequest, opts ...grpc.CallOption) (*EvaluateAndApplyResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RenewAssignmentInstanceTokenResponse)
-	err := c.cc.Invoke(ctx, AssignmentsRuntimeService_RenewAssignmentInstanceToken_FullMethodName, in, out, cOpts...)
+	out := new(EvaluateAndApplyResponse)
+	err := c.cc.Invoke(ctx, AgentBridgeService_EvaluateAndApply_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-// AssignmentsRuntimeServiceServer is the server API for AssignmentsRuntimeService service.
-// All implementations must embed UnimplementedAssignmentsRuntimeServiceServer
+func (c *agentBridgeServiceClient) ClaimAgentWakeup(ctx context.Context, in *ClaimAgentWakeupRequest, opts ...grpc.CallOption) (*ClaimAgentWakeupResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ClaimAgentWakeupResponse)
+	err := c.cc.Invoke(ctx, AgentBridgeService_ClaimAgentWakeup_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *agentBridgeServiceClient) RenewAgentWakeup(ctx context.Context, in *RenewAgentWakeupRequest, opts ...grpc.CallOption) (*RenewAgentWakeupResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RenewAgentWakeupResponse)
+	err := c.cc.Invoke(ctx, AgentBridgeService_RenewAgentWakeup_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *agentBridgeServiceClient) CompleteAgentWakeup(ctx context.Context, in *CompleteAgentWakeupRequest, opts ...grpc.CallOption) (*CompleteAgentWakeupResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CompleteAgentWakeupResponse)
+	err := c.cc.Invoke(ctx, AgentBridgeService_CompleteAgentWakeup_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *agentBridgeServiceClient) PublishHeartbeat(ctx context.Context, in *PublishHeartbeatRequest, opts ...grpc.CallOption) (*PublishHeartbeatResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PublishHeartbeatResponse)
+	err := c.cc.Invoke(ctx, AgentBridgeService_PublishHeartbeat_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// AgentBridgeServiceServer is the server API for AgentBridgeService service.
+// All implementations must embed UnimplementedAgentBridgeServiceServer
 // for forward compatibility.
 //
-// Endpoint privado de resources, solo para el peer mTLS /system/assignments.
-// El runtime descubre trabajo y recibe credenciales cortas sin acceder a Mongo.
-//
-// Deprecated: Do not use.
-type AssignmentsRuntimeServiceServer interface {
-	// Una respuesta vacia significa que no hay trabajo pendiente.
-	ClaimAssignmentRun(context.Context, *ClaimAssignmentRunRequest) (*ClaimAssignmentRunResponse, error)
-	// Exige el peer mTLS /system/assignments y el Bearer vigente de la ejecucion
-	// reclamada mediante ClaimAssignmentRun. Extiende la validez del token y el lease.
-	RenewAssignmentInstanceToken(context.Context, *RenewAssignmentInstanceTokenRequest) (*RenewAssignmentInstanceTokenResponse, error)
-	mustEmbedUnimplementedAssignmentsRuntimeServiceServer()
+// Private mTLS bridge hosted on control-resources with strict per-method SPIFFE
+// peer allowlisting (M5):
+//   - ExecuteScopedRead, EvaluateAndApply: /system/manager and /system/agent-worker
+//   - ClaimAgentWakeup, RenewAgentWakeup, CompleteAgentWakeup, PublishHeartbeat:
+//     /system/agent-worker ONLY.
+type AgentBridgeServiceServer interface {
+	ExecuteScopedRead(context.Context, *ExecuteScopedReadRequest) (*ExecuteScopedReadResponse, error)
+	EvaluateAndApply(context.Context, *EvaluateAndApplyRequest) (*EvaluateAndApplyResponse, error)
+	ClaimAgentWakeup(context.Context, *ClaimAgentWakeupRequest) (*ClaimAgentWakeupResponse, error)
+	RenewAgentWakeup(context.Context, *RenewAgentWakeupRequest) (*RenewAgentWakeupResponse, error)
+	CompleteAgentWakeup(context.Context, *CompleteAgentWakeupRequest) (*CompleteAgentWakeupResponse, error)
+	PublishHeartbeat(context.Context, *PublishHeartbeatRequest) (*PublishHeartbeatResponse, error)
+	mustEmbedUnimplementedAgentBridgeServiceServer()
 }
 
-// UnimplementedAssignmentsRuntimeServiceServer must be embedded to have
+// UnimplementedAgentBridgeServiceServer must be embedded to have
 // forward compatible implementations.
 //
 // NOTE: this should be embedded by value instead of pointer to avoid a nil
 // pointer dereference when methods are called.
-type UnimplementedAssignmentsRuntimeServiceServer struct{}
+type UnimplementedAgentBridgeServiceServer struct{}
 
-func (UnimplementedAssignmentsRuntimeServiceServer) ClaimAssignmentRun(context.Context, *ClaimAssignmentRunRequest) (*ClaimAssignmentRunResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ClaimAssignmentRun not implemented")
+func (UnimplementedAgentBridgeServiceServer) ExecuteScopedRead(context.Context, *ExecuteScopedReadRequest) (*ExecuteScopedReadResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ExecuteScopedRead not implemented")
 }
-func (UnimplementedAssignmentsRuntimeServiceServer) RenewAssignmentInstanceToken(context.Context, *RenewAssignmentInstanceTokenRequest) (*RenewAssignmentInstanceTokenResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method RenewAssignmentInstanceToken not implemented")
+func (UnimplementedAgentBridgeServiceServer) EvaluateAndApply(context.Context, *EvaluateAndApplyRequest) (*EvaluateAndApplyResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method EvaluateAndApply not implemented")
 }
-func (UnimplementedAssignmentsRuntimeServiceServer) mustEmbedUnimplementedAssignmentsRuntimeServiceServer() {
+func (UnimplementedAgentBridgeServiceServer) ClaimAgentWakeup(context.Context, *ClaimAgentWakeupRequest) (*ClaimAgentWakeupResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ClaimAgentWakeup not implemented")
 }
-func (UnimplementedAssignmentsRuntimeServiceServer) testEmbeddedByValue() {}
+func (UnimplementedAgentBridgeServiceServer) RenewAgentWakeup(context.Context, *RenewAgentWakeupRequest) (*RenewAgentWakeupResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RenewAgentWakeup not implemented")
+}
+func (UnimplementedAgentBridgeServiceServer) CompleteAgentWakeup(context.Context, *CompleteAgentWakeupRequest) (*CompleteAgentWakeupResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CompleteAgentWakeup not implemented")
+}
+func (UnimplementedAgentBridgeServiceServer) PublishHeartbeat(context.Context, *PublishHeartbeatRequest) (*PublishHeartbeatResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PublishHeartbeat not implemented")
+}
+func (UnimplementedAgentBridgeServiceServer) mustEmbedUnimplementedAgentBridgeServiceServer() {}
+func (UnimplementedAgentBridgeServiceServer) testEmbeddedByValue()                            {}
 
-// UnsafeAssignmentsRuntimeServiceServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to AssignmentsRuntimeServiceServer will
+// UnsafeAgentBridgeServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to AgentBridgeServiceServer will
 // result in compilation errors.
-type UnsafeAssignmentsRuntimeServiceServer interface {
-	mustEmbedUnimplementedAssignmentsRuntimeServiceServer()
+type UnsafeAgentBridgeServiceServer interface {
+	mustEmbedUnimplementedAgentBridgeServiceServer()
 }
 
-// Deprecated: Do not use.
-func RegisterAssignmentsRuntimeServiceServer(s grpc.ServiceRegistrar, srv AssignmentsRuntimeServiceServer) {
-	// If the following call pancis, it indicates UnimplementedAssignmentsRuntimeServiceServer was
+func RegisterAgentBridgeServiceServer(s grpc.ServiceRegistrar, srv AgentBridgeServiceServer) {
+	// If the following call pancis, it indicates UnimplementedAgentBridgeServiceServer was
 	// embedded by pointer and is nil.  This will cause panics if an
 	// unimplemented method is ever invoked, so we test this at initialization
 	// time to prevent it from happening at runtime later due to I/O.
 	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
 		t.testEmbeddedByValue()
 	}
-	s.RegisterService(&AssignmentsRuntimeService_ServiceDesc, srv)
+	s.RegisterService(&AgentBridgeService_ServiceDesc, srv)
 }
 
-func _AssignmentsRuntimeService_ClaimAssignmentRun_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ClaimAssignmentRunRequest)
+func _AgentBridgeService_ExecuteScopedRead_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ExecuteScopedReadRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(AssignmentsRuntimeServiceServer).ClaimAssignmentRun(ctx, in)
+		return srv.(AgentBridgeServiceServer).ExecuteScopedRead(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: AssignmentsRuntimeService_ClaimAssignmentRun_FullMethodName,
+		FullMethod: AgentBridgeService_ExecuteScopedRead_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(AssignmentsRuntimeServiceServer).ClaimAssignmentRun(ctx, req.(*ClaimAssignmentRunRequest))
+		return srv.(AgentBridgeServiceServer).ExecuteScopedRead(ctx, req.(*ExecuteScopedReadRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _AssignmentsRuntimeService_RenewAssignmentInstanceToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RenewAssignmentInstanceTokenRequest)
+func _AgentBridgeService_EvaluateAndApply_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EvaluateAndApplyRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(AssignmentsRuntimeServiceServer).RenewAssignmentInstanceToken(ctx, in)
+		return srv.(AgentBridgeServiceServer).EvaluateAndApply(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: AssignmentsRuntimeService_RenewAssignmentInstanceToken_FullMethodName,
+		FullMethod: AgentBridgeService_EvaluateAndApply_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(AssignmentsRuntimeServiceServer).RenewAssignmentInstanceToken(ctx, req.(*RenewAssignmentInstanceTokenRequest))
+		return srv.(AgentBridgeServiceServer).EvaluateAndApply(ctx, req.(*EvaluateAndApplyRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-// AssignmentsRuntimeService_ServiceDesc is the grpc.ServiceDesc for AssignmentsRuntimeService service.
+func _AgentBridgeService_ClaimAgentWakeup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ClaimAgentWakeupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AgentBridgeServiceServer).ClaimAgentWakeup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AgentBridgeService_ClaimAgentWakeup_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AgentBridgeServiceServer).ClaimAgentWakeup(ctx, req.(*ClaimAgentWakeupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AgentBridgeService_RenewAgentWakeup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RenewAgentWakeupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AgentBridgeServiceServer).RenewAgentWakeup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AgentBridgeService_RenewAgentWakeup_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AgentBridgeServiceServer).RenewAgentWakeup(ctx, req.(*RenewAgentWakeupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AgentBridgeService_CompleteAgentWakeup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CompleteAgentWakeupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AgentBridgeServiceServer).CompleteAgentWakeup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AgentBridgeService_CompleteAgentWakeup_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AgentBridgeServiceServer).CompleteAgentWakeup(ctx, req.(*CompleteAgentWakeupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AgentBridgeService_PublishHeartbeat_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishHeartbeatRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AgentBridgeServiceServer).PublishHeartbeat(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AgentBridgeService_PublishHeartbeat_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AgentBridgeServiceServer).PublishHeartbeat(ctx, req.(*PublishHeartbeatRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// AgentBridgeService_ServiceDesc is the grpc.ServiceDesc for AgentBridgeService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
-var AssignmentsRuntimeService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "n0x.internal.v1.AssignmentsRuntimeService",
-	HandlerType: (*AssignmentsRuntimeServiceServer)(nil),
+var AgentBridgeService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "n0x.internal.v1.AgentBridgeService",
+	HandlerType: (*AgentBridgeServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "ClaimAssignmentRun",
-			Handler:    _AssignmentsRuntimeService_ClaimAssignmentRun_Handler,
+			MethodName: "ExecuteScopedRead",
+			Handler:    _AgentBridgeService_ExecuteScopedRead_Handler,
 		},
 		{
-			MethodName: "RenewAssignmentInstanceToken",
-			Handler:    _AssignmentsRuntimeService_RenewAssignmentInstanceToken_Handler,
+			MethodName: "EvaluateAndApply",
+			Handler:    _AgentBridgeService_EvaluateAndApply_Handler,
+		},
+		{
+			MethodName: "ClaimAgentWakeup",
+			Handler:    _AgentBridgeService_ClaimAgentWakeup_Handler,
+		},
+		{
+			MethodName: "RenewAgentWakeup",
+			Handler:    _AgentBridgeService_RenewAgentWakeup_Handler,
+		},
+		{
+			MethodName: "CompleteAgentWakeup",
+			Handler:    _AgentBridgeService_CompleteAgentWakeup_Handler,
+		},
+		{
+			MethodName: "PublishHeartbeat",
+			Handler:    _AgentBridgeService_PublishHeartbeat_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

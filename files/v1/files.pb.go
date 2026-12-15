@@ -652,18 +652,21 @@ type ResourcesProcessConfig struct {
 	//
 	// Deprecated: Marked as deprecated in n0x/files/v1/files.proto.
 	ProxyTablePublisher *ProxyTablePublisher `protobuf:"bytes,36,opt,name=proxy_table_publisher,json=proxyTablePublisher,proto3" json:"proxy_table_publisher,omitempty"`
-	// Rutas de la clave privada de firma y de la confianza publica del token
-	// corto de instancia. No son la confianza de asignacion de cuenta/regional.
-	AssignmentInstanceSigningKeyFile *string `protobuf:"bytes,37,opt,name=assignment_instance_signing_key_file,json=assignmentInstanceSigningKeyFile,proto3,oneof" json:"assignment_instance_signing_key_file,omitempty"`
-	AssignmentInstanceTrustFile      *string `protobuf:"bytes,38,opt,name=assignment_instance_trust_file,json=assignmentInstanceTrustFile,proto3,oneof" json:"assignment_instance_trust_file,omitempty"`
 	// Resources publica la misma tabla a cada destino y sigue siendo su unico
 	// autor; destinos tipicos son el proxy y cz-admission. Cada destino confirma
 	// su propia aplicacion: el fallo de uno no se oculta ni impide intentar los
 	// demas. Configurar a la vez los campos 36 y 39 es invalido y falla cerrado
 	// al cargar. Lista vacia y sin 36 conserva publisher_not_configured.
 	ProxyTablePublishers []*ProxyTablePublisher `protobuf:"bytes,39,rep,name=proxy_table_publishers,json=proxyTablePublishers,proto3" json:"proxy_table_publishers,omitempty"`
-	unknownFields        protoimpl.UnknownFields
-	sizeCache            protoimpl.SizeCache
+	// SPIFFE ID fijado del worker aislado (--role=agent-worker) para AgentBridgeService.
+	AgentWorkerSpiffeId *string `protobuf:"bytes,40,opt,name=agent_worker_spiffe_id,json=agentWorkerSpiffeId,proto3,oneof" json:"agent_worker_spiffe_id,omitempty"`
+	// Clave privada EdDSA separada para firmar RollbackToken y ExecutionReceipt.
+	AgentRollbackSigningKeyFile *string `protobuf:"bytes,41,opt,name=agent_rollback_signing_key_file,json=agentRollbackSigningKeyFile,proto3,oneof" json:"agent_rollback_signing_key_file,omitempty"`
+	// Par de firma/confianza para tokens de despertar (n0xa_...) y aserciones de inferencia.
+	AgentWakeupSigningKeyFile *string `protobuf:"bytes,42,opt,name=agent_wakeup_signing_key_file,json=agentWakeupSigningKeyFile,proto3,oneof" json:"agent_wakeup_signing_key_file,omitempty"`
+	AgentWakeupTrustFile      *string `protobuf:"bytes,43,opt,name=agent_wakeup_trust_file,json=agentWakeupTrustFile,proto3,oneof" json:"agent_wakeup_trust_file,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *ResourcesProcessConfig) Reset() {
@@ -949,20 +952,6 @@ func (x *ResourcesProcessConfig) GetProxyTablePublisher() *ProxyTablePublisher {
 	return nil
 }
 
-func (x *ResourcesProcessConfig) GetAssignmentInstanceSigningKeyFile() string {
-	if x != nil && x.AssignmentInstanceSigningKeyFile != nil {
-		return *x.AssignmentInstanceSigningKeyFile
-	}
-	return ""
-}
-
-func (x *ResourcesProcessConfig) GetAssignmentInstanceTrustFile() string {
-	if x != nil && x.AssignmentInstanceTrustFile != nil {
-		return *x.AssignmentInstanceTrustFile
-	}
-	return ""
-}
-
 func (x *ResourcesProcessConfig) GetProxyTablePublishers() []*ProxyTablePublisher {
 	if x != nil {
 		return x.ProxyTablePublishers
@@ -970,40 +959,67 @@ func (x *ResourcesProcessConfig) GetProxyTablePublishers() []*ProxyTablePublishe
 	return nil
 }
 
+func (x *ResourcesProcessConfig) GetAgentWorkerSpiffeId() string {
+	if x != nil && x.AgentWorkerSpiffeId != nil {
+		return *x.AgentWorkerSpiffeId
+	}
+	return ""
+}
+
+func (x *ResourcesProcessConfig) GetAgentRollbackSigningKeyFile() string {
+	if x != nil && x.AgentRollbackSigningKeyFile != nil {
+		return *x.AgentRollbackSigningKeyFile
+	}
+	return ""
+}
+
+func (x *ResourcesProcessConfig) GetAgentWakeupSigningKeyFile() string {
+	if x != nil && x.AgentWakeupSigningKeyFile != nil {
+		return *x.AgentWakeupSigningKeyFile
+	}
+	return ""
+}
+
+func (x *ResourcesProcessConfig) GetAgentWakeupTrustFile() string {
+	if x != nil && x.AgentWakeupTrustFile != nil {
+		return *x.AgentWakeupTrustFile
+	}
+	return ""
+}
+
 type ManagerProcessConfig struct {
-	state                     protoimpl.MessageState                `protogen:"open.v1"`
-	AuthMode                  string                                `protobuf:"bytes,1,opt,name=auth_mode,json=authMode,proto3" json:"auth_mode,omitempty"`
-	GoogleSignIn              *GoogleSignIn                         `protobuf:"bytes,2,opt,name=google_sign_in,json=googleSignIn,proto3" json:"google_sign_in,omitempty"`
-	Catalog                   *CatalogConfig                        `protobuf:"bytes,3,opt,name=catalog,proto3" json:"catalog,omitempty"`
-	CloudflareAccess          *CloudflareConfig                     `protobuf:"bytes,4,opt,name=cloudflare_access,json=cloudflareAccess,proto3" json:"cloudflare_access,omitempty"`
-	PublicFederationEndpoints map[string]string                     `protobuf:"bytes,5,rep,name=public_federation_endpoints,json=publicFederationEndpoints,proto3" json:"public_federation_endpoints,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	HumanKeyFile              string                                `protobuf:"bytes,6,opt,name=human_key_file,json=humanKeyFile,proto3" json:"human_key_file,omitempty"`
-	HumanTrustFile            string                                `protobuf:"bytes,7,opt,name=human_trust_file,json=humanTrustFile,proto3" json:"human_trust_file,omitempty"`
-	SpiffeId                  string                                `protobuf:"bytes,8,opt,name=spiffe_id,json=spiffeId,proto3" json:"spiffe_id,omitempty"`
-	Socket                    string                                `protobuf:"bytes,9,opt,name=socket,proto3" json:"socket,omitempty"`
-	AssignmentKeyFile         string                                `protobuf:"bytes,10,opt,name=assignment_key_file,json=assignmentKeyFile,proto3" json:"assignment_key_file,omitempty"`
-	Listen                    string                                `protobuf:"bytes,11,opt,name=listen,proto3" json:"listen,omitempty"`
-	Origin                    string                                `protobuf:"bytes,12,opt,name=origin,proto3" json:"origin,omitempty"`
-	BrowserOrigin             string                                `protobuf:"bytes,13,opt,name=browser_origin,json=browserOrigin,proto3" json:"browser_origin,omitempty"`
-	OidcIssuer                string                                `protobuf:"bytes,14,opt,name=oidc_issuer,json=oidcIssuer,proto3" json:"oidc_issuer,omitempty"`
-	OidcClientId              string                                `protobuf:"bytes,15,opt,name=oidc_client_id,json=oidcClientId,proto3" json:"oidc_client_id,omitempty"`
-	OidcClientSecretFile      string                                `protobuf:"bytes,16,opt,name=oidc_client_secret_file,json=oidcClientSecretFile,proto3" json:"oidc_client_secret_file,omitempty"`
-	MongoUriFile              string                                `protobuf:"bytes,17,opt,name=mongo_uri_file,json=mongoUriFile,proto3" json:"mongo_uri_file,omitempty"`
-	Database                  string                                `protobuf:"bytes,18,opt,name=database,proto3" json:"database,omitempty"`
-	WebCertFile               string                                `protobuf:"bytes,19,opt,name=web_cert_file,json=webCertFile,proto3" json:"web_cert_file,omitempty"`
-	WebKeyFile                string                                `protobuf:"bytes,20,opt,name=web_key_file,json=webKeyFile,proto3" json:"web_key_file,omitempty"`
-	TrustedCaFile             string                                `protobuf:"bytes,21,opt,name=trusted_ca_file,json=trustedCaFile,proto3" json:"trusted_ca_file,omitempty"`
-	UiDirectory               string                                `protobuf:"bytes,22,opt,name=ui_directory,json=uiDirectory,proto3" json:"ui_directory,omitempty"`
-	Billing                   *BillingConfig                        `protobuf:"bytes,23,opt,name=billing,proto3" json:"billing,omitempty"`
-	TrustDomain               string                                `protobuf:"bytes,24,opt,name=trust_domain,json=trustDomain,proto3" json:"trust_domain,omitempty"`
-	FederatedTrustDomains     []string                              `protobuf:"bytes,25,rep,name=federated_trust_domains,json=federatedTrustDomains,proto3" json:"federated_trust_domains,omitempty"`
-	Assistant                 *ManagerProcessConfig_AssistantConfig `protobuf:"bytes,26,opt,name=assistant,proto3" json:"assistant,omitempty"`
-	Playbooks                 *ManagerProcessConfig_PlaybooksConfig `protobuf:"bytes,27,opt,name=playbooks,proto3" json:"playbooks,omitempty"`
+	state                     protoimpl.MessageState `protogen:"open.v1"`
+	AuthMode                  string                 `protobuf:"bytes,1,opt,name=auth_mode,json=authMode,proto3" json:"auth_mode,omitempty"`
+	GoogleSignIn              *GoogleSignIn          `protobuf:"bytes,2,opt,name=google_sign_in,json=googleSignIn,proto3" json:"google_sign_in,omitempty"`
+	Catalog                   *CatalogConfig         `protobuf:"bytes,3,opt,name=catalog,proto3" json:"catalog,omitempty"`
+	CloudflareAccess          *CloudflareConfig      `protobuf:"bytes,4,opt,name=cloudflare_access,json=cloudflareAccess,proto3" json:"cloudflare_access,omitempty"`
+	PublicFederationEndpoints map[string]string      `protobuf:"bytes,5,rep,name=public_federation_endpoints,json=publicFederationEndpoints,proto3" json:"public_federation_endpoints,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	HumanKeyFile              string                 `protobuf:"bytes,6,opt,name=human_key_file,json=humanKeyFile,proto3" json:"human_key_file,omitempty"`
+	HumanTrustFile            string                 `protobuf:"bytes,7,opt,name=human_trust_file,json=humanTrustFile,proto3" json:"human_trust_file,omitempty"`
+	SpiffeId                  string                 `protobuf:"bytes,8,opt,name=spiffe_id,json=spiffeId,proto3" json:"spiffe_id,omitempty"`
+	Socket                    string                 `protobuf:"bytes,9,opt,name=socket,proto3" json:"socket,omitempty"`
+	AssignmentKeyFile         string                 `protobuf:"bytes,10,opt,name=assignment_key_file,json=assignmentKeyFile,proto3" json:"assignment_key_file,omitempty"`
+	Listen                    string                 `protobuf:"bytes,11,opt,name=listen,proto3" json:"listen,omitempty"`
+	Origin                    string                 `protobuf:"bytes,12,opt,name=origin,proto3" json:"origin,omitempty"`
+	BrowserOrigin             string                 `protobuf:"bytes,13,opt,name=browser_origin,json=browserOrigin,proto3" json:"browser_origin,omitempty"`
+	OidcIssuer                string                 `protobuf:"bytes,14,opt,name=oidc_issuer,json=oidcIssuer,proto3" json:"oidc_issuer,omitempty"`
+	OidcClientId              string                 `protobuf:"bytes,15,opt,name=oidc_client_id,json=oidcClientId,proto3" json:"oidc_client_id,omitempty"`
+	OidcClientSecretFile      string                 `protobuf:"bytes,16,opt,name=oidc_client_secret_file,json=oidcClientSecretFile,proto3" json:"oidc_client_secret_file,omitempty"`
+	MongoUriFile              string                 `protobuf:"bytes,17,opt,name=mongo_uri_file,json=mongoUriFile,proto3" json:"mongo_uri_file,omitempty"`
+	Database                  string                 `protobuf:"bytes,18,opt,name=database,proto3" json:"database,omitempty"`
+	WebCertFile               string                 `protobuf:"bytes,19,opt,name=web_cert_file,json=webCertFile,proto3" json:"web_cert_file,omitempty"`
+	WebKeyFile                string                 `protobuf:"bytes,20,opt,name=web_key_file,json=webKeyFile,proto3" json:"web_key_file,omitempty"`
+	TrustedCaFile             string                 `protobuf:"bytes,21,opt,name=trusted_ca_file,json=trustedCaFile,proto3" json:"trusted_ca_file,omitempty"`
+	UiDirectory               string                 `protobuf:"bytes,22,opt,name=ui_directory,json=uiDirectory,proto3" json:"ui_directory,omitempty"`
+	Billing                   *BillingConfig         `protobuf:"bytes,23,opt,name=billing,proto3" json:"billing,omitempty"`
+	TrustDomain               string                 `protobuf:"bytes,24,opt,name=trust_domain,json=trustDomain,proto3" json:"trust_domain,omitempty"`
+	FederatedTrustDomains     []string               `protobuf:"bytes,25,rep,name=federated_trust_domains,json=federatedTrustDomains,proto3" json:"federated_trust_domains,omitempty"`
 	// Clave privada ES256 solo por ruta de fichero, nunca PEM en linea.
 	ProxyReturnSigningKeyFile *string `protobuf:"bytes,28,opt,name=proxy_return_signing_key_file,json=proxyReturnSigningKeyFile,proto3,oneof" json:"proxy_return_signing_key_file,omitempty"`
 	ProxyReturnKeyId          *string `protobuf:"bytes,29,opt,name=proxy_return_key_id,json=proxyReturnKeyId,proto3,oneof" json:"proxy_return_key_id,omitempty"`
 	// Dominio publico explicito contra el que se valida el host de vuelta.
-	ProxyPublicDomain *string `protobuf:"bytes,30,opt,name=proxy_public_domain,json=proxyPublicDomain,proto3,oneof" json:"proxy_public_domain,omitempty"`
+	ProxyPublicDomain *string                           `protobuf:"bytes,30,opt,name=proxy_public_domain,json=proxyPublicDomain,proto3,oneof" json:"proxy_public_domain,omitempty"`
+	Agent             *ManagerProcessConfig_AgentConfig `protobuf:"bytes,31,opt,name=agent,proto3" json:"agent,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -1213,20 +1229,6 @@ func (x *ManagerProcessConfig) GetFederatedTrustDomains() []string {
 	return nil
 }
 
-func (x *ManagerProcessConfig) GetAssistant() *ManagerProcessConfig_AssistantConfig {
-	if x != nil {
-		return x.Assistant
-	}
-	return nil
-}
-
-func (x *ManagerProcessConfig) GetPlaybooks() *ManagerProcessConfig_PlaybooksConfig {
-	if x != nil {
-		return x.Playbooks
-	}
-	return nil
-}
-
 func (x *ManagerProcessConfig) GetProxyReturnSigningKeyFile() string {
 	if x != nil && x.ProxyReturnSigningKeyFile != nil {
 		return *x.ProxyReturnSigningKeyFile
@@ -1246,6 +1248,13 @@ func (x *ManagerProcessConfig) GetProxyPublicDomain() string {
 		return *x.ProxyPublicDomain
 	}
 	return ""
+}
+
+func (x *ManagerProcessConfig) GetAgent() *ManagerProcessConfig_AgentConfig {
+	if x != nil {
+		return x.Agent
+	}
+	return nil
 }
 
 type ProvisionGatewayProcessConfig struct {
@@ -1412,8 +1421,10 @@ type InferenceProcessConfig struct {
 	HumanTrustIssuer string `protobuf:"bytes,17,opt,name=human_trust_issuer,json=humanTrustIssuer,proto3" json:"human_trust_issuer,omitempty"`
 	// Allowed effective models after alias resolution; empty preserves passthrough.
 	AllowedModels []string `protobuf:"bytes,18,rep,name=allowed_models,json=allowedModels,proto3" json:"allowed_models,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	// Public trust file verifying signed wake-bound inference_assertion_token from /system/agent-worker.
+	AgentWakeupTrustFile *string `protobuf:"bytes,19,opt,name=agent_wakeup_trust_file,json=agentWakeupTrustFile,proto3,oneof" json:"agent_wakeup_trust_file,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *InferenceProcessConfig) Reset() {
@@ -1570,6 +1581,13 @@ func (x *InferenceProcessConfig) GetAllowedModels() []string {
 		return x.AllowedModels
 	}
 	return nil
+}
+
+func (x *InferenceProcessConfig) GetAgentWakeupTrustFile() string {
+	if x != nil && x.AgentWakeupTrustFile != nil {
+		return *x.AgentWakeupTrustFile
+	}
+	return ""
 }
 
 type ConnectivityProcessConfig struct {
@@ -4879,44 +4897,48 @@ func (x *TenantCertificate) GetKeyFile() string {
 	return ""
 }
 
-// Runtime de assignments sin acceso directo a Mongo.
-type AssignmentsProcessConfig struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	AuthorityUrl      *string                `protobuf:"bytes,1,opt,name=authority_url,json=authorityUrl,proto3,oneof" json:"authority_url,omitempty"`
-	AuthoritySpiffeId *string                `protobuf:"bytes,2,opt,name=authority_spiffe_id,json=authoritySpiffeId,proto3,oneof" json:"authority_spiffe_id,omitempty"`
-	SvidCertFile      *string                `protobuf:"bytes,3,opt,name=svid_cert_file,json=svidCertFile,proto3,oneof" json:"svid_cert_file,omitempty"`
-	SvidKeyFile       *string                `protobuf:"bytes,4,opt,name=svid_key_file,json=svidKeyFile,proto3,oneof" json:"svid_key_file,omitempty"`
-	BundleFile        *string                `protobuf:"bytes,5,opt,name=bundle_file,json=bundleFile,proto3,oneof" json:"bundle_file,omitempty"`
-	InferenceUrl      *string                `protobuf:"bytes,6,opt,name=inference_url,json=inferenceUrl,proto3,oneof" json:"inference_url,omitempty"`
-	InferenceSpiffeId *string                `protobuf:"bytes,7,opt,name=inference_spiffe_id,json=inferenceSpiffeId,proto3,oneof" json:"inference_spiffe_id,omitempty"`
-	Model             *string                `protobuf:"bytes,8,opt,name=model,proto3,oneof" json:"model,omitempty"`
-	// Intervalo de sondeo en segundos; ausente conserva el valor del runtime.
-	PollSeconds             *uint32  `protobuf:"varint,9,opt,name=poll_seconds,json=pollSeconds,proto3,oneof" json:"poll_seconds,omitempty"`
-	Socket                  string   `protobuf:"bytes,10,opt,name=socket,proto3" json:"socket,omitempty"`
-	SpiffeId                string   `protobuf:"bytes,11,opt,name=spiffe_id,json=spiffeId,proto3" json:"spiffe_id,omitempty"`
-	TrustDomain             string   `protobuf:"bytes,12,opt,name=trust_domain,json=trustDomain,proto3" json:"trust_domain,omitempty"`
-	FederatedTrustDomains   []string `protobuf:"bytes,13,rep,name=federated_trust_domains,json=federatedTrustDomains,proto3" json:"federated_trust_domains,omitempty"`
-	RenewSeconds            float64  `protobuf:"fixed64,14,opt,name=renew_seconds,json=renewSeconds,proto3" json:"renew_seconds,omitempty"`
-	Concurrency             uint32   `protobuf:"varint,15,opt,name=concurrency,proto3" json:"concurrency,omitempty"`
-	InferenceTimeoutSeconds float64  `protobuf:"fixed64,16,opt,name=inference_timeout_seconds,json=inferenceTimeoutSeconds,proto3" json:"inference_timeout_seconds,omitempty"`
+// Isolated background worker config for `global-manager serve --role=agent-worker`.
+// Structurally omits mongo_uri_file, listen, and signing key paths (M5).
+type AgentWorkerProcessConfig struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	AuthorityUrl          *string                `protobuf:"bytes,1,opt,name=authority_url,json=authorityUrl,proto3,oneof" json:"authority_url,omitempty"`
+	AuthoritySpiffeId     *string                `protobuf:"bytes,2,opt,name=authority_spiffe_id,json=authoritySpiffeId,proto3,oneof" json:"authority_spiffe_id,omitempty"`
+	InferenceUrl          *string                `protobuf:"bytes,3,opt,name=inference_url,json=inferenceUrl,proto3,oneof" json:"inference_url,omitempty"`
+	InferenceSpiffeId     *string                `protobuf:"bytes,4,opt,name=inference_spiffe_id,json=inferenceSpiffeId,proto3,oneof" json:"inference_spiffe_id,omitempty"`
+	Socket                string                 `protobuf:"bytes,5,opt,name=socket,proto3" json:"socket,omitempty"`
+	SpiffeId              string                 `protobuf:"bytes,6,opt,name=spiffe_id,json=spiffeId,proto3" json:"spiffe_id,omitempty"`
+	TrustDomain           string                 `protobuf:"bytes,7,opt,name=trust_domain,json=trustDomain,proto3" json:"trust_domain,omitempty"`
+	FederatedTrustDomains []string               `protobuf:"bytes,8,rep,name=federated_trust_domains,json=federatedTrustDomains,proto3" json:"federated_trust_domains,omitempty"`
+	ClockHealthPath       string                 `protobuf:"bytes,9,opt,name=clock_health_path,json=clockHealthPath,proto3" json:"clock_health_path,omitempty"`
+	Model                 string                 `protobuf:"bytes,10,opt,name=model,proto3" json:"model,omitempty"`
+	RouterModel           string                 `protobuf:"bytes,11,opt,name=router_model,json=routerModel,proto3" json:"router_model,omitempty"`
+	FastModel             string                 `protobuf:"bytes,12,opt,name=fast_model,json=fastModel,proto3" json:"fast_model,omitempty"`
+	SmartModel            string                 `protobuf:"bytes,13,opt,name=smart_model,json=smartModel,proto3" json:"smart_model,omitempty"`
+	ReasoningEffort       string                 `protobuf:"bytes,14,opt,name=reasoning_effort,json=reasoningEffort,proto3" json:"reasoning_effort,omitempty"`
+	RouterMinConfidence   float64                `protobuf:"fixed64,15,opt,name=router_min_confidence,json=routerMinConfidence,proto3" json:"router_min_confidence,omitempty"`
+	// Poll interval in seconds; absent uses the runtime default.
+	PollSeconds             *uint32 `protobuf:"varint,16,opt,name=poll_seconds,json=pollSeconds,proto3,oneof" json:"poll_seconds,omitempty"`
+	RenewSeconds            float64 `protobuf:"fixed64,17,opt,name=renew_seconds,json=renewSeconds,proto3" json:"renew_seconds,omitempty"`
+	Concurrency             uint32  `protobuf:"varint,18,opt,name=concurrency,proto3" json:"concurrency,omitempty"`
+	InferenceTimeoutSeconds float64 `protobuf:"fixed64,19,opt,name=inference_timeout_seconds,json=inferenceTimeoutSeconds,proto3" json:"inference_timeout_seconds,omitempty"`
 	unknownFields           protoimpl.UnknownFields
 	sizeCache               protoimpl.SizeCache
 }
 
-func (x *AssignmentsProcessConfig) Reset() {
-	*x = AssignmentsProcessConfig{}
+func (x *AgentWorkerProcessConfig) Reset() {
+	*x = AgentWorkerProcessConfig{}
 	mi := &file_n0x_files_v1_files_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *AssignmentsProcessConfig) String() string {
+func (x *AgentWorkerProcessConfig) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*AssignmentsProcessConfig) ProtoMessage() {}
+func (*AgentWorkerProcessConfig) ProtoMessage() {}
 
-func (x *AssignmentsProcessConfig) ProtoReflect() protoreflect.Message {
+func (x *AgentWorkerProcessConfig) ProtoReflect() protoreflect.Message {
 	mi := &file_n0x_files_v1_files_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -4928,132 +4950,152 @@ func (x *AssignmentsProcessConfig) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use AssignmentsProcessConfig.ProtoReflect.Descriptor instead.
-func (*AssignmentsProcessConfig) Descriptor() ([]byte, []int) {
+// Deprecated: Use AgentWorkerProcessConfig.ProtoReflect.Descriptor instead.
+func (*AgentWorkerProcessConfig) Descriptor() ([]byte, []int) {
 	return file_n0x_files_v1_files_proto_rawDescGZIP(), []int{49}
 }
 
-func (x *AssignmentsProcessConfig) GetAuthorityUrl() string {
+func (x *AgentWorkerProcessConfig) GetAuthorityUrl() string {
 	if x != nil && x.AuthorityUrl != nil {
 		return *x.AuthorityUrl
 	}
 	return ""
 }
 
-func (x *AssignmentsProcessConfig) GetAuthoritySpiffeId() string {
+func (x *AgentWorkerProcessConfig) GetAuthoritySpiffeId() string {
 	if x != nil && x.AuthoritySpiffeId != nil {
 		return *x.AuthoritySpiffeId
 	}
 	return ""
 }
 
-func (x *AssignmentsProcessConfig) GetSvidCertFile() string {
-	if x != nil && x.SvidCertFile != nil {
-		return *x.SvidCertFile
-	}
-	return ""
-}
-
-func (x *AssignmentsProcessConfig) GetSvidKeyFile() string {
-	if x != nil && x.SvidKeyFile != nil {
-		return *x.SvidKeyFile
-	}
-	return ""
-}
-
-func (x *AssignmentsProcessConfig) GetBundleFile() string {
-	if x != nil && x.BundleFile != nil {
-		return *x.BundleFile
-	}
-	return ""
-}
-
-func (x *AssignmentsProcessConfig) GetInferenceUrl() string {
+func (x *AgentWorkerProcessConfig) GetInferenceUrl() string {
 	if x != nil && x.InferenceUrl != nil {
 		return *x.InferenceUrl
 	}
 	return ""
 }
 
-func (x *AssignmentsProcessConfig) GetInferenceSpiffeId() string {
+func (x *AgentWorkerProcessConfig) GetInferenceSpiffeId() string {
 	if x != nil && x.InferenceSpiffeId != nil {
 		return *x.InferenceSpiffeId
 	}
 	return ""
 }
 
-func (x *AssignmentsProcessConfig) GetModel() string {
-	if x != nil && x.Model != nil {
-		return *x.Model
-	}
-	return ""
-}
-
-func (x *AssignmentsProcessConfig) GetPollSeconds() uint32 {
-	if x != nil && x.PollSeconds != nil {
-		return *x.PollSeconds
-	}
-	return 0
-}
-
-func (x *AssignmentsProcessConfig) GetSocket() string {
+func (x *AgentWorkerProcessConfig) GetSocket() string {
 	if x != nil {
 		return x.Socket
 	}
 	return ""
 }
 
-func (x *AssignmentsProcessConfig) GetSpiffeId() string {
+func (x *AgentWorkerProcessConfig) GetSpiffeId() string {
 	if x != nil {
 		return x.SpiffeId
 	}
 	return ""
 }
 
-func (x *AssignmentsProcessConfig) GetTrustDomain() string {
+func (x *AgentWorkerProcessConfig) GetTrustDomain() string {
 	if x != nil {
 		return x.TrustDomain
 	}
 	return ""
 }
 
-func (x *AssignmentsProcessConfig) GetFederatedTrustDomains() []string {
+func (x *AgentWorkerProcessConfig) GetFederatedTrustDomains() []string {
 	if x != nil {
 		return x.FederatedTrustDomains
 	}
 	return nil
 }
 
-func (x *AssignmentsProcessConfig) GetRenewSeconds() float64 {
+func (x *AgentWorkerProcessConfig) GetClockHealthPath() string {
+	if x != nil {
+		return x.ClockHealthPath
+	}
+	return ""
+}
+
+func (x *AgentWorkerProcessConfig) GetModel() string {
+	if x != nil {
+		return x.Model
+	}
+	return ""
+}
+
+func (x *AgentWorkerProcessConfig) GetRouterModel() string {
+	if x != nil {
+		return x.RouterModel
+	}
+	return ""
+}
+
+func (x *AgentWorkerProcessConfig) GetFastModel() string {
+	if x != nil {
+		return x.FastModel
+	}
+	return ""
+}
+
+func (x *AgentWorkerProcessConfig) GetSmartModel() string {
+	if x != nil {
+		return x.SmartModel
+	}
+	return ""
+}
+
+func (x *AgentWorkerProcessConfig) GetReasoningEffort() string {
+	if x != nil {
+		return x.ReasoningEffort
+	}
+	return ""
+}
+
+func (x *AgentWorkerProcessConfig) GetRouterMinConfidence() float64 {
+	if x != nil {
+		return x.RouterMinConfidence
+	}
+	return 0
+}
+
+func (x *AgentWorkerProcessConfig) GetPollSeconds() uint32 {
+	if x != nil && x.PollSeconds != nil {
+		return *x.PollSeconds
+	}
+	return 0
+}
+
+func (x *AgentWorkerProcessConfig) GetRenewSeconds() float64 {
 	if x != nil {
 		return x.RenewSeconds
 	}
 	return 0
 }
 
-func (x *AssignmentsProcessConfig) GetConcurrency() uint32 {
+func (x *AgentWorkerProcessConfig) GetConcurrency() uint32 {
 	if x != nil {
 		return x.Concurrency
 	}
 	return 0
 }
 
-func (x *AssignmentsProcessConfig) GetInferenceTimeoutSeconds() float64 {
+func (x *AgentWorkerProcessConfig) GetInferenceTimeoutSeconds() float64 {
 	if x != nil {
 		return x.InferenceTimeoutSeconds
 	}
 	return 0
 }
 
-type ManagerProcessConfig_AssistantConfig struct {
+type ManagerProcessConfig_AgentConfig struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	Enabled          bool                   `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
 	GatewayEndpoints []string               `protobuf:"bytes,2,rep,name=gateway_endpoints,json=gatewayEndpoints,proto3" json:"gateway_endpoints,omitempty"`
 	GatewaySpiffeId  string                 `protobuf:"bytes,3,opt,name=gateway_spiffe_id,json=gatewaySpiffeId,proto3" json:"gateway_spiffe_id,omitempty"`
 	Model            string                 `protobuf:"bytes,4,opt,name=model,proto3" json:"model,omitempty"`
 	// Activa el bucle de herramientas search y call (lecturas con token
-	// delegado de conversacion). Ausente o false: una llamada al modelo por
-	// turno, sin herramientas.
+	// delegado de solo lectura; mutaciones via AgentBridgeService.EvaluateAndApply).
 	ToolsEnabled        bool    `protobuf:"varint,5,opt,name=tools_enabled,json=toolsEnabled,proto3" json:"tools_enabled,omitempty"`
 	RouterModel         string  `protobuf:"bytes,6,opt,name=router_model,json=routerModel,proto3" json:"router_model,omitempty"`
 	FastModel           string  `protobuf:"bytes,7,opt,name=fast_model,json=fastModel,proto3" json:"fast_model,omitempty"`
@@ -5064,20 +5106,20 @@ type ManagerProcessConfig_AssistantConfig struct {
 	sizeCache           protoimpl.SizeCache
 }
 
-func (x *ManagerProcessConfig_AssistantConfig) Reset() {
-	*x = ManagerProcessConfig_AssistantConfig{}
+func (x *ManagerProcessConfig_AgentConfig) Reset() {
+	*x = ManagerProcessConfig_AgentConfig{}
 	mi := &file_n0x_files_v1_files_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ManagerProcessConfig_AssistantConfig) String() string {
+func (x *ManagerProcessConfig_AgentConfig) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ManagerProcessConfig_AssistantConfig) ProtoMessage() {}
+func (*ManagerProcessConfig_AgentConfig) ProtoMessage() {}
 
-func (x *ManagerProcessConfig_AssistantConfig) ProtoReflect() protoreflect.Message {
+func (x *ManagerProcessConfig_AgentConfig) ProtoReflect() protoreflect.Message {
 	mi := &file_n0x_files_v1_files_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -5089,155 +5131,79 @@ func (x *ManagerProcessConfig_AssistantConfig) ProtoReflect() protoreflect.Messa
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ManagerProcessConfig_AssistantConfig.ProtoReflect.Descriptor instead.
-func (*ManagerProcessConfig_AssistantConfig) Descriptor() ([]byte, []int) {
+// Deprecated: Use ManagerProcessConfig_AgentConfig.ProtoReflect.Descriptor instead.
+func (*ManagerProcessConfig_AgentConfig) Descriptor() ([]byte, []int) {
 	return file_n0x_files_v1_files_proto_rawDescGZIP(), []int{4, 0}
 }
 
-func (x *ManagerProcessConfig_AssistantConfig) GetEnabled() bool {
+func (x *ManagerProcessConfig_AgentConfig) GetEnabled() bool {
 	if x != nil {
 		return x.Enabled
 	}
 	return false
 }
 
-func (x *ManagerProcessConfig_AssistantConfig) GetGatewayEndpoints() []string {
+func (x *ManagerProcessConfig_AgentConfig) GetGatewayEndpoints() []string {
 	if x != nil {
 		return x.GatewayEndpoints
 	}
 	return nil
 }
 
-func (x *ManagerProcessConfig_AssistantConfig) GetGatewaySpiffeId() string {
+func (x *ManagerProcessConfig_AgentConfig) GetGatewaySpiffeId() string {
 	if x != nil {
 		return x.GatewaySpiffeId
 	}
 	return ""
 }
 
-func (x *ManagerProcessConfig_AssistantConfig) GetModel() string {
+func (x *ManagerProcessConfig_AgentConfig) GetModel() string {
 	if x != nil {
 		return x.Model
 	}
 	return ""
 }
 
-func (x *ManagerProcessConfig_AssistantConfig) GetToolsEnabled() bool {
+func (x *ManagerProcessConfig_AgentConfig) GetToolsEnabled() bool {
 	if x != nil {
 		return x.ToolsEnabled
 	}
 	return false
 }
 
-func (x *ManagerProcessConfig_AssistantConfig) GetRouterModel() string {
+func (x *ManagerProcessConfig_AgentConfig) GetRouterModel() string {
 	if x != nil {
 		return x.RouterModel
 	}
 	return ""
 }
 
-func (x *ManagerProcessConfig_AssistantConfig) GetFastModel() string {
+func (x *ManagerProcessConfig_AgentConfig) GetFastModel() string {
 	if x != nil {
 		return x.FastModel
 	}
 	return ""
 }
 
-func (x *ManagerProcessConfig_AssistantConfig) GetSmartModel() string {
+func (x *ManagerProcessConfig_AgentConfig) GetSmartModel() string {
 	if x != nil {
 		return x.SmartModel
 	}
 	return ""
 }
 
-func (x *ManagerProcessConfig_AssistantConfig) GetReasoningEffort() string {
+func (x *ManagerProcessConfig_AgentConfig) GetReasoningEffort() string {
 	if x != nil {
 		return x.ReasoningEffort
 	}
 	return ""
 }
 
-func (x *ManagerProcessConfig_AssistantConfig) GetRouterMinConfidence() float64 {
+func (x *ManagerProcessConfig_AgentConfig) GetRouterMinConfidence() float64 {
 	if x != nil {
 		return x.RouterMinConfidence
 	}
 	return 0
-}
-
-type ManagerProcessConfig_PlaybooksConfig struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	Enabled          bool                   `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	AuthorityOrigin  string                 `protobuf:"bytes,2,opt,name=authority_origin,json=authorityOrigin,proto3" json:"authority_origin,omitempty"`
-	GatewayEndpoints []string               `protobuf:"bytes,3,rep,name=gateway_endpoints,json=gatewayEndpoints,proto3" json:"gateway_endpoints,omitempty"`
-	GatewaySpiffeId  string                 `protobuf:"bytes,4,opt,name=gateway_spiffe_id,json=gatewaySpiffeId,proto3" json:"gateway_spiffe_id,omitempty"`
-	Model            string                 `protobuf:"bytes,5,opt,name=model,proto3" json:"model,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *ManagerProcessConfig_PlaybooksConfig) Reset() {
-	*x = ManagerProcessConfig_PlaybooksConfig{}
-	mi := &file_n0x_files_v1_files_proto_msgTypes[52]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ManagerProcessConfig_PlaybooksConfig) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ManagerProcessConfig_PlaybooksConfig) ProtoMessage() {}
-
-func (x *ManagerProcessConfig_PlaybooksConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_files_v1_files_proto_msgTypes[52]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ManagerProcessConfig_PlaybooksConfig.ProtoReflect.Descriptor instead.
-func (*ManagerProcessConfig_PlaybooksConfig) Descriptor() ([]byte, []int) {
-	return file_n0x_files_v1_files_proto_rawDescGZIP(), []int{4, 1}
-}
-
-func (x *ManagerProcessConfig_PlaybooksConfig) GetEnabled() bool {
-	if x != nil {
-		return x.Enabled
-	}
-	return false
-}
-
-func (x *ManagerProcessConfig_PlaybooksConfig) GetAuthorityOrigin() string {
-	if x != nil {
-		return x.AuthorityOrigin
-	}
-	return ""
-}
-
-func (x *ManagerProcessConfig_PlaybooksConfig) GetGatewayEndpoints() []string {
-	if x != nil {
-		return x.GatewayEndpoints
-	}
-	return nil
-}
-
-func (x *ManagerProcessConfig_PlaybooksConfig) GetGatewaySpiffeId() string {
-	if x != nil {
-		return x.GatewaySpiffeId
-	}
-	return ""
-}
-
-func (x *ManagerProcessConfig_PlaybooksConfig) GetModel() string {
-	if x != nil {
-		return x.Model
-	}
-	return ""
 }
 
 type InferenceProcessConfig_Upstream struct {
@@ -5250,7 +5216,7 @@ type InferenceProcessConfig_Upstream struct {
 
 func (x *InferenceProcessConfig_Upstream) Reset() {
 	*x = InferenceProcessConfig_Upstream{}
-	mi := &file_n0x_files_v1_files_proto_msgTypes[54]
+	mi := &file_n0x_files_v1_files_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5262,7 +5228,7 @@ func (x *InferenceProcessConfig_Upstream) String() string {
 func (*InferenceProcessConfig_Upstream) ProtoMessage() {}
 
 func (x *InferenceProcessConfig_Upstream) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_files_v1_files_proto_msgTypes[54]
+	mi := &file_n0x_files_v1_files_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5375,7 +5341,7 @@ const file_n0x_files_v1_files_proto_rawDesc = "" +
 	"\fdirectory_id\x18\x06 \x01(\tR\vdirectoryId\x12\x1f\n" +
 	"\vlisten_host\x18\a \x01(\tR\n" +
 	"listenHost\x12>\n" +
-	"\aprocess\x18\b \x01(\v2$.n0x.files.v1.AuthorityProcessConfigR\aprocess\"\xdc\x0e\n" +
+	"\aprocess\x18\b \x01(\v2$.n0x.files.v1.AuthorityProcessConfigR\aprocess\"\xc8\x10\n" +
 	"\x16ResourcesProcessConfig\x12=\n" +
 	"\x1benrollment_code_ttl_seconds\x18\x01 \x01(\x05R\x18enrollmentCodeTtlSeconds\x12*\n" +
 	"\x11human_access_mode\x18\x02 \x01(\tR\x0fhumanAccessMode\x12.\n" +
@@ -5415,12 +5381,16 @@ const file_n0x_files_v1_files_proto_rawDesc = "" +
 	"\x0fclient_template\x18! \x01(\v2\x1d.n0x.files.v1.ClientBootstrapR\x0eclientTemplate\x12!\n" +
 	"\ftrust_domain\x18\" \x01(\tR\vtrustDomain\x126\n" +
 	"\x17federated_trust_domains\x18# \x03(\tR\x15federatedTrustDomains\x12Y\n" +
-	"\x15proxy_table_publisher\x18$ \x01(\v2!.n0x.files.v1.ProxyTablePublisherB\x02\x18\x01R\x13proxyTablePublisher\x12S\n" +
-	"$assignment_instance_signing_key_file\x18% \x01(\tH\x00R assignmentInstanceSigningKeyFile\x88\x01\x01\x12H\n" +
-	"\x1eassignment_instance_trust_file\x18& \x01(\tH\x01R\x1bassignmentInstanceTrustFile\x88\x01\x01\x12W\n" +
-	"\x16proxy_table_publishers\x18' \x03(\v2!.n0x.files.v1.ProxyTablePublisherR\x14proxyTablePublishersB'\n" +
-	"%_assignment_instance_signing_key_fileB!\n" +
-	"\x1f_assignment_instance_trust_file\"\xac\x11\n" +
+	"\x15proxy_table_publisher\x18$ \x01(\v2!.n0x.files.v1.ProxyTablePublisherB\x02\x18\x01R\x13proxyTablePublisher\x12W\n" +
+	"\x16proxy_table_publishers\x18' \x03(\v2!.n0x.files.v1.ProxyTablePublisherR\x14proxyTablePublishers\x128\n" +
+	"\x16agent_worker_spiffe_id\x18( \x01(\tH\x00R\x13agentWorkerSpiffeId\x88\x01\x01\x12I\n" +
+	"\x1fagent_rollback_signing_key_file\x18) \x01(\tH\x01R\x1bagentRollbackSigningKeyFile\x88\x01\x01\x12E\n" +
+	"\x1dagent_wakeup_signing_key_file\x18* \x01(\tH\x02R\x19agentWakeupSigningKeyFile\x88\x01\x01\x12:\n" +
+	"\x17agent_wakeup_trust_file\x18+ \x01(\tH\x03R\x14agentWakeupTrustFile\x88\x01\x01B\x19\n" +
+	"\x17_agent_worker_spiffe_idB\"\n" +
+	" _agent_rollback_signing_key_fileB \n" +
+	"\x1e_agent_wakeup_signing_key_fileB\x1a\n" +
+	"\x18_agent_wakeup_trust_fileJ\x04\b%\x10&J\x04\b&\x10'R$assignment_instance_signing_key_fileR\x1eassignment_instance_trust_file\"\xa4\x0f\n" +
 	"\x14ManagerProcessConfig\x12\x1b\n" +
 	"\tauth_mode\x18\x01 \x01(\tR\bauthMode\x12@\n" +
 	"\x0egoogle_sign_in\x18\x02 \x01(\v2\x1a.n0x.files.v1.GoogleSignInR\fgoogleSignIn\x125\n" +
@@ -5449,13 +5419,12 @@ const file_n0x_files_v1_files_proto_rawDesc = "" +
 	"\fui_directory\x18\x16 \x01(\tR\vuiDirectory\x125\n" +
 	"\abilling\x18\x17 \x01(\v2\x1b.n0x.files.v1.BillingConfigR\abilling\x12!\n" +
 	"\ftrust_domain\x18\x18 \x01(\tR\vtrustDomain\x126\n" +
-	"\x17federated_trust_domains\x18\x19 \x03(\tR\x15federatedTrustDomains\x12P\n" +
-	"\tassistant\x18\x1a \x01(\v22.n0x.files.v1.ManagerProcessConfig.AssistantConfigR\tassistant\x12P\n" +
-	"\tplaybooks\x18\x1b \x01(\v22.n0x.files.v1.ManagerProcessConfig.PlaybooksConfigR\tplaybooks\x12E\n" +
+	"\x17federated_trust_domains\x18\x19 \x03(\tR\x15federatedTrustDomains\x12E\n" +
 	"\x1dproxy_return_signing_key_file\x18\x1c \x01(\tH\x00R\x19proxyReturnSigningKeyFile\x88\x01\x01\x122\n" +
 	"\x13proxy_return_key_id\x18\x1d \x01(\tH\x01R\x10proxyReturnKeyId\x88\x01\x01\x123\n" +
-	"\x13proxy_public_domain\x18\x1e \x01(\tH\x02R\x11proxyPublicDomain\x88\x01\x01\x1a\x81\x03\n" +
-	"\x0fAssistantConfig\x12\x18\n" +
+	"\x13proxy_public_domain\x18\x1e \x01(\tH\x02R\x11proxyPublicDomain\x88\x01\x01\x12D\n" +
+	"\x05agent\x18\x1f \x01(\v2..n0x.files.v1.ManagerProcessConfig.AgentConfigR\x05agent\x1a\xfd\x02\n" +
+	"\vAgentConfig\x12\x18\n" +
 	"\aenabled\x18\x01 \x01(\bR\aenabled\x12+\n" +
 	"\x11gateway_endpoints\x18\x02 \x03(\tR\x10gatewayEndpoints\x12*\n" +
 	"\x11gateway_spiffe_id\x18\x03 \x01(\tR\x0fgatewaySpiffeId\x12\x14\n" +
@@ -5468,19 +5437,13 @@ const file_n0x_files_v1_files_proto_rawDesc = "" +
 	"smartModel\x12)\n" +
 	"\x10reasoning_effort\x18\t \x01(\tR\x0freasoningEffort\x122\n" +
 	"\x15router_min_confidence\x18\n" +
-	" \x01(\x01R\x13routerMinConfidence\x1a\xc5\x01\n" +
-	"\x0fPlaybooksConfig\x12\x18\n" +
-	"\aenabled\x18\x01 \x01(\bR\aenabled\x12)\n" +
-	"\x10authority_origin\x18\x02 \x01(\tR\x0fauthorityOrigin\x12+\n" +
-	"\x11gateway_endpoints\x18\x03 \x03(\tR\x10gatewayEndpoints\x12*\n" +
-	"\x11gateway_spiffe_id\x18\x04 \x01(\tR\x0fgatewaySpiffeId\x12\x14\n" +
-	"\x05model\x18\x05 \x01(\tR\x05model\x1aL\n" +
+	" \x01(\x01R\x13routerMinConfidence\x1aL\n" +
 	"\x1ePublicFederationEndpointsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B \n" +
 	"\x1e_proxy_return_signing_key_fileB\x16\n" +
 	"\x14_proxy_return_key_idB\x16\n" +
-	"\x14_proxy_public_domain\"\xee\x03\n" +
+	"\x14_proxy_public_domainJ\x04\b\x1a\x10\x1bJ\x04\b\x1b\x10\x1cR\tassistantR\tplaybooks\"\xee\x03\n" +
 	"\x1dProvisionGatewayProcessConfig\x12\x1b\n" +
 	"\tspiffe_id\x18\x01 \x01(\tR\bspiffeId\x12%\n" +
 	"\x0eprovisioner_id\x18\x02 \x01(\tR\rprovisionerId\x12\x16\n" +
@@ -5495,7 +5458,7 @@ const file_n0x_files_v1_files_proto_rawDesc = "" +
 	" \x01(\tR\bregionId\x12+\n" +
 	"\x06scopes\x18\v \x03(\v2\x13.n0x.files.v1.ScopeR\x06scopes\x12!\n" +
 	"\ftrust_domain\x18\f \x01(\tR\vtrustDomain\x126\n" +
-	"\x17federated_trust_domains\x18\r \x03(\tR\x15federatedTrustDomains\"\xab\x06\n" +
+	"\x17federated_trust_domains\x18\r \x03(\tR\x15federatedTrustDomains\"\x83\a\n" +
 	"\x16InferenceProcessConfig\x12\x16\n" +
 	"\x06socket\x18\x01 \x01(\tR\x06socket\x12\x1b\n" +
 	"\tspiffe_id\x18\x02 \x01(\tR\bspiffeId\x12\x16\n" +
@@ -5515,10 +5478,12 @@ const file_n0x_files_v1_files_proto_rawDesc = "" +
 	"\x10human_trust_file\x18\x0f \x01(\tR\x0ehumanTrustFile\x12#\n" +
 	"\rfederation_id\x18\x10 \x01(\tR\ffederationId\x12,\n" +
 	"\x12human_trust_issuer\x18\x11 \x01(\tR\x10humanTrustIssuer\x12%\n" +
-	"\x0eallowed_models\x18\x12 \x03(\tR\rallowedModels\x1a8\n" +
+	"\x0eallowed_models\x18\x12 \x03(\tR\rallowedModels\x12:\n" +
+	"\x17agent_wakeup_trust_file\x18\x13 \x01(\tH\x00R\x14agentWakeupTrustFile\x88\x01\x01\x1a8\n" +
 	"\bUpstream\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x18\n" +
-	"\aenabled\x18\x02 \x01(\bR\aenabled\"\xf7\v\n" +
+	"\aenabled\x18\x02 \x01(\bR\aenabledB\x1a\n" +
+	"\x18_agent_wakeup_trust_file\"\xf7\v\n" +
 	"\x19ConnectivityProcessConfig\x128\n" +
 	"\atargets\x18\x01 \x03(\v2\x1e.n0x.files.v1.TargetDefinitionR\atargets\x12)\n" +
 	"\x10blocked_networks\x18\x02 \x03(\tR\x0fblockedNetworks\x125\n" +
@@ -5861,34 +5826,34 @@ const file_n0x_files_v1_files_proto_rawDesc = "" +
 	"\r_tenant_labelB\f\n" +
 	"\n" +
 	"_cert_fileB\v\n" +
-	"\t_key_file\"\xcc\x06\n" +
-	"\x18AssignmentsProcessConfig\x12(\n" +
+	"\t_key_file\"\xfc\x06\n" +
+	"\x18AgentWorkerProcessConfig\x12(\n" +
 	"\rauthority_url\x18\x01 \x01(\tH\x00R\fauthorityUrl\x88\x01\x01\x123\n" +
-	"\x13authority_spiffe_id\x18\x02 \x01(\tH\x01R\x11authoritySpiffeId\x88\x01\x01\x12)\n" +
-	"\x0esvid_cert_file\x18\x03 \x01(\tH\x02R\fsvidCertFile\x88\x01\x01\x12'\n" +
-	"\rsvid_key_file\x18\x04 \x01(\tH\x03R\vsvidKeyFile\x88\x01\x01\x12$\n" +
-	"\vbundle_file\x18\x05 \x01(\tH\x04R\n" +
-	"bundleFile\x88\x01\x01\x12(\n" +
-	"\rinference_url\x18\x06 \x01(\tH\x05R\finferenceUrl\x88\x01\x01\x123\n" +
-	"\x13inference_spiffe_id\x18\a \x01(\tH\x06R\x11inferenceSpiffeId\x88\x01\x01\x12\x19\n" +
-	"\x05model\x18\b \x01(\tH\aR\x05model\x88\x01\x01\x12&\n" +
-	"\fpoll_seconds\x18\t \x01(\rH\bR\vpollSeconds\x88\x01\x01\x12\x16\n" +
-	"\x06socket\x18\n" +
-	" \x01(\tR\x06socket\x12\x1b\n" +
-	"\tspiffe_id\x18\v \x01(\tR\bspiffeId\x12!\n" +
-	"\ftrust_domain\x18\f \x01(\tR\vtrustDomain\x126\n" +
-	"\x17federated_trust_domains\x18\r \x03(\tR\x15federatedTrustDomains\x12#\n" +
-	"\rrenew_seconds\x18\x0e \x01(\x01R\frenewSeconds\x12 \n" +
-	"\vconcurrency\x18\x0f \x01(\rR\vconcurrency\x12:\n" +
-	"\x19inference_timeout_seconds\x18\x10 \x01(\x01R\x17inferenceTimeoutSecondsB\x10\n" +
+	"\x13authority_spiffe_id\x18\x02 \x01(\tH\x01R\x11authoritySpiffeId\x88\x01\x01\x12(\n" +
+	"\rinference_url\x18\x03 \x01(\tH\x02R\finferenceUrl\x88\x01\x01\x123\n" +
+	"\x13inference_spiffe_id\x18\x04 \x01(\tH\x03R\x11inferenceSpiffeId\x88\x01\x01\x12\x16\n" +
+	"\x06socket\x18\x05 \x01(\tR\x06socket\x12\x1b\n" +
+	"\tspiffe_id\x18\x06 \x01(\tR\bspiffeId\x12!\n" +
+	"\ftrust_domain\x18\a \x01(\tR\vtrustDomain\x126\n" +
+	"\x17federated_trust_domains\x18\b \x03(\tR\x15federatedTrustDomains\x12*\n" +
+	"\x11clock_health_path\x18\t \x01(\tR\x0fclockHealthPath\x12\x14\n" +
+	"\x05model\x18\n" +
+	" \x01(\tR\x05model\x12!\n" +
+	"\frouter_model\x18\v \x01(\tR\vrouterModel\x12\x1d\n" +
+	"\n" +
+	"fast_model\x18\f \x01(\tR\tfastModel\x12\x1f\n" +
+	"\vsmart_model\x18\r \x01(\tR\n" +
+	"smartModel\x12)\n" +
+	"\x10reasoning_effort\x18\x0e \x01(\tR\x0freasoningEffort\x122\n" +
+	"\x15router_min_confidence\x18\x0f \x01(\x01R\x13routerMinConfidence\x12&\n" +
+	"\fpoll_seconds\x18\x10 \x01(\rH\x04R\vpollSeconds\x88\x01\x01\x12#\n" +
+	"\rrenew_seconds\x18\x11 \x01(\x01R\frenewSeconds\x12 \n" +
+	"\vconcurrency\x18\x12 \x01(\rR\vconcurrency\x12:\n" +
+	"\x19inference_timeout_seconds\x18\x13 \x01(\x01R\x17inferenceTimeoutSecondsB\x10\n" +
 	"\x0e_authority_urlB\x16\n" +
-	"\x14_authority_spiffe_idB\x11\n" +
-	"\x0f_svid_cert_fileB\x10\n" +
-	"\x0e_svid_key_fileB\x0e\n" +
-	"\f_bundle_fileB\x10\n" +
+	"\x14_authority_spiffe_idB\x10\n" +
 	"\x0e_inference_urlB\x16\n" +
-	"\x14_inference_spiffe_idB\b\n" +
-	"\x06_modelB\x0f\n" +
+	"\x14_inference_spiffe_idB\x0f\n" +
 	"\r_poll_secondsB+Z)github.com/n-0x/x-api-go/files/v1;filesv1b\x06proto3"
 
 var (
@@ -5903,69 +5868,68 @@ func file_n0x_files_v1_files_proto_rawDescGZIP() []byte {
 	return file_n0x_files_v1_files_proto_rawDescData
 }
 
-var file_n0x_files_v1_files_proto_msgTypes = make([]protoimpl.MessageInfo, 61)
+var file_n0x_files_v1_files_proto_msgTypes = make([]protoimpl.MessageInfo, 60)
 var file_n0x_files_v1_files_proto_goTypes = []any{
-	(*ClientBootstrap)(nil),                      // 0: n0x.files.v1.ClientBootstrap
-	(*AuthorityProcessConfig)(nil),               // 1: n0x.files.v1.AuthorityProcessConfig
-	(*ControllerProcessConfig)(nil),              // 2: n0x.files.v1.ControllerProcessConfig
-	(*ResourcesProcessConfig)(nil),               // 3: n0x.files.v1.ResourcesProcessConfig
-	(*ManagerProcessConfig)(nil),                 // 4: n0x.files.v1.ManagerProcessConfig
-	(*ProvisionGatewayProcessConfig)(nil),        // 5: n0x.files.v1.ProvisionGatewayProcessConfig
-	(*InferenceProcessConfig)(nil),               // 6: n0x.files.v1.InferenceProcessConfig
-	(*ConnectivityProcessConfig)(nil),            // 7: n0x.files.v1.ConnectivityProcessConfig
-	(*ProxyTablePublisher)(nil),                  // 8: n0x.files.v1.ProxyTablePublisher
-	(*WorkloadPublicListener)(nil),               // 9: n0x.files.v1.WorkloadPublicListener
-	(*CliConfig)(nil),                            // 10: n0x.files.v1.CliConfig
-	(*CliSession)(nil),                           // 11: n0x.files.v1.CliSession
-	(*OverlaydProcessConfig)(nil),                // 12: n0x.files.v1.OverlaydProcessConfig
-	(*Scope)(nil),                                // 13: n0x.files.v1.Scope
-	(*Binding)(nil),                              // 14: n0x.files.v1.Binding
-	(*ConnectivityProfile)(nil),                  // 15: n0x.files.v1.ConnectivityProfile
-	(*ControllerConnectivity)(nil),               // 16: n0x.files.v1.ControllerConnectivity
-	(*HaPolicy)(nil),                             // 17: n0x.files.v1.HaPolicy
-	(*SharedFederationConfig)(nil),               // 18: n0x.files.v1.SharedFederationConfig
-	(*SharedControlConfig)(nil),                  // 19: n0x.files.v1.SharedControlConfig
-	(*GoogleSignIn)(nil),                         // 20: n0x.files.v1.GoogleSignIn
-	(*CatalogConfig)(nil),                        // 21: n0x.files.v1.CatalogConfig
-	(*CloudflareConfig)(nil),                     // 22: n0x.files.v1.CloudflareConfig
-	(*BillingConfig)(nil),                        // 23: n0x.files.v1.BillingConfig
-	(*TargetDefinition)(nil),                     // 24: n0x.files.v1.TargetDefinition
-	(*ForwardConfig)(nil),                        // 25: n0x.files.v1.ForwardConfig
-	(*ConnectivityRegion)(nil),                   // 26: n0x.files.v1.ConnectivityRegion
-	(*Peer)(nil),                                 // 27: n0x.files.v1.Peer
-	(*AdmissionEndpoint)(nil),                    // 28: n0x.files.v1.AdmissionEndpoint
-	(*MeshConfig)(nil),                           // 29: n0x.files.v1.MeshConfig
-	(*CatalogSeed)(nil),                          // 30: n0x.files.v1.CatalogSeed
-	(*BillingPlan)(nil),                          // 31: n0x.files.v1.BillingPlan
-	(*ConnectivityService)(nil),                  // 32: n0x.files.v1.ConnectivityService
-	(*ConnectivityLimits)(nil),                   // 33: n0x.files.v1.ConnectivityLimits
-	(*MeshPeerConfig)(nil),                       // 34: n0x.files.v1.MeshPeerConfig
-	(*MeshTimings)(nil),                          // 35: n0x.files.v1.MeshTimings
-	(*CatalogLocation)(nil),                      // 36: n0x.files.v1.CatalogLocation
-	(*CatalogFederation)(nil),                    // 37: n0x.files.v1.CatalogFederation
-	(*CatalogCounts)(nil),                        // 38: n0x.files.v1.CatalogCounts
-	(*ClockHealth)(nil),                          // 39: n0x.files.v1.ClockHealth
-	(*PublicJwk)(nil),                            // 40: n0x.files.v1.PublicJwk
-	(*HumanTrust)(nil),                           // 41: n0x.files.v1.HumanTrust
-	(*AssignmentTrust)(nil),                      // 42: n0x.files.v1.AssignmentTrust
-	(*AgentHighWater)(nil),                       // 43: n0x.files.v1.AgentHighWater
-	(*AgentCache)(nil),                           // 44: n0x.files.v1.AgentCache
-	(*OverlaydPolicy)(nil),                       // 45: n0x.files.v1.OverlaydPolicy
-	(*OverlaydRule)(nil),                         // 46: n0x.files.v1.OverlaydRule
-	(*ProxyReturnPublicKey)(nil),                 // 47: n0x.files.v1.ProxyReturnPublicKey
-	(*TenantCertificate)(nil),                    // 48: n0x.files.v1.TenantCertificate
-	(*AssignmentsProcessConfig)(nil),             // 49: n0x.files.v1.AssignmentsProcessConfig
-	nil,                                          // 50: n0x.files.v1.AuthorityProcessConfig.InstanceAddressesEntry
-	(*ManagerProcessConfig_AssistantConfig)(nil), // 51: n0x.files.v1.ManagerProcessConfig.AssistantConfig
-	(*ManagerProcessConfig_PlaybooksConfig)(nil), // 52: n0x.files.v1.ManagerProcessConfig.PlaybooksConfig
-	nil,                                     // 53: n0x.files.v1.ManagerProcessConfig.PublicFederationEndpointsEntry
-	(*InferenceProcessConfig_Upstream)(nil), // 54: n0x.files.v1.InferenceProcessConfig.Upstream
-	nil,                                     // 55: n0x.files.v1.ConnectivityProcessConfig.FederationIdsEntry
-	nil,                                     // 56: n0x.files.v1.ConnectivityProcessConfig.StatusEndpointsEntry
-	nil,                                     // 57: n0x.files.v1.SharedFederationConfig.BrokerEndpointsEntry
-	nil,                                     // 58: n0x.files.v1.BillingConfig.PlansEntry
-	nil,                                     // 59: n0x.files.v1.ConnectivityRegion.FederationsEntry
-	nil,                                     // 60: n0x.files.v1.ConnectivityRegion.AccountsEntry
+	(*ClientBootstrap)(nil),                  // 0: n0x.files.v1.ClientBootstrap
+	(*AuthorityProcessConfig)(nil),           // 1: n0x.files.v1.AuthorityProcessConfig
+	(*ControllerProcessConfig)(nil),          // 2: n0x.files.v1.ControllerProcessConfig
+	(*ResourcesProcessConfig)(nil),           // 3: n0x.files.v1.ResourcesProcessConfig
+	(*ManagerProcessConfig)(nil),             // 4: n0x.files.v1.ManagerProcessConfig
+	(*ProvisionGatewayProcessConfig)(nil),    // 5: n0x.files.v1.ProvisionGatewayProcessConfig
+	(*InferenceProcessConfig)(nil),           // 6: n0x.files.v1.InferenceProcessConfig
+	(*ConnectivityProcessConfig)(nil),        // 7: n0x.files.v1.ConnectivityProcessConfig
+	(*ProxyTablePublisher)(nil),              // 8: n0x.files.v1.ProxyTablePublisher
+	(*WorkloadPublicListener)(nil),           // 9: n0x.files.v1.WorkloadPublicListener
+	(*CliConfig)(nil),                        // 10: n0x.files.v1.CliConfig
+	(*CliSession)(nil),                       // 11: n0x.files.v1.CliSession
+	(*OverlaydProcessConfig)(nil),            // 12: n0x.files.v1.OverlaydProcessConfig
+	(*Scope)(nil),                            // 13: n0x.files.v1.Scope
+	(*Binding)(nil),                          // 14: n0x.files.v1.Binding
+	(*ConnectivityProfile)(nil),              // 15: n0x.files.v1.ConnectivityProfile
+	(*ControllerConnectivity)(nil),           // 16: n0x.files.v1.ControllerConnectivity
+	(*HaPolicy)(nil),                         // 17: n0x.files.v1.HaPolicy
+	(*SharedFederationConfig)(nil),           // 18: n0x.files.v1.SharedFederationConfig
+	(*SharedControlConfig)(nil),              // 19: n0x.files.v1.SharedControlConfig
+	(*GoogleSignIn)(nil),                     // 20: n0x.files.v1.GoogleSignIn
+	(*CatalogConfig)(nil),                    // 21: n0x.files.v1.CatalogConfig
+	(*CloudflareConfig)(nil),                 // 22: n0x.files.v1.CloudflareConfig
+	(*BillingConfig)(nil),                    // 23: n0x.files.v1.BillingConfig
+	(*TargetDefinition)(nil),                 // 24: n0x.files.v1.TargetDefinition
+	(*ForwardConfig)(nil),                    // 25: n0x.files.v1.ForwardConfig
+	(*ConnectivityRegion)(nil),               // 26: n0x.files.v1.ConnectivityRegion
+	(*Peer)(nil),                             // 27: n0x.files.v1.Peer
+	(*AdmissionEndpoint)(nil),                // 28: n0x.files.v1.AdmissionEndpoint
+	(*MeshConfig)(nil),                       // 29: n0x.files.v1.MeshConfig
+	(*CatalogSeed)(nil),                      // 30: n0x.files.v1.CatalogSeed
+	(*BillingPlan)(nil),                      // 31: n0x.files.v1.BillingPlan
+	(*ConnectivityService)(nil),              // 32: n0x.files.v1.ConnectivityService
+	(*ConnectivityLimits)(nil),               // 33: n0x.files.v1.ConnectivityLimits
+	(*MeshPeerConfig)(nil),                   // 34: n0x.files.v1.MeshPeerConfig
+	(*MeshTimings)(nil),                      // 35: n0x.files.v1.MeshTimings
+	(*CatalogLocation)(nil),                  // 36: n0x.files.v1.CatalogLocation
+	(*CatalogFederation)(nil),                // 37: n0x.files.v1.CatalogFederation
+	(*CatalogCounts)(nil),                    // 38: n0x.files.v1.CatalogCounts
+	(*ClockHealth)(nil),                      // 39: n0x.files.v1.ClockHealth
+	(*PublicJwk)(nil),                        // 40: n0x.files.v1.PublicJwk
+	(*HumanTrust)(nil),                       // 41: n0x.files.v1.HumanTrust
+	(*AssignmentTrust)(nil),                  // 42: n0x.files.v1.AssignmentTrust
+	(*AgentHighWater)(nil),                   // 43: n0x.files.v1.AgentHighWater
+	(*AgentCache)(nil),                       // 44: n0x.files.v1.AgentCache
+	(*OverlaydPolicy)(nil),                   // 45: n0x.files.v1.OverlaydPolicy
+	(*OverlaydRule)(nil),                     // 46: n0x.files.v1.OverlaydRule
+	(*ProxyReturnPublicKey)(nil),             // 47: n0x.files.v1.ProxyReturnPublicKey
+	(*TenantCertificate)(nil),                // 48: n0x.files.v1.TenantCertificate
+	(*AgentWorkerProcessConfig)(nil),         // 49: n0x.files.v1.AgentWorkerProcessConfig
+	nil,                                      // 50: n0x.files.v1.AuthorityProcessConfig.InstanceAddressesEntry
+	(*ManagerProcessConfig_AgentConfig)(nil), // 51: n0x.files.v1.ManagerProcessConfig.AgentConfig
+	nil,                                      // 52: n0x.files.v1.ManagerProcessConfig.PublicFederationEndpointsEntry
+	(*InferenceProcessConfig_Upstream)(nil),  // 53: n0x.files.v1.InferenceProcessConfig.Upstream
+	nil,                                      // 54: n0x.files.v1.ConnectivityProcessConfig.FederationIdsEntry
+	nil,                                      // 55: n0x.files.v1.ConnectivityProcessConfig.StatusEndpointsEntry
+	nil,                                      // 56: n0x.files.v1.SharedFederationConfig.BrokerEndpointsEntry
+	nil,                                      // 57: n0x.files.v1.BillingConfig.PlansEntry
+	nil,                                      // 58: n0x.files.v1.ConnectivityRegion.FederationsEntry
+	nil,                                      // 59: n0x.files.v1.ConnectivityRegion.AccountsEntry
 }
 var file_n0x_files_v1_files_proto_depIdxs = []int32{
 	15, // 0: n0x.files.v1.ClientBootstrap.connectivity_profile:type_name -> n0x.files.v1.ConnectivityProfile
@@ -5984,56 +5948,55 @@ var file_n0x_files_v1_files_proto_depIdxs = []int32{
 	20, // 13: n0x.files.v1.ManagerProcessConfig.google_sign_in:type_name -> n0x.files.v1.GoogleSignIn
 	21, // 14: n0x.files.v1.ManagerProcessConfig.catalog:type_name -> n0x.files.v1.CatalogConfig
 	22, // 15: n0x.files.v1.ManagerProcessConfig.cloudflare_access:type_name -> n0x.files.v1.CloudflareConfig
-	53, // 16: n0x.files.v1.ManagerProcessConfig.public_federation_endpoints:type_name -> n0x.files.v1.ManagerProcessConfig.PublicFederationEndpointsEntry
+	52, // 16: n0x.files.v1.ManagerProcessConfig.public_federation_endpoints:type_name -> n0x.files.v1.ManagerProcessConfig.PublicFederationEndpointsEntry
 	23, // 17: n0x.files.v1.ManagerProcessConfig.billing:type_name -> n0x.files.v1.BillingConfig
-	51, // 18: n0x.files.v1.ManagerProcessConfig.assistant:type_name -> n0x.files.v1.ManagerProcessConfig.AssistantConfig
-	52, // 19: n0x.files.v1.ManagerProcessConfig.playbooks:type_name -> n0x.files.v1.ManagerProcessConfig.PlaybooksConfig
-	13, // 20: n0x.files.v1.ProvisionGatewayProcessConfig.scopes:type_name -> n0x.files.v1.Scope
-	54, // 21: n0x.files.v1.InferenceProcessConfig.upstreams:type_name -> n0x.files.v1.InferenceProcessConfig.Upstream
-	24, // 22: n0x.files.v1.ConnectivityProcessConfig.targets:type_name -> n0x.files.v1.TargetDefinition
-	25, // 23: n0x.files.v1.ConnectivityProcessConfig.forward:type_name -> n0x.files.v1.ForwardConfig
-	26, // 24: n0x.files.v1.ConnectivityProcessConfig.region:type_name -> n0x.files.v1.ConnectivityRegion
-	55, // 25: n0x.files.v1.ConnectivityProcessConfig.federation_ids:type_name -> n0x.files.v1.ConnectivityProcessConfig.FederationIdsEntry
-	56, // 26: n0x.files.v1.ConnectivityProcessConfig.status_endpoints:type_name -> n0x.files.v1.ConnectivityProcessConfig.StatusEndpointsEntry
-	9,  // 27: n0x.files.v1.ConnectivityProcessConfig.workload_public_listeners:type_name -> n0x.files.v1.WorkloadPublicListener
-	47, // 28: n0x.files.v1.ConnectivityProcessConfig.proxy_return_public_keys:type_name -> n0x.files.v1.ProxyReturnPublicKey
-	48, // 29: n0x.files.v1.ConnectivityProcessConfig.tenant_certificates:type_name -> n0x.files.v1.TenantCertificate
-	14, // 30: n0x.files.v1.WorkloadPublicListener.binding:type_name -> n0x.files.v1.Binding
-	27, // 31: n0x.files.v1.OverlaydProcessConfig.peers:type_name -> n0x.files.v1.Peer
-	14, // 32: n0x.files.v1.ConnectivityProfile.binding:type_name -> n0x.files.v1.Binding
-	28, // 33: n0x.files.v1.ControllerConnectivity.admissions:type_name -> n0x.files.v1.AdmissionEndpoint
-	29, // 34: n0x.files.v1.SharedFederationConfig.mesh:type_name -> n0x.files.v1.MeshConfig
-	57, // 35: n0x.files.v1.SharedFederationConfig.broker_endpoints:type_name -> n0x.files.v1.SharedFederationConfig.BrokerEndpointsEntry
-	30, // 36: n0x.files.v1.CatalogConfig.seed:type_name -> n0x.files.v1.CatalogSeed
-	58, // 37: n0x.files.v1.BillingConfig.plans:type_name -> n0x.files.v1.BillingConfig.PlansEntry
-	14, // 38: n0x.files.v1.TargetDefinition.binding:type_name -> n0x.files.v1.Binding
-	13, // 39: n0x.files.v1.TargetDefinition.scopes:type_name -> n0x.files.v1.Scope
-	28, // 40: n0x.files.v1.ForwardConfig.admissions:type_name -> n0x.files.v1.AdmissionEndpoint
-	14, // 41: n0x.files.v1.ConnectivityRegion.bindings:type_name -> n0x.files.v1.Binding
-	32, // 42: n0x.files.v1.ConnectivityRegion.services:type_name -> n0x.files.v1.ConnectivityService
-	33, // 43: n0x.files.v1.ConnectivityRegion.pool:type_name -> n0x.files.v1.ConnectivityLimits
-	59, // 44: n0x.files.v1.ConnectivityRegion.federations:type_name -> n0x.files.v1.ConnectivityRegion.FederationsEntry
-	60, // 45: n0x.files.v1.ConnectivityRegion.accounts:type_name -> n0x.files.v1.ConnectivityRegion.AccountsEntry
-	34, // 46: n0x.files.v1.MeshConfig.peers:type_name -> n0x.files.v1.MeshPeerConfig
-	35, // 47: n0x.files.v1.MeshConfig.timings:type_name -> n0x.files.v1.MeshTimings
-	36, // 48: n0x.files.v1.CatalogSeed.locations:type_name -> n0x.files.v1.CatalogLocation
-	37, // 49: n0x.files.v1.CatalogSeed.federations:type_name -> n0x.files.v1.CatalogFederation
-	38, // 50: n0x.files.v1.CatalogFederation.capacity:type_name -> n0x.files.v1.CatalogCounts
-	38, // 51: n0x.files.v1.CatalogFederation.used:type_name -> n0x.files.v1.CatalogCounts
-	40, // 52: n0x.files.v1.HumanTrust.keys:type_name -> n0x.files.v1.PublicJwk
-	40, // 53: n0x.files.v1.AssignmentTrust.keys:type_name -> n0x.files.v1.PublicJwk
-	13, // 54: n0x.files.v1.AgentCache.scope:type_name -> n0x.files.v1.Scope
-	43, // 55: n0x.files.v1.AgentCache.high_water:type_name -> n0x.files.v1.AgentHighWater
-	46, // 56: n0x.files.v1.OverlaydPolicy.rules:type_name -> n0x.files.v1.OverlaydRule
-	14, // 57: n0x.files.v1.TenantCertificate.binding:type_name -> n0x.files.v1.Binding
-	31, // 58: n0x.files.v1.BillingConfig.PlansEntry.value:type_name -> n0x.files.v1.BillingPlan
-	33, // 59: n0x.files.v1.ConnectivityRegion.FederationsEntry.value:type_name -> n0x.files.v1.ConnectivityLimits
-	33, // 60: n0x.files.v1.ConnectivityRegion.AccountsEntry.value:type_name -> n0x.files.v1.ConnectivityLimits
-	61, // [61:61] is the sub-list for method output_type
-	61, // [61:61] is the sub-list for method input_type
-	61, // [61:61] is the sub-list for extension type_name
-	61, // [61:61] is the sub-list for extension extendee
-	0,  // [0:61] is the sub-list for field type_name
+	51, // 18: n0x.files.v1.ManagerProcessConfig.agent:type_name -> n0x.files.v1.ManagerProcessConfig.AgentConfig
+	13, // 19: n0x.files.v1.ProvisionGatewayProcessConfig.scopes:type_name -> n0x.files.v1.Scope
+	53, // 20: n0x.files.v1.InferenceProcessConfig.upstreams:type_name -> n0x.files.v1.InferenceProcessConfig.Upstream
+	24, // 21: n0x.files.v1.ConnectivityProcessConfig.targets:type_name -> n0x.files.v1.TargetDefinition
+	25, // 22: n0x.files.v1.ConnectivityProcessConfig.forward:type_name -> n0x.files.v1.ForwardConfig
+	26, // 23: n0x.files.v1.ConnectivityProcessConfig.region:type_name -> n0x.files.v1.ConnectivityRegion
+	54, // 24: n0x.files.v1.ConnectivityProcessConfig.federation_ids:type_name -> n0x.files.v1.ConnectivityProcessConfig.FederationIdsEntry
+	55, // 25: n0x.files.v1.ConnectivityProcessConfig.status_endpoints:type_name -> n0x.files.v1.ConnectivityProcessConfig.StatusEndpointsEntry
+	9,  // 26: n0x.files.v1.ConnectivityProcessConfig.workload_public_listeners:type_name -> n0x.files.v1.WorkloadPublicListener
+	47, // 27: n0x.files.v1.ConnectivityProcessConfig.proxy_return_public_keys:type_name -> n0x.files.v1.ProxyReturnPublicKey
+	48, // 28: n0x.files.v1.ConnectivityProcessConfig.tenant_certificates:type_name -> n0x.files.v1.TenantCertificate
+	14, // 29: n0x.files.v1.WorkloadPublicListener.binding:type_name -> n0x.files.v1.Binding
+	27, // 30: n0x.files.v1.OverlaydProcessConfig.peers:type_name -> n0x.files.v1.Peer
+	14, // 31: n0x.files.v1.ConnectivityProfile.binding:type_name -> n0x.files.v1.Binding
+	28, // 32: n0x.files.v1.ControllerConnectivity.admissions:type_name -> n0x.files.v1.AdmissionEndpoint
+	29, // 33: n0x.files.v1.SharedFederationConfig.mesh:type_name -> n0x.files.v1.MeshConfig
+	56, // 34: n0x.files.v1.SharedFederationConfig.broker_endpoints:type_name -> n0x.files.v1.SharedFederationConfig.BrokerEndpointsEntry
+	30, // 35: n0x.files.v1.CatalogConfig.seed:type_name -> n0x.files.v1.CatalogSeed
+	57, // 36: n0x.files.v1.BillingConfig.plans:type_name -> n0x.files.v1.BillingConfig.PlansEntry
+	14, // 37: n0x.files.v1.TargetDefinition.binding:type_name -> n0x.files.v1.Binding
+	13, // 38: n0x.files.v1.TargetDefinition.scopes:type_name -> n0x.files.v1.Scope
+	28, // 39: n0x.files.v1.ForwardConfig.admissions:type_name -> n0x.files.v1.AdmissionEndpoint
+	14, // 40: n0x.files.v1.ConnectivityRegion.bindings:type_name -> n0x.files.v1.Binding
+	32, // 41: n0x.files.v1.ConnectivityRegion.services:type_name -> n0x.files.v1.ConnectivityService
+	33, // 42: n0x.files.v1.ConnectivityRegion.pool:type_name -> n0x.files.v1.ConnectivityLimits
+	58, // 43: n0x.files.v1.ConnectivityRegion.federations:type_name -> n0x.files.v1.ConnectivityRegion.FederationsEntry
+	59, // 44: n0x.files.v1.ConnectivityRegion.accounts:type_name -> n0x.files.v1.ConnectivityRegion.AccountsEntry
+	34, // 45: n0x.files.v1.MeshConfig.peers:type_name -> n0x.files.v1.MeshPeerConfig
+	35, // 46: n0x.files.v1.MeshConfig.timings:type_name -> n0x.files.v1.MeshTimings
+	36, // 47: n0x.files.v1.CatalogSeed.locations:type_name -> n0x.files.v1.CatalogLocation
+	37, // 48: n0x.files.v1.CatalogSeed.federations:type_name -> n0x.files.v1.CatalogFederation
+	38, // 49: n0x.files.v1.CatalogFederation.capacity:type_name -> n0x.files.v1.CatalogCounts
+	38, // 50: n0x.files.v1.CatalogFederation.used:type_name -> n0x.files.v1.CatalogCounts
+	40, // 51: n0x.files.v1.HumanTrust.keys:type_name -> n0x.files.v1.PublicJwk
+	40, // 52: n0x.files.v1.AssignmentTrust.keys:type_name -> n0x.files.v1.PublicJwk
+	13, // 53: n0x.files.v1.AgentCache.scope:type_name -> n0x.files.v1.Scope
+	43, // 54: n0x.files.v1.AgentCache.high_water:type_name -> n0x.files.v1.AgentHighWater
+	46, // 55: n0x.files.v1.OverlaydPolicy.rules:type_name -> n0x.files.v1.OverlaydRule
+	14, // 56: n0x.files.v1.TenantCertificate.binding:type_name -> n0x.files.v1.Binding
+	31, // 57: n0x.files.v1.BillingConfig.PlansEntry.value:type_name -> n0x.files.v1.BillingPlan
+	33, // 58: n0x.files.v1.ConnectivityRegion.FederationsEntry.value:type_name -> n0x.files.v1.ConnectivityLimits
+	33, // 59: n0x.files.v1.ConnectivityRegion.AccountsEntry.value:type_name -> n0x.files.v1.ConnectivityLimits
+	60, // [60:60] is the sub-list for method output_type
+	60, // [60:60] is the sub-list for method input_type
+	60, // [60:60] is the sub-list for extension type_name
+	60, // [60:60] is the sub-list for extension extendee
+	0,  // [0:60] is the sub-list for field type_name
 }
 
 func init() { file_n0x_files_v1_files_proto_init() }
@@ -6044,6 +6007,7 @@ func file_n0x_files_v1_files_proto_init() {
 	file_n0x_files_v1_files_proto_msgTypes[0].OneofWrappers = []any{}
 	file_n0x_files_v1_files_proto_msgTypes[3].OneofWrappers = []any{}
 	file_n0x_files_v1_files_proto_msgTypes[4].OneofWrappers = []any{}
+	file_n0x_files_v1_files_proto_msgTypes[6].OneofWrappers = []any{}
 	file_n0x_files_v1_files_proto_msgTypes[7].OneofWrappers = []any{}
 	file_n0x_files_v1_files_proto_msgTypes[8].OneofWrappers = []any{}
 	file_n0x_files_v1_files_proto_msgTypes[9].OneofWrappers = []any{}
@@ -6058,7 +6022,7 @@ func file_n0x_files_v1_files_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_files_v1_files_proto_rawDesc), len(file_n0x_files_v1_files_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   61,
+			NumMessages:   60,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -76,11 +76,9 @@ type IdentitiesServiceClient interface {
 	// reconciles network policies against the active PolicyTestSuite gate.
 	SetIdentityTags(ctx context.Context, in *SetIdentityTagsRequest, opts ...grpc.CallOption) (*SetIdentityTagsResponse, error)
 	SetIdentityProtection(ctx context.Context, in *SetIdentityProtectionRequest, opts ...grpc.CallOption) (*SetIdentityProtectionResponse, error)
-	// Requires identities.quarantine; automatic assignment actions are future work.
+	// Requires identities.quarantine; never auto-applied under AUTO_SAFE.
 	QuarantineIdentity(ctx context.Context, in *QuarantineIdentityRequest, opts ...grpc.CallOption) (*QuarantineIdentityResponse, error)
-	// Human callers only, including reversal of a future assignment change.
-	// PERSON_ONLY: never a delegated token, an AUTOMATE conversation or an
-	// assignment.
+	// Human callers only. PERSON_ONLY: never a delegated token or agent wake-up.
 	ReleaseIdentityQuarantine(ctx context.Context, in *ReleaseIdentityQuarantineRequest, opts ...grpc.CallOption) (*ReleaseIdentityQuarantineResponse, error)
 	DeactivateIdentity(ctx context.Context, in *DeactivateIdentityRequest, opts ...grpc.CallOption) (*DeactivateIdentityResponse, error)
 	ListGroups(ctx context.Context, in *ListGroupsRequest, opts ...grpc.CallOption) (*ListGroupsResponse, error)
@@ -344,11 +342,9 @@ type IdentitiesServiceServer interface {
 	// reconciles network policies against the active PolicyTestSuite gate.
 	SetIdentityTags(context.Context, *SetIdentityTagsRequest) (*SetIdentityTagsResponse, error)
 	SetIdentityProtection(context.Context, *SetIdentityProtectionRequest) (*SetIdentityProtectionResponse, error)
-	// Requires identities.quarantine; automatic assignment actions are future work.
+	// Requires identities.quarantine; never auto-applied under AUTO_SAFE.
 	QuarantineIdentity(context.Context, *QuarantineIdentityRequest) (*QuarantineIdentityResponse, error)
-	// Human callers only, including reversal of a future assignment change.
-	// PERSON_ONLY: never a delegated token, an AUTOMATE conversation or an
-	// assignment.
+	// Human callers only. PERSON_ONLY: never a delegated token or agent wake-up.
 	ReleaseIdentityQuarantine(context.Context, *ReleaseIdentityQuarantineRequest) (*ReleaseIdentityQuarantineResponse, error)
 	DeactivateIdentity(context.Context, *DeactivateIdentityRequest) (*DeactivateIdentityResponse, error)
 	ListGroups(context.Context, *ListGroupsRequest) (*ListGroupsResponse, error)

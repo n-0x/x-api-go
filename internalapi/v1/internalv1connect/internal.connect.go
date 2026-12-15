@@ -20,9 +20,8 @@ const (
 	PasswordServiceName = "n0x.internal.v1.PasswordService"
 	// ProvisionServiceName is the fully-qualified name of the ProvisionService service.
 	ProvisionServiceName = "n0x.internal.v1.ProvisionService"
-	// AssignmentsRuntimeServiceName is the fully-qualified name of the AssignmentsRuntimeService
-	// service.
-	AssignmentsRuntimeServiceName = "n0x.internal.v1.AssignmentsRuntimeService"
+	// AgentBridgeServiceName is the fully-qualified name of the AgentBridgeService service.
+	AgentBridgeServiceName = "n0x.internal.v1.AgentBridgeService"
 )
 
 // These constants are the procedure names of the RPCs defined in this package. They're exposed at
@@ -50,15 +49,6 @@ const (
 	// AuthorityServiceUpdateCommercialProcedure is the procedure name of the AuthorityService's
 	// UpdateCommercial RPC.
 	AuthorityServiceUpdateCommercialProcedure = "/n0x.internal.v1.AuthorityService/UpdateCommercial"
-	// AuthorityServiceSyncAutonomyGrantProcedure is the procedure name of the AuthorityService's
-	// SyncAutonomyGrant RPC.
-	AuthorityServiceSyncAutonomyGrantProcedure = "/n0x.internal.v1.AuthorityService/SyncAutonomyGrant"
-	// AuthorityServicePullInitiativeConversationOutboxProcedure is the procedure name of the
-	// AuthorityService's PullInitiativeConversationOutbox RPC.
-	AuthorityServicePullInitiativeConversationOutboxProcedure = "/n0x.internal.v1.AuthorityService/PullInitiativeConversationOutbox"
-	// AuthorityServiceAckInitiativeConversationOutboxProcedure is the procedure name of the
-	// AuthorityService's AckInitiativeConversationOutbox RPC.
-	AuthorityServiceAckInitiativeConversationOutboxProcedure = "/n0x.internal.v1.AuthorityService/AckInitiativeConversationOutbox"
 	// AuthorityServiceCheckUserPermissionsProcedure is the procedure name of the AuthorityService's
 	// CheckUserPermissions RPC.
 	AuthorityServiceCheckUserPermissionsProcedure = "/n0x.internal.v1.AuthorityService/CheckUserPermissions"
@@ -89,12 +79,24 @@ const (
 	// ProvisionServiceIssueServiceAccountSVIDProcedure is the procedure name of the ProvisionService's
 	// IssueServiceAccountSVID RPC.
 	ProvisionServiceIssueServiceAccountSVIDProcedure = "/n0x.internal.v1.ProvisionService/IssueServiceAccountSVID"
-	// AssignmentsRuntimeServiceClaimAssignmentRunProcedure is the procedure name of the
-	// AssignmentsRuntimeService's ClaimAssignmentRun RPC.
-	AssignmentsRuntimeServiceClaimAssignmentRunProcedure = "/n0x.internal.v1.AssignmentsRuntimeService/ClaimAssignmentRun"
-	// AssignmentsRuntimeServiceRenewAssignmentInstanceTokenProcedure is the procedure name of the
-	// AssignmentsRuntimeService's RenewAssignmentInstanceToken RPC.
-	AssignmentsRuntimeServiceRenewAssignmentInstanceTokenProcedure = "/n0x.internal.v1.AssignmentsRuntimeService/RenewAssignmentInstanceToken"
+	// AgentBridgeServiceExecuteScopedReadProcedure is the procedure name of the AgentBridgeService's
+	// ExecuteScopedRead RPC.
+	AgentBridgeServiceExecuteScopedReadProcedure = "/n0x.internal.v1.AgentBridgeService/ExecuteScopedRead"
+	// AgentBridgeServiceEvaluateAndApplyProcedure is the procedure name of the AgentBridgeService's
+	// EvaluateAndApply RPC.
+	AgentBridgeServiceEvaluateAndApplyProcedure = "/n0x.internal.v1.AgentBridgeService/EvaluateAndApply"
+	// AgentBridgeServiceClaimAgentWakeupProcedure is the procedure name of the AgentBridgeService's
+	// ClaimAgentWakeup RPC.
+	AgentBridgeServiceClaimAgentWakeupProcedure = "/n0x.internal.v1.AgentBridgeService/ClaimAgentWakeup"
+	// AgentBridgeServiceRenewAgentWakeupProcedure is the procedure name of the AgentBridgeService's
+	// RenewAgentWakeup RPC.
+	AgentBridgeServiceRenewAgentWakeupProcedure = "/n0x.internal.v1.AgentBridgeService/RenewAgentWakeup"
+	// AgentBridgeServiceCompleteAgentWakeupProcedure is the procedure name of the AgentBridgeService's
+	// CompleteAgentWakeup RPC.
+	AgentBridgeServiceCompleteAgentWakeupProcedure = "/n0x.internal.v1.AgentBridgeService/CompleteAgentWakeup"
+	// AgentBridgeServicePublishHeartbeatProcedure is the procedure name of the AgentBridgeService's
+	// PublishHeartbeat RPC.
+	AgentBridgeServicePublishHeartbeatProcedure = "/n0x.internal.v1.AgentBridgeService/PublishHeartbeat"
 )
 
 var (
@@ -140,27 +142,6 @@ var (
 			Procedure:  AuthorityServiceUpdateCommercialProcedure,
 		}
 	})
-	authorityServiceSyncAutonomyGrantSpec = sync.OnceValue(func() connect.Spec {
-		return connect.Spec{
-			StreamType: connect.StreamTypeUnary,
-			Schema:     v1.File_n0x_internal_v1_internal_proto.Services().ByName("AuthorityService").Methods().ByName("SyncAutonomyGrant"),
-			Procedure:  AuthorityServiceSyncAutonomyGrantProcedure,
-		}
-	})
-	authorityServicePullInitiativeConversationOutboxSpec = sync.OnceValue(func() connect.Spec {
-		return connect.Spec{
-			StreamType: connect.StreamTypeUnary,
-			Schema:     v1.File_n0x_internal_v1_internal_proto.Services().ByName("AuthorityService").Methods().ByName("PullInitiativeConversationOutbox"),
-			Procedure:  AuthorityServicePullInitiativeConversationOutboxProcedure,
-		}
-	})
-	authorityServiceAckInitiativeConversationOutboxSpec = sync.OnceValue(func() connect.Spec {
-		return connect.Spec{
-			StreamType: connect.StreamTypeUnary,
-			Schema:     v1.File_n0x_internal_v1_internal_proto.Services().ByName("AuthorityService").Methods().ByName("AckInitiativeConversationOutbox"),
-			Procedure:  AuthorityServiceAckInitiativeConversationOutboxProcedure,
-		}
-	})
 	authorityServiceCheckUserPermissionsSpec = sync.OnceValue(func() connect.Spec {
 		return connect.Spec{
 			StreamType: connect.StreamTypeUnary,
@@ -178,9 +159,6 @@ type AuthorityServiceClient interface {
 	ListBindings(context.Context, *v1.ListBindingsRequest) (*v1.ListBindingsResponse, error)
 	Activate(context.Context, *v1.ActivateRequest) (*v1.ActivateResponse, error)
 	UpdateCommercial(context.Context, *v1.UpdateCommercialRequest) (*v1.UpdateCommercialResponse, error)
-	SyncAutonomyGrant(context.Context, *v1.SyncAutonomyGrantRequest) (*v1.SyncAutonomyGrantResponse, error)
-	PullInitiativeConversationOutbox(context.Context, *v1.PullInitiativeConversationOutboxRequest) (*v1.PullInitiativeConversationOutboxResponse, error)
-	AckInitiativeConversationOutbox(context.Context, *v1.AckInitiativeConversationOutboxRequest) (*v1.AckInitiativeConversationOutboxResponse, error)
 	CheckUserPermissions(context.Context, *v1.CheckUserPermissionsRequest) (*v1.CheckUserPermissionsResponse, error)
 }
 
@@ -198,9 +176,6 @@ type AuthorityServiceHandler interface {
 	ListBindings(context.Context, *v1.ListBindingsRequest) (*v1.ListBindingsResponse, error)
 	Activate(context.Context, *v1.ActivateRequest) (*v1.ActivateResponse, error)
 	UpdateCommercial(context.Context, *v1.UpdateCommercialRequest) (*v1.UpdateCommercialResponse, error)
-	SyncAutonomyGrant(context.Context, *v1.SyncAutonomyGrantRequest) (*v1.SyncAutonomyGrantResponse, error)
-	PullInitiativeConversationOutbox(context.Context, *v1.PullInitiativeConversationOutboxRequest) (*v1.PullInitiativeConversationOutboxResponse, error)
-	AckInitiativeConversationOutbox(context.Context, *v1.AckInitiativeConversationOutboxRequest) (*v1.AckInitiativeConversationOutboxResponse, error)
 	CheckUserPermissions(context.Context, *v1.CheckUserPermissionsRequest) (*v1.CheckUserPermissionsResponse, error)
 }
 
@@ -215,9 +190,6 @@ func RegisterAuthorityServiceHandler(server *connect.Server, svc AuthorityServic
 		connect.Method{Spec: authorityServiceListBindingsSpec(), Handler: adapter.listBindings},
 		connect.Method{Spec: authorityServiceActivateSpec(), Handler: adapter.activate},
 		connect.Method{Spec: authorityServiceUpdateCommercialSpec(), Handler: adapter.updateCommercial},
-		connect.Method{Spec: authorityServiceSyncAutonomyGrantSpec(), Handler: adapter.syncAutonomyGrant},
-		connect.Method{Spec: authorityServicePullInitiativeConversationOutboxSpec(), Handler: adapter.pullInitiativeConversationOutbox},
-		connect.Method{Spec: authorityServiceAckInitiativeConversationOutboxSpec(), Handler: adapter.ackInitiativeConversationOutbox},
 		connect.Method{Spec: authorityServiceCheckUserPermissionsSpec(), Handler: adapter.checkUserPermissions},
 	)
 }
@@ -247,18 +219,6 @@ func (UnimplementedAuthorityServiceHandler) Activate(context.Context, *v1.Activa
 
 func (UnimplementedAuthorityServiceHandler) UpdateCommercial(context.Context, *v1.UpdateCommercialRequest) (*v1.UpdateCommercialResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.internal.v1.AuthorityService.UpdateCommercial is not implemented")
-}
-
-func (UnimplementedAuthorityServiceHandler) SyncAutonomyGrant(context.Context, *v1.SyncAutonomyGrantRequest) (*v1.SyncAutonomyGrantResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.internal.v1.AuthorityService.SyncAutonomyGrant is not implemented")
-}
-
-func (UnimplementedAuthorityServiceHandler) PullInitiativeConversationOutbox(context.Context, *v1.PullInitiativeConversationOutboxRequest) (*v1.PullInitiativeConversationOutboxResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.internal.v1.AuthorityService.PullInitiativeConversationOutbox is not implemented")
-}
-
-func (UnimplementedAuthorityServiceHandler) AckInitiativeConversationOutbox(context.Context, *v1.AckInitiativeConversationOutboxRequest) (*v1.AckInitiativeConversationOutboxResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.internal.v1.AuthorityService.AckInitiativeConversationOutbox is not implemented")
 }
 
 func (UnimplementedAuthorityServiceHandler) CheckUserPermissions(context.Context, *v1.CheckUserPermissionsRequest) (*v1.CheckUserPermissionsResponse, error) {
@@ -312,30 +272,6 @@ func (c *authorityServiceClient) Activate(ctx context.Context, req *v1.ActivateR
 func (c *authorityServiceClient) UpdateCommercial(ctx context.Context, req *v1.UpdateCommercialRequest) (*v1.UpdateCommercialResponse, error) {
 	var res v1.UpdateCommercialResponse
 	if err := c.client.CallUnary(ctx, authorityServiceUpdateCommercialSpec(), req, &res); err != nil {
-		return nil, err
-	}
-	return &res, nil
-}
-
-func (c *authorityServiceClient) SyncAutonomyGrant(ctx context.Context, req *v1.SyncAutonomyGrantRequest) (*v1.SyncAutonomyGrantResponse, error) {
-	var res v1.SyncAutonomyGrantResponse
-	if err := c.client.CallUnary(ctx, authorityServiceSyncAutonomyGrantSpec(), req, &res); err != nil {
-		return nil, err
-	}
-	return &res, nil
-}
-
-func (c *authorityServiceClient) PullInitiativeConversationOutbox(ctx context.Context, req *v1.PullInitiativeConversationOutboxRequest) (*v1.PullInitiativeConversationOutboxResponse, error) {
-	var res v1.PullInitiativeConversationOutboxResponse
-	if err := c.client.CallUnary(ctx, authorityServicePullInitiativeConversationOutboxSpec(), req, &res); err != nil {
-		return nil, err
-	}
-	return &res, nil
-}
-
-func (c *authorityServiceClient) AckInitiativeConversationOutbox(ctx context.Context, req *v1.AckInitiativeConversationOutboxRequest) (*v1.AckInitiativeConversationOutboxResponse, error) {
-	var res v1.AckInitiativeConversationOutboxResponse
-	if err := c.client.CallUnary(ctx, authorityServiceAckInitiativeConversationOutboxSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -417,42 +353,6 @@ func (h authorityServiceHandler) updateCommercial(ctx context.Context, _ connect
 		return err
 	}
 	res, err := h.svc.UpdateCommercial(ctx, &req)
-	if err != nil {
-		return err
-	}
-	return stream.Send(res)
-}
-
-func (h authorityServiceHandler) syncAutonomyGrant(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
-	var req v1.SyncAutonomyGrantRequest
-	if err := stream.Receive(&req); err != nil {
-		return err
-	}
-	res, err := h.svc.SyncAutonomyGrant(ctx, &req)
-	if err != nil {
-		return err
-	}
-	return stream.Send(res)
-}
-
-func (h authorityServiceHandler) pullInitiativeConversationOutbox(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
-	var req v1.PullInitiativeConversationOutboxRequest
-	if err := stream.Receive(&req); err != nil {
-		return err
-	}
-	res, err := h.svc.PullInitiativeConversationOutbox(ctx, &req)
-	if err != nil {
-		return err
-	}
-	return stream.Send(res)
-}
-
-func (h authorityServiceHandler) ackInitiativeConversationOutbox(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
-	var req v1.AckInitiativeConversationOutboxRequest
-	if err := stream.Receive(&req); err != nil {
-		return err
-	}
-	res, err := h.svc.AckInitiativeConversationOutbox(ctx, &req)
 	if err != nil {
 		return err
 	}
@@ -952,116 +852,237 @@ func (h provisionServiceHandler) issueServiceAccountSVID(ctx context.Context, _ 
 }
 
 var (
-	assignmentsRuntimeServiceClaimAssignmentRunSpec = sync.OnceValue(func() connect.Spec {
+	agentBridgeServiceExecuteScopedReadSpec = sync.OnceValue(func() connect.Spec {
 		return connect.Spec{
 			StreamType: connect.StreamTypeUnary,
-			Schema:     v1.File_n0x_internal_v1_internal_proto.Services().ByName("AssignmentsRuntimeService").Methods().ByName("ClaimAssignmentRun"),
-			Procedure:  AssignmentsRuntimeServiceClaimAssignmentRunProcedure,
+			Schema:     v1.File_n0x_internal_v1_internal_proto.Services().ByName("AgentBridgeService").Methods().ByName("ExecuteScopedRead"),
+			Procedure:  AgentBridgeServiceExecuteScopedReadProcedure,
 		}
 	})
-	assignmentsRuntimeServiceRenewAssignmentInstanceTokenSpec = sync.OnceValue(func() connect.Spec {
+	agentBridgeServiceEvaluateAndApplySpec = sync.OnceValue(func() connect.Spec {
 		return connect.Spec{
 			StreamType: connect.StreamTypeUnary,
-			Schema:     v1.File_n0x_internal_v1_internal_proto.Services().ByName("AssignmentsRuntimeService").Methods().ByName("RenewAssignmentInstanceToken"),
-			Procedure:  AssignmentsRuntimeServiceRenewAssignmentInstanceTokenProcedure,
+			Schema:     v1.File_n0x_internal_v1_internal_proto.Services().ByName("AgentBridgeService").Methods().ByName("EvaluateAndApply"),
+			Procedure:  AgentBridgeServiceEvaluateAndApplyProcedure,
+		}
+	})
+	agentBridgeServiceClaimAgentWakeupSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_internal_v1_internal_proto.Services().ByName("AgentBridgeService").Methods().ByName("ClaimAgentWakeup"),
+			Procedure:  AgentBridgeServiceClaimAgentWakeupProcedure,
+		}
+	})
+	agentBridgeServiceRenewAgentWakeupSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_internal_v1_internal_proto.Services().ByName("AgentBridgeService").Methods().ByName("RenewAgentWakeup"),
+			Procedure:  AgentBridgeServiceRenewAgentWakeupProcedure,
+		}
+	})
+	agentBridgeServiceCompleteAgentWakeupSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_internal_v1_internal_proto.Services().ByName("AgentBridgeService").Methods().ByName("CompleteAgentWakeup"),
+			Procedure:  AgentBridgeServiceCompleteAgentWakeupProcedure,
+		}
+	})
+	agentBridgeServicePublishHeartbeatSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_internal_v1_internal_proto.Services().ByName("AgentBridgeService").Methods().ByName("PublishHeartbeat"),
+			Procedure:  AgentBridgeServicePublishHeartbeatProcedure,
 		}
 	})
 )
 
-// AssignmentsRuntimeServiceClient is a client for the n0x.internal.v1.AssignmentsRuntimeService
-// service.
-//
-// Deprecated: do not use.
-type AssignmentsRuntimeServiceClient interface {
-	// Una respuesta vacia significa que no hay trabajo pendiente.
-	ClaimAssignmentRun(context.Context, *v1.ClaimAssignmentRunRequest) (*v1.ClaimAssignmentRunResponse, error)
-	// Exige el peer mTLS /system/assignments y el Bearer vigente de la ejecucion
-	// reclamada mediante ClaimAssignmentRun. Extiende la validez del token y el lease.
-	RenewAssignmentInstanceToken(context.Context, *v1.RenewAssignmentInstanceTokenRequest) (*v1.RenewAssignmentInstanceTokenResponse, error)
+// AgentBridgeServiceClient is a client for the n0x.internal.v1.AgentBridgeService service.
+type AgentBridgeServiceClient interface {
+	ExecuteScopedRead(context.Context, *v1.ExecuteScopedReadRequest) (*v1.ExecuteScopedReadResponse, error)
+	EvaluateAndApply(context.Context, *v1.EvaluateAndApplyRequest) (*v1.EvaluateAndApplyResponse, error)
+	ClaimAgentWakeup(context.Context, *v1.ClaimAgentWakeupRequest) (*v1.ClaimAgentWakeupResponse, error)
+	RenewAgentWakeup(context.Context, *v1.RenewAgentWakeupRequest) (*v1.RenewAgentWakeupResponse, error)
+	CompleteAgentWakeup(context.Context, *v1.CompleteAgentWakeupRequest) (*v1.CompleteAgentWakeupResponse, error)
+	PublishHeartbeat(context.Context, *v1.PublishHeartbeatRequest) (*v1.PublishHeartbeatResponse, error)
 }
 
-// NewAssignmentsRuntimeServiceClient constructs a client for the
-// n0x.internal.v1.AssignmentsRuntimeService service. Multiple service clients may share a single
-// connect.Client.
-func NewAssignmentsRuntimeServiceClient(client *connect.Client) AssignmentsRuntimeServiceClient {
-	return &assignmentsRuntimeServiceClient{client: client}
+// NewAgentBridgeServiceClient constructs a client for the n0x.internal.v1.AgentBridgeService
+// service. Multiple service clients may share a single connect.Client.
+func NewAgentBridgeServiceClient(client *connect.Client) AgentBridgeServiceClient {
+	return &agentBridgeServiceClient{client: client}
 }
 
-// AssignmentsRuntimeServiceHandler is an implementation of the
-// n0x.internal.v1.AssignmentsRuntimeService service.
-//
-// Deprecated: do not use.
-type AssignmentsRuntimeServiceHandler interface {
-	// Una respuesta vacia significa que no hay trabajo pendiente.
-	ClaimAssignmentRun(context.Context, *v1.ClaimAssignmentRunRequest) (*v1.ClaimAssignmentRunResponse, error)
-	// Exige el peer mTLS /system/assignments y el Bearer vigente de la ejecucion
-	// reclamada mediante ClaimAssignmentRun. Extiende la validez del token y el lease.
-	RenewAssignmentInstanceToken(context.Context, *v1.RenewAssignmentInstanceTokenRequest) (*v1.RenewAssignmentInstanceTokenResponse, error)
+// AgentBridgeServiceHandler is an implementation of the n0x.internal.v1.AgentBridgeService service.
+type AgentBridgeServiceHandler interface {
+	ExecuteScopedRead(context.Context, *v1.ExecuteScopedReadRequest) (*v1.ExecuteScopedReadResponse, error)
+	EvaluateAndApply(context.Context, *v1.EvaluateAndApplyRequest) (*v1.EvaluateAndApplyResponse, error)
+	ClaimAgentWakeup(context.Context, *v1.ClaimAgentWakeupRequest) (*v1.ClaimAgentWakeupResponse, error)
+	RenewAgentWakeup(context.Context, *v1.RenewAgentWakeupRequest) (*v1.RenewAgentWakeupResponse, error)
+	CompleteAgentWakeup(context.Context, *v1.CompleteAgentWakeupRequest) (*v1.CompleteAgentWakeupResponse, error)
+	PublishHeartbeat(context.Context, *v1.PublishHeartbeatRequest) (*v1.PublishHeartbeatResponse, error)
 }
 
-// RegisterAssignmentsRuntimeServiceHandler registers svc as the
-// n0x.internal.v1.AssignmentsRuntimeService implementation on server.
-func RegisterAssignmentsRuntimeServiceHandler(server *connect.Server, svc AssignmentsRuntimeServiceHandler) {
-	adapter := assignmentsRuntimeServiceHandler{svc: svc}
+// RegisterAgentBridgeServiceHandler registers svc as the n0x.internal.v1.AgentBridgeService
+// implementation on server.
+func RegisterAgentBridgeServiceHandler(server *connect.Server, svc AgentBridgeServiceHandler) {
+	adapter := agentBridgeServiceHandler{svc: svc}
 	server.Register(
-		connect.Method{Spec: assignmentsRuntimeServiceClaimAssignmentRunSpec(), Handler: adapter.claimAssignmentRun},
-		connect.Method{Spec: assignmentsRuntimeServiceRenewAssignmentInstanceTokenSpec(), Handler: adapter.renewAssignmentInstanceToken},
+		connect.Method{Spec: agentBridgeServiceExecuteScopedReadSpec(), Handler: adapter.executeScopedRead},
+		connect.Method{Spec: agentBridgeServiceEvaluateAndApplySpec(), Handler: adapter.evaluateAndApply},
+		connect.Method{Spec: agentBridgeServiceClaimAgentWakeupSpec(), Handler: adapter.claimAgentWakeup},
+		connect.Method{Spec: agentBridgeServiceRenewAgentWakeupSpec(), Handler: adapter.renewAgentWakeup},
+		connect.Method{Spec: agentBridgeServiceCompleteAgentWakeupSpec(), Handler: adapter.completeAgentWakeup},
+		connect.Method{Spec: agentBridgeServicePublishHeartbeatSpec(), Handler: adapter.publishHeartbeat},
 	)
 }
 
-// UnimplementedAssignmentsRuntimeServiceHandler returns CodeUnimplemented from all methods.
-type UnimplementedAssignmentsRuntimeServiceHandler struct{}
+// UnimplementedAgentBridgeServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedAgentBridgeServiceHandler struct{}
 
-func (UnimplementedAssignmentsRuntimeServiceHandler) ClaimAssignmentRun(context.Context, *v1.ClaimAssignmentRunRequest) (*v1.ClaimAssignmentRunResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.internal.v1.AssignmentsRuntimeService.ClaimAssignmentRun is not implemented")
+func (UnimplementedAgentBridgeServiceHandler) ExecuteScopedRead(context.Context, *v1.ExecuteScopedReadRequest) (*v1.ExecuteScopedReadResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.internal.v1.AgentBridgeService.ExecuteScopedRead is not implemented")
 }
 
-func (UnimplementedAssignmentsRuntimeServiceHandler) RenewAssignmentInstanceToken(context.Context, *v1.RenewAssignmentInstanceTokenRequest) (*v1.RenewAssignmentInstanceTokenResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.internal.v1.AssignmentsRuntimeService.RenewAssignmentInstanceToken is not implemented")
+func (UnimplementedAgentBridgeServiceHandler) EvaluateAndApply(context.Context, *v1.EvaluateAndApplyRequest) (*v1.EvaluateAndApplyResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.internal.v1.AgentBridgeService.EvaluateAndApply is not implemented")
 }
 
-type assignmentsRuntimeServiceClient struct {
+func (UnimplementedAgentBridgeServiceHandler) ClaimAgentWakeup(context.Context, *v1.ClaimAgentWakeupRequest) (*v1.ClaimAgentWakeupResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.internal.v1.AgentBridgeService.ClaimAgentWakeup is not implemented")
+}
+
+func (UnimplementedAgentBridgeServiceHandler) RenewAgentWakeup(context.Context, *v1.RenewAgentWakeupRequest) (*v1.RenewAgentWakeupResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.internal.v1.AgentBridgeService.RenewAgentWakeup is not implemented")
+}
+
+func (UnimplementedAgentBridgeServiceHandler) CompleteAgentWakeup(context.Context, *v1.CompleteAgentWakeupRequest) (*v1.CompleteAgentWakeupResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.internal.v1.AgentBridgeService.CompleteAgentWakeup is not implemented")
+}
+
+func (UnimplementedAgentBridgeServiceHandler) PublishHeartbeat(context.Context, *v1.PublishHeartbeatRequest) (*v1.PublishHeartbeatResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.internal.v1.AgentBridgeService.PublishHeartbeat is not implemented")
+}
+
+type agentBridgeServiceClient struct {
 	client *connect.Client
 }
 
-func (c *assignmentsRuntimeServiceClient) ClaimAssignmentRun(ctx context.Context, req *v1.ClaimAssignmentRunRequest) (*v1.ClaimAssignmentRunResponse, error) {
-	var res v1.ClaimAssignmentRunResponse
-	if err := c.client.CallUnary(ctx, assignmentsRuntimeServiceClaimAssignmentRunSpec(), req, &res); err != nil {
+func (c *agentBridgeServiceClient) ExecuteScopedRead(ctx context.Context, req *v1.ExecuteScopedReadRequest) (*v1.ExecuteScopedReadResponse, error) {
+	var res v1.ExecuteScopedReadResponse
+	if err := c.client.CallUnary(ctx, agentBridgeServiceExecuteScopedReadSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
 }
 
-func (c *assignmentsRuntimeServiceClient) RenewAssignmentInstanceToken(ctx context.Context, req *v1.RenewAssignmentInstanceTokenRequest) (*v1.RenewAssignmentInstanceTokenResponse, error) {
-	var res v1.RenewAssignmentInstanceTokenResponse
-	if err := c.client.CallUnary(ctx, assignmentsRuntimeServiceRenewAssignmentInstanceTokenSpec(), req, &res); err != nil {
+func (c *agentBridgeServiceClient) EvaluateAndApply(ctx context.Context, req *v1.EvaluateAndApplyRequest) (*v1.EvaluateAndApplyResponse, error) {
+	var res v1.EvaluateAndApplyResponse
+	if err := c.client.CallUnary(ctx, agentBridgeServiceEvaluateAndApplySpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
 }
 
-type assignmentsRuntimeServiceHandler struct {
-	svc AssignmentsRuntimeServiceHandler
+func (c *agentBridgeServiceClient) ClaimAgentWakeup(ctx context.Context, req *v1.ClaimAgentWakeupRequest) (*v1.ClaimAgentWakeupResponse, error) {
+	var res v1.ClaimAgentWakeupResponse
+	if err := c.client.CallUnary(ctx, agentBridgeServiceClaimAgentWakeupSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
 }
 
-func (h assignmentsRuntimeServiceHandler) claimAssignmentRun(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
-	var req v1.ClaimAssignmentRunRequest
+func (c *agentBridgeServiceClient) RenewAgentWakeup(ctx context.Context, req *v1.RenewAgentWakeupRequest) (*v1.RenewAgentWakeupResponse, error) {
+	var res v1.RenewAgentWakeupResponse
+	if err := c.client.CallUnary(ctx, agentBridgeServiceRenewAgentWakeupSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *agentBridgeServiceClient) CompleteAgentWakeup(ctx context.Context, req *v1.CompleteAgentWakeupRequest) (*v1.CompleteAgentWakeupResponse, error) {
+	var res v1.CompleteAgentWakeupResponse
+	if err := c.client.CallUnary(ctx, agentBridgeServiceCompleteAgentWakeupSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *agentBridgeServiceClient) PublishHeartbeat(ctx context.Context, req *v1.PublishHeartbeatRequest) (*v1.PublishHeartbeatResponse, error) {
+	var res v1.PublishHeartbeatResponse
+	if err := c.client.CallUnary(ctx, agentBridgeServicePublishHeartbeatSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+type agentBridgeServiceHandler struct{ svc AgentBridgeServiceHandler }
+
+func (h agentBridgeServiceHandler) executeScopedRead(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.ExecuteScopedReadRequest
 	if err := stream.Receive(&req); err != nil {
 		return err
 	}
-	res, err := h.svc.ClaimAssignmentRun(ctx, &req)
+	res, err := h.svc.ExecuteScopedRead(ctx, &req)
 	if err != nil {
 		return err
 	}
 	return stream.Send(res)
 }
 
-func (h assignmentsRuntimeServiceHandler) renewAssignmentInstanceToken(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
-	var req v1.RenewAssignmentInstanceTokenRequest
+func (h agentBridgeServiceHandler) evaluateAndApply(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.EvaluateAndApplyRequest
 	if err := stream.Receive(&req); err != nil {
 		return err
 	}
-	res, err := h.svc.RenewAssignmentInstanceToken(ctx, &req)
+	res, err := h.svc.EvaluateAndApply(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h agentBridgeServiceHandler) claimAgentWakeup(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.ClaimAgentWakeupRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.ClaimAgentWakeup(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h agentBridgeServiceHandler) renewAgentWakeup(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.RenewAgentWakeupRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.RenewAgentWakeup(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h agentBridgeServiceHandler) completeAgentWakeup(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.CompleteAgentWakeupRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.CompleteAgentWakeup(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h agentBridgeServiceHandler) publishHeartbeat(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.PublishHeartbeatRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.PublishHeartbeat(ctx, &req)
 	if err != nil {
 		return err
 	}

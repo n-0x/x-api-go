@@ -33,27 +33,27 @@ const (
 	EventType_EVENT_TYPE_CHANGE      EventType = 3
 	EventType_EVENT_TYPE_IDENTITY    EventType = 4
 	EventType_EVENT_TYPE_WORKLOAD    EventType = 5
-	EventType_EVENT_TYPE_ASSIGNMENT  EventType = 6
 	EventType_EVENT_TYPE_ALERT       EventType = 7
 	// Future-only: the first release has no proxy IP-block execution API.
 	EventType_EVENT_TYPE_BLOCK EventType = 8
 	// Transiciones de fase, observacion o estado de identidad de un nodo.
-	EventType_EVENT_TYPE_NODE EventType = 9
+	EventType_EVENT_TYPE_NODE  EventType = 9
+	EventType_EVENT_TYPE_AGENT EventType = 10
 )
 
 // Enum value maps for EventType.
 var (
 	EventType_name = map[int32]string{
-		0: "EVENT_TYPE_UNSPECIFIED",
-		1: "EVENT_TYPE_CONNECTION",
-		2: "EVENT_TYPE_DENIAL",
-		3: "EVENT_TYPE_CHANGE",
-		4: "EVENT_TYPE_IDENTITY",
-		5: "EVENT_TYPE_WORKLOAD",
-		6: "EVENT_TYPE_ASSIGNMENT",
-		7: "EVENT_TYPE_ALERT",
-		8: "EVENT_TYPE_BLOCK",
-		9: "EVENT_TYPE_NODE",
+		0:  "EVENT_TYPE_UNSPECIFIED",
+		1:  "EVENT_TYPE_CONNECTION",
+		2:  "EVENT_TYPE_DENIAL",
+		3:  "EVENT_TYPE_CHANGE",
+		4:  "EVENT_TYPE_IDENTITY",
+		5:  "EVENT_TYPE_WORKLOAD",
+		7:  "EVENT_TYPE_ALERT",
+		8:  "EVENT_TYPE_BLOCK",
+		9:  "EVENT_TYPE_NODE",
+		10: "EVENT_TYPE_AGENT",
 	}
 	EventType_value = map[string]int32{
 		"EVENT_TYPE_UNSPECIFIED": 0,
@@ -62,10 +62,10 @@ var (
 		"EVENT_TYPE_CHANGE":      3,
 		"EVENT_TYPE_IDENTITY":    4,
 		"EVENT_TYPE_WORKLOAD":    5,
-		"EVENT_TYPE_ASSIGNMENT":  6,
 		"EVENT_TYPE_ALERT":       7,
 		"EVENT_TYPE_BLOCK":       8,
 		"EVENT_TYPE_NODE":        9,
+		"EVENT_TYPE_AGENT":       10,
 	}
 )
 
@@ -103,8 +103,8 @@ const (
 	EventActorType_EVENT_ACTOR_TYPE_PERSON          EventActorType = 1
 	EventActorType_EVENT_ACTOR_TYPE_NODE            EventActorType = 2
 	EventActorType_EVENT_ACTOR_TYPE_SERVICE_ACCOUNT EventActorType = 3
-	EventActorType_EVENT_ACTOR_TYPE_ASSIGNMENT      EventActorType = 4
 	EventActorType_EVENT_ACTOR_TYPE_PLATFORM        EventActorType = 5
+	EventActorType_EVENT_ACTOR_TYPE_AGENT           EventActorType = 6
 )
 
 // Enum value maps for EventActorType.
@@ -114,16 +114,16 @@ var (
 		1: "EVENT_ACTOR_TYPE_PERSON",
 		2: "EVENT_ACTOR_TYPE_NODE",
 		3: "EVENT_ACTOR_TYPE_SERVICE_ACCOUNT",
-		4: "EVENT_ACTOR_TYPE_ASSIGNMENT",
 		5: "EVENT_ACTOR_TYPE_PLATFORM",
+		6: "EVENT_ACTOR_TYPE_AGENT",
 	}
 	EventActorType_value = map[string]int32{
 		"EVENT_ACTOR_TYPE_UNSPECIFIED":     0,
 		"EVENT_ACTOR_TYPE_PERSON":          1,
 		"EVENT_ACTOR_TYPE_NODE":            2,
 		"EVENT_ACTOR_TYPE_SERVICE_ACCOUNT": 3,
-		"EVENT_ACTOR_TYPE_ASSIGNMENT":      4,
 		"EVENT_ACTOR_TYPE_PLATFORM":        5,
+		"EVENT_ACTOR_TYPE_AGENT":           6,
 	}
 )
 
@@ -157,18 +157,20 @@ func (EventActorType) EnumDescriptor() ([]byte, []int) {
 type EventObjectType int32
 
 const (
-	EventObjectType_EVENT_OBJECT_TYPE_UNSPECIFIED         EventObjectType = 0
-	EventObjectType_EVENT_OBJECT_TYPE_REVISION            EventObjectType = 1
-	EventObjectType_EVENT_OBJECT_TYPE_IDENTITY            EventObjectType = 2
-	EventObjectType_EVENT_OBJECT_TYPE_WORKLOAD            EventObjectType = 3
-	EventObjectType_EVENT_OBJECT_TYPE_ASSIGNMENT_INSTANCE EventObjectType = 4
-	EventObjectType_EVENT_OBJECT_TYPE_ASSIGNMENT_RUN      EventObjectType = 5
-	EventObjectType_EVENT_OBJECT_TYPE_ASSIGNMENT_STEP     EventObjectType = 6
-	EventObjectType_EVENT_OBJECT_TYPE_SESSION             EventObjectType = 7
-	EventObjectType_EVENT_OBJECT_TYPE_PERMISSION          EventObjectType = 8
-	EventObjectType_EVENT_OBJECT_TYPE_ALERT               EventObjectType = 9
-	EventObjectType_EVENT_OBJECT_TYPE_BLOCK               EventObjectType = 10
-	EventObjectType_EVENT_OBJECT_TYPE_ACCESS_CHECK        EventObjectType = 11
+	EventObjectType_EVENT_OBJECT_TYPE_UNSPECIFIED          EventObjectType = 0
+	EventObjectType_EVENT_OBJECT_TYPE_REVISION             EventObjectType = 1
+	EventObjectType_EVENT_OBJECT_TYPE_IDENTITY             EventObjectType = 2
+	EventObjectType_EVENT_OBJECT_TYPE_WORKLOAD             EventObjectType = 3
+	EventObjectType_EVENT_OBJECT_TYPE_SESSION              EventObjectType = 7
+	EventObjectType_EVENT_OBJECT_TYPE_PERMISSION           EventObjectType = 8
+	EventObjectType_EVENT_OBJECT_TYPE_ALERT                EventObjectType = 9
+	EventObjectType_EVENT_OBJECT_TYPE_BLOCK                EventObjectType = 10
+	EventObjectType_EVENT_OBJECT_TYPE_ACCESS_CHECK         EventObjectType = 11
+	EventObjectType_EVENT_OBJECT_TYPE_AGENT_DIRECTIVE      EventObjectType = 12
+	EventObjectType_EVENT_OBJECT_TYPE_AGENT_ACTIVITY       EventObjectType = 13
+	EventObjectType_EVENT_OBJECT_TYPE_AGENT_PROPOSAL       EventObjectType = 14
+	EventObjectType_EVENT_OBJECT_TYPE_AGENT_RECEIPT        EventObjectType = 15
+	EventObjectType_EVENT_OBJECT_TYPE_AGENT_ACTION_PROFILE EventObjectType = 16
 )
 
 // Enum value maps for EventObjectType.
@@ -178,28 +180,32 @@ var (
 		1:  "EVENT_OBJECT_TYPE_REVISION",
 		2:  "EVENT_OBJECT_TYPE_IDENTITY",
 		3:  "EVENT_OBJECT_TYPE_WORKLOAD",
-		4:  "EVENT_OBJECT_TYPE_ASSIGNMENT_INSTANCE",
-		5:  "EVENT_OBJECT_TYPE_ASSIGNMENT_RUN",
-		6:  "EVENT_OBJECT_TYPE_ASSIGNMENT_STEP",
 		7:  "EVENT_OBJECT_TYPE_SESSION",
 		8:  "EVENT_OBJECT_TYPE_PERMISSION",
 		9:  "EVENT_OBJECT_TYPE_ALERT",
 		10: "EVENT_OBJECT_TYPE_BLOCK",
 		11: "EVENT_OBJECT_TYPE_ACCESS_CHECK",
+		12: "EVENT_OBJECT_TYPE_AGENT_DIRECTIVE",
+		13: "EVENT_OBJECT_TYPE_AGENT_ACTIVITY",
+		14: "EVENT_OBJECT_TYPE_AGENT_PROPOSAL",
+		15: "EVENT_OBJECT_TYPE_AGENT_RECEIPT",
+		16: "EVENT_OBJECT_TYPE_AGENT_ACTION_PROFILE",
 	}
 	EventObjectType_value = map[string]int32{
-		"EVENT_OBJECT_TYPE_UNSPECIFIED":         0,
-		"EVENT_OBJECT_TYPE_REVISION":            1,
-		"EVENT_OBJECT_TYPE_IDENTITY":            2,
-		"EVENT_OBJECT_TYPE_WORKLOAD":            3,
-		"EVENT_OBJECT_TYPE_ASSIGNMENT_INSTANCE": 4,
-		"EVENT_OBJECT_TYPE_ASSIGNMENT_RUN":      5,
-		"EVENT_OBJECT_TYPE_ASSIGNMENT_STEP":     6,
-		"EVENT_OBJECT_TYPE_SESSION":             7,
-		"EVENT_OBJECT_TYPE_PERMISSION":          8,
-		"EVENT_OBJECT_TYPE_ALERT":               9,
-		"EVENT_OBJECT_TYPE_BLOCK":               10,
-		"EVENT_OBJECT_TYPE_ACCESS_CHECK":        11,
+		"EVENT_OBJECT_TYPE_UNSPECIFIED":          0,
+		"EVENT_OBJECT_TYPE_REVISION":             1,
+		"EVENT_OBJECT_TYPE_IDENTITY":             2,
+		"EVENT_OBJECT_TYPE_WORKLOAD":             3,
+		"EVENT_OBJECT_TYPE_SESSION":              7,
+		"EVENT_OBJECT_TYPE_PERMISSION":           8,
+		"EVENT_OBJECT_TYPE_ALERT":                9,
+		"EVENT_OBJECT_TYPE_BLOCK":                10,
+		"EVENT_OBJECT_TYPE_ACCESS_CHECK":         11,
+		"EVENT_OBJECT_TYPE_AGENT_DIRECTIVE":      12,
+		"EVENT_OBJECT_TYPE_AGENT_ACTIVITY":       13,
+		"EVENT_OBJECT_TYPE_AGENT_PROPOSAL":       14,
+		"EVENT_OBJECT_TYPE_AGENT_RECEIPT":        15,
+		"EVENT_OBJECT_TYPE_AGENT_ACTION_PROFILE": 16,
 	}
 )
 
@@ -342,15 +348,15 @@ func (NodeObservation) EnumDescriptor() ([]byte, []int) {
 type EventActor struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Type  EventActorType         `protobuf:"varint,1,opt,name=type,proto3,enum=n0x.events.v1.EventActorType" json:"type,omitempty"`
-	// Required for person, node, service account and assignment; absent for platform.
-	// An assignment uses its instance's service-account identity, not runtime SVID.
+	// Required for person, node, service account and agent; absent for platform.
 	IdentityId string `protobuf:"bytes,2,opt,name=identity_id,json=identityId,proto3" json:"identity_id,omitempty"`
-	// Required with ASSIGNMENT, alongside its service-account identity_id.
-	InstanceId     string `protobuf:"bytes,3,opt,name=instance_id,json=instanceId,proto3" json:"instance_id,omitempty"`
-	ConversationId string `protobuf:"bytes,4,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
-	TurnId         string `protobuf:"bytes,5,opt,name=turn_id,json=turnId,proto3" json:"turn_id,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// Opaque agent correlation handle; private thread_id/turn_id are forbidden (M4).
+	ActionId              string `protobuf:"bytes,6,opt,name=action_id,json=actionId,proto3" json:"action_id,omitempty"`
+	DirectiveId           string `protobuf:"bytes,7,opt,name=directive_id,json=directiveId,proto3" json:"directive_id,omitempty"`
+	ReceiptId             string `protobuf:"bytes,8,opt,name=receipt_id,json=receiptId,proto3" json:"receipt_id,omitempty"`
+	AccountableIdentityId string `protobuf:"bytes,9,opt,name=accountable_identity_id,json=accountableIdentityId,proto3" json:"accountable_identity_id,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
 }
 
 func (x *EventActor) Reset() {
@@ -397,30 +403,37 @@ func (x *EventActor) GetIdentityId() string {
 	return ""
 }
 
-func (x *EventActor) GetInstanceId() string {
+func (x *EventActor) GetActionId() string {
 	if x != nil {
-		return x.InstanceId
+		return x.ActionId
 	}
 	return ""
 }
 
-func (x *EventActor) GetConversationId() string {
+func (x *EventActor) GetDirectiveId() string {
 	if x != nil {
-		return x.ConversationId
+		return x.DirectiveId
 	}
 	return ""
 }
 
-func (x *EventActor) GetTurnId() string {
+func (x *EventActor) GetReceiptId() string {
 	if x != nil {
-		return x.TurnId
+		return x.ReceiptId
+	}
+	return ""
+}
+
+func (x *EventActor) GetAccountableIdentityId() string {
+	if x != nil {
+		return x.AccountableIdentityId
 	}
 	return ""
 }
 
 // A typed resource link scoped to the event's tenant. Exactly one reference must
-// match type: revisions use revision_number; runs/steps use assignment_run;
-// all other objects use object_id (workload_id, session_id, identity_id, etc.).
+// match type: revisions use revision_number; all other objects use object_id
+// (workload_id, session_id, identity_id, directive_id, receipt_id, etc.).
 type EventObject struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Type  EventObjectType        `protobuf:"varint,1,opt,name=type,proto3,enum=n0x.events.v1.EventObjectType" json:"type,omitempty"`
@@ -428,7 +441,6 @@ type EventObject struct {
 	//
 	//	*EventObject_ObjectId
 	//	*EventObject_RevisionNumber
-	//	*EventObject_AssignmentRun
 	Reference     isEventObject_Reference `protobuf_oneof:"reference"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -496,15 +508,6 @@ func (x *EventObject) GetRevisionNumber() uint64 {
 	return 0
 }
 
-func (x *EventObject) GetAssignmentRun() *EventAssignmentRunReference {
-	if x != nil {
-		if x, ok := x.Reference.(*EventObject_AssignmentRun); ok {
-			return x.AssignmentRun
-		}
-	}
-	return nil
-}
-
 type isEventObject_Reference interface {
 	isEventObject_Reference()
 }
@@ -517,68 +520,9 @@ type EventObject_RevisionNumber struct {
 	RevisionNumber uint64 `protobuf:"varint,3,opt,name=revision_number,json=revisionNumber,proto3,oneof"`
 }
 
-type EventObject_AssignmentRun struct {
-	AssignmentRun *EventAssignmentRunReference `protobuf:"bytes,4,opt,name=assignment_run,json=assignmentRun,proto3,oneof"`
-}
-
 func (*EventObject_ObjectId) isEventObject_Reference() {}
 
 func (*EventObject_RevisionNumber) isEventObject_Reference() {}
-
-func (*EventObject_AssignmentRun) isEventObject_Reference() {}
-
-type EventAssignmentRunReference struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	RunId string                 `protobuf:"bytes,1,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
-	// Required for ASSIGNMENT_STEP; absent for an entire ASSIGNMENT_RUN.
-	StepId        string `protobuf:"bytes,2,opt,name=step_id,json=stepId,proto3" json:"step_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *EventAssignmentRunReference) Reset() {
-	*x = EventAssignmentRunReference{}
-	mi := &file_n0x_events_v1_events_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *EventAssignmentRunReference) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*EventAssignmentRunReference) ProtoMessage() {}
-
-func (x *EventAssignmentRunReference) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_events_v1_events_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use EventAssignmentRunReference.ProtoReflect.Descriptor instead.
-func (*EventAssignmentRunReference) Descriptor() ([]byte, []int) {
-	return file_n0x_events_v1_events_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *EventAssignmentRunReference) GetRunId() string {
-	if x != nil {
-		return x.RunId
-	}
-	return ""
-}
-
-func (x *EventAssignmentRunReference) GetStepId() string {
-	if x != nil {
-		return x.StepId
-	}
-	return ""
-}
 
 type Event struct {
 	state      protoimpl.MessageState `protogen:"open.v1"`
@@ -604,7 +548,7 @@ type Event struct {
 
 func (x *Event) Reset() {
 	*x = Event{}
-	mi := &file_n0x_events_v1_events_proto_msgTypes[3]
+	mi := &file_n0x_events_v1_events_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -616,7 +560,7 @@ func (x *Event) String() string {
 func (*Event) ProtoMessage() {}
 
 func (x *Event) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_events_v1_events_proto_msgTypes[3]
+	mi := &file_n0x_events_v1_events_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -629,7 +573,7 @@ func (x *Event) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Event.ProtoReflect.Descriptor instead.
 func (*Event) Descriptor() ([]byte, []int) {
-	return file_n0x_events_v1_events_proto_rawDescGZIP(), []int{3}
+	return file_n0x_events_v1_events_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *Event) GetEventId() string {
@@ -712,7 +656,6 @@ func (x *Event) GetNodeStateTransition() *NodeStateTransition {
 // Fields combine with AND; values in types combine with OR. Empty types and
 // absent author/object mean all. An author matches each populated field; an
 // object matches its type and optional reference, including related_objects.
-// An ASSIGNMENT_RUN filter with run_id also includes that run's step events.
 type EventFilter struct {
 	state  protoimpl.MessageState `protogen:"open.v1"`
 	Types  []EventType            `protobuf:"varint,1,rep,packed,name=types,proto3,enum=n0x.events.v1.EventType" json:"types,omitempty"`
@@ -727,7 +670,7 @@ type EventFilter struct {
 
 func (x *EventFilter) Reset() {
 	*x = EventFilter{}
-	mi := &file_n0x_events_v1_events_proto_msgTypes[4]
+	mi := &file_n0x_events_v1_events_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -739,7 +682,7 @@ func (x *EventFilter) String() string {
 func (*EventFilter) ProtoMessage() {}
 
 func (x *EventFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_events_v1_events_proto_msgTypes[4]
+	mi := &file_n0x_events_v1_events_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -752,7 +695,7 @@ func (x *EventFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EventFilter.ProtoReflect.Descriptor instead.
 func (*EventFilter) Descriptor() ([]byte, []int) {
-	return file_n0x_events_v1_events_proto_rawDescGZIP(), []int{4}
+	return file_n0x_events_v1_events_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *EventFilter) GetTypes() []EventType {
@@ -804,7 +747,7 @@ type ListEventsRequest struct {
 
 func (x *ListEventsRequest) Reset() {
 	*x = ListEventsRequest{}
-	mi := &file_n0x_events_v1_events_proto_msgTypes[5]
+	mi := &file_n0x_events_v1_events_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -816,7 +759,7 @@ func (x *ListEventsRequest) String() string {
 func (*ListEventsRequest) ProtoMessage() {}
 
 func (x *ListEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_events_v1_events_proto_msgTypes[5]
+	mi := &file_n0x_events_v1_events_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -829,7 +772,7 @@ func (x *ListEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEventsRequest.ProtoReflect.Descriptor instead.
 func (*ListEventsRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_events_v1_events_proto_rawDescGZIP(), []int{5}
+	return file_n0x_events_v1_events_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *ListEventsRequest) GetAccountId() string {
@@ -881,7 +824,7 @@ type ListEventsResponse struct {
 
 func (x *ListEventsResponse) Reset() {
 	*x = ListEventsResponse{}
-	mi := &file_n0x_events_v1_events_proto_msgTypes[6]
+	mi := &file_n0x_events_v1_events_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -893,7 +836,7 @@ func (x *ListEventsResponse) String() string {
 func (*ListEventsResponse) ProtoMessage() {}
 
 func (x *ListEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_events_v1_events_proto_msgTypes[6]
+	mi := &file_n0x_events_v1_events_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -906,7 +849,7 @@ func (x *ListEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEventsResponse.ProtoReflect.Descriptor instead.
 func (*ListEventsResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_events_v1_events_proto_rawDescGZIP(), []int{6}
+	return file_n0x_events_v1_events_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ListEventsResponse) GetEvents() []*Event {
@@ -941,7 +884,7 @@ type GetEventRequest struct {
 
 func (x *GetEventRequest) Reset() {
 	*x = GetEventRequest{}
-	mi := &file_n0x_events_v1_events_proto_msgTypes[7]
+	mi := &file_n0x_events_v1_events_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -953,7 +896,7 @@ func (x *GetEventRequest) String() string {
 func (*GetEventRequest) ProtoMessage() {}
 
 func (x *GetEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_events_v1_events_proto_msgTypes[7]
+	mi := &file_n0x_events_v1_events_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -966,7 +909,7 @@ func (x *GetEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEventRequest.ProtoReflect.Descriptor instead.
 func (*GetEventRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_events_v1_events_proto_rawDescGZIP(), []int{7}
+	return file_n0x_events_v1_events_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *GetEventRequest) GetAccountId() string {
@@ -999,7 +942,7 @@ type GetEventResponse struct {
 
 func (x *GetEventResponse) Reset() {
 	*x = GetEventResponse{}
-	mi := &file_n0x_events_v1_events_proto_msgTypes[8]
+	mi := &file_n0x_events_v1_events_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1011,7 +954,7 @@ func (x *GetEventResponse) String() string {
 func (*GetEventResponse) ProtoMessage() {}
 
 func (x *GetEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_events_v1_events_proto_msgTypes[8]
+	mi := &file_n0x_events_v1_events_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1024,7 +967,7 @@ func (x *GetEventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEventResponse.ProtoReflect.Descriptor instead.
 func (*GetEventResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_events_v1_events_proto_rawDescGZIP(), []int{8}
+	return file_n0x_events_v1_events_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *GetEventResponse) GetEvent() *Event {
@@ -1050,7 +993,7 @@ type SubscribeRequest struct {
 
 func (x *SubscribeRequest) Reset() {
 	*x = SubscribeRequest{}
-	mi := &file_n0x_events_v1_events_proto_msgTypes[9]
+	mi := &file_n0x_events_v1_events_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1062,7 +1005,7 @@ func (x *SubscribeRequest) String() string {
 func (*SubscribeRequest) ProtoMessage() {}
 
 func (x *SubscribeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_events_v1_events_proto_msgTypes[9]
+	mi := &file_n0x_events_v1_events_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1075,7 +1018,7 @@ func (x *SubscribeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscribeRequest.ProtoReflect.Descriptor instead.
 func (*SubscribeRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_events_v1_events_proto_rawDescGZIP(), []int{9}
+	return file_n0x_events_v1_events_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *SubscribeRequest) GetAccountId() string {
@@ -1123,7 +1066,7 @@ type SubscribeResponse struct {
 
 func (x *SubscribeResponse) Reset() {
 	*x = SubscribeResponse{}
-	mi := &file_n0x_events_v1_events_proto_msgTypes[10]
+	mi := &file_n0x_events_v1_events_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1135,7 +1078,7 @@ func (x *SubscribeResponse) String() string {
 func (*SubscribeResponse) ProtoMessage() {}
 
 func (x *SubscribeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_events_v1_events_proto_msgTypes[10]
+	mi := &file_n0x_events_v1_events_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1148,7 +1091,7 @@ func (x *SubscribeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscribeResponse.ProtoReflect.Descriptor instead.
 func (*SubscribeResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_events_v1_events_proto_rawDescGZIP(), []int{10}
+	return file_n0x_events_v1_events_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *SubscribeResponse) GetEvent() *Event {
@@ -1186,7 +1129,7 @@ type NodeStateSnapshot struct {
 
 func (x *NodeStateSnapshot) Reset() {
 	*x = NodeStateSnapshot{}
-	mi := &file_n0x_events_v1_events_proto_msgTypes[11]
+	mi := &file_n0x_events_v1_events_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1198,7 +1141,7 @@ func (x *NodeStateSnapshot) String() string {
 func (*NodeStateSnapshot) ProtoMessage() {}
 
 func (x *NodeStateSnapshot) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_events_v1_events_proto_msgTypes[11]
+	mi := &file_n0x_events_v1_events_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1211,7 +1154,7 @@ func (x *NodeStateSnapshot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeStateSnapshot.ProtoReflect.Descriptor instead.
 func (*NodeStateSnapshot) Descriptor() ([]byte, []int) {
-	return file_n0x_events_v1_events_proto_rawDescGZIP(), []int{11}
+	return file_n0x_events_v1_events_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *NodeStateSnapshot) GetPhase() NodePhase {
@@ -1262,7 +1205,7 @@ type NodeStateTransition struct {
 
 func (x *NodeStateTransition) Reset() {
 	*x = NodeStateTransition{}
-	mi := &file_n0x_events_v1_events_proto_msgTypes[12]
+	mi := &file_n0x_events_v1_events_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1274,7 +1217,7 @@ func (x *NodeStateTransition) String() string {
 func (*NodeStateTransition) ProtoMessage() {}
 
 func (x *NodeStateTransition) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_events_v1_events_proto_msgTypes[12]
+	mi := &file_n0x_events_v1_events_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1287,7 +1230,7 @@ func (x *NodeStateTransition) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeStateTransition.ProtoReflect.Descriptor instead.
 func (*NodeStateTransition) Descriptor() ([]byte, []int) {
-	return file_n0x_events_v1_events_proto_rawDescGZIP(), []int{12}
+	return file_n0x_events_v1_events_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *NodeStateTransition) GetIncarnationId() string {
@@ -1315,25 +1258,22 @@ var File_n0x_events_v1_events_proto protoreflect.FileDescriptor
 
 const file_n0x_events_v1_events_proto_rawDesc = "" +
 	"\n" +
-	"\x1an0x/events/v1/events.proto\x12\rn0x.events.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cn0x/catalog/v1/catalog.proto\x1a\"n0x/identities/v1/identities.proto\"\xc3\x01\n" +
+	"\x1an0x/events/v1/events.proto\x12\rn0x.events.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cn0x/catalog/v1/catalog.proto\x1a\"n0x/identities/v1/identities.proto\"\xb0\x02\n" +
 	"\n" +
 	"EventActor\x121\n" +
 	"\x04type\x18\x01 \x01(\x0e2\x1d.n0x.events.v1.EventActorTypeR\x04type\x12\x1f\n" +
 	"\videntity_id\x18\x02 \x01(\tR\n" +
-	"identityId\x12\x1f\n" +
-	"\vinstance_id\x18\x03 \x01(\tR\n" +
-	"instanceId\x12'\n" +
-	"\x0fconversation_id\x18\x04 \x01(\tR\x0econversationId\x12\x17\n" +
-	"\aturn_id\x18\x05 \x01(\tR\x06turnId\"\xed\x01\n" +
+	"identityId\x12\x1b\n" +
+	"\taction_id\x18\x06 \x01(\tR\bactionId\x12!\n" +
+	"\fdirective_id\x18\a \x01(\tR\vdirectiveId\x12\x1d\n" +
+	"\n" +
+	"receipt_id\x18\b \x01(\tR\treceiptId\x126\n" +
+	"\x17accountable_identity_id\x18\t \x01(\tR\x15accountableIdentityIdJ\x04\b\x03\x10\x04J\x04\b\x04\x10\x05J\x04\b\x05\x10\x06R\vinstance_idR\x0fconversation_idR\aturn_id\"\xae\x01\n" +
 	"\vEventObject\x122\n" +
 	"\x04type\x18\x01 \x01(\x0e2\x1e.n0x.events.v1.EventObjectTypeR\x04type\x12\x1d\n" +
 	"\tobject_id\x18\x02 \x01(\tH\x00R\bobjectId\x12)\n" +
-	"\x0frevision_number\x18\x03 \x01(\x04H\x00R\x0erevisionNumber\x12S\n" +
-	"\x0eassignment_run\x18\x04 \x01(\v2*.n0x.events.v1.EventAssignmentRunReferenceH\x00R\rassignmentRunB\v\n" +
-	"\treference\"M\n" +
-	"\x1bEventAssignmentRunReference\x12\x15\n" +
-	"\x06run_id\x18\x01 \x01(\tR\x05runId\x12\x17\n" +
-	"\astep_id\x18\x02 \x01(\tR\x06stepId\"\xf9\x03\n" +
+	"\x0frevision_number\x18\x03 \x01(\x04H\x00R\x0erevisionNumberB\v\n" +
+	"\treferenceJ\x04\b\x04\x10\x05R\x0eassignment_run\"\xf9\x03\n" +
 	"\x05Event\x12\x19\n" +
 	"\bevent_id\x18\x01 \x01(\tR\aeventId\x12\x1d\n" +
 	"\n" +
@@ -1399,39 +1339,42 @@ const file_n0x_events_v1_events_proto_rawDesc = "" +
 	"\x0eincarnation_id\x18\x01 \x01(\tH\x00R\rincarnationId\x88\x01\x01\x128\n" +
 	"\x06before\x18\x02 \x01(\v2 .n0x.events.v1.NodeStateSnapshotR\x06before\x126\n" +
 	"\x05after\x18\x03 \x01(\v2 .n0x.events.v1.NodeStateSnapshotR\x05afterB\x11\n" +
-	"\x0f_incarnation_id*\xfe\x01\n" +
+	"\x0f_incarnation_id*\x96\x02\n" +
 	"\tEventType\x12\x1a\n" +
 	"\x16EVENT_TYPE_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15EVENT_TYPE_CONNECTION\x10\x01\x12\x15\n" +
 	"\x11EVENT_TYPE_DENIAL\x10\x02\x12\x15\n" +
 	"\x11EVENT_TYPE_CHANGE\x10\x03\x12\x17\n" +
 	"\x13EVENT_TYPE_IDENTITY\x10\x04\x12\x17\n" +
-	"\x13EVENT_TYPE_WORKLOAD\x10\x05\x12\x19\n" +
-	"\x15EVENT_TYPE_ASSIGNMENT\x10\x06\x12\x14\n" +
+	"\x13EVENT_TYPE_WORKLOAD\x10\x05\x12\x14\n" +
 	"\x10EVENT_TYPE_ALERT\x10\a\x12\x14\n" +
 	"\x10EVENT_TYPE_BLOCK\x10\b\x12\x13\n" +
-	"\x0fEVENT_TYPE_NODE\x10\t*\xd0\x01\n" +
+	"\x0fEVENT_TYPE_NODE\x10\t\x12\x14\n" +
+	"\x10EVENT_TYPE_AGENT\x10\n" +
+	"\"\x04\b\x06\x10\x06*\x15EVENT_TYPE_ASSIGNMENT*\xee\x01\n" +
 	"\x0eEventActorType\x12 \n" +
 	"\x1cEVENT_ACTOR_TYPE_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\x17EVENT_ACTOR_TYPE_PERSON\x10\x01\x12\x19\n" +
 	"\x15EVENT_ACTOR_TYPE_NODE\x10\x02\x12$\n" +
-	" EVENT_ACTOR_TYPE_SERVICE_ACCOUNT\x10\x03\x12\x1f\n" +
-	"\x1bEVENT_ACTOR_TYPE_ASSIGNMENT\x10\x04\x12\x1d\n" +
-	"\x19EVENT_ACTOR_TYPE_PLATFORM\x10\x05*\xab\x03\n" +
+	" EVENT_ACTOR_TYPE_SERVICE_ACCOUNT\x10\x03\x12\x1d\n" +
+	"\x19EVENT_ACTOR_TYPE_PLATFORM\x10\x05\x12\x1a\n" +
+	"\x16EVENT_ACTOR_TYPE_AGENT\x10\x06\"\x04\b\x04\x10\x04*\x1bEVENT_ACTOR_TYPE_ASSIGNMENT*\xf5\x04\n" +
 	"\x0fEventObjectType\x12!\n" +
 	"\x1dEVENT_OBJECT_TYPE_UNSPECIFIED\x10\x00\x12\x1e\n" +
 	"\x1aEVENT_OBJECT_TYPE_REVISION\x10\x01\x12\x1e\n" +
 	"\x1aEVENT_OBJECT_TYPE_IDENTITY\x10\x02\x12\x1e\n" +
-	"\x1aEVENT_OBJECT_TYPE_WORKLOAD\x10\x03\x12)\n" +
-	"%EVENT_OBJECT_TYPE_ASSIGNMENT_INSTANCE\x10\x04\x12$\n" +
-	" EVENT_OBJECT_TYPE_ASSIGNMENT_RUN\x10\x05\x12%\n" +
-	"!EVENT_OBJECT_TYPE_ASSIGNMENT_STEP\x10\x06\x12\x1d\n" +
+	"\x1aEVENT_OBJECT_TYPE_WORKLOAD\x10\x03\x12\x1d\n" +
 	"\x19EVENT_OBJECT_TYPE_SESSION\x10\a\x12 \n" +
 	"\x1cEVENT_OBJECT_TYPE_PERMISSION\x10\b\x12\x1b\n" +
 	"\x17EVENT_OBJECT_TYPE_ALERT\x10\t\x12\x1b\n" +
 	"\x17EVENT_OBJECT_TYPE_BLOCK\x10\n" +
 	"\x12\"\n" +
-	"\x1eEVENT_OBJECT_TYPE_ACCESS_CHECK\x10\v*\x8c\x01\n" +
+	"\x1eEVENT_OBJECT_TYPE_ACCESS_CHECK\x10\v\x12%\n" +
+	"!EVENT_OBJECT_TYPE_AGENT_DIRECTIVE\x10\f\x12$\n" +
+	" EVENT_OBJECT_TYPE_AGENT_ACTIVITY\x10\r\x12$\n" +
+	" EVENT_OBJECT_TYPE_AGENT_PROPOSAL\x10\x0e\x12#\n" +
+	"\x1fEVENT_OBJECT_TYPE_AGENT_RECEIPT\x10\x0f\x12*\n" +
+	"&EVENT_OBJECT_TYPE_AGENT_ACTION_PROFILE\x10\x10\"\x04\b\x04\x10\x04\"\x04\b\x05\x10\x05\"\x04\b\x06\x10\x06*%EVENT_OBJECT_TYPE_ASSIGNMENT_INSTANCE* EVENT_OBJECT_TYPE_ASSIGNMENT_RUN*!EVENT_OBJECT_TYPE_ASSIGNMENT_STEP*\x8c\x01\n" +
 	"\tNodePhase\x12\x1a\n" +
 	"\x16NODE_PHASE_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\x17NODE_PHASE_PROVISIONING\x10\x01\x12\x15\n" +
@@ -1462,66 +1405,64 @@ func file_n0x_events_v1_events_proto_rawDescGZIP() []byte {
 }
 
 var file_n0x_events_v1_events_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
-var file_n0x_events_v1_events_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
+var file_n0x_events_v1_events_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_n0x_events_v1_events_proto_goTypes = []any{
-	(EventType)(0),                      // 0: n0x.events.v1.EventType
-	(EventActorType)(0),                 // 1: n0x.events.v1.EventActorType
-	(EventObjectType)(0),                // 2: n0x.events.v1.EventObjectType
-	(NodePhase)(0),                      // 3: n0x.events.v1.NodePhase
-	(NodeObservation)(0),                // 4: n0x.events.v1.NodeObservation
-	(*EventActor)(nil),                  // 5: n0x.events.v1.EventActor
-	(*EventObject)(nil),                 // 6: n0x.events.v1.EventObject
-	(*EventAssignmentRunReference)(nil), // 7: n0x.events.v1.EventAssignmentRunReference
-	(*Event)(nil),                       // 8: n0x.events.v1.Event
-	(*EventFilter)(nil),                 // 9: n0x.events.v1.EventFilter
-	(*ListEventsRequest)(nil),           // 10: n0x.events.v1.ListEventsRequest
-	(*ListEventsResponse)(nil),          // 11: n0x.events.v1.ListEventsResponse
-	(*GetEventRequest)(nil),             // 12: n0x.events.v1.GetEventRequest
-	(*GetEventResponse)(nil),            // 13: n0x.events.v1.GetEventResponse
-	(*SubscribeRequest)(nil),            // 14: n0x.events.v1.SubscribeRequest
-	(*SubscribeResponse)(nil),           // 15: n0x.events.v1.SubscribeResponse
-	(*NodeStateSnapshot)(nil),           // 16: n0x.events.v1.NodeStateSnapshot
-	(*NodeStateTransition)(nil),         // 17: n0x.events.v1.NodeStateTransition
-	(*timestamppb.Timestamp)(nil),       // 18: google.protobuf.Timestamp
-	(v1.IdentityState)(0),               // 19: n0x.identities.v1.IdentityState
+	(EventType)(0),                // 0: n0x.events.v1.EventType
+	(EventActorType)(0),           // 1: n0x.events.v1.EventActorType
+	(EventObjectType)(0),          // 2: n0x.events.v1.EventObjectType
+	(NodePhase)(0),                // 3: n0x.events.v1.NodePhase
+	(NodeObservation)(0),          // 4: n0x.events.v1.NodeObservation
+	(*EventActor)(nil),            // 5: n0x.events.v1.EventActor
+	(*EventObject)(nil),           // 6: n0x.events.v1.EventObject
+	(*Event)(nil),                 // 7: n0x.events.v1.Event
+	(*EventFilter)(nil),           // 8: n0x.events.v1.EventFilter
+	(*ListEventsRequest)(nil),     // 9: n0x.events.v1.ListEventsRequest
+	(*ListEventsResponse)(nil),    // 10: n0x.events.v1.ListEventsResponse
+	(*GetEventRequest)(nil),       // 11: n0x.events.v1.GetEventRequest
+	(*GetEventResponse)(nil),      // 12: n0x.events.v1.GetEventResponse
+	(*SubscribeRequest)(nil),      // 13: n0x.events.v1.SubscribeRequest
+	(*SubscribeResponse)(nil),     // 14: n0x.events.v1.SubscribeResponse
+	(*NodeStateSnapshot)(nil),     // 15: n0x.events.v1.NodeStateSnapshot
+	(*NodeStateTransition)(nil),   // 16: n0x.events.v1.NodeStateTransition
+	(*timestamppb.Timestamp)(nil), // 17: google.protobuf.Timestamp
+	(v1.IdentityState)(0),         // 18: n0x.identities.v1.IdentityState
 }
 var file_n0x_events_v1_events_proto_depIdxs = []int32{
 	1,  // 0: n0x.events.v1.EventActor.type:type_name -> n0x.events.v1.EventActorType
 	2,  // 1: n0x.events.v1.EventObject.type:type_name -> n0x.events.v1.EventObjectType
-	7,  // 2: n0x.events.v1.EventObject.assignment_run:type_name -> n0x.events.v1.EventAssignmentRunReference
-	18, // 3: n0x.events.v1.Event.occurred_at:type_name -> google.protobuf.Timestamp
-	0,  // 4: n0x.events.v1.Event.type:type_name -> n0x.events.v1.EventType
-	5,  // 5: n0x.events.v1.Event.actor:type_name -> n0x.events.v1.EventActor
-	6,  // 6: n0x.events.v1.Event.object:type_name -> n0x.events.v1.EventObject
-	6,  // 7: n0x.events.v1.Event.related_objects:type_name -> n0x.events.v1.EventObject
-	17, // 8: n0x.events.v1.Event.node_state_transition:type_name -> n0x.events.v1.NodeStateTransition
-	0,  // 9: n0x.events.v1.EventFilter.types:type_name -> n0x.events.v1.EventType
-	5,  // 10: n0x.events.v1.EventFilter.author:type_name -> n0x.events.v1.EventActor
-	6,  // 11: n0x.events.v1.EventFilter.object:type_name -> n0x.events.v1.EventObject
-	18, // 12: n0x.events.v1.EventFilter.occurred_from:type_name -> google.protobuf.Timestamp
-	18, // 13: n0x.events.v1.EventFilter.occurred_before:type_name -> google.protobuf.Timestamp
-	9,  // 14: n0x.events.v1.ListEventsRequest.filter:type_name -> n0x.events.v1.EventFilter
-	8,  // 15: n0x.events.v1.ListEventsResponse.events:type_name -> n0x.events.v1.Event
-	8,  // 16: n0x.events.v1.GetEventResponse.event:type_name -> n0x.events.v1.Event
-	9,  // 17: n0x.events.v1.SubscribeRequest.filter:type_name -> n0x.events.v1.EventFilter
-	8,  // 18: n0x.events.v1.SubscribeResponse.event:type_name -> n0x.events.v1.Event
-	18, // 19: n0x.events.v1.SubscribeResponse.checkpoint_at:type_name -> google.protobuf.Timestamp
-	3,  // 20: n0x.events.v1.NodeStateSnapshot.phase:type_name -> n0x.events.v1.NodePhase
-	4,  // 21: n0x.events.v1.NodeStateSnapshot.observation:type_name -> n0x.events.v1.NodeObservation
-	19, // 22: n0x.events.v1.NodeStateSnapshot.identity_state:type_name -> n0x.identities.v1.IdentityState
-	16, // 23: n0x.events.v1.NodeStateTransition.before:type_name -> n0x.events.v1.NodeStateSnapshot
-	16, // 24: n0x.events.v1.NodeStateTransition.after:type_name -> n0x.events.v1.NodeStateSnapshot
-	10, // 25: n0x.events.v1.EventsService.ListEvents:input_type -> n0x.events.v1.ListEventsRequest
-	12, // 26: n0x.events.v1.EventsService.GetEvent:input_type -> n0x.events.v1.GetEventRequest
-	14, // 27: n0x.events.v1.EventsService.Subscribe:input_type -> n0x.events.v1.SubscribeRequest
-	11, // 28: n0x.events.v1.EventsService.ListEvents:output_type -> n0x.events.v1.ListEventsResponse
-	13, // 29: n0x.events.v1.EventsService.GetEvent:output_type -> n0x.events.v1.GetEventResponse
-	15, // 30: n0x.events.v1.EventsService.Subscribe:output_type -> n0x.events.v1.SubscribeResponse
-	28, // [28:31] is the sub-list for method output_type
-	25, // [25:28] is the sub-list for method input_type
-	25, // [25:25] is the sub-list for extension type_name
-	25, // [25:25] is the sub-list for extension extendee
-	0,  // [0:25] is the sub-list for field type_name
+	17, // 2: n0x.events.v1.Event.occurred_at:type_name -> google.protobuf.Timestamp
+	0,  // 3: n0x.events.v1.Event.type:type_name -> n0x.events.v1.EventType
+	5,  // 4: n0x.events.v1.Event.actor:type_name -> n0x.events.v1.EventActor
+	6,  // 5: n0x.events.v1.Event.object:type_name -> n0x.events.v1.EventObject
+	6,  // 6: n0x.events.v1.Event.related_objects:type_name -> n0x.events.v1.EventObject
+	16, // 7: n0x.events.v1.Event.node_state_transition:type_name -> n0x.events.v1.NodeStateTransition
+	0,  // 8: n0x.events.v1.EventFilter.types:type_name -> n0x.events.v1.EventType
+	5,  // 9: n0x.events.v1.EventFilter.author:type_name -> n0x.events.v1.EventActor
+	6,  // 10: n0x.events.v1.EventFilter.object:type_name -> n0x.events.v1.EventObject
+	17, // 11: n0x.events.v1.EventFilter.occurred_from:type_name -> google.protobuf.Timestamp
+	17, // 12: n0x.events.v1.EventFilter.occurred_before:type_name -> google.protobuf.Timestamp
+	8,  // 13: n0x.events.v1.ListEventsRequest.filter:type_name -> n0x.events.v1.EventFilter
+	7,  // 14: n0x.events.v1.ListEventsResponse.events:type_name -> n0x.events.v1.Event
+	7,  // 15: n0x.events.v1.GetEventResponse.event:type_name -> n0x.events.v1.Event
+	8,  // 16: n0x.events.v1.SubscribeRequest.filter:type_name -> n0x.events.v1.EventFilter
+	7,  // 17: n0x.events.v1.SubscribeResponse.event:type_name -> n0x.events.v1.Event
+	17, // 18: n0x.events.v1.SubscribeResponse.checkpoint_at:type_name -> google.protobuf.Timestamp
+	3,  // 19: n0x.events.v1.NodeStateSnapshot.phase:type_name -> n0x.events.v1.NodePhase
+	4,  // 20: n0x.events.v1.NodeStateSnapshot.observation:type_name -> n0x.events.v1.NodeObservation
+	18, // 21: n0x.events.v1.NodeStateSnapshot.identity_state:type_name -> n0x.identities.v1.IdentityState
+	15, // 22: n0x.events.v1.NodeStateTransition.before:type_name -> n0x.events.v1.NodeStateSnapshot
+	15, // 23: n0x.events.v1.NodeStateTransition.after:type_name -> n0x.events.v1.NodeStateSnapshot
+	9,  // 24: n0x.events.v1.EventsService.ListEvents:input_type -> n0x.events.v1.ListEventsRequest
+	11, // 25: n0x.events.v1.EventsService.GetEvent:input_type -> n0x.events.v1.GetEventRequest
+	13, // 26: n0x.events.v1.EventsService.Subscribe:input_type -> n0x.events.v1.SubscribeRequest
+	10, // 27: n0x.events.v1.EventsService.ListEvents:output_type -> n0x.events.v1.ListEventsResponse
+	12, // 28: n0x.events.v1.EventsService.GetEvent:output_type -> n0x.events.v1.GetEventResponse
+	14, // 29: n0x.events.v1.EventsService.Subscribe:output_type -> n0x.events.v1.SubscribeResponse
+	27, // [27:30] is the sub-list for method output_type
+	24, // [24:27] is the sub-list for method input_type
+	24, // [24:24] is the sub-list for extension type_name
+	24, // [24:24] is the sub-list for extension extendee
+	0,  // [0:24] is the sub-list for field type_name
 }
 
 func init() { file_n0x_events_v1_events_proto_init() }
@@ -1532,17 +1473,16 @@ func file_n0x_events_v1_events_proto_init() {
 	file_n0x_events_v1_events_proto_msgTypes[1].OneofWrappers = []any{
 		(*EventObject_ObjectId)(nil),
 		(*EventObject_RevisionNumber)(nil),
-		(*EventObject_AssignmentRun)(nil),
 	}
+	file_n0x_events_v1_events_proto_msgTypes[10].OneofWrappers = []any{}
 	file_n0x_events_v1_events_proto_msgTypes[11].OneofWrappers = []any{}
-	file_n0x_events_v1_events_proto_msgTypes[12].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_events_v1_events_proto_rawDesc), len(file_n0x_events_v1_events_proto_rawDesc)),
 			NumEnums:      5,
-			NumMessages:   13,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

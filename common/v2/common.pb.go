@@ -175,6 +175,388 @@ func (x *IdempotencyKey) GetRequestId() string {
 	return ""
 }
 
+// ScopeSelector is resolved against real resources when an alert rule or agent
+// directive evaluates. Exactly one selector must be present; an empty selection
+// never means the whole tenant. Relocated verbatim from retired playbook.v1 to
+// preserve wire and ProtoJSON compatibility for persisted alert_rules.scope.
+type ScopeSelector struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Selector:
+	//
+	//	*ScopeSelector_Tenant_
+	//	*ScopeSelector_Tags_
+	//	*ScopeSelector_Nodes_
+	//	*ScopeSelector_Rules_
+	Selector      isScopeSelector_Selector `protobuf_oneof:"selector"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ScopeSelector) Reset() {
+	*x = ScopeSelector{}
+	mi := &file_n0x_common_v2_common_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScopeSelector) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScopeSelector) ProtoMessage() {}
+
+func (x *ScopeSelector) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_common_v2_common_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScopeSelector.ProtoReflect.Descriptor instead.
+func (*ScopeSelector) Descriptor() ([]byte, []int) {
+	return file_n0x_common_v2_common_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *ScopeSelector) GetSelector() isScopeSelector_Selector {
+	if x != nil {
+		return x.Selector
+	}
+	return nil
+}
+
+func (x *ScopeSelector) GetTenant() *ScopeSelector_Tenant {
+	if x != nil {
+		if x, ok := x.Selector.(*ScopeSelector_Tenant_); ok {
+			return x.Tenant
+		}
+	}
+	return nil
+}
+
+func (x *ScopeSelector) GetTags() *ScopeSelector_Tags {
+	if x != nil {
+		if x, ok := x.Selector.(*ScopeSelector_Tags_); ok {
+			return x.Tags
+		}
+	}
+	return nil
+}
+
+func (x *ScopeSelector) GetNodes() *ScopeSelector_Nodes {
+	if x != nil {
+		if x, ok := x.Selector.(*ScopeSelector_Nodes_); ok {
+			return x.Nodes
+		}
+	}
+	return nil
+}
+
+func (x *ScopeSelector) GetRules() *ScopeSelector_Rules {
+	if x != nil {
+		if x, ok := x.Selector.(*ScopeSelector_Rules_); ok {
+			return x.Rules
+		}
+	}
+	return nil
+}
+
+type isScopeSelector_Selector interface {
+	isScopeSelector_Selector()
+}
+
+type ScopeSelector_Tenant_ struct {
+	Tenant *ScopeSelector_Tenant `protobuf:"bytes,1,opt,name=tenant,proto3,oneof"`
+}
+
+type ScopeSelector_Tags_ struct {
+	Tags *ScopeSelector_Tags `protobuf:"bytes,2,opt,name=tags,proto3,oneof"`
+}
+
+type ScopeSelector_Nodes_ struct {
+	Nodes *ScopeSelector_Nodes `protobuf:"bytes,3,opt,name=nodes,proto3,oneof"`
+}
+
+type ScopeSelector_Rules_ struct {
+	Rules *ScopeSelector_Rules `protobuf:"bytes,4,opt,name=rules,proto3,oneof"`
+}
+
+func (*ScopeSelector_Tenant_) isScopeSelector_Selector() {}
+
+func (*ScopeSelector_Tags_) isScopeSelector_Selector() {}
+
+func (*ScopeSelector_Nodes_) isScopeSelector_Selector() {}
+
+func (*ScopeSelector_Rules_) isScopeSelector_Selector() {}
+
+// RuleTuple identifies a rule without introducing a synthetic rule ID.
+type RuleTuple struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	Source      string                 `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`
+	Destination string                 `protobuf:"bytes,2,opt,name=destination,proto3" json:"destination,omitempty"`
+	Protocol    string                 `protobuf:"bytes,3,opt,name=protocol,proto3" json:"protocol,omitempty"`
+	Port        uint32                 `protobuf:"varint,4,opt,name=port,proto3" json:"port,omitempty"`
+	// Inclusive end of a TCP/UDP port range; zero means a single port.
+	PortEnd       uint32 `protobuf:"varint,5,opt,name=port_end,json=portEnd,proto3" json:"port_end,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RuleTuple) Reset() {
+	*x = RuleTuple{}
+	mi := &file_n0x_common_v2_common_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RuleTuple) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RuleTuple) ProtoMessage() {}
+
+func (x *RuleTuple) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_common_v2_common_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RuleTuple.ProtoReflect.Descriptor instead.
+func (*RuleTuple) Descriptor() ([]byte, []int) {
+	return file_n0x_common_v2_common_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *RuleTuple) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *RuleTuple) GetDestination() string {
+	if x != nil {
+		return x.Destination
+	}
+	return ""
+}
+
+func (x *RuleTuple) GetProtocol() string {
+	if x != nil {
+		return x.Protocol
+	}
+	return ""
+}
+
+func (x *RuleTuple) GetPort() uint32 {
+	if x != nil {
+		return x.Port
+	}
+	return 0
+}
+
+func (x *RuleTuple) GetPortEnd() uint32 {
+	if x != nil {
+		return x.PortEnd
+	}
+	return 0
+}
+
+type ScopeSelector_Tenant struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ScopeSelector_Tenant) Reset() {
+	*x = ScopeSelector_Tenant{}
+	mi := &file_n0x_common_v2_common_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScopeSelector_Tenant) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScopeSelector_Tenant) ProtoMessage() {}
+
+func (x *ScopeSelector_Tenant) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_common_v2_common_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScopeSelector_Tenant.ProtoReflect.Descriptor instead.
+func (*ScopeSelector_Tenant) Descriptor() ([]byte, []int) {
+	return file_n0x_common_v2_common_proto_rawDescGZIP(), []int{3, 0}
+}
+
+type ScopeSelector_Tags struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Tags  []string               `protobuf:"bytes,1,rep,name=tags,proto3" json:"tags,omitempty"`
+	// any or all.
+	Match string `protobuf:"bytes,2,opt,name=match,proto3" json:"match,omitempty"`
+	// source, destination, or both.
+	Direction     string `protobuf:"bytes,3,opt,name=direction,proto3" json:"direction,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ScopeSelector_Tags) Reset() {
+	*x = ScopeSelector_Tags{}
+	mi := &file_n0x_common_v2_common_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScopeSelector_Tags) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScopeSelector_Tags) ProtoMessage() {}
+
+func (x *ScopeSelector_Tags) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_common_v2_common_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScopeSelector_Tags.ProtoReflect.Descriptor instead.
+func (*ScopeSelector_Tags) Descriptor() ([]byte, []int) {
+	return file_n0x_common_v2_common_proto_rawDescGZIP(), []int{3, 1}
+}
+
+func (x *ScopeSelector_Tags) GetTags() []string {
+	if x != nil {
+		return x.Tags
+	}
+	return nil
+}
+
+func (x *ScopeSelector_Tags) GetMatch() string {
+	if x != nil {
+		return x.Match
+	}
+	return ""
+}
+
+func (x *ScopeSelector_Tags) GetDirection() string {
+	if x != nil {
+		return x.Direction
+	}
+	return ""
+}
+
+type ScopeSelector_Nodes struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	IncarnationIds []string               `protobuf:"bytes,1,rep,name=incarnation_ids,json=incarnationIds,proto3" json:"incarnation_ids,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ScopeSelector_Nodes) Reset() {
+	*x = ScopeSelector_Nodes{}
+	mi := &file_n0x_common_v2_common_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScopeSelector_Nodes) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScopeSelector_Nodes) ProtoMessage() {}
+
+func (x *ScopeSelector_Nodes) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_common_v2_common_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScopeSelector_Nodes.ProtoReflect.Descriptor instead.
+func (*ScopeSelector_Nodes) Descriptor() ([]byte, []int) {
+	return file_n0x_common_v2_common_proto_rawDescGZIP(), []int{3, 2}
+}
+
+func (x *ScopeSelector_Nodes) GetIncarnationIds() []string {
+	if x != nil {
+		return x.IncarnationIds
+	}
+	return nil
+}
+
+type ScopeSelector_Rules struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Tuples        []*RuleTuple           `protobuf:"bytes,1,rep,name=tuples,proto3" json:"tuples,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ScopeSelector_Rules) Reset() {
+	*x = ScopeSelector_Rules{}
+	mi := &file_n0x_common_v2_common_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScopeSelector_Rules) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScopeSelector_Rules) ProtoMessage() {}
+
+func (x *ScopeSelector_Rules) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_common_v2_common_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScopeSelector_Rules.ProtoReflect.Descriptor instead.
+func (*ScopeSelector_Rules) Descriptor() ([]byte, []int) {
+	return file_n0x_common_v2_common_proto_rawDescGZIP(), []int{3, 3}
+}
+
+func (x *ScopeSelector_Rules) GetTuples() []*RuleTuple {
+	if x != nil {
+		return x.Tuples
+	}
+	return nil
+}
+
 var File_n0x_common_v2_common_proto protoreflect.FileDescriptor
 
 const file_n0x_common_v2_common_proto_rawDesc = "" +
@@ -189,7 +571,29 @@ const file_n0x_common_v2_common_proto_rawDesc = "" +
 	"\x0etotal_estimate\x18\x02 \x01(\x04R\rtotalEstimate\"/\n" +
 	"\x0eIdempotencyKey\x12\x1d\n" +
 	"\n" +
-	"request_id\x18\x01 \x01(\tR\trequestIdB-Z+github.com/n-0x/x-api-go/common/v2;commonv2b\x06proto3"
+	"request_id\x18\x01 \x01(\tR\trequestId\"\xd2\x03\n" +
+	"\rScopeSelector\x12=\n" +
+	"\x06tenant\x18\x01 \x01(\v2#.n0x.common.v2.ScopeSelector.TenantH\x00R\x06tenant\x127\n" +
+	"\x04tags\x18\x02 \x01(\v2!.n0x.common.v2.ScopeSelector.TagsH\x00R\x04tags\x12:\n" +
+	"\x05nodes\x18\x03 \x01(\v2\".n0x.common.v2.ScopeSelector.NodesH\x00R\x05nodes\x12:\n" +
+	"\x05rules\x18\x04 \x01(\v2\".n0x.common.v2.ScopeSelector.RulesH\x00R\x05rules\x1a\b\n" +
+	"\x06Tenant\x1aN\n" +
+	"\x04Tags\x12\x12\n" +
+	"\x04tags\x18\x01 \x03(\tR\x04tags\x12\x14\n" +
+	"\x05match\x18\x02 \x01(\tR\x05match\x12\x1c\n" +
+	"\tdirection\x18\x03 \x01(\tR\tdirection\x1a0\n" +
+	"\x05Nodes\x12'\n" +
+	"\x0fincarnation_ids\x18\x01 \x03(\tR\x0eincarnationIds\x1a9\n" +
+	"\x05Rules\x120\n" +
+	"\x06tuples\x18\x01 \x03(\v2\x18.n0x.common.v2.RuleTupleR\x06tuplesB\n" +
+	"\n" +
+	"\bselector\"\x90\x01\n" +
+	"\tRuleTuple\x12\x16\n" +
+	"\x06source\x18\x01 \x01(\tR\x06source\x12 \n" +
+	"\vdestination\x18\x02 \x01(\tR\vdestination\x12\x1a\n" +
+	"\bprotocol\x18\x03 \x01(\tR\bprotocol\x12\x12\n" +
+	"\x04port\x18\x04 \x01(\rR\x04port\x12\x19\n" +
+	"\bport_end\x18\x05 \x01(\rR\aportEndB-Z+github.com/n-0x/x-api-go/common/v2;commonv2b\x06proto3"
 
 var (
 	file_n0x_common_v2_common_proto_rawDescOnce sync.Once
@@ -203,18 +607,29 @@ func file_n0x_common_v2_common_proto_rawDescGZIP() []byte {
 	return file_n0x_common_v2_common_proto_rawDescData
 }
 
-var file_n0x_common_v2_common_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_n0x_common_v2_common_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_n0x_common_v2_common_proto_goTypes = []any{
-	(*PageRequest)(nil),    // 0: n0x.common.v2.PageRequest
-	(*PageResponse)(nil),   // 1: n0x.common.v2.PageResponse
-	(*IdempotencyKey)(nil), // 2: n0x.common.v2.IdempotencyKey
+	(*PageRequest)(nil),          // 0: n0x.common.v2.PageRequest
+	(*PageResponse)(nil),         // 1: n0x.common.v2.PageResponse
+	(*IdempotencyKey)(nil),       // 2: n0x.common.v2.IdempotencyKey
+	(*ScopeSelector)(nil),        // 3: n0x.common.v2.ScopeSelector
+	(*RuleTuple)(nil),            // 4: n0x.common.v2.RuleTuple
+	(*ScopeSelector_Tenant)(nil), // 5: n0x.common.v2.ScopeSelector.Tenant
+	(*ScopeSelector_Tags)(nil),   // 6: n0x.common.v2.ScopeSelector.Tags
+	(*ScopeSelector_Nodes)(nil),  // 7: n0x.common.v2.ScopeSelector.Nodes
+	(*ScopeSelector_Rules)(nil),  // 8: n0x.common.v2.ScopeSelector.Rules
 }
 var file_n0x_common_v2_common_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	5, // 0: n0x.common.v2.ScopeSelector.tenant:type_name -> n0x.common.v2.ScopeSelector.Tenant
+	6, // 1: n0x.common.v2.ScopeSelector.tags:type_name -> n0x.common.v2.ScopeSelector.Tags
+	7, // 2: n0x.common.v2.ScopeSelector.nodes:type_name -> n0x.common.v2.ScopeSelector.Nodes
+	8, // 3: n0x.common.v2.ScopeSelector.rules:type_name -> n0x.common.v2.ScopeSelector.Rules
+	4, // 4: n0x.common.v2.ScopeSelector.Rules.tuples:type_name -> n0x.common.v2.RuleTuple
+	5, // [5:5] is the sub-list for method output_type
+	5, // [5:5] is the sub-list for method input_type
+	5, // [5:5] is the sub-list for extension type_name
+	5, // [5:5] is the sub-list for extension extendee
+	0, // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_n0x_common_v2_common_proto_init() }
@@ -222,13 +637,19 @@ func file_n0x_common_v2_common_proto_init() {
 	if File_n0x_common_v2_common_proto != nil {
 		return
 	}
+	file_n0x_common_v2_common_proto_msgTypes[3].OneofWrappers = []any{
+		(*ScopeSelector_Tenant_)(nil),
+		(*ScopeSelector_Tags_)(nil),
+		(*ScopeSelector_Nodes_)(nil),
+		(*ScopeSelector_Rules_)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_common_v2_common_proto_rawDesc), len(file_n0x_common_v2_common_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

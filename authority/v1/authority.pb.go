@@ -6641,7 +6641,7 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"\x12PolicyWorkflowMode\x12$\n" +
 	" POLICY_WORKFLOW_MODE_UNSPECIFIED\x10\x00\x12!\n" +
 	"\x1dPOLICY_WORKFLOW_MODE_FLEXIBLE\x10\x01\x12-\n" +
-	")POLICY_WORKFLOW_MODE_REQUIRE_DRAFT_REVIEW\x10\x022\xbc\x0e\n" +
+	")POLICY_WORKFLOW_MODE_REQUIRE_DRAFT_REVIEW\x10\x022\xc4\x0e\n" +
 	"\x0fResourceService\x12k\n" +
 	"\x0eExecuteCommand\x12'.n0x.authority.v1.ExecuteCommandRequest\x1a(.n0x.authority.v1.ExecuteCommandResponse\"\x06\xb2\xe1\x18\x02\b\x05\x12\xc2\x01\n" +
 	"\bGetState\x12!.n0x.authority.v1.GetStateRequest\x1a\".n0x.authority.v1.GetStateResponse\"o\xb2\xe1\x18k\b\x01\x12\n" +
@@ -6653,12 +6653,12 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"state.read\x1aXGet the progress of a node operation, such as creation or retirement, by its request id.\x12\x9c\x01\n" +
 	"\rGetRetirement\x12&.n0x.authority.v1.GetRetirementRequest\x1a'.n0x.authority.v1.GetRetirementResponse\":\xb2\xe1\x186\b\x01\x12\n" +
 	"state.read\x1a&Get the progress of a node retirement.\x12\x8b\x01\n" +
-	"\x14CreateEnrollmentCode\x12-.n0x.authority.v1.CreateEnrollmentCodeRequest\x1a..n0x.authority.v1.CreateEnrollmentCodeResponse\"\x14\xb2\xe1\x18\x10\b\x04\x12\fnodes.enroll\x12\x98\x01\n" +
-	"\vSetNodeTags\x12$.n0x.authority.v1.SetNodeTagsRequest\x1a%.n0x.authority.v1.SetNodeTagsResponse\"<\xb2\xe1\x185\b\x03\x12\vnodes.write\x1a$Replace the tags assigned to a node.\x88\x02\x01\x12\xa5\x01\n" +
-	"\fSetNodeRoute\x12%.n0x.authority.v1.SetNodeRouteRequest\x1a&.n0x.authority.v1.SetNodeRouteResponse\"F\xb2\xe1\x18B\b\x03\x12\vnodes.write\x1a1Enable or disable route advertisement for a node.\x12\xa1\x01\n" +
+	"\x14CreateEnrollmentCode\x12-.n0x.authority.v1.CreateEnrollmentCodeRequest\x1a..n0x.authority.v1.CreateEnrollmentCodeResponse\"\x14\xb2\xe1\x18\x10\b\x04\x12\fnodes.enroll\x12\x9a\x01\n" +
+	"\vSetNodeTags\x12$.n0x.authority.v1.SetNodeTagsRequest\x1a%.n0x.authority.v1.SetNodeTagsResponse\">\xb2\xe1\x187\b\x03\x12\vnodes.write\x1a$Replace the tags assigned to a node. \x02\x88\x02\x01\x12\xa7\x01\n" +
+	"\fSetNodeRoute\x12%.n0x.authority.v1.SetNodeRouteRequest\x1a&.n0x.authority.v1.SetNodeRouteResponse\"H\xb2\xe1\x18D\b\x03\x12\vnodes.write\x1a1Enable or disable route advertisement for a node. \x03\x12\xa3\x01\n" +
 	"\n" +
-	"RetireNode\x12#.n0x.authority.v1.RetireNodeRequest\x1a$.n0x.authority.v1.RetireNodeResponse\"H\xb2\xe1\x18D\b\x03\x12\vnodes.write\x1a3Retire a node and decommission it from the network.\x12\xbe\x01\n" +
-	"\x12CreateExternalNode\x12+.n0x.authority.v1.CreateExternalNodeRequest\x1a,.n0x.authority.v1.CreateExternalNodeResponse\"M\xb2\xe1\x18I\b\x03\x12\vnodes.write\x1a8Register an external node in the network for enrollment.2\x97\x03\n" +
+	"RetireNode\x12#.n0x.authority.v1.RetireNodeRequest\x1a$.n0x.authority.v1.RetireNodeResponse\"J\xb2\xe1\x18F\b\x03\x12\vnodes.write\x1a3Retire a node and decommission it from the network. \x03\x12\xc0\x01\n" +
+	"\x12CreateExternalNode\x12+.n0x.authority.v1.CreateExternalNodeRequest\x1a,.n0x.authority.v1.CreateExternalNodeResponse\"O\xb2\xe1\x18K\b\x03\x12\vnodes.write\x1a8Register an external node in the network for enrollment. \x032\x97\x03\n" +
 	"\rTenantService\x12Z\n" +
 	"\vListTenants\x12$.n0x.authority.v1.ListTenantsRequest\x1a%.n0x.authority.v1.ListTenantsResponse\x12T\n" +
 	"\tGetTenant\x12\".n0x.authority.v1.GetTenantRequest\x1a#.n0x.authority.v1.GetTenantResponse\x12]\n" +

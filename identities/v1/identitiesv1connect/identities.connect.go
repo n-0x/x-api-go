@@ -265,11 +265,9 @@ type IdentitiesServiceClient interface {
 	// reconciles network policies against the active PolicyTestSuite gate.
 	SetIdentityTags(context.Context, *v1.SetIdentityTagsRequest) (*v1.SetIdentityTagsResponse, error)
 	SetIdentityProtection(context.Context, *v1.SetIdentityProtectionRequest) (*v1.SetIdentityProtectionResponse, error)
-	// Requires identities.quarantine; automatic assignment actions are future work.
+	// Requires identities.quarantine; never auto-applied under AUTO_SAFE.
 	QuarantineIdentity(context.Context, *v1.QuarantineIdentityRequest) (*v1.QuarantineIdentityResponse, error)
-	// Human callers only, including reversal of a future assignment change.
-	// PERSON_ONLY: never a delegated token, an AUTOMATE conversation or an
-	// assignment.
+	// Human callers only. PERSON_ONLY: never a delegated token or agent wake-up.
 	ReleaseIdentityQuarantine(context.Context, *v1.ReleaseIdentityQuarantineRequest) (*v1.ReleaseIdentityQuarantineResponse, error)
 	DeactivateIdentity(context.Context, *v1.DeactivateIdentityRequest) (*v1.DeactivateIdentityResponse, error)
 	ListGroups(context.Context, *v1.ListGroupsRequest) (*v1.ListGroupsResponse, error)
@@ -314,11 +312,9 @@ type IdentitiesServiceHandler interface {
 	// reconciles network policies against the active PolicyTestSuite gate.
 	SetIdentityTags(context.Context, *v1.SetIdentityTagsRequest) (*v1.SetIdentityTagsResponse, error)
 	SetIdentityProtection(context.Context, *v1.SetIdentityProtectionRequest) (*v1.SetIdentityProtectionResponse, error)
-	// Requires identities.quarantine; automatic assignment actions are future work.
+	// Requires identities.quarantine; never auto-applied under AUTO_SAFE.
 	QuarantineIdentity(context.Context, *v1.QuarantineIdentityRequest) (*v1.QuarantineIdentityResponse, error)
-	// Human callers only, including reversal of a future assignment change.
-	// PERSON_ONLY: never a delegated token, an AUTOMATE conversation or an
-	// assignment.
+	// Human callers only. PERSON_ONLY: never a delegated token or agent wake-up.
 	ReleaseIdentityQuarantine(context.Context, *v1.ReleaseIdentityQuarantineRequest) (*v1.ReleaseIdentityQuarantineResponse, error)
 	DeactivateIdentity(context.Context, *v1.DeactivateIdentityRequest) (*v1.DeactivateIdentityResponse, error)
 	ListGroups(context.Context, *v1.ListGroupsRequest) (*v1.ListGroupsResponse, error)

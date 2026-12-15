@@ -3813,19 +3813,19 @@ const file_n0x_workloads_v1_workloads_proto_rawDesc = "" +
 	"\x1eSESSION_EVENT_TYPE_UNSPECIFIED\x10\x00\x12$\n" +
 	" SESSION_EVENT_TYPE_AUTHENTICATED\x10\x01\x12\x1e\n" +
 	"\x1aSESSION_EVENT_TYPE_RENEWED\x10\x02\x12\x1d\n" +
-	"\x19SESSION_EVENT_TYPE_CLOSED\x10\x032\xb9\x12\n" +
+	"\x19SESSION_EVENT_TYPE_CLOSED\x10\x032\xc3\x12\n" +
 	"\x10WorkloadsService\x12\xd5\x01\n" +
 	"\rListWorkloads\x12&.n0x.workloads.v1.ListWorkloadsRequest\x1a'.n0x.workloads.v1.ListWorkloadsResponse\"s\xb2\xe1\x18o\b\x01\x12\n" +
 	"nodes.read\x1a_List published workloads (HTTPS, SSH or TCP services), filtered by state, type or serving node.\x12\xbd\x01\n" +
 	"\vGetWorkload\x12$.n0x.workloads.v1.GetWorkloadRequest\x1a%.n0x.workloads.v1.GetWorkloadResponse\"a\xb2\xe1\x18]\b\x01\x12\n" +
-	"nodes.read\x1aMGet one workload with its public address, serving nodes and connection state.\x12\xdf\x01\n" +
-	"\x0eCreateWorkload\x12'.n0x.workloads.v1.CreateWorkloadRequest\x1a(.n0x.workloads.v1.CreateWorkloadResponse\"z\xb2\xe1\x18v\b\x02\x12\vnodes.write\x1aePublish a new workload: expose an HTTPS, SSH or TCP service of one or more nodes at a public address.\x12\x89\x01\n" +
-	"\x18RegisterWorkloadFromHost\x121.n0x.workloads.v1.RegisterWorkloadFromHostRequest\x1a2.n0x.workloads.v1.RegisterWorkloadFromHostResponse\"\x06\xb2\xe1\x18\x02\b\x05\x12\xdd\x01\n" +
-	"\x12RemoveWorkloadNode\x12+.n0x.workloads.v1.RemoveWorkloadNodeRequest\x1a,.n0x.workloads.v1.RemoveWorkloadNodeResponse\"l\xb2\xe1\x18h\b\x02\x12\vnodes.write\x1aWStop serving a workload from one node; the workload stays published on its other nodes.\x12\xaf\x01\n" +
-	"\x0eRetireWorkload\x12'.n0x.workloads.v1.RetireWorkloadRequest\x1a(.n0x.workloads.v1.RetireWorkloadResponse\"J\xb2\xe1\x18F\b\x02\x12\vnodes.write\x1a5Retire a workload: unpublish it and keep its history.\x12\x8d\x01\n" +
-	"\x15SetWorkloadProtection\x12..n0x.workloads.v1.SetWorkloadProtectionRequest\x1a/.n0x.workloads.v1.SetWorkloadProtectionResponse\"\x13\xb2\xe1\x18\x0f\b\x04\x12\vnodes.write\x12\xb3\x01\n" +
-	"\x11SetWorkloadLabels\x12*.n0x.workloads.v1.SetWorkloadLabelsRequest\x1a+.n0x.workloads.v1.SetWorkloadLabelsResponse\"E\xb2\xe1\x18A\b\x02\x12\vnodes.write\x1a0Replace the organizational labels of a workload.\x12\xc5\x01\n" +
-	"\x0fSetWorkloadTags\x12(.n0x.workloads.v1.SetWorkloadTagsRequest\x1a).n0x.workloads.v1.SetWorkloadTagsResponse\"]\xb2\xe1\x18Y\b\x02\x12\x0epolicies.write\x1aEReplace the policy tags of a workload and reconcile network policies.\x12\xe5\x01\n" +
+	"nodes.read\x1aMGet one workload with its public address, serving nodes and connection state.\x12\xe1\x01\n" +
+	"\x0eCreateWorkload\x12'.n0x.workloads.v1.CreateWorkloadRequest\x1a(.n0x.workloads.v1.CreateWorkloadResponse\"|\xb2\xe1\x18x\b\x02\x12\vnodes.write\x1aePublish a new workload: expose an HTTPS, SSH or TCP service of one or more nodes at a public address. \x02\x12\x89\x01\n" +
+	"\x18RegisterWorkloadFromHost\x121.n0x.workloads.v1.RegisterWorkloadFromHostRequest\x1a2.n0x.workloads.v1.RegisterWorkloadFromHostResponse\"\x06\xb2\xe1\x18\x02\b\x05\x12\xdf\x01\n" +
+	"\x12RemoveWorkloadNode\x12+.n0x.workloads.v1.RemoveWorkloadNodeRequest\x1a,.n0x.workloads.v1.RemoveWorkloadNodeResponse\"n\xb2\xe1\x18j\b\x02\x12\vnodes.write\x1aWStop serving a workload from one node; the workload stays published on its other nodes. \x03\x12\xb1\x01\n" +
+	"\x0eRetireWorkload\x12'.n0x.workloads.v1.RetireWorkloadRequest\x1a(.n0x.workloads.v1.RetireWorkloadResponse\"L\xb2\xe1\x18H\b\x02\x12\vnodes.write\x1a5Retire a workload: unpublish it and keep its history. \x03\x12\x8d\x01\n" +
+	"\x15SetWorkloadProtection\x12..n0x.workloads.v1.SetWorkloadProtectionRequest\x1a/.n0x.workloads.v1.SetWorkloadProtectionResponse\"\x13\xb2\xe1\x18\x0f\b\x04\x12\vnodes.write\x12\xb5\x01\n" +
+	"\x11SetWorkloadLabels\x12*.n0x.workloads.v1.SetWorkloadLabelsRequest\x1a+.n0x.workloads.v1.SetWorkloadLabelsResponse\"G\xb2\xe1\x18C\b\x02\x12\vnodes.write\x1a0Replace the organizational labels of a workload. \x02\x12\xc7\x01\n" +
+	"\x0fSetWorkloadTags\x12(.n0x.workloads.v1.SetWorkloadTagsRequest\x1a).n0x.workloads.v1.SetWorkloadTagsResponse\"_\xb2\xe1\x18[\b\x02\x12\x0epolicies.write\x1aEReplace the policy tags of a workload and reconcile network policies. \x02\x12\xe5\x01\n" +
 	"\x12ListListeningPorts\x12+.n0x.workloads.v1.ListListeningPortsRequest\x1a,.n0x.workloads.v1.ListListeningPortsResponse\"t\xb2\xe1\x18p\b\x01\x12\n" +
 	"nodes.read\x1a`List the ports a node is listening on, as detected by its agent, to help choose what to publish.\x12\xdb\x01\n" +
 	"\fListSessions\x12%.n0x.workloads.v1.ListSessionsRequest\x1a&.n0x.workloads.v1.ListSessionsResponse\"|\xb2\xe1\x18x\b\x01\x12\vevents.read\x1agList access sessions to workloads and nodes: who connected, from where, when, and whether still active.\x12\xb8\x01\n" +
