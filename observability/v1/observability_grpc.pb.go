@@ -38,10 +38,14 @@ const (
 // Public observability API for live node diagnostics, bounded node log
 // queries, and tenant observability retention policy inspection.
 type ObservabilityServiceClient interface {
+	// Returns live host and overlay diagnostics, processes, sockets, mounts, topology peers, and top ports for one node.
 	GetNodeDiagnostics(ctx context.Context, in *GetNodeDiagnosticsRequest, opts ...grpc.CallOption) (*GetNodeDiagnosticsResponse, error)
+	// Returns bounded recent log and event log entries from a node.
 	QueryNodeLogs(ctx context.Context, in *QueryNodeLogsRequest, opts ...grpc.CallOption) (*QueryNodeLogsResponse, error)
 	GetRetentionPolicy(ctx context.Context, in *GetRetentionPolicyRequest, opts ...grpc.CallOption) (*GetRetentionPolicyResponse, error)
+	// Queries L2-L7 traffic flows, bandwidth, throughput, and top talkers across overlay and host interfaces.
 	QueryFlows(ctx context.Context, in *QueryFlowsRequest, opts ...grpc.CallOption) (*QueryFlowsResponse, error)
+	// Executes declarative time series, chart, bandwidth, throughput, top talkers, event log, and topology queries.
 	ExecuteDataQuery(ctx context.Context, in *ExecuteDataQueryRequest, opts ...grpc.CallOption) (*ExecuteDataQueryResponse, error)
 	ListDashboards(ctx context.Context, in *ListDashboardsRequest, opts ...grpc.CallOption) (*ListDashboardsResponse, error)
 	GetDashboard(ctx context.Context, in *GetDashboardRequest, opts ...grpc.CallOption) (*GetDashboardResponse, error)
@@ -165,10 +169,14 @@ func (c *observabilityServiceClient) DeleteDashboard(ctx context.Context, in *De
 // Public observability API for live node diagnostics, bounded node log
 // queries, and tenant observability retention policy inspection.
 type ObservabilityServiceServer interface {
+	// Returns live host and overlay diagnostics, processes, sockets, mounts, topology peers, and top ports for one node.
 	GetNodeDiagnostics(context.Context, *GetNodeDiagnosticsRequest) (*GetNodeDiagnosticsResponse, error)
+	// Returns bounded recent log and event log entries from a node.
 	QueryNodeLogs(context.Context, *QueryNodeLogsRequest) (*QueryNodeLogsResponse, error)
 	GetRetentionPolicy(context.Context, *GetRetentionPolicyRequest) (*GetRetentionPolicyResponse, error)
+	// Queries L2-L7 traffic flows, bandwidth, throughput, and top talkers across overlay and host interfaces.
 	QueryFlows(context.Context, *QueryFlowsRequest) (*QueryFlowsResponse, error)
+	// Executes declarative time series, chart, bandwidth, throughput, top talkers, event log, and topology queries.
 	ExecuteDataQuery(context.Context, *ExecuteDataQueryRequest) (*ExecuteDataQueryResponse, error)
 	ListDashboards(context.Context, *ListDashboardsRequest) (*ListDashboardsResponse, error)
 	GetDashboard(context.Context, *GetDashboardRequest) (*GetDashboardResponse, error)

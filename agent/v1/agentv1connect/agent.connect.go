@@ -37,6 +37,9 @@ const (
 	// AgentChatServiceSendMessageProcedure is the procedure name of the AgentChatService's SendMessage
 	// RPC.
 	AgentChatServiceSendMessageProcedure = "/n0x.agent.v1.AgentChatService/SendMessage"
+	// AgentChatServiceCancelTurnProcedure is the procedure name of the AgentChatService's CancelTurn
+	// RPC.
+	AgentChatServiceCancelTurnProcedure = "/n0x.agent.v1.AgentChatService/CancelTurn"
 	// AgentChatServiceWatchThreadProcedure is the procedure name of the AgentChatService's WatchThread
 	// RPC.
 	AgentChatServiceWatchThreadProcedure = "/n0x.agent.v1.AgentChatService/WatchThread"
@@ -206,6 +209,13 @@ var (
 			Procedure:  AgentChatServiceSendMessageProcedure,
 		}
 	})
+	agentChatServiceCancelTurnSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_agent_v1_agent_proto.Services().ByName("AgentChatService").Methods().ByName("CancelTurn"),
+			Procedure:  AgentChatServiceCancelTurnProcedure,
+		}
+	})
 	agentChatServiceWatchThreadSpec = sync.OnceValue(func() connect.Spec {
 		return connect.Spec{
 			StreamType: connect.StreamTypeServer,
@@ -270,6 +280,10 @@ type AgentChatServiceClient interface {
 	ListThreads(context.Context, *v1.ListThreadsRequest) (*v1.ListThreadsResponse, error)
 	GetThread(context.Context, *v1.GetThreadRequest) (*v1.GetThreadResponse, error)
 	SendMessage(context.Context, *v1.SendMessageRequest) (*v1.SendMessageResponse, error)
+	// Owner-only cancellation of an in-flight active turn on a private thread (M5).
+	// Returns NotFound for non-owners or account/tenant scope mismatches, and is
+	// idempotent on already-finished turns.
+	CancelTurn(context.Context, *v1.CancelTurnRequest) (*v1.CancelTurnResponse, error)
 	WatchThread(context.Context, *v1.WatchThreadRequest) (AgentChatServiceWatchThreadClientStream, error)
 	SetThreadActionProfile(context.Context, *v1.SetThreadActionProfileRequest) (*v1.SetThreadActionProfileResponse, error)
 	DeleteThread(context.Context, *v1.DeleteThreadRequest) (*v1.DeleteThreadResponse, error)
@@ -315,6 +329,10 @@ type AgentChatServiceHandler interface {
 	ListThreads(context.Context, *v1.ListThreadsRequest) (*v1.ListThreadsResponse, error)
 	GetThread(context.Context, *v1.GetThreadRequest) (*v1.GetThreadResponse, error)
 	SendMessage(context.Context, *v1.SendMessageRequest) (*v1.SendMessageResponse, error)
+	// Owner-only cancellation of an in-flight active turn on a private thread (M5).
+	// Returns NotFound for non-owners or account/tenant scope mismatches, and is
+	// idempotent on already-finished turns.
+	CancelTurn(context.Context, *v1.CancelTurnRequest) (*v1.CancelTurnResponse, error)
 	WatchThread(context.Context, *v1.WatchThreadRequest, AgentChatServiceWatchThreadServerStream) error
 	SetThreadActionProfile(context.Context, *v1.SetThreadActionProfileRequest) (*v1.SetThreadActionProfileResponse, error)
 	DeleteThread(context.Context, *v1.DeleteThreadRequest) (*v1.DeleteThreadResponse, error)
@@ -336,6 +354,7 @@ func RegisterAgentChatServiceHandler(server *connect.Server, svc AgentChatServic
 		connect.Method{Spec: agentChatServiceListThreadsSpec(), Handler: adapter.listThreads},
 		connect.Method{Spec: agentChatServiceGetThreadSpec(), Handler: adapter.getThread},
 		connect.Method{Spec: agentChatServiceSendMessageSpec(), Handler: adapter.sendMessage},
+		connect.Method{Spec: agentChatServiceCancelTurnSpec(), Handler: adapter.cancelTurn},
 		connect.Method{Spec: agentChatServiceWatchThreadSpec(), Handler: adapter.watchThread},
 		connect.Method{Spec: agentChatServiceSetThreadActionProfileSpec(), Handler: adapter.setThreadActionProfile},
 		connect.Method{Spec: agentChatServiceDeleteThreadSpec(), Handler: adapter.deleteThread},
@@ -380,6 +399,10 @@ func (UnimplementedAgentChatServiceHandler) GetThread(context.Context, *v1.GetTh
 
 func (UnimplementedAgentChatServiceHandler) SendMessage(context.Context, *v1.SendMessageRequest) (*v1.SendMessageResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.agent.v1.AgentChatService.SendMessage is not implemented")
+}
+
+func (UnimplementedAgentChatServiceHandler) CancelTurn(context.Context, *v1.CancelTurnRequest) (*v1.CancelTurnResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.agent.v1.AgentChatService.CancelTurn is not implemented")
 }
 
 func (UnimplementedAgentChatServiceHandler) WatchThread(context.Context, *v1.WatchThreadRequest, AgentChatServiceWatchThreadServerStream) error {
@@ -445,6 +468,14 @@ func (c *agentChatServiceClient) GetThread(ctx context.Context, req *v1.GetThrea
 func (c *agentChatServiceClient) SendMessage(ctx context.Context, req *v1.SendMessageRequest) (*v1.SendMessageResponse, error) {
 	var res v1.SendMessageResponse
 	if err := c.client.CallUnary(ctx, agentChatServiceSendMessageSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *agentChatServiceClient) CancelTurn(ctx context.Context, req *v1.CancelTurnRequest) (*v1.CancelTurnResponse, error) {
+	var res v1.CancelTurnResponse
+	if err := c.client.CallUnary(ctx, agentChatServiceCancelTurnSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -558,6 +589,18 @@ func (h agentChatServiceHandler) sendMessage(ctx context.Context, _ connect.Spec
 		return err
 	}
 	res, err := h.svc.SendMessage(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h agentChatServiceHandler) cancelTurn(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.CancelTurnRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.CancelTurn(ctx, &req)
 	if err != nil {
 		return err
 	}

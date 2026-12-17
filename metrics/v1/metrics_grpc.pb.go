@@ -35,9 +35,11 @@ const (
 // en cada nodo y resources los pide al nodo bajo demanda (ADR 0028); no hay
 // copia central. Sin IPs, puertos ni filas por flujo (ADR 0026, punto 1).
 type MetricsServiceClient interface {
-	// Requiere el permiso de lectura del tenant, el mismo que GetState de nodos
-	// y cargas. Una metrica no soportada por el sujeto devuelve InvalidArgument.
-	// Sin datos se devuelve Series con buckets sin value; nunca se inventa cero.
+	// Requires tenant nodes.read permission (same as GetState for nodes and workloads).
+	// Queries time series buckets on demand (1h to 30d) for CPU, memory, disk,
+	// bandwidth, throughput, traffic bytes, flows, and connect latency.
+	// Unsupported (subject, metric) pairs return InvalidArgument. Missing data returns
+	// buckets with absent value; servers never fabricate zeros.
 	GetSeries(ctx context.Context, in *GetSeriesRequest, opts ...grpc.CallOption) (*GetSeriesResponse, error)
 	// Mints a short-lived Ed25519 read grant for browser/console access to
 	// Cloudflare Edge R2 trailing-window metrics blocks (ADR 0047 D3).
@@ -140,9 +142,11 @@ func (c *metricsServiceClient) GetExport(ctx context.Context, in *GetExportReque
 // en cada nodo y resources los pide al nodo bajo demanda (ADR 0028); no hay
 // copia central. Sin IPs, puertos ni filas por flujo (ADR 0026, punto 1).
 type MetricsServiceServer interface {
-	// Requiere el permiso de lectura del tenant, el mismo que GetState de nodos
-	// y cargas. Una metrica no soportada por el sujeto devuelve InvalidArgument.
-	// Sin datos se devuelve Series con buckets sin value; nunca se inventa cero.
+	// Requires tenant nodes.read permission (same as GetState for nodes and workloads).
+	// Queries time series buckets on demand (1h to 30d) for CPU, memory, disk,
+	// bandwidth, throughput, traffic bytes, flows, and connect latency.
+	// Unsupported (subject, metric) pairs return InvalidArgument. Missing data returns
+	// buckets with absent value; servers never fabricate zeros.
 	GetSeries(context.Context, *GetSeriesRequest) (*GetSeriesResponse, error)
 	// Mints a short-lived Ed25519 read grant for browser/console access to
 	// Cloudflare Edge R2 trailing-window metrics blocks (ADR 0047 D3).

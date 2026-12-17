@@ -950,7 +950,15 @@ type DataQuery struct {
 	Aggregation string `protobuf:"bytes,11,opt,name=aggregation,proto3" json:"aggregation,omitempty"`
 	Limit       uint32 `protobuf:"varint,12,opt,name=limit,proto3" json:"limit,omitempty"`
 	// desc or asc.
-	SortDir       string `protobuf:"bytes,13,opt,name=sort_dir,json=sortDir,proto3" json:"sort_dir,omitempty"`
+	SortDir string `protobuf:"bytes,13,opt,name=sort_dir,json=sortDir,proto3" json:"sort_dir,omitempty"`
+	// Optional workload IDs restricting metrics or flow queries to specific workloads.
+	// Every workload ID MUST belong to the request account_id/tenant_id.
+	WorkloadIds []string `protobuf:"bytes,14,rep,name=workload_ids,json=workloadIds,proto3" json:"workload_ids,omitempty"`
+	// Explicitly requests tenant-wide aggregation. Validation rules:
+	//   - tenant_wide = true with non-empty node_ids or workload_ids -> InvalidArgument.
+	//   - When node_ids, workload_ids, and tenant_wide are all empty/false, preserves
+	//     v1.0.1 semantics (returns all nodes the caller is authorized for in the tenant).
+	TenantWide    bool `protobuf:"varint,15,opt,name=tenant_wide,json=tenantWide,proto3" json:"tenant_wide,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1074,6 +1082,20 @@ func (x *DataQuery) GetSortDir() string {
 		return x.SortDir
 	}
 	return ""
+}
+
+func (x *DataQuery) GetWorkloadIds() []string {
+	if x != nil {
+		return x.WorkloadIds
+	}
+	return nil
+}
+
+func (x *DataQuery) GetTenantWide() bool {
+	if x != nil {
+		return x.TenantWide
+	}
+	return false
 }
 
 type ExecuteDataQueryRequest struct {
@@ -2506,7 +2528,7 @@ const file_n0x_observability_v1_observability_proto_rawDesc = "" +
 	"eventKinds\x12\x1b\n" +
 	"\thttp_host\x18\x10 \x01(\tR\bhttpHost\x12\x17\n" +
 	"\atls_sni\x18\x11 \x01(\tR\x06tlsSni\x12\x1b\n" +
-	"\tdns_qname\x18\x12 \x01(\tR\bdnsQname\"\xa7\x03\n" +
+	"\tdns_qname\x18\x12 \x01(\tR\bdnsQname\"\xeb\x03\n" +
 	"\tDataQuery\x12\x15\n" +
 	"\x06ref_id\x18\x01 \x01(\tR\x05refId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x16\n" +
@@ -2522,7 +2544,10 @@ const file_n0x_observability_v1_observability_proto_rawDesc = "" +
 	" \x03(\tR\agroupBy\x12 \n" +
 	"\vaggregation\x18\v \x01(\tR\vaggregation\x12\x14\n" +
 	"\x05limit\x18\f \x01(\rR\x05limit\x12\x19\n" +
-	"\bsort_dir\x18\r \x01(\tR\asortDir\"\x90\x01\n" +
+	"\bsort_dir\x18\r \x01(\tR\asortDir\x12!\n" +
+	"\fworkload_ids\x18\x0e \x03(\tR\vworkloadIds\x12\x1f\n" +
+	"\vtenant_wide\x18\x0f \x01(\bR\n" +
+	"tenantWide\"\x90\x01\n" +
 	"\x17ExecuteDataQueryRequest\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
@@ -2628,23 +2653,23 @@ const file_n0x_observability_v1_observability_proto_rawDesc = "" +
 	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12\x0e\n" +
 	"\x02id\x18\x03 \x01(\tR\x02id\x12)\n" +
 	"\x10expected_version\x18\x04 \x01(\tR\x0fexpectedVersion\"\x19\n" +
-	"\x17DeleteDashboardResponse2\xf3\x11\n" +
-	"\x14ObservabilityService\x12\x88\x02\n" +
-	"\x12GetNodeDiagnostics\x12/.n0x.observability.v1.GetNodeDiagnosticsRequest\x1a0.n0x.observability.v1.GetNodeDiagnosticsResponse\"\x8e\x01\xb2\xe1\x18\x89\x01\b\x01\x12\n" +
-	"nodes.read\x1ayGet live host and overlay diagnostics for a node, including CPU, memory, processes, sockets, mounts, peers and top ports.\x12\xee\x01\n" +
-	"\rQueryNodeLogs\x12*.n0x.observability.v1.QueryNodeLogsRequest\x1a+.n0x.observability.v1.QueryNodeLogsResponse\"\x83\x01\xb2\xe1\x18\x7f\b\x01\x12\n" +
-	"nodes.read\x1aoQuery recent log entries from a node, filtered by source, minimum severity level, time range, text or workload.\x12\x8d\x02\n" +
+	"\x17DeleteDashboardResponse2\xb2\x13\n" +
+	"\x14ObservabilityService\x12\x92\x02\n" +
+	"\x12GetNodeDiagnostics\x12/.n0x.observability.v1.GetNodeDiagnosticsRequest\x1a0.n0x.observability.v1.GetNodeDiagnosticsResponse\"\x98\x01\xb2\xe1\x18\x93\x01\b\x01\x12\n" +
+	"nodes.read\x1a\x82\x01Get live host and overlay diagnostics for a node, including CPU, memory, processes, sockets, mounts, topology peers and top ports.\x12\xfd\x01\n" +
+	"\rQueryNodeLogs\x12*.n0x.observability.v1.QueryNodeLogsRequest\x1a+.n0x.observability.v1.QueryNodeLogsResponse\"\x92\x01\xb2\xe1\x18\x8d\x01\b\x01\x12\n" +
+	"nodes.read\x1a}Query recent log and event log entries from a node, filtered by source, minimum severity level, time range, text or workload.\x12\x8d\x02\n" +
 	"\x12GetRetentionPolicy\x12/.n0x.observability.v1.GetRetentionPolicyRequest\x1a0.n0x.observability.v1.GetRetentionPolicyResponse\"\x93\x01\xb2\xe1\x18\x8e\x01\b\x01\x12\n" +
-	"nodes.read\x1a~Get the tenant observability retention policy, including central and local retention days, plan tier and configurable options.\x12\xdc\x01\n" +
+	"nodes.read\x1a~Get the tenant observability retention policy, including central and local retention days, plan tier and configurable options.\x12\xfc\x01\n" +
 	"\n" +
-	"QueryFlows\x12'.n0x.observability.v1.QueryFlowsRequest\x1a(.n0x.observability.v1.QueryFlowsResponse\"{\xb2\xe1\x18w\b\x01\x12\n" +
-	"nodes.read\x1agQuery filtered L2-L7 traffic flows across overlay and host interfaces by protocol, port, IP, or action.\x12\xf7\x01\n" +
-	"\x10ExecuteDataQuery\x12-.n0x.observability.v1.ExecuteDataQueryRequest\x1a..n0x.observability.v1.ExecuteDataQueryResponse\"\x83\x01\xb2\xe1\x18\x7f\b\x01\x12\n" +
-	"nodes.read\x1aoExecute declarative queries over flows, metrics, logs, events or nodes and return typed aggregated data frames.\x12\xc0\x01\n" +
-	"\x0eListDashboards\x12+.n0x.observability.v1.ListDashboardsRequest\x1a,.n0x.observability.v1.ListDashboardsResponse\"S\xb2\xe1\x18O\b\x01\x12\n" +
-	"nodes.read\x1a?List saved observability dashboards configured for this tenant.\x12\xbb\x01\n" +
-	"\fGetDashboard\x12).n0x.observability.v1.GetDashboardRequest\x1a*.n0x.observability.v1.GetDashboardResponse\"T\xb2\xe1\x18P\b\x01\x12\n" +
-	"nodes.read\x1a@Get one saved observability dashboard and its panel definitions.\x12\xd8\x01\n" +
+	"QueryFlows\x12'.n0x.observability.v1.QueryFlowsRequest\x1a(.n0x.observability.v1.QueryFlowsResponse\"\x9a\x01\xb2\xe1\x18\x95\x01\b\x01\x12\n" +
+	"nodes.read\x1a\x84\x01Query L2-L7 traffic flows, bandwidth, throughput and top talkers across overlay and host interfaces by protocol, port, IP or action.\x12\x8f\x02\n" +
+	"\x10ExecuteDataQuery\x12-.n0x.observability.v1.ExecuteDataQueryRequest\x1a..n0x.observability.v1.ExecuteDataQueryResponse\"\x9b\x01\xb2\xe1\x18\x96\x01\b\x01\x12\n" +
+	"nodes.read\x1a\x85\x01Run time series, chart, bandwidth, throughput, top talkers and table queries over flows, metrics, logs, event logs and node topology.\x12\xf9\x01\n" +
+	"\x0eListDashboards\x12+.n0x.observability.v1.ListDashboardsRequest\x1a,.n0x.observability.v1.ListDashboardsResponse\"\x8b\x01\xb2\xe1\x18\x86\x01\b\x01\x12\n" +
+	"nodes.read\x1avList saved observability dashboards and chart panels for traffic, bandwidth, metrics, event logs, alerts and topology.\x12\xf0\x01\n" +
+	"\fGetDashboard\x12).n0x.observability.v1.GetDashboardRequest\x1a*.n0x.observability.v1.GetDashboardResponse\"\x88\x01\xb2\xe1\x18\x83\x01\b\x01\x12\n" +
+	"nodes.read\x1asGet one saved observability dashboard with its chart, time series, bandwidth, alert and topology panel definitions.\x12\xd8\x01\n" +
 	"\x0fCreateDashboard\x12,.n0x.observability.v1.CreateDashboardRequest\x1a-.n0x.observability.v1.CreateDashboardResponse\"h\xb2\xe1\x18d\b\x03\x12\vnodes.write\x1aQCreate a saved observability dashboard composed of declarative data query panels. \x02\x12\xdc\x01\n" +
 	"\x0fUpdateDashboard\x12,.n0x.observability.v1.UpdateDashboardRequest\x1a-.n0x.observability.v1.UpdateDashboardResponse\"l\xb2\xe1\x18h\b\x03\x12\vnodes.write\x1aUUpdate a saved observability dashboard title, description, variables or panel layout. \x02\x12\xba\x01\n" +
 	"\x0fDeleteDashboard\x12,.n0x.observability.v1.DeleteDashboardRequest\x1a-.n0x.observability.v1.DeleteDashboardResponse\"J\xb2\xe1\x18F\b\x03\x12\vnodes.write\x1a3Delete a saved observability dashboard permanently. \x03B;Z9github.com/n-0x/x-api-go/observability/v1;observabilityv1b\x06proto3"

@@ -89,9 +89,11 @@ var (
 
 // MetricsServiceClient is a client for the n0x.metrics.v1.MetricsService service.
 type MetricsServiceClient interface {
-	// Requiere el permiso de lectura del tenant, el mismo que GetState de nodos
-	// y cargas. Una metrica no soportada por el sujeto devuelve InvalidArgument.
-	// Sin datos se devuelve Series con buckets sin value; nunca se inventa cero.
+	// Requires tenant nodes.read permission (same as GetState for nodes and workloads).
+	// Queries time series buckets on demand (1h to 30d) for CPU, memory, disk,
+	// bandwidth, throughput, traffic bytes, flows, and connect latency.
+	// Unsupported (subject, metric) pairs return InvalidArgument. Missing data returns
+	// buckets with absent value; servers never fabricate zeros.
 	GetSeries(context.Context, *v1.GetSeriesRequest) (*v1.GetSeriesResponse, error)
 	// Mints a short-lived Ed25519 read grant for browser/console access to
 	// Cloudflare Edge R2 trailing-window metrics blocks (ADR 0047 D3).
@@ -138,9 +140,11 @@ func (s MetricsServiceWatchLiveMetricsClientStream) Close() error {
 
 // MetricsServiceHandler is an implementation of the n0x.metrics.v1.MetricsService service.
 type MetricsServiceHandler interface {
-	// Requiere el permiso de lectura del tenant, el mismo que GetState de nodos
-	// y cargas. Una metrica no soportada por el sujeto devuelve InvalidArgument.
-	// Sin datos se devuelve Series con buckets sin value; nunca se inventa cero.
+	// Requires tenant nodes.read permission (same as GetState for nodes and workloads).
+	// Queries time series buckets on demand (1h to 30d) for CPU, memory, disk,
+	// bandwidth, throughput, traffic bytes, flows, and connect latency.
+	// Unsupported (subject, metric) pairs return InvalidArgument. Missing data returns
+	// buckets with absent value; servers never fabricate zeros.
 	GetSeries(context.Context, *v1.GetSeriesRequest) (*v1.GetSeriesResponse, error)
 	// Mints a short-lived Ed25519 read grant for browser/console access to
 	// Cloudflare Edge R2 trailing-window metrics blocks (ADR 0047 D3).

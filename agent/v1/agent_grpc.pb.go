@@ -23,6 +23,7 @@ const (
 	AgentChatService_ListThreads_FullMethodName            = "/n0x.agent.v1.AgentChatService/ListThreads"
 	AgentChatService_GetThread_FullMethodName              = "/n0x.agent.v1.AgentChatService/GetThread"
 	AgentChatService_SendMessage_FullMethodName            = "/n0x.agent.v1.AgentChatService/SendMessage"
+	AgentChatService_CancelTurn_FullMethodName             = "/n0x.agent.v1.AgentChatService/CancelTurn"
 	AgentChatService_WatchThread_FullMethodName            = "/n0x.agent.v1.AgentChatService/WatchThread"
 	AgentChatService_SetThreadActionProfile_FullMethodName = "/n0x.agent.v1.AgentChatService/SetThreadActionProfile"
 	AgentChatService_DeleteThread_FullMethodName           = "/n0x.agent.v1.AgentChatService/DeleteThread"
@@ -45,6 +46,10 @@ type AgentChatServiceClient interface {
 	ListThreads(ctx context.Context, in *ListThreadsRequest, opts ...grpc.CallOption) (*ListThreadsResponse, error)
 	GetThread(ctx context.Context, in *GetThreadRequest, opts ...grpc.CallOption) (*GetThreadResponse, error)
 	SendMessage(ctx context.Context, in *SendMessageRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	// Owner-only cancellation of an in-flight active turn on a private thread (M5).
+	// Returns NotFound for non-owners or account/tenant scope mismatches, and is
+	// idempotent on already-finished turns.
+	CancelTurn(ctx context.Context, in *CancelTurnRequest, opts ...grpc.CallOption) (*CancelTurnResponse, error)
 	WatchThread(ctx context.Context, in *WatchThreadRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[WatchThreadResponse], error)
 	SetThreadActionProfile(ctx context.Context, in *SetThreadActionProfileRequest, opts ...grpc.CallOption) (*SetThreadActionProfileResponse, error)
 	DeleteThread(ctx context.Context, in *DeleteThreadRequest, opts ...grpc.CallOption) (*DeleteThreadResponse, error)
@@ -99,6 +104,16 @@ func (c *agentChatServiceClient) SendMessage(ctx context.Context, in *SendMessag
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SendMessageResponse)
 	err := c.cc.Invoke(ctx, AgentChatService_SendMessage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *agentChatServiceClient) CancelTurn(ctx context.Context, in *CancelTurnRequest, opts ...grpc.CallOption) (*CancelTurnResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CancelTurnResponse)
+	err := c.cc.Invoke(ctx, AgentChatService_CancelTurn_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -206,6 +221,10 @@ type AgentChatServiceServer interface {
 	ListThreads(context.Context, *ListThreadsRequest) (*ListThreadsResponse, error)
 	GetThread(context.Context, *GetThreadRequest) (*GetThreadResponse, error)
 	SendMessage(context.Context, *SendMessageRequest) (*SendMessageResponse, error)
+	// Owner-only cancellation of an in-flight active turn on a private thread (M5).
+	// Returns NotFound for non-owners or account/tenant scope mismatches, and is
+	// idempotent on already-finished turns.
+	CancelTurn(context.Context, *CancelTurnRequest) (*CancelTurnResponse, error)
 	WatchThread(*WatchThreadRequest, grpc.ServerStreamingServer[WatchThreadResponse]) error
 	SetThreadActionProfile(context.Context, *SetThreadActionProfileRequest) (*SetThreadActionProfileResponse, error)
 	DeleteThread(context.Context, *DeleteThreadRequest) (*DeleteThreadResponse, error)
@@ -237,6 +256,9 @@ func (UnimplementedAgentChatServiceServer) GetThread(context.Context, *GetThread
 }
 func (UnimplementedAgentChatServiceServer) SendMessage(context.Context, *SendMessageRequest) (*SendMessageResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendMessage not implemented")
+}
+func (UnimplementedAgentChatServiceServer) CancelTurn(context.Context, *CancelTurnRequest) (*CancelTurnResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CancelTurn not implemented")
 }
 func (UnimplementedAgentChatServiceServer) WatchThread(*WatchThreadRequest, grpc.ServerStreamingServer[WatchThreadResponse]) error {
 	return status.Errorf(codes.Unimplemented, "method WatchThread not implemented")
@@ -351,6 +373,24 @@ func _AgentChatService_SendMessage_Handler(srv interface{}, ctx context.Context,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AgentChatServiceServer).SendMessage(ctx, req.(*SendMessageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AgentChatService_CancelTurn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CancelTurnRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AgentChatServiceServer).CancelTurn(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AgentChatService_CancelTurn_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AgentChatServiceServer).CancelTurn(ctx, req.(*CancelTurnRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -514,6 +554,10 @@ var AgentChatService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SendMessage",
 			Handler:    _AgentChatService_SendMessage_Handler,
+		},
+		{
+			MethodName: "CancelTurn",
+			Handler:    _AgentChatService_CancelTurn_Handler,
 		},
 		{
 			MethodName: "SetThreadActionProfile",

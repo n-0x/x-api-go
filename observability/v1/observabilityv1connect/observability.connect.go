@@ -131,10 +131,14 @@ var (
 
 // ObservabilityServiceClient is a client for the n0x.observability.v1.ObservabilityService service.
 type ObservabilityServiceClient interface {
+	// Returns live host and overlay diagnostics, processes, sockets, mounts, topology peers, and top ports for one node.
 	GetNodeDiagnostics(context.Context, *v1.GetNodeDiagnosticsRequest) (*v1.GetNodeDiagnosticsResponse, error)
+	// Returns bounded recent log and event log entries from a node.
 	QueryNodeLogs(context.Context, *v1.QueryNodeLogsRequest) (*v1.QueryNodeLogsResponse, error)
 	GetRetentionPolicy(context.Context, *v1.GetRetentionPolicyRequest) (*v1.GetRetentionPolicyResponse, error)
+	// Queries L2-L7 traffic flows, bandwidth, throughput, and top talkers across overlay and host interfaces.
 	QueryFlows(context.Context, *v1.QueryFlowsRequest) (*v1.QueryFlowsResponse, error)
+	// Executes declarative time series, chart, bandwidth, throughput, top talkers, event log, and topology queries.
 	ExecuteDataQuery(context.Context, *v1.ExecuteDataQueryRequest) (*v1.ExecuteDataQueryResponse, error)
 	ListDashboards(context.Context, *v1.ListDashboardsRequest) (*v1.ListDashboardsResponse, error)
 	GetDashboard(context.Context, *v1.GetDashboardRequest) (*v1.GetDashboardResponse, error)
@@ -153,10 +157,14 @@ func NewObservabilityServiceClient(client *connect.Client) ObservabilityServiceC
 // ObservabilityServiceHandler is an implementation of the n0x.observability.v1.ObservabilityService
 // service.
 type ObservabilityServiceHandler interface {
+	// Returns live host and overlay diagnostics, processes, sockets, mounts, topology peers, and top ports for one node.
 	GetNodeDiagnostics(context.Context, *v1.GetNodeDiagnosticsRequest) (*v1.GetNodeDiagnosticsResponse, error)
+	// Returns bounded recent log and event log entries from a node.
 	QueryNodeLogs(context.Context, *v1.QueryNodeLogsRequest) (*v1.QueryNodeLogsResponse, error)
 	GetRetentionPolicy(context.Context, *v1.GetRetentionPolicyRequest) (*v1.GetRetentionPolicyResponse, error)
+	// Queries L2-L7 traffic flows, bandwidth, throughput, and top talkers across overlay and host interfaces.
 	QueryFlows(context.Context, *v1.QueryFlowsRequest) (*v1.QueryFlowsResponse, error)
+	// Executes declarative time series, chart, bandwidth, throughput, top talkers, event log, and topology queries.
 	ExecuteDataQuery(context.Context, *v1.ExecuteDataQueryRequest) (*v1.ExecuteDataQueryResponse, error)
 	ListDashboards(context.Context, *v1.ListDashboardsRequest) (*v1.ListDashboardsResponse, error)
 	GetDashboard(context.Context, *v1.GetDashboardRequest) (*v1.GetDashboardResponse, error)

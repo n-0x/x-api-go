@@ -88,96 +88,102 @@ func (Range) EnumDescriptor() ([]byte, []int) {
 	return file_n0x_metrics_v1_metrics_proto_rawDescGZIP(), []int{0}
 }
 
-// Sujetos: node_id y tenant aceptan NODE_*, FLOWS_* y CONNECT_LATENCY_*
-// (incluidos FLOWS_TCP_*, FLOWS_UDP_*, FLOWS_ICMP_* y
-// NODE_N2X_{TCP,UDP,ICMP}_BYTES); tenant combina por bucket los nodos activos
-// del tenant. workload_id acepta WORKLOAD_* y tambien FLOWS_ALLOWED,
-// FLOWS_DENIED, FLOWS_DENY_RATE y CONNECT_LATENCY_*, con el mismo significado
-// pero medidos en el nodo de la carga sobre su puerto. Otra combinacion
-// devuelve InvalidArgument.
+// Subjects: node_id and tenant accept NODE_*, FLOWS_*, and CONNECT_LATENCY_*
+// (including FLOWS_TCP_*, FLOWS_UDP_*, FLOWS_ICMP_*, and
+// NODE_N2X_{TCP,UDP,ICMP}_BYTES); tenant combines active tenant nodes per bucket.
+// workload_id accepts WORKLOAD_* plus FLOWS_ALLOWED, FLOWS_DENIED, FLOWS_DENY_RATE,
+// and CONNECT_LATENCY_* measured on the workload node/port. Other pairs return
+// InvalidArgument.
+//
+// Semantics:
+//   - Gauge metrics report bucket-averaged or point-in-time percentages, ratios,
+//     load averages, or latency percentiles (averaged across buckets, never summed).
+//   - Counter-delta metrics report per-bucket increments (bytes or event counts);
+//     sum buckets for period totals, or divide UNIT_BYTES bucket values by
+//     GetSeriesResponse.bucket_seconds for bytes/second throughput.
 type Metric int32
 
 const (
 	Metric_METRIC_UNSPECIFIED Metric = 0
-	// Unidad: UNIT_PERCENT.
+	// Gauge | Unit: UNIT_PERCENT (0-100 average host CPU utilization over bucket).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_NODE_CPU_PERCENT Metric = 1
-	// Unidad: UNIT_PERCENT.
+	// Gauge | Unit: UNIT_PERCENT (0-100 average host memory utilization over bucket).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_NODE_MEMORY_PERCENT Metric = 2
-	// Unidad: UNIT_PERCENT.
+	// Gauge | Unit: UNIT_PERCENT (0-100 host disk utilization over bucket).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_NODE_DISK_PERCENT Metric = 3
-	// Unidad: UNIT_BYTES.
+	// Counter delta per bucket | Unit: UNIT_BYTES (overlay n2x RX bytes; divide by bucket_seconds for bytes/s throughput).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_NODE_N2X_RX_BYTES Metric = 4
-	// Unidad: UNIT_BYTES.
+	// Counter delta per bucket | Unit: UNIT_BYTES (overlay n2x TX bytes; divide by bucket_seconds for bytes/s throughput).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_NODE_N2X_TX_BYTES Metric = 5
-	// Unidad: UNIT_LOAD.
+	// Gauge | Unit: UNIT_LOAD (1-minute host load average).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_NODE_LOAD_1 Metric = 6
-	// Unidad: UNIT_COUNT.
+	// Counter delta per bucket | Unit: UNIT_COUNT (allowed flows observed in bucket).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_FLOWS_ALLOWED Metric = 7
-	// Unidad: UNIT_COUNT.
+	// Counter delta per bucket | Unit: UNIT_COUNT (denied flows observed in bucket).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_FLOWS_DENIED Metric = 8
-	// Unidad: UNIT_RATIO.
+	// Gauge (ratio) | Unit: UNIT_RATIO (0.0-1.0 fraction of denied flows in bucket).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_FLOWS_DENY_RATE Metric = 9
-	// Unidad: UNIT_MILLISECONDS.
+	// Gauge (percentile) | Unit: UNIT_MILLISECONDS (p50 connect latency in bucket).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_CONNECT_LATENCY_P50_MS Metric = 10
-	// Unidad: UNIT_MILLISECONDS.
+	// Gauge (percentile) | Unit: UNIT_MILLISECONDS (p95 connect latency in bucket).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_CONNECT_LATENCY_P95_MS Metric = 11
-	// Unidad: UNIT_COUNT.
+	// Counter delta per bucket | Unit: UNIT_COUNT (accepted workload connections in bucket).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_WORKLOAD_CONNECTIONS Metric = 12
-	// Unidad: UNIT_COUNT. Sin fuente desde v0.8.0: devuelve buckets sin value.
+	// Counter delta per bucket | Unit: UNIT_COUNT (unpopulated since v0.8.0; returns empty buckets without value).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_WORKLOAD_REQUESTS Metric = 13
-	// Unidad: UNIT_BYTES. Interfaces del host salvo lo y la interfaz n2x.
+	// Counter delta per bucket | Unit: UNIT_BYTES (host NIC RX bytes excluding lo and n2x; divide by bucket_seconds for bytes/s throughput).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_NODE_NET_RX_BYTES Metric = 14
-	// Unidad: UNIT_BYTES. Interfaces del host salvo lo y la interfaz n2x.
+	// Counter delta per bucket | Unit: UNIT_BYTES (host NIC TX bytes excluding lo and n2x; divide by bucket_seconds for bytes/s throughput).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_NODE_NET_TX_BYTES Metric = 15
-	// Unidad: UNIT_BYTES. Bytes hacia la carga por el tunel de su nodo.
+	// Counter delta per bucket | Unit: UNIT_BYTES (tunnel bytes toward workload; divide by bucket_seconds for bytes/s throughput).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_WORKLOAD_BYTES_IN Metric = 16
-	// Unidad: UNIT_BYTES. Bytes desde la carga por el tunel de su nodo.
+	// Counter delta per bucket | Unit: UNIT_BYTES (tunnel bytes from workload; divide by bucket_seconds for bytes/s throughput).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_WORKLOAD_BYTES_OUT Metric = 17
-	// Unidad: UNIT_COUNT. Dials fallidos del tunel al backend local.
+	// Counter delta per bucket | Unit: UNIT_COUNT (failed tunnel dials to local workload backend).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_WORKLOAD_DIAL_ERRORS Metric = 18
-	// Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+	// Counter delta per bucket | Unit: UNIT_COUNT (allowed TCP flows; subjects: node_id, tenant).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_FLOWS_TCP_ALLOWED Metric = 19
-	// Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+	// Counter delta per bucket | Unit: UNIT_COUNT (denied TCP flows; subjects: node_id, tenant).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_FLOWS_TCP_DENIED Metric = 20
-	// Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+	// Counter delta per bucket | Unit: UNIT_COUNT (allowed UDP flows; subjects: node_id, tenant).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_FLOWS_UDP_ALLOWED Metric = 21
-	// Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+	// Counter delta per bucket | Unit: UNIT_COUNT (denied UDP flows; subjects: node_id, tenant).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_FLOWS_UDP_DENIED Metric = 22
-	// Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+	// Counter delta per bucket | Unit: UNIT_COUNT (allowed ICMP flows; subjects: node_id, tenant).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_FLOWS_ICMP_ALLOWED Metric = 23
-	// Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+	// Counter delta per bucket | Unit: UNIT_COUNT (denied ICMP flows; subjects: node_id, tenant).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_FLOWS_ICMP_DENIED Metric = 24
-	// Unidad: UNIT_BYTES. Sujetos: node_id y tenant.
+	// Counter delta per bucket | Unit: UNIT_BYTES (overlay TCP bytes; divide by bucket_seconds for bytes/s throughput; subjects: node_id, tenant).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_NODE_N2X_TCP_BYTES Metric = 25
-	// Unidad: UNIT_BYTES. Sujetos: node_id y tenant.
+	// Counter delta per bucket | Unit: UNIT_BYTES (overlay UDP bytes; divide by bucket_seconds for bytes/s throughput; subjects: node_id, tenant).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_NODE_N2X_UDP_BYTES Metric = 26
-	// Unidad: UNIT_BYTES. Sujetos: node_id y tenant.
+	// Counter delta per bucket | Unit: UNIT_BYTES (overlay ICMP bytes; divide by bucket_seconds for bytes/s throughput; subjects: node_id, tenant).
 	// buf:lint:ignore ENUM_VALUE_PREFIX
 	Metric_NODE_N2X_ICMP_BYTES Metric = 27
 )
@@ -352,13 +358,19 @@ func (Availability) EnumDescriptor() ([]byte, []int) {
 type Unit int32
 
 const (
-	Unit_UNIT_UNSPECIFIED  Unit = 0
-	Unit_UNIT_PERCENT      Unit = 1
-	Unit_UNIT_BYTES        Unit = 2
-	Unit_UNIT_COUNT        Unit = 3
-	Unit_UNIT_RATIO        Unit = 4
+	Unit_UNIT_UNSPECIFIED Unit = 0
+	// Percentage in [0, 100] (gauge).
+	Unit_UNIT_PERCENT Unit = 1
+	// Byte count per bucket (counter delta).
+	Unit_UNIT_BYTES Unit = 2
+	// Discrete event or flow count per bucket (counter delta).
+	Unit_UNIT_COUNT Unit = 3
+	// Unitless ratio in [0.0, 1.0] (gauge).
+	Unit_UNIT_RATIO Unit = 4
+	// Latency or duration in milliseconds (gauge/percentile).
 	Unit_UNIT_MILLISECONDS Unit = 5
-	Unit_UNIT_LOAD         Unit = 6
+	// Host load average (gauge).
+	Unit_UNIT_LOAD Unit = 6
 )
 
 // Enum value maps for Unit.
@@ -2452,10 +2464,10 @@ const file_n0x_metrics_v1_metrics_proto_rawDesc = "" +
 	"\x15EXPORT_STATUS_PENDING\x10\x01\x12\x17\n" +
 	"\x13EXPORT_STATUS_READY\x10\x02\x12\x18\n" +
 	"\x14EXPORT_STATUS_FAILED\x10\x03\x12\x19\n" +
-	"\x15EXPORT_STATUS_EXPIRED\x10\x042\xce\x06\n" +
-	"\x0eMetricsService\x12\xff\x01\n" +
-	"\tGetSeries\x12 .n0x.metrics.v1.GetSeriesRequest\x1a!.n0x.metrics.v1.GetSeriesResponse\"\xac\x01\xb2\xe1\x18\xa7\x01\b\x01\x12\n" +
-	"nodes.read\x1a\x96\x01Get usage history for a node, workload or the tenant, fetched on demand from the nodes: CPU, memory, traffic, flows and latency, last hour to 30 days.\x12s\n" +
+	"\x15EXPORT_STATUS_EXPIRED\x10\x042\xc4\x06\n" +
+	"\x0eMetricsService\x12\xf5\x01\n" +
+	"\tGetSeries\x12 .n0x.metrics.v1.GetSeriesRequest\x1a!.n0x.metrics.v1.GetSeriesResponse\"\xa2\x01\xb2\xe1\x18\x9d\x01\b\x01\x12\n" +
+	"nodes.read\x1a\x8c\x01Get time series metrics for a node, workload or tenant (1h-30d): CPU, memory, disk, bandwidth, throughput, traffic bytes, flows and latency.\x12s\n" +
 	"\x0eIssueReadGrant\x12%.n0x.metrics.v1.IssueReadGrantRequest\x1a&.n0x.metrics.v1.IssueReadGrantResponse\"\x12\xb2\xe1\x18\x0e\b\x04\x12\n" +
 	"nodes.read\x12s\n" +
 	"\x0eIssueLiveLease\x12%.n0x.metrics.v1.IssueLiveLeaseRequest\x1a&.n0x.metrics.v1.IssueLiveLeaseResponse\"\x12\xb2\xe1\x18\x0e\b\x04\x12\n" +
