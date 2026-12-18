@@ -1869,6 +1869,136 @@ func (x *RenewIdentityCredentialsResponse) GetCredentials() *IdentityCredentials
 	return nil
 }
 
+type RenewServiceAccountSVIDRequest struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	AccountId string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	TenantId  string                 `protobuf:"bytes,2,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	// Must match the authenticated service-account mTLS identity. Recheck
+	// current state and account expiration; no bootstrap secret is reused.
+	IdentityId                   string `protobuf:"bytes,3,opt,name=identity_id,json=identityId,proto3" json:"identity_id,omitempty"`
+	CertificateSigningRequestPem string `protobuf:"bytes,4,opt,name=certificate_signing_request_pem,json=certificateSigningRequestPem,proto3" json:"certificate_signing_request_pem,omitempty"`
+	RequestId                    string `protobuf:"bytes,5,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	Reason                       string `protobuf:"bytes,6,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields                protoimpl.UnknownFields
+	sizeCache                    protoimpl.SizeCache
+}
+
+func (x *RenewServiceAccountSVIDRequest) Reset() {
+	*x = RenewServiceAccountSVIDRequest{}
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RenewServiceAccountSVIDRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RenewServiceAccountSVIDRequest) ProtoMessage() {}
+
+func (x *RenewServiceAccountSVIDRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RenewServiceAccountSVIDRequest.ProtoReflect.Descriptor instead.
+func (*RenewServiceAccountSVIDRequest) Descriptor() ([]byte, []int) {
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *RenewServiceAccountSVIDRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+func (x *RenewServiceAccountSVIDRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *RenewServiceAccountSVIDRequest) GetIdentityId() string {
+	if x != nil {
+		return x.IdentityId
+	}
+	return ""
+}
+
+func (x *RenewServiceAccountSVIDRequest) GetCertificateSigningRequestPem() string {
+	if x != nil {
+		return x.CertificateSigningRequestPem
+	}
+	return ""
+}
+
+func (x *RenewServiceAccountSVIDRequest) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *RenewServiceAccountSVIDRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type RenewServiceAccountSVIDResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Credentials   *IdentityCredentials   `protobuf:"bytes,1,opt,name=credentials,proto3" json:"credentials,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RenewServiceAccountSVIDResponse) Reset() {
+	*x = RenewServiceAccountSVIDResponse{}
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RenewServiceAccountSVIDResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RenewServiceAccountSVIDResponse) ProtoMessage() {}
+
+func (x *RenewServiceAccountSVIDResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RenewServiceAccountSVIDResponse.ProtoReflect.Descriptor instead.
+func (*RenewServiceAccountSVIDResponse) Descriptor() ([]byte, []int) {
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *RenewServiceAccountSVIDResponse) GetCredentials() *IdentityCredentials {
+	if x != nil {
+		return x.Credentials
+	}
+	return nil
+}
+
 type ReissueBootstrapSecretRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	AccountId string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
@@ -1885,7 +2015,7 @@ type ReissueBootstrapSecretRequest struct {
 
 func (x *ReissueBootstrapSecretRequest) Reset() {
 	*x = ReissueBootstrapSecretRequest{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[22]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1897,7 +2027,7 @@ func (x *ReissueBootstrapSecretRequest) String() string {
 func (*ReissueBootstrapSecretRequest) ProtoMessage() {}
 
 func (x *ReissueBootstrapSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[22]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1910,7 +2040,7 @@ func (x *ReissueBootstrapSecretRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReissueBootstrapSecretRequest.ProtoReflect.Descriptor instead.
 func (*ReissueBootstrapSecretRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{22}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ReissueBootstrapSecretRequest) GetAccountId() string {
@@ -1961,7 +2091,7 @@ type ReissueBootstrapSecretResponse struct {
 
 func (x *ReissueBootstrapSecretResponse) Reset() {
 	*x = ReissueBootstrapSecretResponse{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[23]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1973,7 +2103,7 @@ func (x *ReissueBootstrapSecretResponse) String() string {
 func (*ReissueBootstrapSecretResponse) ProtoMessage() {}
 
 func (x *ReissueBootstrapSecretResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[23]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1986,7 +2116,7 @@ func (x *ReissueBootstrapSecretResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReissueBootstrapSecretResponse.ProtoReflect.Descriptor instead.
 func (*ReissueBootstrapSecretResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{23}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ReissueBootstrapSecretResponse) GetBootstrapSecret() string {
@@ -2026,7 +2156,7 @@ type UpdateIdentityRequest struct {
 
 func (x *UpdateIdentityRequest) Reset() {
 	*x = UpdateIdentityRequest{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[24]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2038,7 +2168,7 @@ func (x *UpdateIdentityRequest) String() string {
 func (*UpdateIdentityRequest) ProtoMessage() {}
 
 func (x *UpdateIdentityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[24]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2051,7 +2181,7 @@ func (x *UpdateIdentityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateIdentityRequest.ProtoReflect.Descriptor instead.
 func (*UpdateIdentityRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{24}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *UpdateIdentityRequest) GetAccountId() string {
@@ -2148,7 +2278,7 @@ type UpdateIdentityResponse struct {
 
 func (x *UpdateIdentityResponse) Reset() {
 	*x = UpdateIdentityResponse{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[25]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2160,7 +2290,7 @@ func (x *UpdateIdentityResponse) String() string {
 func (*UpdateIdentityResponse) ProtoMessage() {}
 
 func (x *UpdateIdentityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[25]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2173,7 +2303,7 @@ func (x *UpdateIdentityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateIdentityResponse.ProtoReflect.Descriptor instead.
 func (*UpdateIdentityResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{25}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *UpdateIdentityResponse) GetIdentity() *Identity {
@@ -2206,7 +2336,7 @@ type SetIdentityProtectionRequest struct {
 
 func (x *SetIdentityProtectionRequest) Reset() {
 	*x = SetIdentityProtectionRequest{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[26]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2218,7 +2348,7 @@ func (x *SetIdentityProtectionRequest) String() string {
 func (*SetIdentityProtectionRequest) ProtoMessage() {}
 
 func (x *SetIdentityProtectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[26]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2231,7 +2361,7 @@ func (x *SetIdentityProtectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetIdentityProtectionRequest.ProtoReflect.Descriptor instead.
 func (*SetIdentityProtectionRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{26}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *SetIdentityProtectionRequest) GetAccountId() string {
@@ -2293,7 +2423,7 @@ type SetIdentityProtectionResponse struct {
 
 func (x *SetIdentityProtectionResponse) Reset() {
 	*x = SetIdentityProtectionResponse{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[27]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2305,7 +2435,7 @@ func (x *SetIdentityProtectionResponse) String() string {
 func (*SetIdentityProtectionResponse) ProtoMessage() {}
 
 func (x *SetIdentityProtectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[27]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2318,7 +2448,7 @@ func (x *SetIdentityProtectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetIdentityProtectionResponse.ProtoReflect.Descriptor instead.
 func (*SetIdentityProtectionResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{27}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *SetIdentityProtectionResponse) GetIdentity() *Identity {
@@ -2349,7 +2479,7 @@ type QuarantineIdentityRequest struct {
 
 func (x *QuarantineIdentityRequest) Reset() {
 	*x = QuarantineIdentityRequest{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[28]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2361,7 +2491,7 @@ func (x *QuarantineIdentityRequest) String() string {
 func (*QuarantineIdentityRequest) ProtoMessage() {}
 
 func (x *QuarantineIdentityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[28]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2374,7 +2504,7 @@ func (x *QuarantineIdentityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuarantineIdentityRequest.ProtoReflect.Descriptor instead.
 func (*QuarantineIdentityRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{28}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *QuarantineIdentityRequest) GetAccountId() string {
@@ -2421,7 +2551,7 @@ type QuarantineIdentityResponse struct {
 
 func (x *QuarantineIdentityResponse) Reset() {
 	*x = QuarantineIdentityResponse{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[29]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2433,7 +2563,7 @@ func (x *QuarantineIdentityResponse) String() string {
 func (*QuarantineIdentityResponse) ProtoMessage() {}
 
 func (x *QuarantineIdentityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[29]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2446,7 +2576,7 @@ func (x *QuarantineIdentityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuarantineIdentityResponse.ProtoReflect.Descriptor instead.
 func (*QuarantineIdentityResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{29}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *QuarantineIdentityResponse) GetIdentity() *Identity {
@@ -2469,7 +2599,7 @@ type ReleaseIdentityQuarantineRequest struct {
 
 func (x *ReleaseIdentityQuarantineRequest) Reset() {
 	*x = ReleaseIdentityQuarantineRequest{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[30]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2481,7 +2611,7 @@ func (x *ReleaseIdentityQuarantineRequest) String() string {
 func (*ReleaseIdentityQuarantineRequest) ProtoMessage() {}
 
 func (x *ReleaseIdentityQuarantineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[30]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2494,7 +2624,7 @@ func (x *ReleaseIdentityQuarantineRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseIdentityQuarantineRequest.ProtoReflect.Descriptor instead.
 func (*ReleaseIdentityQuarantineRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{30}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ReleaseIdentityQuarantineRequest) GetAccountId() string {
@@ -2543,7 +2673,7 @@ type ReleaseIdentityQuarantineResponse struct {
 
 func (x *ReleaseIdentityQuarantineResponse) Reset() {
 	*x = ReleaseIdentityQuarantineResponse{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[31]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2555,7 +2685,7 @@ func (x *ReleaseIdentityQuarantineResponse) String() string {
 func (*ReleaseIdentityQuarantineResponse) ProtoMessage() {}
 
 func (x *ReleaseIdentityQuarantineResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[31]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2568,7 +2698,7 @@ func (x *ReleaseIdentityQuarantineResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ReleaseIdentityQuarantineResponse.ProtoReflect.Descriptor instead.
 func (*ReleaseIdentityQuarantineResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{31}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ReleaseIdentityQuarantineResponse) GetIdentity() *Identity {
@@ -2592,7 +2722,7 @@ type DeactivateIdentityRequest struct {
 
 func (x *DeactivateIdentityRequest) Reset() {
 	*x = DeactivateIdentityRequest{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[32]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2604,7 +2734,7 @@ func (x *DeactivateIdentityRequest) String() string {
 func (*DeactivateIdentityRequest) ProtoMessage() {}
 
 func (x *DeactivateIdentityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[32]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2617,7 +2747,7 @@ func (x *DeactivateIdentityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeactivateIdentityRequest.ProtoReflect.Descriptor instead.
 func (*DeactivateIdentityRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{32}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *DeactivateIdentityRequest) GetAccountId() string {
@@ -2672,7 +2802,7 @@ type DeactivateIdentityResponse struct {
 
 func (x *DeactivateIdentityResponse) Reset() {
 	*x = DeactivateIdentityResponse{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[33]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2684,7 +2814,7 @@ func (x *DeactivateIdentityResponse) String() string {
 func (*DeactivateIdentityResponse) ProtoMessage() {}
 
 func (x *DeactivateIdentityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[33]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2697,7 +2827,7 @@ func (x *DeactivateIdentityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeactivateIdentityResponse.ProtoReflect.Descriptor instead.
 func (*DeactivateIdentityResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{33}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *DeactivateIdentityResponse) GetIdentity() *Identity {
@@ -2726,7 +2856,7 @@ type ListGroupsRequest struct {
 
 func (x *ListGroupsRequest) Reset() {
 	*x = ListGroupsRequest{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[34]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2738,7 +2868,7 @@ func (x *ListGroupsRequest) String() string {
 func (*ListGroupsRequest) ProtoMessage() {}
 
 func (x *ListGroupsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[34]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2751,7 +2881,7 @@ func (x *ListGroupsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGroupsRequest.ProtoReflect.Descriptor instead.
 func (*ListGroupsRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{34}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *ListGroupsRequest) GetAccountId() string {
@@ -2792,7 +2922,7 @@ type ListGroupsResponse struct {
 
 func (x *ListGroupsResponse) Reset() {
 	*x = ListGroupsResponse{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[35]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2804,7 +2934,7 @@ func (x *ListGroupsResponse) String() string {
 func (*ListGroupsResponse) ProtoMessage() {}
 
 func (x *ListGroupsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[35]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2817,7 +2947,7 @@ func (x *ListGroupsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGroupsResponse.ProtoReflect.Descriptor instead.
 func (*ListGroupsResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{35}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ListGroupsResponse) GetGroups() []*Group {
@@ -2845,7 +2975,7 @@ type GetGroupRequest struct {
 
 func (x *GetGroupRequest) Reset() {
 	*x = GetGroupRequest{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[36]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2857,7 +2987,7 @@ func (x *GetGroupRequest) String() string {
 func (*GetGroupRequest) ProtoMessage() {}
 
 func (x *GetGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[36]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2870,7 +3000,7 @@ func (x *GetGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGroupRequest.ProtoReflect.Descriptor instead.
 func (*GetGroupRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{36}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *GetGroupRequest) GetAccountId() string {
@@ -2903,7 +3033,7 @@ type GetGroupResponse struct {
 
 func (x *GetGroupResponse) Reset() {
 	*x = GetGroupResponse{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[37]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2915,7 +3045,7 @@ func (x *GetGroupResponse) String() string {
 func (*GetGroupResponse) ProtoMessage() {}
 
 func (x *GetGroupResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[37]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2928,7 +3058,7 @@ func (x *GetGroupResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGroupResponse.ProtoReflect.Descriptor instead.
 func (*GetGroupResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{37}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *GetGroupResponse) GetGroup() *Group {
@@ -2956,7 +3086,7 @@ type CreateGroupRequest struct {
 
 func (x *CreateGroupRequest) Reset() {
 	*x = CreateGroupRequest{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[38]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2968,7 +3098,7 @@ func (x *CreateGroupRequest) String() string {
 func (*CreateGroupRequest) ProtoMessage() {}
 
 func (x *CreateGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[38]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2981,7 +3111,7 @@ func (x *CreateGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateGroupRequest.ProtoReflect.Descriptor instead.
 func (*CreateGroupRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{38}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *CreateGroupRequest) GetAccountId() string {
@@ -3071,7 +3201,7 @@ type SetIdentityLabelsRequest struct {
 
 func (x *SetIdentityLabelsRequest) Reset() {
 	*x = SetIdentityLabelsRequest{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[39]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3083,7 +3213,7 @@ func (x *SetIdentityLabelsRequest) String() string {
 func (*SetIdentityLabelsRequest) ProtoMessage() {}
 
 func (x *SetIdentityLabelsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[39]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3096,7 +3226,7 @@ func (x *SetIdentityLabelsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetIdentityLabelsRequest.ProtoReflect.Descriptor instead.
 func (*SetIdentityLabelsRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{39}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *SetIdentityLabelsRequest) GetAccountId() string {
@@ -3158,7 +3288,7 @@ type SetIdentityLabelsResponse struct {
 
 func (x *SetIdentityLabelsResponse) Reset() {
 	*x = SetIdentityLabelsResponse{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[40]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3170,7 +3300,7 @@ func (x *SetIdentityLabelsResponse) String() string {
 func (*SetIdentityLabelsResponse) ProtoMessage() {}
 
 func (x *SetIdentityLabelsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[40]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3183,7 +3313,7 @@ func (x *SetIdentityLabelsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetIdentityLabelsResponse.ProtoReflect.Descriptor instead.
 func (*SetIdentityLabelsResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{40}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *SetIdentityLabelsResponse) GetIdentity() *Identity {
@@ -3219,7 +3349,7 @@ type SetIdentityTagsRequest struct {
 
 func (x *SetIdentityTagsRequest) Reset() {
 	*x = SetIdentityTagsRequest{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[41]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3231,7 +3361,7 @@ func (x *SetIdentityTagsRequest) String() string {
 func (*SetIdentityTagsRequest) ProtoMessage() {}
 
 func (x *SetIdentityTagsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[41]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3244,7 +3374,7 @@ func (x *SetIdentityTagsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetIdentityTagsRequest.ProtoReflect.Descriptor instead.
 func (*SetIdentityTagsRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{41}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *SetIdentityTagsRequest) GetAccountId() string {
@@ -3306,7 +3436,7 @@ type SetIdentityTagsResponse struct {
 
 func (x *SetIdentityTagsResponse) Reset() {
 	*x = SetIdentityTagsResponse{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[42]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3318,7 +3448,7 @@ func (x *SetIdentityTagsResponse) String() string {
 func (*SetIdentityTagsResponse) ProtoMessage() {}
 
 func (x *SetIdentityTagsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[42]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3331,7 +3461,7 @@ func (x *SetIdentityTagsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetIdentityTagsResponse.ProtoReflect.Descriptor instead.
 func (*SetIdentityTagsResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{42}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *SetIdentityTagsResponse) GetIdentity() *Identity {
@@ -3358,7 +3488,7 @@ type CreateGroupResponse struct {
 
 func (x *CreateGroupResponse) Reset() {
 	*x = CreateGroupResponse{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[43]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3370,7 +3500,7 @@ func (x *CreateGroupResponse) String() string {
 func (*CreateGroupResponse) ProtoMessage() {}
 
 func (x *CreateGroupResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[43]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3383,7 +3513,7 @@ func (x *CreateGroupResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateGroupResponse.ProtoReflect.Descriptor instead.
 func (*CreateGroupResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{43}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *CreateGroupResponse) GetGroup() *Group {
@@ -3415,7 +3545,7 @@ type AddGroupMembersRequest struct {
 
 func (x *AddGroupMembersRequest) Reset() {
 	*x = AddGroupMembersRequest{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[44]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3427,7 +3557,7 @@ func (x *AddGroupMembersRequest) String() string {
 func (*AddGroupMembersRequest) ProtoMessage() {}
 
 func (x *AddGroupMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[44]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3440,7 +3570,7 @@ func (x *AddGroupMembersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddGroupMembersRequest.ProtoReflect.Descriptor instead.
 func (*AddGroupMembersRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{44}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *AddGroupMembersRequest) GetAccountId() string {
@@ -3502,7 +3632,7 @@ type AddGroupMembersResponse struct {
 
 func (x *AddGroupMembersResponse) Reset() {
 	*x = AddGroupMembersResponse{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[45]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3514,7 +3644,7 @@ func (x *AddGroupMembersResponse) String() string {
 func (*AddGroupMembersResponse) ProtoMessage() {}
 
 func (x *AddGroupMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[45]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3527,7 +3657,7 @@ func (x *AddGroupMembersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddGroupMembersResponse.ProtoReflect.Descriptor instead.
 func (*AddGroupMembersResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{45}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *AddGroupMembersResponse) GetGroup() *Group {
@@ -3559,7 +3689,7 @@ type RemoveGroupMembersRequest struct {
 
 func (x *RemoveGroupMembersRequest) Reset() {
 	*x = RemoveGroupMembersRequest{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[46]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3571,7 +3701,7 @@ func (x *RemoveGroupMembersRequest) String() string {
 func (*RemoveGroupMembersRequest) ProtoMessage() {}
 
 func (x *RemoveGroupMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[46]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3584,7 +3714,7 @@ func (x *RemoveGroupMembersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveGroupMembersRequest.ProtoReflect.Descriptor instead.
 func (*RemoveGroupMembersRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{46}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *RemoveGroupMembersRequest) GetAccountId() string {
@@ -3646,7 +3776,7 @@ type RemoveGroupMembersResponse struct {
 
 func (x *RemoveGroupMembersResponse) Reset() {
 	*x = RemoveGroupMembersResponse{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[47]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3658,7 +3788,7 @@ func (x *RemoveGroupMembersResponse) String() string {
 func (*RemoveGroupMembersResponse) ProtoMessage() {}
 
 func (x *RemoveGroupMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[47]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3671,7 +3801,7 @@ func (x *RemoveGroupMembersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveGroupMembersResponse.ProtoReflect.Descriptor instead.
 func (*RemoveGroupMembersResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{47}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *RemoveGroupMembersResponse) GetGroup() *Group {
@@ -3702,7 +3832,7 @@ type DeleteGroupRequest struct {
 
 func (x *DeleteGroupRequest) Reset() {
 	*x = DeleteGroupRequest{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[48]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3714,7 +3844,7 @@ func (x *DeleteGroupRequest) String() string {
 func (*DeleteGroupRequest) ProtoMessage() {}
 
 func (x *DeleteGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[48]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3727,7 +3857,7 @@ func (x *DeleteGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteGroupRequest.ProtoReflect.Descriptor instead.
 func (*DeleteGroupRequest) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{48}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *DeleteGroupRequest) GetAccountId() string {
@@ -3783,7 +3913,7 @@ type DeleteGroupResponse struct {
 
 func (x *DeleteGroupResponse) Reset() {
 	*x = DeleteGroupResponse{}
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[49]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3795,7 +3925,7 @@ func (x *DeleteGroupResponse) String() string {
 func (*DeleteGroupResponse) ProtoMessage() {}
 
 func (x *DeleteGroupResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_identities_v1_identities_proto_msgTypes[49]
+	mi := &file_n0x_identities_v1_identities_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3808,7 +3938,7 @@ func (x *DeleteGroupResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteGroupResponse.ProtoReflect.Descriptor instead.
 func (*DeleteGroupResponse) Descriptor() ([]byte, []int) {
-	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{49}
+	return file_n0x_identities_v1_identities_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *DeleteGroupResponse) GetGroup() *Group {
@@ -4015,6 +4145,18 @@ const file_n0x_identities_v1_identities_proto_rawDesc = "" +
 	"request_id\x18\x05 \x01(\tR\trequestId\x12\x16\n" +
 	"\x06reason\x18\x06 \x01(\tR\x06reason\"l\n" +
 	" RenewIdentityCredentialsResponse\x12H\n" +
+	"\vcredentials\x18\x01 \x01(\v2&.n0x.identities.v1.IdentityCredentialsR\vcredentials\"\xfb\x01\n" +
+	"\x1eRenewServiceAccountSVIDRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1b\n" +
+	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12\x1f\n" +
+	"\videntity_id\x18\x03 \x01(\tR\n" +
+	"identityId\x12E\n" +
+	"\x1fcertificate_signing_request_pem\x18\x04 \x01(\tR\x1ccertificateSigningRequestPem\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x05 \x01(\tR\trequestId\x12\x16\n" +
+	"\x06reason\x18\x06 \x01(\tR\x06reason\"k\n" +
+	"\x1fRenewServiceAccountSVIDResponse\x12H\n" +
 	"\vcredentials\x18\x01 \x01(\v2&.n0x.identities.v1.IdentityCredentialsR\vcredentials\"\xb3\x01\n" +
 	"\x1dReissueBootstrapSecretRequest\x12\x1d\n" +
 	"\n" +
@@ -4232,7 +4374,7 @@ const file_n0x_identities_v1_identities_proto_rawDesc = "" +
 	"\x15IDENTITY_STATE_ACTIVE\x10\x01\x12\x1a\n" +
 	"\x16IDENTITY_STATE_EXPIRED\x10\x02\x12\x1e\n" +
 	"\x1aIDENTITY_STATE_QUARANTINED\x10\x03\x12\x1e\n" +
-	"\x1aIDENTITY_STATE_DEACTIVATED\x10\x042\xe7\x1c\n" +
+	"\x1aIDENTITY_STATE_DEACTIVATED\x10\x042\xf2\x1d\n" +
 	"\x11IdentitiesService\x12\xe1\x01\n" +
 	"\x0eListIdentities\x12(.n0x.identities.v1.ListIdentitiesRequest\x1a).n0x.identities.v1.ListIdentitiesResponse\"z\xb2\xe1\x18v\b\x01\x12\biam.read\x1ahList the people, nodes, service accounts and groups of the tenant, optionally filtered by type or state.\x12\xd2\x01\n" +
 	"\vGetIdentity\x12%.n0x.identities.v1.GetIdentityRequest\x1a&.n0x.identities.v1.GetIdentityResponse\"t\xb2\xe1\x18p\b\x01\x12\biam.read\x1abGet the details of one identity: a person, node or service account, with its state and expiration.\x12\xa3\x01\n" +
@@ -4240,7 +4382,8 @@ const file_n0x_identities_v1_identities_proto_rawDesc = "" +
 	"\x14CreateServiceAccount\x12..n0x.identities.v1.CreateServiceAccountRequest\x1a/.n0x.identities.v1.CreateServiceAccountResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tiam.write\x12\x8d\x01\n" +
 	"\x14CreateNodeEnrollment\x12..n0x.identities.v1.CreateNodeEnrollmentRequest\x1a/.n0x.identities.v1.CreateNodeEnrollmentResponse\"\x14\xb2\xe1\x18\x10\b\x04\x12\fnodes.enroll\x12\x88\x01\n" +
 	"\x17ExchangeBootstrapSecret\x121.n0x.identities.v1.ExchangeBootstrapSecretRequest\x1a2.n0x.identities.v1.ExchangeBootstrapSecretResponse\"\x06\xb2\xe1\x18\x02\b\x05\x12\x8b\x01\n" +
-	"\x18RenewIdentityCredentials\x122.n0x.identities.v1.RenewIdentityCredentialsRequest\x1a3.n0x.identities.v1.RenewIdentityCredentialsResponse\"\x06\xb2\xe1\x18\x02\b\x05\x12\x90\x01\n" +
+	"\x18RenewIdentityCredentials\x122.n0x.identities.v1.RenewIdentityCredentialsRequest\x1a3.n0x.identities.v1.RenewIdentityCredentialsResponse\"\x06\xb2\xe1\x18\x02\b\x05\x12\x88\x01\n" +
+	"\x17RenewServiceAccountSVID\x121.n0x.identities.v1.RenewServiceAccountSVIDRequest\x1a2.n0x.identities.v1.RenewServiceAccountSVIDResponse\"\x06\xb2\xe1\x18\x02\b\x05\x12\x90\x01\n" +
 	"\x16ReissueBootstrapSecret\x120.n0x.identities.v1.ReissueBootstrapSecretRequest\x1a1.n0x.identities.v1.ReissueBootstrapSecretResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tiam.write\x12\xc9\x01\n" +
 	"\x0eUpdateIdentity\x12(.n0x.identities.v1.UpdateIdentityRequest\x1a).n0x.identities.v1.UpdateIdentityResponse\"b\xb2\xe1\x18^\b\x02\x12\tiam.write\x1aMChange the name, description, responsible owner or expiration of an identity. \x02\x12\xbf\x01\n" +
 	"\x11SetIdentityLabels\x12+.n0x.identities.v1.SetIdentityLabelsRequest\x1a,.n0x.identities.v1.SetIdentityLabelsResponse\"O\xb2\xe1\x18K\b\x02\x12\tiam.write\x1a:Replace the organizational labels of an identity or group. \x02\x12\xca\x01\n" +
@@ -4270,7 +4413,7 @@ func file_n0x_identities_v1_identities_proto_rawDescGZIP() []byte {
 }
 
 var file_n0x_identities_v1_identities_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_n0x_identities_v1_identities_proto_msgTypes = make([]protoimpl.MessageInfo, 56)
+var file_n0x_identities_v1_identities_proto_msgTypes = make([]protoimpl.MessageInfo, 58)
 var file_n0x_identities_v1_identities_proto_goTypes = []any{
 	(IdentityType)(0),                         // 0: n0x.identities.v1.IdentityType
 	(IdentityState)(0),                        // 1: n0x.identities.v1.IdentityState
@@ -4296,142 +4439,147 @@ var file_n0x_identities_v1_identities_proto_goTypes = []any{
 	(*ExchangeBootstrapSecretResponse)(nil),   // 21: n0x.identities.v1.ExchangeBootstrapSecretResponse
 	(*RenewIdentityCredentialsRequest)(nil),   // 22: n0x.identities.v1.RenewIdentityCredentialsRequest
 	(*RenewIdentityCredentialsResponse)(nil),  // 23: n0x.identities.v1.RenewIdentityCredentialsResponse
-	(*ReissueBootstrapSecretRequest)(nil),     // 24: n0x.identities.v1.ReissueBootstrapSecretRequest
-	(*ReissueBootstrapSecretResponse)(nil),    // 25: n0x.identities.v1.ReissueBootstrapSecretResponse
-	(*UpdateIdentityRequest)(nil),             // 26: n0x.identities.v1.UpdateIdentityRequest
-	(*UpdateIdentityResponse)(nil),            // 27: n0x.identities.v1.UpdateIdentityResponse
-	(*SetIdentityProtectionRequest)(nil),      // 28: n0x.identities.v1.SetIdentityProtectionRequest
-	(*SetIdentityProtectionResponse)(nil),     // 29: n0x.identities.v1.SetIdentityProtectionResponse
-	(*QuarantineIdentityRequest)(nil),         // 30: n0x.identities.v1.QuarantineIdentityRequest
-	(*QuarantineIdentityResponse)(nil),        // 31: n0x.identities.v1.QuarantineIdentityResponse
-	(*ReleaseIdentityQuarantineRequest)(nil),  // 32: n0x.identities.v1.ReleaseIdentityQuarantineRequest
-	(*ReleaseIdentityQuarantineResponse)(nil), // 33: n0x.identities.v1.ReleaseIdentityQuarantineResponse
-	(*DeactivateIdentityRequest)(nil),         // 34: n0x.identities.v1.DeactivateIdentityRequest
-	(*DeactivateIdentityResponse)(nil),        // 35: n0x.identities.v1.DeactivateIdentityResponse
-	(*ListGroupsRequest)(nil),                 // 36: n0x.identities.v1.ListGroupsRequest
-	(*ListGroupsResponse)(nil),                // 37: n0x.identities.v1.ListGroupsResponse
-	(*GetGroupRequest)(nil),                   // 38: n0x.identities.v1.GetGroupRequest
-	(*GetGroupResponse)(nil),                  // 39: n0x.identities.v1.GetGroupResponse
-	(*CreateGroupRequest)(nil),                // 40: n0x.identities.v1.CreateGroupRequest
-	(*SetIdentityLabelsRequest)(nil),          // 41: n0x.identities.v1.SetIdentityLabelsRequest
-	(*SetIdentityLabelsResponse)(nil),         // 42: n0x.identities.v1.SetIdentityLabelsResponse
-	(*SetIdentityTagsRequest)(nil),            // 43: n0x.identities.v1.SetIdentityTagsRequest
-	(*SetIdentityTagsResponse)(nil),           // 44: n0x.identities.v1.SetIdentityTagsResponse
-	(*CreateGroupResponse)(nil),               // 45: n0x.identities.v1.CreateGroupResponse
-	(*AddGroupMembersRequest)(nil),            // 46: n0x.identities.v1.AddGroupMembersRequest
-	(*AddGroupMembersResponse)(nil),           // 47: n0x.identities.v1.AddGroupMembersResponse
-	(*RemoveGroupMembersRequest)(nil),         // 48: n0x.identities.v1.RemoveGroupMembersRequest
-	(*RemoveGroupMembersResponse)(nil),        // 49: n0x.identities.v1.RemoveGroupMembersResponse
-	(*DeleteGroupRequest)(nil),                // 50: n0x.identities.v1.DeleteGroupRequest
-	(*DeleteGroupResponse)(nil),               // 51: n0x.identities.v1.DeleteGroupResponse
-	nil,                                       // 52: n0x.identities.v1.Identity.LabelsEntry
-	nil,                                       // 53: n0x.identities.v1.CreatePersonRequest.LabelsEntry
-	nil,                                       // 54: n0x.identities.v1.CreateServiceAccountRequest.LabelsEntry
-	nil,                                       // 55: n0x.identities.v1.CreateNodeEnrollmentRequest.LabelsEntry
-	nil,                                       // 56: n0x.identities.v1.CreateGroupRequest.LabelsEntry
-	nil,                                       // 57: n0x.identities.v1.SetIdentityLabelsRequest.LabelsEntry
-	(*timestamppb.Timestamp)(nil),             // 58: google.protobuf.Timestamp
-	(*durationpb.Duration)(nil),               // 59: google.protobuf.Duration
+	(*RenewServiceAccountSVIDRequest)(nil),    // 24: n0x.identities.v1.RenewServiceAccountSVIDRequest
+	(*RenewServiceAccountSVIDResponse)(nil),   // 25: n0x.identities.v1.RenewServiceAccountSVIDResponse
+	(*ReissueBootstrapSecretRequest)(nil),     // 26: n0x.identities.v1.ReissueBootstrapSecretRequest
+	(*ReissueBootstrapSecretResponse)(nil),    // 27: n0x.identities.v1.ReissueBootstrapSecretResponse
+	(*UpdateIdentityRequest)(nil),             // 28: n0x.identities.v1.UpdateIdentityRequest
+	(*UpdateIdentityResponse)(nil),            // 29: n0x.identities.v1.UpdateIdentityResponse
+	(*SetIdentityProtectionRequest)(nil),      // 30: n0x.identities.v1.SetIdentityProtectionRequest
+	(*SetIdentityProtectionResponse)(nil),     // 31: n0x.identities.v1.SetIdentityProtectionResponse
+	(*QuarantineIdentityRequest)(nil),         // 32: n0x.identities.v1.QuarantineIdentityRequest
+	(*QuarantineIdentityResponse)(nil),        // 33: n0x.identities.v1.QuarantineIdentityResponse
+	(*ReleaseIdentityQuarantineRequest)(nil),  // 34: n0x.identities.v1.ReleaseIdentityQuarantineRequest
+	(*ReleaseIdentityQuarantineResponse)(nil), // 35: n0x.identities.v1.ReleaseIdentityQuarantineResponse
+	(*DeactivateIdentityRequest)(nil),         // 36: n0x.identities.v1.DeactivateIdentityRequest
+	(*DeactivateIdentityResponse)(nil),        // 37: n0x.identities.v1.DeactivateIdentityResponse
+	(*ListGroupsRequest)(nil),                 // 38: n0x.identities.v1.ListGroupsRequest
+	(*ListGroupsResponse)(nil),                // 39: n0x.identities.v1.ListGroupsResponse
+	(*GetGroupRequest)(nil),                   // 40: n0x.identities.v1.GetGroupRequest
+	(*GetGroupResponse)(nil),                  // 41: n0x.identities.v1.GetGroupResponse
+	(*CreateGroupRequest)(nil),                // 42: n0x.identities.v1.CreateGroupRequest
+	(*SetIdentityLabelsRequest)(nil),          // 43: n0x.identities.v1.SetIdentityLabelsRequest
+	(*SetIdentityLabelsResponse)(nil),         // 44: n0x.identities.v1.SetIdentityLabelsResponse
+	(*SetIdentityTagsRequest)(nil),            // 45: n0x.identities.v1.SetIdentityTagsRequest
+	(*SetIdentityTagsResponse)(nil),           // 46: n0x.identities.v1.SetIdentityTagsResponse
+	(*CreateGroupResponse)(nil),               // 47: n0x.identities.v1.CreateGroupResponse
+	(*AddGroupMembersRequest)(nil),            // 48: n0x.identities.v1.AddGroupMembersRequest
+	(*AddGroupMembersResponse)(nil),           // 49: n0x.identities.v1.AddGroupMembersResponse
+	(*RemoveGroupMembersRequest)(nil),         // 50: n0x.identities.v1.RemoveGroupMembersRequest
+	(*RemoveGroupMembersResponse)(nil),        // 51: n0x.identities.v1.RemoveGroupMembersResponse
+	(*DeleteGroupRequest)(nil),                // 52: n0x.identities.v1.DeleteGroupRequest
+	(*DeleteGroupResponse)(nil),               // 53: n0x.identities.v1.DeleteGroupResponse
+	nil,                                       // 54: n0x.identities.v1.Identity.LabelsEntry
+	nil,                                       // 55: n0x.identities.v1.CreatePersonRequest.LabelsEntry
+	nil,                                       // 56: n0x.identities.v1.CreateServiceAccountRequest.LabelsEntry
+	nil,                                       // 57: n0x.identities.v1.CreateNodeEnrollmentRequest.LabelsEntry
+	nil,                                       // 58: n0x.identities.v1.CreateGroupRequest.LabelsEntry
+	nil,                                       // 59: n0x.identities.v1.SetIdentityLabelsRequest.LabelsEntry
+	(*timestamppb.Timestamp)(nil),             // 60: google.protobuf.Timestamp
+	(*durationpb.Duration)(nil),               // 61: google.protobuf.Duration
 }
 var file_n0x_identities_v1_identities_proto_depIdxs = []int32{
-	58, // 0: n0x.identities.v1.IdentityQuarantine.quarantined_at:type_name -> google.protobuf.Timestamp
-	58, // 1: n0x.identities.v1.ServiceAccountDetails.expires_at:type_name -> google.protobuf.Timestamp
-	59, // 2: n0x.identities.v1.ServiceAccountDetails.expiration_notice:type_name -> google.protobuf.Duration
-	58, // 3: n0x.identities.v1.ServiceAccountDetails.expiration_warning_at:type_name -> google.protobuf.Timestamp
+	60, // 0: n0x.identities.v1.IdentityQuarantine.quarantined_at:type_name -> google.protobuf.Timestamp
+	60, // 1: n0x.identities.v1.ServiceAccountDetails.expires_at:type_name -> google.protobuf.Timestamp
+	61, // 2: n0x.identities.v1.ServiceAccountDetails.expiration_notice:type_name -> google.protobuf.Duration
+	60, // 3: n0x.identities.v1.ServiceAccountDetails.expiration_warning_at:type_name -> google.protobuf.Timestamp
 	0,  // 4: n0x.identities.v1.Identity.type:type_name -> n0x.identities.v1.IdentityType
 	1,  // 5: n0x.identities.v1.Identity.state:type_name -> n0x.identities.v1.IdentityState
 	2,  // 6: n0x.identities.v1.Identity.protection:type_name -> n0x.identities.v1.IdentityProtection
 	3,  // 7: n0x.identities.v1.Identity.quarantine:type_name -> n0x.identities.v1.IdentityQuarantine
-	58, // 8: n0x.identities.v1.Identity.created_at:type_name -> google.protobuf.Timestamp
+	60, // 8: n0x.identities.v1.Identity.created_at:type_name -> google.protobuf.Timestamp
 	4,  // 9: n0x.identities.v1.Identity.person:type_name -> n0x.identities.v1.PersonDetails
 	5,  // 10: n0x.identities.v1.Identity.node:type_name -> n0x.identities.v1.NodeDetails
 	6,  // 11: n0x.identities.v1.Identity.service_account:type_name -> n0x.identities.v1.ServiceAccountDetails
-	52, // 12: n0x.identities.v1.Identity.labels:type_name -> n0x.identities.v1.Identity.LabelsEntry
+	54, // 12: n0x.identities.v1.Identity.labels:type_name -> n0x.identities.v1.Identity.LabelsEntry
 	7,  // 13: n0x.identities.v1.Group.identity:type_name -> n0x.identities.v1.Identity
-	58, // 14: n0x.identities.v1.IdentityCredentials.expires_at:type_name -> google.protobuf.Timestamp
-	58, // 15: n0x.identities.v1.IdentityCredentials.renew_after:type_name -> google.protobuf.Timestamp
+	60, // 14: n0x.identities.v1.IdentityCredentials.expires_at:type_name -> google.protobuf.Timestamp
+	60, // 15: n0x.identities.v1.IdentityCredentials.renew_after:type_name -> google.protobuf.Timestamp
 	0,  // 16: n0x.identities.v1.ListIdentitiesRequest.type:type_name -> n0x.identities.v1.IdentityType
 	1,  // 17: n0x.identities.v1.ListIdentitiesRequest.state:type_name -> n0x.identities.v1.IdentityState
 	7,  // 18: n0x.identities.v1.ListIdentitiesResponse.identities:type_name -> n0x.identities.v1.Identity
 	7,  // 19: n0x.identities.v1.GetIdentityResponse.identity:type_name -> n0x.identities.v1.Identity
-	53, // 20: n0x.identities.v1.CreatePersonRequest.labels:type_name -> n0x.identities.v1.CreatePersonRequest.LabelsEntry
+	55, // 20: n0x.identities.v1.CreatePersonRequest.labels:type_name -> n0x.identities.v1.CreatePersonRequest.LabelsEntry
 	7,  // 21: n0x.identities.v1.CreatePersonResponse.identity:type_name -> n0x.identities.v1.Identity
-	58, // 22: n0x.identities.v1.CreateServiceAccountRequest.expires_at:type_name -> google.protobuf.Timestamp
-	59, // 23: n0x.identities.v1.CreateServiceAccountRequest.expiration_notice:type_name -> google.protobuf.Duration
-	54, // 24: n0x.identities.v1.CreateServiceAccountRequest.labels:type_name -> n0x.identities.v1.CreateServiceAccountRequest.LabelsEntry
+	60, // 22: n0x.identities.v1.CreateServiceAccountRequest.expires_at:type_name -> google.protobuf.Timestamp
+	61, // 23: n0x.identities.v1.CreateServiceAccountRequest.expiration_notice:type_name -> google.protobuf.Duration
+	56, // 24: n0x.identities.v1.CreateServiceAccountRequest.labels:type_name -> n0x.identities.v1.CreateServiceAccountRequest.LabelsEntry
 	7,  // 25: n0x.identities.v1.CreateServiceAccountResponse.identity:type_name -> n0x.identities.v1.Identity
-	58, // 26: n0x.identities.v1.CreateServiceAccountResponse.bootstrap_secret_expires_at:type_name -> google.protobuf.Timestamp
-	55, // 27: n0x.identities.v1.CreateNodeEnrollmentRequest.labels:type_name -> n0x.identities.v1.CreateNodeEnrollmentRequest.LabelsEntry
+	60, // 26: n0x.identities.v1.CreateServiceAccountResponse.bootstrap_secret_expires_at:type_name -> google.protobuf.Timestamp
+	57, // 27: n0x.identities.v1.CreateNodeEnrollmentRequest.labels:type_name -> n0x.identities.v1.CreateNodeEnrollmentRequest.LabelsEntry
 	7,  // 28: n0x.identities.v1.CreateNodeEnrollmentResponse.identity:type_name -> n0x.identities.v1.Identity
-	58, // 29: n0x.identities.v1.CreateNodeEnrollmentResponse.bootstrap_secret_expires_at:type_name -> google.protobuf.Timestamp
+	60, // 29: n0x.identities.v1.CreateNodeEnrollmentResponse.bootstrap_secret_expires_at:type_name -> google.protobuf.Timestamp
 	9,  // 30: n0x.identities.v1.ExchangeBootstrapSecretResponse.credentials:type_name -> n0x.identities.v1.IdentityCredentials
 	9,  // 31: n0x.identities.v1.RenewIdentityCredentialsResponse.credentials:type_name -> n0x.identities.v1.IdentityCredentials
-	58, // 32: n0x.identities.v1.ReissueBootstrapSecretResponse.bootstrap_secret_expires_at:type_name -> google.protobuf.Timestamp
-	58, // 33: n0x.identities.v1.UpdateIdentityRequest.expires_at:type_name -> google.protobuf.Timestamp
-	59, // 34: n0x.identities.v1.UpdateIdentityRequest.expiration_notice:type_name -> google.protobuf.Duration
-	7,  // 35: n0x.identities.v1.UpdateIdentityResponse.identity:type_name -> n0x.identities.v1.Identity
-	2,  // 36: n0x.identities.v1.SetIdentityProtectionRequest.protection:type_name -> n0x.identities.v1.IdentityProtection
-	7,  // 37: n0x.identities.v1.SetIdentityProtectionResponse.identity:type_name -> n0x.identities.v1.Identity
-	7,  // 38: n0x.identities.v1.QuarantineIdentityResponse.identity:type_name -> n0x.identities.v1.Identity
-	7,  // 39: n0x.identities.v1.ReleaseIdentityQuarantineResponse.identity:type_name -> n0x.identities.v1.Identity
-	7,  // 40: n0x.identities.v1.DeactivateIdentityResponse.identity:type_name -> n0x.identities.v1.Identity
-	8,  // 41: n0x.identities.v1.ListGroupsResponse.groups:type_name -> n0x.identities.v1.Group
-	8,  // 42: n0x.identities.v1.GetGroupResponse.group:type_name -> n0x.identities.v1.Group
-	56, // 43: n0x.identities.v1.CreateGroupRequest.labels:type_name -> n0x.identities.v1.CreateGroupRequest.LabelsEntry
-	57, // 44: n0x.identities.v1.SetIdentityLabelsRequest.labels:type_name -> n0x.identities.v1.SetIdentityLabelsRequest.LabelsEntry
-	7,  // 45: n0x.identities.v1.SetIdentityLabelsResponse.identity:type_name -> n0x.identities.v1.Identity
-	7,  // 46: n0x.identities.v1.SetIdentityTagsResponse.identity:type_name -> n0x.identities.v1.Identity
-	8,  // 47: n0x.identities.v1.CreateGroupResponse.group:type_name -> n0x.identities.v1.Group
-	8,  // 48: n0x.identities.v1.AddGroupMembersResponse.group:type_name -> n0x.identities.v1.Group
-	8,  // 49: n0x.identities.v1.RemoveGroupMembersResponse.group:type_name -> n0x.identities.v1.Group
-	8,  // 50: n0x.identities.v1.DeleteGroupResponse.group:type_name -> n0x.identities.v1.Group
-	10, // 51: n0x.identities.v1.IdentitiesService.ListIdentities:input_type -> n0x.identities.v1.ListIdentitiesRequest
-	12, // 52: n0x.identities.v1.IdentitiesService.GetIdentity:input_type -> n0x.identities.v1.GetIdentityRequest
-	14, // 53: n0x.identities.v1.IdentitiesService.CreatePerson:input_type -> n0x.identities.v1.CreatePersonRequest
-	16, // 54: n0x.identities.v1.IdentitiesService.CreateServiceAccount:input_type -> n0x.identities.v1.CreateServiceAccountRequest
-	18, // 55: n0x.identities.v1.IdentitiesService.CreateNodeEnrollment:input_type -> n0x.identities.v1.CreateNodeEnrollmentRequest
-	20, // 56: n0x.identities.v1.IdentitiesService.ExchangeBootstrapSecret:input_type -> n0x.identities.v1.ExchangeBootstrapSecretRequest
-	22, // 57: n0x.identities.v1.IdentitiesService.RenewIdentityCredentials:input_type -> n0x.identities.v1.RenewIdentityCredentialsRequest
-	24, // 58: n0x.identities.v1.IdentitiesService.ReissueBootstrapSecret:input_type -> n0x.identities.v1.ReissueBootstrapSecretRequest
-	26, // 59: n0x.identities.v1.IdentitiesService.UpdateIdentity:input_type -> n0x.identities.v1.UpdateIdentityRequest
-	41, // 60: n0x.identities.v1.IdentitiesService.SetIdentityLabels:input_type -> n0x.identities.v1.SetIdentityLabelsRequest
-	43, // 61: n0x.identities.v1.IdentitiesService.SetIdentityTags:input_type -> n0x.identities.v1.SetIdentityTagsRequest
-	28, // 62: n0x.identities.v1.IdentitiesService.SetIdentityProtection:input_type -> n0x.identities.v1.SetIdentityProtectionRequest
-	30, // 63: n0x.identities.v1.IdentitiesService.QuarantineIdentity:input_type -> n0x.identities.v1.QuarantineIdentityRequest
-	32, // 64: n0x.identities.v1.IdentitiesService.ReleaseIdentityQuarantine:input_type -> n0x.identities.v1.ReleaseIdentityQuarantineRequest
-	34, // 65: n0x.identities.v1.IdentitiesService.DeactivateIdentity:input_type -> n0x.identities.v1.DeactivateIdentityRequest
-	36, // 66: n0x.identities.v1.IdentitiesService.ListGroups:input_type -> n0x.identities.v1.ListGroupsRequest
-	38, // 67: n0x.identities.v1.IdentitiesService.GetGroup:input_type -> n0x.identities.v1.GetGroupRequest
-	40, // 68: n0x.identities.v1.IdentitiesService.CreateGroup:input_type -> n0x.identities.v1.CreateGroupRequest
-	46, // 69: n0x.identities.v1.IdentitiesService.AddGroupMembers:input_type -> n0x.identities.v1.AddGroupMembersRequest
-	48, // 70: n0x.identities.v1.IdentitiesService.RemoveGroupMembers:input_type -> n0x.identities.v1.RemoveGroupMembersRequest
-	50, // 71: n0x.identities.v1.IdentitiesService.DeleteGroup:input_type -> n0x.identities.v1.DeleteGroupRequest
-	11, // 72: n0x.identities.v1.IdentitiesService.ListIdentities:output_type -> n0x.identities.v1.ListIdentitiesResponse
-	13, // 73: n0x.identities.v1.IdentitiesService.GetIdentity:output_type -> n0x.identities.v1.GetIdentityResponse
-	15, // 74: n0x.identities.v1.IdentitiesService.CreatePerson:output_type -> n0x.identities.v1.CreatePersonResponse
-	17, // 75: n0x.identities.v1.IdentitiesService.CreateServiceAccount:output_type -> n0x.identities.v1.CreateServiceAccountResponse
-	19, // 76: n0x.identities.v1.IdentitiesService.CreateNodeEnrollment:output_type -> n0x.identities.v1.CreateNodeEnrollmentResponse
-	21, // 77: n0x.identities.v1.IdentitiesService.ExchangeBootstrapSecret:output_type -> n0x.identities.v1.ExchangeBootstrapSecretResponse
-	23, // 78: n0x.identities.v1.IdentitiesService.RenewIdentityCredentials:output_type -> n0x.identities.v1.RenewIdentityCredentialsResponse
-	25, // 79: n0x.identities.v1.IdentitiesService.ReissueBootstrapSecret:output_type -> n0x.identities.v1.ReissueBootstrapSecretResponse
-	27, // 80: n0x.identities.v1.IdentitiesService.UpdateIdentity:output_type -> n0x.identities.v1.UpdateIdentityResponse
-	42, // 81: n0x.identities.v1.IdentitiesService.SetIdentityLabels:output_type -> n0x.identities.v1.SetIdentityLabelsResponse
-	44, // 82: n0x.identities.v1.IdentitiesService.SetIdentityTags:output_type -> n0x.identities.v1.SetIdentityTagsResponse
-	29, // 83: n0x.identities.v1.IdentitiesService.SetIdentityProtection:output_type -> n0x.identities.v1.SetIdentityProtectionResponse
-	31, // 84: n0x.identities.v1.IdentitiesService.QuarantineIdentity:output_type -> n0x.identities.v1.QuarantineIdentityResponse
-	33, // 85: n0x.identities.v1.IdentitiesService.ReleaseIdentityQuarantine:output_type -> n0x.identities.v1.ReleaseIdentityQuarantineResponse
-	35, // 86: n0x.identities.v1.IdentitiesService.DeactivateIdentity:output_type -> n0x.identities.v1.DeactivateIdentityResponse
-	37, // 87: n0x.identities.v1.IdentitiesService.ListGroups:output_type -> n0x.identities.v1.ListGroupsResponse
-	39, // 88: n0x.identities.v1.IdentitiesService.GetGroup:output_type -> n0x.identities.v1.GetGroupResponse
-	45, // 89: n0x.identities.v1.IdentitiesService.CreateGroup:output_type -> n0x.identities.v1.CreateGroupResponse
-	47, // 90: n0x.identities.v1.IdentitiesService.AddGroupMembers:output_type -> n0x.identities.v1.AddGroupMembersResponse
-	49, // 91: n0x.identities.v1.IdentitiesService.RemoveGroupMembers:output_type -> n0x.identities.v1.RemoveGroupMembersResponse
-	51, // 92: n0x.identities.v1.IdentitiesService.DeleteGroup:output_type -> n0x.identities.v1.DeleteGroupResponse
-	72, // [72:93] is the sub-list for method output_type
-	51, // [51:72] is the sub-list for method input_type
-	51, // [51:51] is the sub-list for extension type_name
-	51, // [51:51] is the sub-list for extension extendee
-	0,  // [0:51] is the sub-list for field type_name
+	9,  // 32: n0x.identities.v1.RenewServiceAccountSVIDResponse.credentials:type_name -> n0x.identities.v1.IdentityCredentials
+	60, // 33: n0x.identities.v1.ReissueBootstrapSecretResponse.bootstrap_secret_expires_at:type_name -> google.protobuf.Timestamp
+	60, // 34: n0x.identities.v1.UpdateIdentityRequest.expires_at:type_name -> google.protobuf.Timestamp
+	61, // 35: n0x.identities.v1.UpdateIdentityRequest.expiration_notice:type_name -> google.protobuf.Duration
+	7,  // 36: n0x.identities.v1.UpdateIdentityResponse.identity:type_name -> n0x.identities.v1.Identity
+	2,  // 37: n0x.identities.v1.SetIdentityProtectionRequest.protection:type_name -> n0x.identities.v1.IdentityProtection
+	7,  // 38: n0x.identities.v1.SetIdentityProtectionResponse.identity:type_name -> n0x.identities.v1.Identity
+	7,  // 39: n0x.identities.v1.QuarantineIdentityResponse.identity:type_name -> n0x.identities.v1.Identity
+	7,  // 40: n0x.identities.v1.ReleaseIdentityQuarantineResponse.identity:type_name -> n0x.identities.v1.Identity
+	7,  // 41: n0x.identities.v1.DeactivateIdentityResponse.identity:type_name -> n0x.identities.v1.Identity
+	8,  // 42: n0x.identities.v1.ListGroupsResponse.groups:type_name -> n0x.identities.v1.Group
+	8,  // 43: n0x.identities.v1.GetGroupResponse.group:type_name -> n0x.identities.v1.Group
+	58, // 44: n0x.identities.v1.CreateGroupRequest.labels:type_name -> n0x.identities.v1.CreateGroupRequest.LabelsEntry
+	59, // 45: n0x.identities.v1.SetIdentityLabelsRequest.labels:type_name -> n0x.identities.v1.SetIdentityLabelsRequest.LabelsEntry
+	7,  // 46: n0x.identities.v1.SetIdentityLabelsResponse.identity:type_name -> n0x.identities.v1.Identity
+	7,  // 47: n0x.identities.v1.SetIdentityTagsResponse.identity:type_name -> n0x.identities.v1.Identity
+	8,  // 48: n0x.identities.v1.CreateGroupResponse.group:type_name -> n0x.identities.v1.Group
+	8,  // 49: n0x.identities.v1.AddGroupMembersResponse.group:type_name -> n0x.identities.v1.Group
+	8,  // 50: n0x.identities.v1.RemoveGroupMembersResponse.group:type_name -> n0x.identities.v1.Group
+	8,  // 51: n0x.identities.v1.DeleteGroupResponse.group:type_name -> n0x.identities.v1.Group
+	10, // 52: n0x.identities.v1.IdentitiesService.ListIdentities:input_type -> n0x.identities.v1.ListIdentitiesRequest
+	12, // 53: n0x.identities.v1.IdentitiesService.GetIdentity:input_type -> n0x.identities.v1.GetIdentityRequest
+	14, // 54: n0x.identities.v1.IdentitiesService.CreatePerson:input_type -> n0x.identities.v1.CreatePersonRequest
+	16, // 55: n0x.identities.v1.IdentitiesService.CreateServiceAccount:input_type -> n0x.identities.v1.CreateServiceAccountRequest
+	18, // 56: n0x.identities.v1.IdentitiesService.CreateNodeEnrollment:input_type -> n0x.identities.v1.CreateNodeEnrollmentRequest
+	20, // 57: n0x.identities.v1.IdentitiesService.ExchangeBootstrapSecret:input_type -> n0x.identities.v1.ExchangeBootstrapSecretRequest
+	22, // 58: n0x.identities.v1.IdentitiesService.RenewIdentityCredentials:input_type -> n0x.identities.v1.RenewIdentityCredentialsRequest
+	24, // 59: n0x.identities.v1.IdentitiesService.RenewServiceAccountSVID:input_type -> n0x.identities.v1.RenewServiceAccountSVIDRequest
+	26, // 60: n0x.identities.v1.IdentitiesService.ReissueBootstrapSecret:input_type -> n0x.identities.v1.ReissueBootstrapSecretRequest
+	28, // 61: n0x.identities.v1.IdentitiesService.UpdateIdentity:input_type -> n0x.identities.v1.UpdateIdentityRequest
+	43, // 62: n0x.identities.v1.IdentitiesService.SetIdentityLabels:input_type -> n0x.identities.v1.SetIdentityLabelsRequest
+	45, // 63: n0x.identities.v1.IdentitiesService.SetIdentityTags:input_type -> n0x.identities.v1.SetIdentityTagsRequest
+	30, // 64: n0x.identities.v1.IdentitiesService.SetIdentityProtection:input_type -> n0x.identities.v1.SetIdentityProtectionRequest
+	32, // 65: n0x.identities.v1.IdentitiesService.QuarantineIdentity:input_type -> n0x.identities.v1.QuarantineIdentityRequest
+	34, // 66: n0x.identities.v1.IdentitiesService.ReleaseIdentityQuarantine:input_type -> n0x.identities.v1.ReleaseIdentityQuarantineRequest
+	36, // 67: n0x.identities.v1.IdentitiesService.DeactivateIdentity:input_type -> n0x.identities.v1.DeactivateIdentityRequest
+	38, // 68: n0x.identities.v1.IdentitiesService.ListGroups:input_type -> n0x.identities.v1.ListGroupsRequest
+	40, // 69: n0x.identities.v1.IdentitiesService.GetGroup:input_type -> n0x.identities.v1.GetGroupRequest
+	42, // 70: n0x.identities.v1.IdentitiesService.CreateGroup:input_type -> n0x.identities.v1.CreateGroupRequest
+	48, // 71: n0x.identities.v1.IdentitiesService.AddGroupMembers:input_type -> n0x.identities.v1.AddGroupMembersRequest
+	50, // 72: n0x.identities.v1.IdentitiesService.RemoveGroupMembers:input_type -> n0x.identities.v1.RemoveGroupMembersRequest
+	52, // 73: n0x.identities.v1.IdentitiesService.DeleteGroup:input_type -> n0x.identities.v1.DeleteGroupRequest
+	11, // 74: n0x.identities.v1.IdentitiesService.ListIdentities:output_type -> n0x.identities.v1.ListIdentitiesResponse
+	13, // 75: n0x.identities.v1.IdentitiesService.GetIdentity:output_type -> n0x.identities.v1.GetIdentityResponse
+	15, // 76: n0x.identities.v1.IdentitiesService.CreatePerson:output_type -> n0x.identities.v1.CreatePersonResponse
+	17, // 77: n0x.identities.v1.IdentitiesService.CreateServiceAccount:output_type -> n0x.identities.v1.CreateServiceAccountResponse
+	19, // 78: n0x.identities.v1.IdentitiesService.CreateNodeEnrollment:output_type -> n0x.identities.v1.CreateNodeEnrollmentResponse
+	21, // 79: n0x.identities.v1.IdentitiesService.ExchangeBootstrapSecret:output_type -> n0x.identities.v1.ExchangeBootstrapSecretResponse
+	23, // 80: n0x.identities.v1.IdentitiesService.RenewIdentityCredentials:output_type -> n0x.identities.v1.RenewIdentityCredentialsResponse
+	25, // 81: n0x.identities.v1.IdentitiesService.RenewServiceAccountSVID:output_type -> n0x.identities.v1.RenewServiceAccountSVIDResponse
+	27, // 82: n0x.identities.v1.IdentitiesService.ReissueBootstrapSecret:output_type -> n0x.identities.v1.ReissueBootstrapSecretResponse
+	29, // 83: n0x.identities.v1.IdentitiesService.UpdateIdentity:output_type -> n0x.identities.v1.UpdateIdentityResponse
+	44, // 84: n0x.identities.v1.IdentitiesService.SetIdentityLabels:output_type -> n0x.identities.v1.SetIdentityLabelsResponse
+	46, // 85: n0x.identities.v1.IdentitiesService.SetIdentityTags:output_type -> n0x.identities.v1.SetIdentityTagsResponse
+	31, // 86: n0x.identities.v1.IdentitiesService.SetIdentityProtection:output_type -> n0x.identities.v1.SetIdentityProtectionResponse
+	33, // 87: n0x.identities.v1.IdentitiesService.QuarantineIdentity:output_type -> n0x.identities.v1.QuarantineIdentityResponse
+	35, // 88: n0x.identities.v1.IdentitiesService.ReleaseIdentityQuarantine:output_type -> n0x.identities.v1.ReleaseIdentityQuarantineResponse
+	37, // 89: n0x.identities.v1.IdentitiesService.DeactivateIdentity:output_type -> n0x.identities.v1.DeactivateIdentityResponse
+	39, // 90: n0x.identities.v1.IdentitiesService.ListGroups:output_type -> n0x.identities.v1.ListGroupsResponse
+	41, // 91: n0x.identities.v1.IdentitiesService.GetGroup:output_type -> n0x.identities.v1.GetGroupResponse
+	47, // 92: n0x.identities.v1.IdentitiesService.CreateGroup:output_type -> n0x.identities.v1.CreateGroupResponse
+	49, // 93: n0x.identities.v1.IdentitiesService.AddGroupMembers:output_type -> n0x.identities.v1.AddGroupMembersResponse
+	51, // 94: n0x.identities.v1.IdentitiesService.RemoveGroupMembers:output_type -> n0x.identities.v1.RemoveGroupMembersResponse
+	53, // 95: n0x.identities.v1.IdentitiesService.DeleteGroup:output_type -> n0x.identities.v1.DeleteGroupResponse
+	74, // [74:96] is the sub-list for method output_type
+	52, // [52:74] is the sub-list for method input_type
+	52, // [52:52] is the sub-list for extension type_name
+	52, // [52:52] is the sub-list for extension extendee
+	0,  // [0:52] is the sub-list for field type_name
 }
 
 func init() { file_n0x_identities_v1_identities_proto_init() }
@@ -4448,22 +4596,22 @@ func file_n0x_identities_v1_identities_proto_init() {
 	file_n0x_identities_v1_identities_proto_msgTypes[12].OneofWrappers = []any{}
 	file_n0x_identities_v1_identities_proto_msgTypes[14].OneofWrappers = []any{}
 	file_n0x_identities_v1_identities_proto_msgTypes[16].OneofWrappers = []any{}
-	file_n0x_identities_v1_identities_proto_msgTypes[24].OneofWrappers = []any{}
 	file_n0x_identities_v1_identities_proto_msgTypes[26].OneofWrappers = []any{}
-	file_n0x_identities_v1_identities_proto_msgTypes[32].OneofWrappers = []any{}
-	file_n0x_identities_v1_identities_proto_msgTypes[38].OneofWrappers = []any{}
-	file_n0x_identities_v1_identities_proto_msgTypes[39].OneofWrappers = []any{}
+	file_n0x_identities_v1_identities_proto_msgTypes[28].OneofWrappers = []any{}
+	file_n0x_identities_v1_identities_proto_msgTypes[34].OneofWrappers = []any{}
+	file_n0x_identities_v1_identities_proto_msgTypes[40].OneofWrappers = []any{}
 	file_n0x_identities_v1_identities_proto_msgTypes[41].OneofWrappers = []any{}
-	file_n0x_identities_v1_identities_proto_msgTypes[44].OneofWrappers = []any{}
+	file_n0x_identities_v1_identities_proto_msgTypes[43].OneofWrappers = []any{}
 	file_n0x_identities_v1_identities_proto_msgTypes[46].OneofWrappers = []any{}
 	file_n0x_identities_v1_identities_proto_msgTypes[48].OneofWrappers = []any{}
+	file_n0x_identities_v1_identities_proto_msgTypes[50].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_identities_v1_identities_proto_rawDesc), len(file_n0x_identities_v1_identities_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   56,
+			NumMessages:   58,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

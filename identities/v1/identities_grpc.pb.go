@@ -26,6 +26,7 @@ const (
 	IdentitiesService_CreateNodeEnrollment_FullMethodName      = "/n0x.identities.v1.IdentitiesService/CreateNodeEnrollment"
 	IdentitiesService_ExchangeBootstrapSecret_FullMethodName   = "/n0x.identities.v1.IdentitiesService/ExchangeBootstrapSecret"
 	IdentitiesService_RenewIdentityCredentials_FullMethodName  = "/n0x.identities.v1.IdentitiesService/RenewIdentityCredentials"
+	IdentitiesService_RenewServiceAccountSVID_FullMethodName   = "/n0x.identities.v1.IdentitiesService/RenewServiceAccountSVID"
 	IdentitiesService_ReissueBootstrapSecret_FullMethodName    = "/n0x.identities.v1.IdentitiesService/ReissueBootstrapSecret"
 	IdentitiesService_UpdateIdentity_FullMethodName            = "/n0x.identities.v1.IdentitiesService/UpdateIdentity"
 	IdentitiesService_SetIdentityLabels_FullMethodName         = "/n0x.identities.v1.IdentitiesService/SetIdentityLabels"
@@ -63,6 +64,10 @@ type IdentitiesServiceClient interface {
 	// before this RPC. Issuer reattestation is outside this service and never
 	// reuses the consumed bootstrap secret or requires human intervention.
 	RenewIdentityCredentials(ctx context.Context, in *RenewIdentityCredentialsRequest, opts ...grpc.CallOption) (*RenewIdentityCredentialsResponse, error)
+	// FINAL-AUDIT-V2 W1-P07: renews the SVID of a service account using its
+	// current mTLS identity; never accepts an expired certificate. Service
+	// accounts only; node identities keep using RenewIdentityCredentials.
+	RenewServiceAccountSVID(ctx context.Context, in *RenewServiceAccountSVIDRequest, opts ...grpc.CallOption) (*RenewServiceAccountSVIDResponse, error)
 	// ADR 0025 D6/D10: recovery after offline credentials expire. Human tenant
 	// administrators with recent MFA only, when issuer enrollment state is lost
 	// or unusable; never accepts an expired certificate as authentication. This
@@ -162,6 +167,16 @@ func (c *identitiesServiceClient) RenewIdentityCredentials(ctx context.Context, 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RenewIdentityCredentialsResponse)
 	err := c.cc.Invoke(ctx, IdentitiesService_RenewIdentityCredentials_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *identitiesServiceClient) RenewServiceAccountSVID(ctx context.Context, in *RenewServiceAccountSVIDRequest, opts ...grpc.CallOption) (*RenewServiceAccountSVIDResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RenewServiceAccountSVIDResponse)
+	err := c.cc.Invoke(ctx, IdentitiesService_RenewServiceAccountSVID_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -329,6 +344,10 @@ type IdentitiesServiceServer interface {
 	// before this RPC. Issuer reattestation is outside this service and never
 	// reuses the consumed bootstrap secret or requires human intervention.
 	RenewIdentityCredentials(context.Context, *RenewIdentityCredentialsRequest) (*RenewIdentityCredentialsResponse, error)
+	// FINAL-AUDIT-V2 W1-P07: renews the SVID of a service account using its
+	// current mTLS identity; never accepts an expired certificate. Service
+	// accounts only; node identities keep using RenewIdentityCredentials.
+	RenewServiceAccountSVID(context.Context, *RenewServiceAccountSVIDRequest) (*RenewServiceAccountSVIDResponse, error)
 	// ADR 0025 D6/D10: recovery after offline credentials expire. Human tenant
 	// administrators with recent MFA only, when issuer enrollment state is lost
 	// or unusable; never accepts an expired certificate as authentication. This
@@ -384,6 +403,9 @@ func (UnimplementedIdentitiesServiceServer) ExchangeBootstrapSecret(context.Cont
 }
 func (UnimplementedIdentitiesServiceServer) RenewIdentityCredentials(context.Context, *RenewIdentityCredentialsRequest) (*RenewIdentityCredentialsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RenewIdentityCredentials not implemented")
+}
+func (UnimplementedIdentitiesServiceServer) RenewServiceAccountSVID(context.Context, *RenewServiceAccountSVIDRequest) (*RenewServiceAccountSVIDResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RenewServiceAccountSVID not implemented")
 }
 func (UnimplementedIdentitiesServiceServer) ReissueBootstrapSecret(context.Context, *ReissueBootstrapSecretRequest) (*ReissueBootstrapSecretResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ReissueBootstrapSecret not implemented")
@@ -570,6 +592,24 @@ func _IdentitiesService_RenewIdentityCredentials_Handler(srv interface{}, ctx co
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(IdentitiesServiceServer).RenewIdentityCredentials(ctx, req.(*RenewIdentityCredentialsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IdentitiesService_RenewServiceAccountSVID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RenewServiceAccountSVIDRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IdentitiesServiceServer).RenewServiceAccountSVID(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IdentitiesService_RenewServiceAccountSVID_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IdentitiesServiceServer).RenewServiceAccountSVID(ctx, req.(*RenewServiceAccountSVIDRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -860,6 +900,10 @@ var IdentitiesService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RenewIdentityCredentials",
 			Handler:    _IdentitiesService_RenewIdentityCredentials_Handler,
+		},
+		{
+			MethodName: "RenewServiceAccountSVID",
+			Handler:    _IdentitiesService_RenewServiceAccountSVID_Handler,
 		},
 		{
 			MethodName: "ReissueBootstrapSecret",

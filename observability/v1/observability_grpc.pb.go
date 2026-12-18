@@ -46,6 +46,9 @@ type ObservabilityServiceClient interface {
 	// Queries L2-L7 traffic flows, bandwidth, throughput, and top talkers across overlay and host interfaces.
 	QueryFlows(ctx context.Context, in *QueryFlowsRequest, opts ...grpc.CallOption) (*QueryFlowsResponse, error)
 	// Executes declarative time series, chart, bandwidth, throughput, top talkers, event log, and topology queries.
+	// The operation permission is nodes.read. A DataQuery whose source is events
+	// additionally requires events.read, which the server checks per query
+	// (FINAL-AUDIT-V2 T2B-F04).
 	ExecuteDataQuery(ctx context.Context, in *ExecuteDataQueryRequest, opts ...grpc.CallOption) (*ExecuteDataQueryResponse, error)
 	ListDashboards(ctx context.Context, in *ListDashboardsRequest, opts ...grpc.CallOption) (*ListDashboardsResponse, error)
 	GetDashboard(ctx context.Context, in *GetDashboardRequest, opts ...grpc.CallOption) (*GetDashboardResponse, error)
@@ -177,6 +180,9 @@ type ObservabilityServiceServer interface {
 	// Queries L2-L7 traffic flows, bandwidth, throughput, and top talkers across overlay and host interfaces.
 	QueryFlows(context.Context, *QueryFlowsRequest) (*QueryFlowsResponse, error)
 	// Executes declarative time series, chart, bandwidth, throughput, top talkers, event log, and topology queries.
+	// The operation permission is nodes.read. A DataQuery whose source is events
+	// additionally requires events.read, which the server checks per query
+	// (FINAL-AUDIT-V2 T2B-F04).
 	ExecuteDataQuery(context.Context, *ExecuteDataQueryRequest) (*ExecuteDataQueryResponse, error)
 	ListDashboards(context.Context, *ListDashboardsRequest) (*ListDashboardsResponse, error)
 	GetDashboard(context.Context, *GetDashboardRequest) (*GetDashboardResponse, error)

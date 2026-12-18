@@ -936,7 +936,8 @@ type DataQuery struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	RefId string                 `protobuf:"bytes,1,opt,name=ref_id,json=refId,proto3" json:"ref_id,omitempty"`
 	Name  string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	// flows, metrics, logs, events, or nodes.
+	// flows, metrics, logs, events, or nodes. The events source requires the
+	// events.read permission in addition to nodes.read.
 	Source      string      `protobuf:"bytes,3,opt,name=source,proto3" json:"source,omitempty"`
 	NodeIds     []string    `protobuf:"bytes,4,rep,name=node_ids,json=nodeIds,proto3" json:"node_ids,omitempty"`
 	Range       v1.Range    `protobuf:"varint,5,opt,name=range,proto3,enum=n0x.metrics.v1.Range" json:"range,omitempty"`
@@ -2653,7 +2654,7 @@ const file_n0x_observability_v1_observability_proto_rawDesc = "" +
 	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12\x0e\n" +
 	"\x02id\x18\x03 \x01(\tR\x02id\x12)\n" +
 	"\x10expected_version\x18\x04 \x01(\tR\x0fexpectedVersion\"\x19\n" +
-	"\x17DeleteDashboardResponse2\xb2\x13\n" +
+	"\x17DeleteDashboardResponse2\xc6\x13\n" +
 	"\x14ObservabilityService\x12\x92\x02\n" +
 	"\x12GetNodeDiagnostics\x12/.n0x.observability.v1.GetNodeDiagnosticsRequest\x1a0.n0x.observability.v1.GetNodeDiagnosticsResponse\"\x98\x01\xb2\xe1\x18\x93\x01\b\x01\x12\n" +
 	"nodes.read\x1a\x82\x01Get live host and overlay diagnostics for a node, including CPU, memory, processes, sockets, mounts, topology peers and top ports.\x12\xfd\x01\n" +
@@ -2663,9 +2664,9 @@ const file_n0x_observability_v1_observability_proto_rawDesc = "" +
 	"nodes.read\x1a~Get the tenant observability retention policy, including central and local retention days, plan tier and configurable options.\x12\xfc\x01\n" +
 	"\n" +
 	"QueryFlows\x12'.n0x.observability.v1.QueryFlowsRequest\x1a(.n0x.observability.v1.QueryFlowsResponse\"\x9a\x01\xb2\xe1\x18\x95\x01\b\x01\x12\n" +
-	"nodes.read\x1a\x84\x01Query L2-L7 traffic flows, bandwidth, throughput and top talkers across overlay and host interfaces by protocol, port, IP or action.\x12\x8f\x02\n" +
-	"\x10ExecuteDataQuery\x12-.n0x.observability.v1.ExecuteDataQueryRequest\x1a..n0x.observability.v1.ExecuteDataQueryResponse\"\x9b\x01\xb2\xe1\x18\x96\x01\b\x01\x12\n" +
-	"nodes.read\x1a\x85\x01Run time series, chart, bandwidth, throughput, top talkers and table queries over flows, metrics, logs, event logs and node topology.\x12\xf9\x01\n" +
+	"nodes.read\x1a\x84\x01Query L2-L7 traffic flows, bandwidth, throughput and top talkers across overlay and host interfaces by protocol, port, IP or action.\x12\xa3\x02\n" +
+	"\x10ExecuteDataQuery\x12-.n0x.observability.v1.ExecuteDataQueryRequest\x1a..n0x.observability.v1.ExecuteDataQueryResponse\"\xaf\x01\xb2\xe1\x18\xaa\x01\b\x01\x12\n" +
+	"nodes.read\x1a\x99\x01Run time series, chart, bandwidth, throughput, top talkers and table queries over flows, metrics, logs, event logs (needs events.read) and node topology.\x12\xf9\x01\n" +
 	"\x0eListDashboards\x12+.n0x.observability.v1.ListDashboardsRequest\x1a,.n0x.observability.v1.ListDashboardsResponse\"\x8b\x01\xb2\xe1\x18\x86\x01\b\x01\x12\n" +
 	"nodes.read\x1avList saved observability dashboards and chart panels for traffic, bandwidth, metrics, event logs, alerts and topology.\x12\xf0\x01\n" +
 	"\fGetDashboard\x12).n0x.observability.v1.GetDashboardRequest\x1a*.n0x.observability.v1.GetDashboardResponse\"\x88\x01\xb2\xe1\x18\x83\x01\b\x01\x12\n" +

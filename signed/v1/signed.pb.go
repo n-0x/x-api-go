@@ -526,8 +526,18 @@ type AuthorityGrant struct {
 	IssuedAt          int64                  `protobuf:"varint,13,opt,name=issued_at,json=issuedAt,proto3" json:"issued_at,omitempty"`
 	NotBefore         int64                  `protobuf:"varint,14,opt,name=not_before,json=notBefore,proto3" json:"not_before,omitempty"`
 	ExpiresAt         int64                  `protobuf:"varint,15,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	// Authority-signed Merkle root (32-byte SHA-256) committing the set of
+	// (incarnation_id, node_config_hash) leaves for every projected
+	// NodeConfigDocument of this config_revision (FINAL-AUDIT-V2 T1-F01). Absent
+	// on grants issued before Merkle commitments; verifiers must then fall back
+	// to the existing config_hash anchoring.
+	ProjectedMerkleRoot []byte `protobuf:"bytes,16,opt,name=projected_merkle_root,json=projectedMerkleRoot,proto3" json:"projected_merkle_root,omitempty"`
+	// controlmesh instance that owns the scope when the grant is emitted
+	// (FINAL-AUDIT-V2 T2B-F05). Binds OwnerInstance inside the authority-signed
+	// grant instead of an unsigned wire header. Empty on legacy grants.
+	OwnerInstance string `protobuf:"bytes,17,opt,name=owner_instance,json=ownerInstance,proto3" json:"owner_instance,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AuthorityGrant) Reset() {
@@ -663,6 +673,20 @@ func (x *AuthorityGrant) GetExpiresAt() int64 {
 		return x.ExpiresAt
 	}
 	return 0
+}
+
+func (x *AuthorityGrant) GetProjectedMerkleRoot() []byte {
+	if x != nil {
+		return x.ProjectedMerkleRoot
+	}
+	return nil
+}
+
+func (x *AuthorityGrant) GetOwnerInstance() string {
+	if x != nil {
+		return x.OwnerInstance
+	}
+	return ""
 }
 
 type RequestBinding struct {
@@ -823,10 +847,15 @@ type NodeConfigEnvelope struct {
 	// Deterministic protobuf bytes of NodeConfigDocument.
 	Document []byte `protobuf:"bytes,6,opt,name=document,proto3" json:"document,omitempty"`
 	// Embedded canonical AuthorityGrant JWS.
-	Grant         string `protobuf:"bytes,7,opt,name=grant,proto3" json:"grant,omitempty"`
-	IssuedAt      int64  `protobuf:"varint,8,opt,name=issued_at,json=issuedAt,proto3" json:"issued_at,omitempty"`
-	NotBefore     int64  `protobuf:"varint,9,opt,name=not_before,json=notBefore,proto3" json:"not_before,omitempty"`
-	ExpiresAt     int64  `protobuf:"varint,10,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	Grant     string `protobuf:"bytes,7,opt,name=grant,proto3" json:"grant,omitempty"`
+	IssuedAt  int64  `protobuf:"varint,8,opt,name=issued_at,json=issuedAt,proto3" json:"issued_at,omitempty"`
+	NotBefore int64  `protobuf:"varint,9,opt,name=not_before,json=notBefore,proto3" json:"not_before,omitempty"`
+	ExpiresAt int64  `protobuf:"varint,10,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	// Inclusion proof, ordered leaf to root, showing that
+	// (incarnation_id, node_config_hash) is committed by the embedded
+	// AuthorityGrant.projected_merkle_root (FINAL-AUDIT-V2 T1-F01). Empty when
+	// the grant carries no projected_merkle_root.
+	MerkleProof   []*MerkleProofStep `protobuf:"bytes,11,rep,name=merkle_proof,json=merkleProof,proto3" json:"merkle_proof,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -931,6 +960,69 @@ func (x *NodeConfigEnvelope) GetExpiresAt() int64 {
 	return 0
 }
 
+func (x *NodeConfigEnvelope) GetMerkleProof() []*MerkleProofStep {
+	if x != nil {
+		return x.MerkleProof
+	}
+	return nil
+}
+
+// One sibling hash on the path from a projected-config leaf to the Merkle root.
+type MerkleProofStep struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 32-byte SHA-256 hash of the sibling node.
+	SiblingHash []byte `protobuf:"bytes,1,opt,name=sibling_hash,json=siblingHash,proto3" json:"sibling_hash,omitempty"`
+	// True when the sibling is the left child, so the running hash is the right
+	// operand when combining; false when the sibling is the right child.
+	SiblingIsLeft bool `protobuf:"varint,2,opt,name=sibling_is_left,json=siblingIsLeft,proto3" json:"sibling_is_left,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MerkleProofStep) Reset() {
+	*x = MerkleProofStep{}
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MerkleProofStep) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MerkleProofStep) ProtoMessage() {}
+
+func (x *MerkleProofStep) ProtoReflect() protoreflect.Message {
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MerkleProofStep.ProtoReflect.Descriptor instead.
+func (*MerkleProofStep) Descriptor() ([]byte, []int) {
+	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *MerkleProofStep) GetSiblingHash() []byte {
+	if x != nil {
+		return x.SiblingHash
+	}
+	return nil
+}
+
+func (x *MerkleProofStep) GetSiblingIsLeft() bool {
+	if x != nil {
+		return x.SiblingIsLeft
+	}
+	return false
+}
+
 type ActivationChallenge struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	SchemaVersion      int32                  `protobuf:"varint,1,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
@@ -950,7 +1042,7 @@ type ActivationChallenge struct {
 
 func (x *ActivationChallenge) Reset() {
 	*x = ActivationChallenge{}
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[10]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -962,7 +1054,7 @@ func (x *ActivationChallenge) String() string {
 func (*ActivationChallenge) ProtoMessage() {}
 
 func (x *ActivationChallenge) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[10]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -975,7 +1067,7 @@ func (x *ActivationChallenge) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivationChallenge.ProtoReflect.Descriptor instead.
 func (*ActivationChallenge) Descriptor() ([]byte, []int) {
-	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{10}
+	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ActivationChallenge) GetSchemaVersion() int32 {
@@ -1078,7 +1170,7 @@ type NodeSessionProof struct {
 
 func (x *NodeSessionProof) Reset() {
 	*x = NodeSessionProof{}
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[11]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1090,7 +1182,7 @@ func (x *NodeSessionProof) String() string {
 func (*NodeSessionProof) ProtoMessage() {}
 
 func (x *NodeSessionProof) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[11]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1103,7 +1195,7 @@ func (x *NodeSessionProof) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeSessionProof.ProtoReflect.Descriptor instead.
 func (*NodeSessionProof) Descriptor() ([]byte, []int) {
-	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{11}
+	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *NodeSessionProof) GetSchemaVersion() int32 {
@@ -1239,7 +1331,7 @@ type NodeLease struct {
 
 func (x *NodeLease) Reset() {
 	*x = NodeLease{}
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[12]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1251,7 +1343,7 @@ func (x *NodeLease) String() string {
 func (*NodeLease) ProtoMessage() {}
 
 func (x *NodeLease) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[12]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1264,7 +1356,7 @@ func (x *NodeLease) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeLease.ProtoReflect.Descriptor instead.
 func (*NodeLease) Descriptor() ([]byte, []int) {
-	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{12}
+	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *NodeLease) GetSchemaVersion() int32 {
@@ -1426,7 +1518,7 @@ type NodeQuery struct {
 
 func (x *NodeQuery) Reset() {
 	*x = NodeQuery{}
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[13]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1438,7 +1530,7 @@ func (x *NodeQuery) String() string {
 func (*NodeQuery) ProtoMessage() {}
 
 func (x *NodeQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[13]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1451,7 +1543,7 @@ func (x *NodeQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeQuery.ProtoReflect.Descriptor instead.
 func (*NodeQuery) Descriptor() ([]byte, []int) {
-	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{13}
+	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *NodeQuery) GetSchemaVersion() int32 {
@@ -1653,7 +1745,7 @@ type NodeMetricsQuery struct {
 
 func (x *NodeMetricsQuery) Reset() {
 	*x = NodeMetricsQuery{}
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[14]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1665,7 +1757,7 @@ func (x *NodeMetricsQuery) String() string {
 func (*NodeMetricsQuery) ProtoMessage() {}
 
 func (x *NodeMetricsQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[14]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1678,7 +1770,7 @@ func (x *NodeMetricsQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeMetricsQuery.ProtoReflect.Descriptor instead.
 func (*NodeMetricsQuery) Descriptor() ([]byte, []int) {
-	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{14}
+	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *NodeMetricsQuery) GetWorkloadId() string {
@@ -1738,7 +1830,7 @@ type NodeReport struct {
 
 func (x *NodeReport) Reset() {
 	*x = NodeReport{}
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[15]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1750,7 +1842,7 @@ func (x *NodeReport) String() string {
 func (*NodeReport) ProtoMessage() {}
 
 func (x *NodeReport) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[15]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1763,7 +1855,7 @@ func (x *NodeReport) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeReport.ProtoReflect.Descriptor instead.
 func (*NodeReport) Descriptor() ([]byte, []int) {
-	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{15}
+	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *NodeReport) GetSchemaVersion() int32 {
@@ -1915,7 +2007,7 @@ type FingerprintValue struct {
 
 func (x *FingerprintValue) Reset() {
 	*x = FingerprintValue{}
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[16]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1927,7 +2019,7 @@ func (x *FingerprintValue) String() string {
 func (*FingerprintValue) ProtoMessage() {}
 
 func (x *FingerprintValue) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[16]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1940,7 +2032,7 @@ func (x *FingerprintValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FingerprintValue.ProtoReflect.Descriptor instead.
 func (*FingerprintValue) Descriptor() ([]byte, []int) {
-	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{16}
+	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *FingerprintValue) GetType() string {
@@ -1998,7 +2090,7 @@ type NodeProbeQuery struct {
 
 func (x *NodeProbeQuery) Reset() {
 	*x = NodeProbeQuery{}
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[17]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2010,7 +2102,7 @@ func (x *NodeProbeQuery) String() string {
 func (*NodeProbeQuery) ProtoMessage() {}
 
 func (x *NodeProbeQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[17]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2023,7 +2115,7 @@ func (x *NodeProbeQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeProbeQuery.ProtoReflect.Descriptor instead.
 func (*NodeProbeQuery) Descriptor() ([]byte, []int) {
-	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{17}
+	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *NodeProbeQuery) GetProbeId() string {
@@ -2073,7 +2165,7 @@ type NodeFlowTapQuery struct {
 
 func (x *NodeFlowTapQuery) Reset() {
 	*x = NodeFlowTapQuery{}
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[18]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2085,7 +2177,7 @@ func (x *NodeFlowTapQuery) String() string {
 func (*NodeFlowTapQuery) ProtoMessage() {}
 
 func (x *NodeFlowTapQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[18]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2098,7 +2190,7 @@ func (x *NodeFlowTapQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeFlowTapQuery.ProtoReflect.Descriptor instead.
 func (*NodeFlowTapQuery) Descriptor() ([]byte, []int) {
-	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{18}
+	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *NodeFlowTapQuery) GetPeerIdentityId() string {
@@ -2143,7 +2235,7 @@ type NodeDiagnosticsQuery struct {
 
 func (x *NodeDiagnosticsQuery) Reset() {
 	*x = NodeDiagnosticsQuery{}
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[19]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2155,7 +2247,7 @@ func (x *NodeDiagnosticsQuery) String() string {
 func (*NodeDiagnosticsQuery) ProtoMessage() {}
 
 func (x *NodeDiagnosticsQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[19]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2168,7 +2260,7 @@ func (x *NodeDiagnosticsQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeDiagnosticsQuery.ProtoReflect.Descriptor instead.
 func (*NodeDiagnosticsQuery) Descriptor() ([]byte, []int) {
-	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{19}
+	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *NodeDiagnosticsQuery) GetIncludeProcesses() bool {
@@ -2227,7 +2319,7 @@ type NodeLogsQuery struct {
 
 func (x *NodeLogsQuery) Reset() {
 	*x = NodeLogsQuery{}
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[20]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2239,7 +2331,7 @@ func (x *NodeLogsQuery) String() string {
 func (*NodeLogsQuery) ProtoMessage() {}
 
 func (x *NodeLogsQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[20]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2252,7 +2344,7 @@ func (x *NodeLogsQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeLogsQuery.ProtoReflect.Descriptor instead.
 func (*NodeLogsQuery) Descriptor() ([]byte, []int) {
-	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{20}
+	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *NodeLogsQuery) GetSources() []string {
@@ -2318,7 +2410,7 @@ type NodeFlowsQuery struct {
 
 func (x *NodeFlowsQuery) Reset() {
 	*x = NodeFlowsQuery{}
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[21]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2330,7 +2422,7 @@ func (x *NodeFlowsQuery) String() string {
 func (*NodeFlowsQuery) ProtoMessage() {}
 
 func (x *NodeFlowsQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_n0x_signed_v1_signed_proto_msgTypes[21]
+	mi := &file_n0x_signed_v1_signed_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2343,7 +2435,7 @@ func (x *NodeFlowsQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeFlowsQuery.ProtoReflect.Descriptor instead.
 func (*NodeFlowsQuery) Descriptor() ([]byte, []int) {
-	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{21}
+	return file_n0x_signed_v1_signed_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *NodeFlowsQuery) GetScope() string {
@@ -2481,7 +2573,7 @@ const file_n0x_signed_v1_signed_proto_rawDesc = "" +
 	"\x10overlay_prefixes\x18\x04 \x03(\tR\x0foverlayPrefixes\x12/\n" +
 	"\amembers\x18\x05 \x03(\v2\x15.n0x.signed.v1.MemberR\amembers\x12,\n" +
 	"\x06routes\x18\x06 \x03(\v2\x14.n0x.signed.v1.RouteR\x06routes\x12)\n" +
-	"\x05rules\x18\a \x03(\v2\x13.n0x.signed.v1.RuleR\x05rules\"\xbd\x04\n" +
+	"\x05rules\x18\a \x03(\v2\x13.n0x.signed.v1.RuleR\x05rules\"\x98\x05\n" +
 	"\x0eAuthorityGrant\x12%\n" +
 	"\x0eschema_version\x18\x01 \x01(\x05R\rschemaVersion\x12*\n" +
 	"\x05scope\x18\x02 \x01(\v2\x14.n0x.signed.v1.ScopeR\x05scope\x12\x19\n" +
@@ -2502,7 +2594,9 @@ const file_n0x_signed_v1_signed_proto_rawDesc = "" +
 	"\n" +
 	"not_before\x18\x0e \x01(\x03R\tnotBefore\x12\x1d\n" +
 	"\n" +
-	"expires_at\x18\x0f \x01(\x03R\texpiresAt\"\xb0\x01\n" +
+	"expires_at\x18\x0f \x01(\x03R\texpiresAt\x122\n" +
+	"\x15projected_merkle_root\x18\x10 \x01(\fR\x13projectedMerkleRoot\x12%\n" +
+	"\x0eowner_instance\x18\x11 \x01(\tR\rownerInstance\"\xb0\x01\n" +
 	"\x0eRequestBinding\x12\x16\n" +
 	"\x06method\x18\x01 \x01(\tR\x06method\x12\x1d\n" +
 	"\n" +
@@ -2514,7 +2608,7 @@ const file_n0x_signed_v1_signed_proto_rawDesc = "" +
 	"\x0eschema_version\x18\x01 \x01(\x05R\rschemaVersion\x12*\n" +
 	"\x05scope\x18\x02 \x01(\v2\x14.n0x.signed.v1.ScopeR\x05scope\x12\x1a\n" +
 	"\bdocument\x18\x03 \x01(\fR\bdocument\x12\x14\n" +
-	"\x05grant\x18\x04 \x01(\tR\x05grant\"\xee\x02\n" +
+	"\x05grant\x18\x04 \x01(\tR\x05grant\"\xb1\x03\n" +
 	"\x12NodeConfigEnvelope\x12%\n" +
 	"\x0eschema_version\x18\x01 \x01(\x05R\rschemaVersion\x12*\n" +
 	"\x05scope\x18\x02 \x01(\v2\x14.n0x.signed.v1.ScopeR\x05scope\x12%\n" +
@@ -2528,7 +2622,11 @@ const file_n0x_signed_v1_signed_proto_rawDesc = "" +
 	"not_before\x18\t \x01(\x03R\tnotBefore\x12\x1d\n" +
 	"\n" +
 	"expires_at\x18\n" +
-	" \x01(\x03R\texpiresAt\"\xb5\x03\n" +
+	" \x01(\x03R\texpiresAt\x12A\n" +
+	"\fmerkle_proof\x18\v \x03(\v2\x1e.n0x.signed.v1.MerkleProofStepR\vmerkleProof\"\\\n" +
+	"\x0fMerkleProofStep\x12!\n" +
+	"\fsibling_hash\x18\x01 \x01(\fR\vsiblingHash\x12&\n" +
+	"\x0fsibling_is_left\x18\x02 \x01(\bR\rsiblingIsLeft\"\xb5\x03\n" +
 	"\x13ActivationChallenge\x12%\n" +
 	"\x0eschema_version\x18\x01 \x01(\x05R\rschemaVersion\x12*\n" +
 	"\x05scope\x18\x02 \x01(\v2\x14.n0x.signed.v1.ScopeR\x05scope\x12!\n" +
@@ -2709,7 +2807,7 @@ func file_n0x_signed_v1_signed_proto_rawDescGZIP() []byte {
 	return file_n0x_signed_v1_signed_proto_rawDescData
 }
 
-var file_n0x_signed_v1_signed_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
+var file_n0x_signed_v1_signed_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
 var file_n0x_signed_v1_signed_proto_goTypes = []any{
 	(*Scope)(nil),                // 0: n0x.signed.v1.Scope
 	(*Member)(nil),               // 1: n0x.signed.v1.Member
@@ -2721,19 +2819,20 @@ var file_n0x_signed_v1_signed_proto_goTypes = []any{
 	(*RequestBinding)(nil),       // 7: n0x.signed.v1.RequestBinding
 	(*ConfigEnvelope)(nil),       // 8: n0x.signed.v1.ConfigEnvelope
 	(*NodeConfigEnvelope)(nil),   // 9: n0x.signed.v1.NodeConfigEnvelope
-	(*ActivationChallenge)(nil),  // 10: n0x.signed.v1.ActivationChallenge
-	(*NodeSessionProof)(nil),     // 11: n0x.signed.v1.NodeSessionProof
-	(*NodeLease)(nil),            // 12: n0x.signed.v1.NodeLease
-	(*NodeQuery)(nil),            // 13: n0x.signed.v1.NodeQuery
-	(*NodeMetricsQuery)(nil),     // 14: n0x.signed.v1.NodeMetricsQuery
-	(*NodeReport)(nil),           // 15: n0x.signed.v1.NodeReport
-	(*FingerprintValue)(nil),     // 16: n0x.signed.v1.FingerprintValue
-	(*NodeProbeQuery)(nil),       // 17: n0x.signed.v1.NodeProbeQuery
-	(*NodeFlowTapQuery)(nil),     // 18: n0x.signed.v1.NodeFlowTapQuery
-	(*NodeDiagnosticsQuery)(nil), // 19: n0x.signed.v1.NodeDiagnosticsQuery
-	(*NodeLogsQuery)(nil),        // 20: n0x.signed.v1.NodeLogsQuery
-	(*NodeFlowsQuery)(nil),       // 21: n0x.signed.v1.NodeFlowsQuery
-	nil,                          // 22: n0x.signed.v1.FingerprintValue.FieldsEntry
+	(*MerkleProofStep)(nil),      // 10: n0x.signed.v1.MerkleProofStep
+	(*ActivationChallenge)(nil),  // 11: n0x.signed.v1.ActivationChallenge
+	(*NodeSessionProof)(nil),     // 12: n0x.signed.v1.NodeSessionProof
+	(*NodeLease)(nil),            // 13: n0x.signed.v1.NodeLease
+	(*NodeQuery)(nil),            // 14: n0x.signed.v1.NodeQuery
+	(*NodeMetricsQuery)(nil),     // 15: n0x.signed.v1.NodeMetricsQuery
+	(*NodeReport)(nil),           // 16: n0x.signed.v1.NodeReport
+	(*FingerprintValue)(nil),     // 17: n0x.signed.v1.FingerprintValue
+	(*NodeProbeQuery)(nil),       // 18: n0x.signed.v1.NodeProbeQuery
+	(*NodeFlowTapQuery)(nil),     // 19: n0x.signed.v1.NodeFlowTapQuery
+	(*NodeDiagnosticsQuery)(nil), // 20: n0x.signed.v1.NodeDiagnosticsQuery
+	(*NodeLogsQuery)(nil),        // 21: n0x.signed.v1.NodeLogsQuery
+	(*NodeFlowsQuery)(nil),       // 22: n0x.signed.v1.NodeFlowsQuery
+	nil,                          // 23: n0x.signed.v1.FingerprintValue.FieldsEntry
 }
 var file_n0x_signed_v1_signed_proto_depIdxs = []int32{
 	0,  // 0: n0x.signed.v1.ConfigDocument.scope:type_name -> n0x.signed.v1.Scope
@@ -2747,28 +2846,29 @@ var file_n0x_signed_v1_signed_proto_depIdxs = []int32{
 	0,  // 8: n0x.signed.v1.AuthorityGrant.scope:type_name -> n0x.signed.v1.Scope
 	0,  // 9: n0x.signed.v1.ConfigEnvelope.scope:type_name -> n0x.signed.v1.Scope
 	0,  // 10: n0x.signed.v1.NodeConfigEnvelope.scope:type_name -> n0x.signed.v1.Scope
-	0,  // 11: n0x.signed.v1.ActivationChallenge.scope:type_name -> n0x.signed.v1.Scope
-	7,  // 12: n0x.signed.v1.ActivationChallenge.request_binding:type_name -> n0x.signed.v1.RequestBinding
-	0,  // 13: n0x.signed.v1.NodeSessionProof.scope:type_name -> n0x.signed.v1.Scope
-	7,  // 14: n0x.signed.v1.NodeSessionProof.request_binding:type_name -> n0x.signed.v1.RequestBinding
-	0,  // 15: n0x.signed.v1.NodeLease.scope:type_name -> n0x.signed.v1.Scope
-	7,  // 16: n0x.signed.v1.NodeLease.request_binding:type_name -> n0x.signed.v1.RequestBinding
-	0,  // 17: n0x.signed.v1.NodeQuery.scope:type_name -> n0x.signed.v1.Scope
-	14, // 18: n0x.signed.v1.NodeQuery.metrics:type_name -> n0x.signed.v1.NodeMetricsQuery
-	17, // 19: n0x.signed.v1.NodeQuery.probe:type_name -> n0x.signed.v1.NodeProbeQuery
-	18, // 20: n0x.signed.v1.NodeQuery.flow_tap:type_name -> n0x.signed.v1.NodeFlowTapQuery
-	19, // 21: n0x.signed.v1.NodeQuery.diagnostics:type_name -> n0x.signed.v1.NodeDiagnosticsQuery
-	20, // 22: n0x.signed.v1.NodeQuery.logs:type_name -> n0x.signed.v1.NodeLogsQuery
-	21, // 23: n0x.signed.v1.NodeQuery.flows:type_name -> n0x.signed.v1.NodeFlowsQuery
-	0,  // 24: n0x.signed.v1.NodeReport.scope:type_name -> n0x.signed.v1.Scope
-	22, // 25: n0x.signed.v1.FingerprintValue.fields:type_name -> n0x.signed.v1.FingerprintValue.FieldsEntry
-	16, // 26: n0x.signed.v1.FingerprintValue.items:type_name -> n0x.signed.v1.FingerprintValue
-	16, // 27: n0x.signed.v1.FingerprintValue.FieldsEntry.value:type_name -> n0x.signed.v1.FingerprintValue
-	28, // [28:28] is the sub-list for method output_type
-	28, // [28:28] is the sub-list for method input_type
-	28, // [28:28] is the sub-list for extension type_name
-	28, // [28:28] is the sub-list for extension extendee
-	0,  // [0:28] is the sub-list for field type_name
+	10, // 11: n0x.signed.v1.NodeConfigEnvelope.merkle_proof:type_name -> n0x.signed.v1.MerkleProofStep
+	0,  // 12: n0x.signed.v1.ActivationChallenge.scope:type_name -> n0x.signed.v1.Scope
+	7,  // 13: n0x.signed.v1.ActivationChallenge.request_binding:type_name -> n0x.signed.v1.RequestBinding
+	0,  // 14: n0x.signed.v1.NodeSessionProof.scope:type_name -> n0x.signed.v1.Scope
+	7,  // 15: n0x.signed.v1.NodeSessionProof.request_binding:type_name -> n0x.signed.v1.RequestBinding
+	0,  // 16: n0x.signed.v1.NodeLease.scope:type_name -> n0x.signed.v1.Scope
+	7,  // 17: n0x.signed.v1.NodeLease.request_binding:type_name -> n0x.signed.v1.RequestBinding
+	0,  // 18: n0x.signed.v1.NodeQuery.scope:type_name -> n0x.signed.v1.Scope
+	15, // 19: n0x.signed.v1.NodeQuery.metrics:type_name -> n0x.signed.v1.NodeMetricsQuery
+	18, // 20: n0x.signed.v1.NodeQuery.probe:type_name -> n0x.signed.v1.NodeProbeQuery
+	19, // 21: n0x.signed.v1.NodeQuery.flow_tap:type_name -> n0x.signed.v1.NodeFlowTapQuery
+	20, // 22: n0x.signed.v1.NodeQuery.diagnostics:type_name -> n0x.signed.v1.NodeDiagnosticsQuery
+	21, // 23: n0x.signed.v1.NodeQuery.logs:type_name -> n0x.signed.v1.NodeLogsQuery
+	22, // 24: n0x.signed.v1.NodeQuery.flows:type_name -> n0x.signed.v1.NodeFlowsQuery
+	0,  // 25: n0x.signed.v1.NodeReport.scope:type_name -> n0x.signed.v1.Scope
+	23, // 26: n0x.signed.v1.FingerprintValue.fields:type_name -> n0x.signed.v1.FingerprintValue.FieldsEntry
+	17, // 27: n0x.signed.v1.FingerprintValue.items:type_name -> n0x.signed.v1.FingerprintValue
+	17, // 28: n0x.signed.v1.FingerprintValue.FieldsEntry.value:type_name -> n0x.signed.v1.FingerprintValue
+	29, // [29:29] is the sub-list for method output_type
+	29, // [29:29] is the sub-list for method input_type
+	29, // [29:29] is the sub-list for extension type_name
+	29, // [29:29] is the sub-list for extension extendee
+	0,  // [0:29] is the sub-list for field type_name
 }
 
 func init() { file_n0x_signed_v1_signed_proto_init() }
@@ -2776,7 +2876,7 @@ func file_n0x_signed_v1_signed_proto_init() {
 	if File_n0x_signed_v1_signed_proto != nil {
 		return
 	}
-	file_n0x_signed_v1_signed_proto_msgTypes[13].OneofWrappers = []any{
+	file_n0x_signed_v1_signed_proto_msgTypes[14].OneofWrappers = []any{
 		(*NodeQuery_Metrics)(nil),
 		(*NodeQuery_Probe)(nil),
 		(*NodeQuery_FlowTap)(nil),
@@ -2790,7 +2890,7 @@ func file_n0x_signed_v1_signed_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_signed_v1_signed_proto_rawDesc), len(file_n0x_signed_v1_signed_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   23,
+			NumMessages:   24,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

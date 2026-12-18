@@ -45,6 +45,9 @@ const (
 	// IdentitiesServiceRenewIdentityCredentialsProcedure is the procedure name of the
 	// IdentitiesService's RenewIdentityCredentials RPC.
 	IdentitiesServiceRenewIdentityCredentialsProcedure = "/n0x.identities.v1.IdentitiesService/RenewIdentityCredentials"
+	// IdentitiesServiceRenewServiceAccountSVIDProcedure is the procedure name of the
+	// IdentitiesService's RenewServiceAccountSVID RPC.
+	IdentitiesServiceRenewServiceAccountSVIDProcedure = "/n0x.identities.v1.IdentitiesService/RenewServiceAccountSVID"
 	// IdentitiesServiceReissueBootstrapSecretProcedure is the procedure name of the IdentitiesService's
 	// ReissueBootstrapSecret RPC.
 	IdentitiesServiceReissueBootstrapSecretProcedure = "/n0x.identities.v1.IdentitiesService/ReissueBootstrapSecret"
@@ -136,6 +139,13 @@ var (
 			StreamType: connect.StreamTypeUnary,
 			Schema:     v1.File_n0x_identities_v1_identities_proto.Services().ByName("IdentitiesService").Methods().ByName("RenewIdentityCredentials"),
 			Procedure:  IdentitiesServiceRenewIdentityCredentialsProcedure,
+		}
+	})
+	identitiesServiceRenewServiceAccountSVIDSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_n0x_identities_v1_identities_proto.Services().ByName("IdentitiesService").Methods().ByName("RenewServiceAccountSVID"),
+			Procedure:  IdentitiesServiceRenewServiceAccountSVIDProcedure,
 		}
 	})
 	identitiesServiceReissueBootstrapSecretSpec = sync.OnceValue(func() connect.Spec {
@@ -252,6 +262,10 @@ type IdentitiesServiceClient interface {
 	// before this RPC. Issuer reattestation is outside this service and never
 	// reuses the consumed bootstrap secret or requires human intervention.
 	RenewIdentityCredentials(context.Context, *v1.RenewIdentityCredentialsRequest) (*v1.RenewIdentityCredentialsResponse, error)
+	// FINAL-AUDIT-V2 W1-P07: renews the SVID of a service account using its
+	// current mTLS identity; never accepts an expired certificate. Service
+	// accounts only; node identities keep using RenewIdentityCredentials.
+	RenewServiceAccountSVID(context.Context, *v1.RenewServiceAccountSVIDRequest) (*v1.RenewServiceAccountSVIDResponse, error)
 	// ADR 0025 D6/D10: recovery after offline credentials expire. Human tenant
 	// administrators with recent MFA only, when issuer enrollment state is lost
 	// or unusable; never accepts an expired certificate as authentication. This
@@ -299,6 +313,10 @@ type IdentitiesServiceHandler interface {
 	// before this RPC. Issuer reattestation is outside this service and never
 	// reuses the consumed bootstrap secret or requires human intervention.
 	RenewIdentityCredentials(context.Context, *v1.RenewIdentityCredentialsRequest) (*v1.RenewIdentityCredentialsResponse, error)
+	// FINAL-AUDIT-V2 W1-P07: renews the SVID of a service account using its
+	// current mTLS identity; never accepts an expired certificate. Service
+	// accounts only; node identities keep using RenewIdentityCredentials.
+	RenewServiceAccountSVID(context.Context, *v1.RenewServiceAccountSVIDRequest) (*v1.RenewServiceAccountSVIDResponse, error)
 	// ADR 0025 D6/D10: recovery after offline credentials expire. Human tenant
 	// administrators with recent MFA only, when issuer enrollment state is lost
 	// or unusable; never accepts an expired certificate as authentication. This
@@ -338,6 +356,7 @@ func RegisterIdentitiesServiceHandler(server *connect.Server, svc IdentitiesServ
 		connect.Method{Spec: identitiesServiceCreateNodeEnrollmentSpec(), Handler: adapter.createNodeEnrollment},
 		connect.Method{Spec: identitiesServiceExchangeBootstrapSecretSpec(), Handler: adapter.exchangeBootstrapSecret},
 		connect.Method{Spec: identitiesServiceRenewIdentityCredentialsSpec(), Handler: adapter.renewIdentityCredentials},
+		connect.Method{Spec: identitiesServiceRenewServiceAccountSVIDSpec(), Handler: adapter.renewServiceAccountSVID},
 		connect.Method{Spec: identitiesServiceReissueBootstrapSecretSpec(), Handler: adapter.reissueBootstrapSecret},
 		connect.Method{Spec: identitiesServiceUpdateIdentitySpec(), Handler: adapter.updateIdentity},
 		connect.Method{Spec: identitiesServiceSetIdentityLabelsSpec(), Handler: adapter.setIdentityLabels},
@@ -384,6 +403,10 @@ func (UnimplementedIdentitiesServiceHandler) ExchangeBootstrapSecret(context.Con
 
 func (UnimplementedIdentitiesServiceHandler) RenewIdentityCredentials(context.Context, *v1.RenewIdentityCredentialsRequest) (*v1.RenewIdentityCredentialsResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.identities.v1.IdentitiesService.RenewIdentityCredentials is not implemented")
+}
+
+func (UnimplementedIdentitiesServiceHandler) RenewServiceAccountSVID(context.Context, *v1.RenewServiceAccountSVIDRequest) (*v1.RenewServiceAccountSVIDResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "n0x.identities.v1.IdentitiesService.RenewServiceAccountSVID is not implemented")
 }
 
 func (UnimplementedIdentitiesServiceHandler) ReissueBootstrapSecret(context.Context, *v1.ReissueBootstrapSecretRequest) (*v1.ReissueBootstrapSecretResponse, error) {
@@ -497,6 +520,14 @@ func (c *identitiesServiceClient) ExchangeBootstrapSecret(ctx context.Context, r
 func (c *identitiesServiceClient) RenewIdentityCredentials(ctx context.Context, req *v1.RenewIdentityCredentialsRequest) (*v1.RenewIdentityCredentialsResponse, error) {
 	var res v1.RenewIdentityCredentialsResponse
 	if err := c.client.CallUnary(ctx, identitiesServiceRenewIdentityCredentialsSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *identitiesServiceClient) RenewServiceAccountSVID(ctx context.Context, req *v1.RenewServiceAccountSVIDRequest) (*v1.RenewServiceAccountSVIDResponse, error) {
+	var res v1.RenewServiceAccountSVIDResponse
+	if err := c.client.CallUnary(ctx, identitiesServiceRenewServiceAccountSVIDSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -694,6 +725,18 @@ func (h identitiesServiceHandler) renewIdentityCredentials(ctx context.Context, 
 		return err
 	}
 	res, err := h.svc.RenewIdentityCredentials(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h identitiesServiceHandler) renewServiceAccountSVID(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.RenewServiceAccountSVIDRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.RenewServiceAccountSVID(ctx, &req)
 	if err != nil {
 		return err
 	}
