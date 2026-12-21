@@ -156,6 +156,218 @@ func (AutoClass) EnumDescriptor() ([]byte, []int) {
 	return file_n0x_catalog_v1_catalog_proto_rawDescGZIP(), []int{1}
 }
 
+// Dominio de capacidad del agente v2 (n0x.agent.v2.AgentPolicy). Agrupa los
+// servicios expuestos en siete dominios que el administrador concede por
+// separado. UNSPECIFIED se trata como fuera de todo dominio (OFF).
+type CapabilityDomain int32
+
+const (
+	CapabilityDomain_CAPABILITY_DOMAIN_UNSPECIFIED CapabilityDomain = 0
+	// n0x.policy.v1.NetworkPolicyService.
+	CapabilityDomain_CAPABILITY_DOMAIN_NETWORK_POLICIES CapabilityDomain = 1
+	// n0x.workloads.v1.WorkloadsService.
+	CapabilityDomain_CAPABILITY_DOMAIN_WORKLOADS CapabilityDomain = 2
+	// n0x.authority.v1.ResourceService, n0x.workloads.v2.EnforcementPointsService
+	// y n0x.authority.v1.TenantService.
+	CapabilityDomain_CAPABILITY_DOMAIN_NODES CapabilityDomain = 3
+	// n0x.identities.v1.IdentitiesService.
+	CapabilityDomain_CAPABILITY_DOMAIN_IDENTITIES_GROUPS CapabilityDomain = 4
+	// n0x.alerts.v1.AlertService, n0x.observability.v1.ObservabilityService,
+	// n0x.observability.v2.ObservabilityQueryService, n0x.metrics.v1.MetricsService
+	// y n0x.events.v1.EventsService.
+	CapabilityDomain_CAPABILITY_DOMAIN_ALERTS_DASHBOARDS CapabilityDomain = 5
+	// n0x.authority.v1.IamService.
+	CapabilityDomain_CAPABILITY_DOMAIN_IAM_ACCESS CapabilityDomain = 6
+	// n0x.agent.v2.AgentService y n0x.agent.v2.AgentChatService.
+	CapabilityDomain_CAPABILITY_DOMAIN_AGENT_AUTOMATIONS CapabilityDomain = 7
+)
+
+// Enum value maps for CapabilityDomain.
+var (
+	CapabilityDomain_name = map[int32]string{
+		0: "CAPABILITY_DOMAIN_UNSPECIFIED",
+		1: "CAPABILITY_DOMAIN_NETWORK_POLICIES",
+		2: "CAPABILITY_DOMAIN_WORKLOADS",
+		3: "CAPABILITY_DOMAIN_NODES",
+		4: "CAPABILITY_DOMAIN_IDENTITIES_GROUPS",
+		5: "CAPABILITY_DOMAIN_ALERTS_DASHBOARDS",
+		6: "CAPABILITY_DOMAIN_IAM_ACCESS",
+		7: "CAPABILITY_DOMAIN_AGENT_AUTOMATIONS",
+	}
+	CapabilityDomain_value = map[string]int32{
+		"CAPABILITY_DOMAIN_UNSPECIFIED":       0,
+		"CAPABILITY_DOMAIN_NETWORK_POLICIES":  1,
+		"CAPABILITY_DOMAIN_WORKLOADS":         2,
+		"CAPABILITY_DOMAIN_NODES":             3,
+		"CAPABILITY_DOMAIN_IDENTITIES_GROUPS": 4,
+		"CAPABILITY_DOMAIN_ALERTS_DASHBOARDS": 5,
+		"CAPABILITY_DOMAIN_IAM_ACCESS":        6,
+		"CAPABILITY_DOMAIN_AGENT_AUTOMATIONS": 7,
+	}
+)
+
+func (x CapabilityDomain) Enum() *CapabilityDomain {
+	p := new(CapabilityDomain)
+	*p = x
+	return p
+}
+
+func (x CapabilityDomain) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CapabilityDomain) Descriptor() protoreflect.EnumDescriptor {
+	return file_n0x_catalog_v1_catalog_proto_enumTypes[2].Descriptor()
+}
+
+func (CapabilityDomain) Type() protoreflect.EnumType {
+	return &file_n0x_catalog_v1_catalog_proto_enumTypes[2]
+}
+
+func (x CapabilityDomain) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CapabilityDomain.Descriptor instead.
+func (CapabilityDomain) EnumDescriptor() ([]byte, []int) {
+	return file_n0x_catalog_v1_catalog_proto_rawDescGZIP(), []int{2}
+}
+
+// Clase de riesgo v2 de una operacion. Los consumidores tratan UNSPECIFIED
+// como EXCLUDED (fail-closed). Ningun AgentPolicy, PermissionScope ni
+// OperationOverride rebaja la clase declarada aqui.
+type RiskClass int32
+
+const (
+	RiskClass_RISK_CLASS_UNSPECIFIED RiskClass = 0
+	// No cambia estado. Exclusiva de OPERATION_KIND_READ.
+	RiskClass_RISK_CLASS_READ_ONLY RiskClass = 1
+	// Mutacion con simulador determinista (overlay + blast radius). Exige
+	// auto_class AUTO_CLASS_SIMULATABLE_POLICY_MUTATION.
+	RiskClass_RISK_CLASS_SIMULATABLE RiskClass = 2
+	// Mutacion acotada de configuracion, etiquetas, borradores o contabilidad
+	// del agente, sin simulador de trafico.
+	RiskClass_RISK_CLASS_REVERSIBLE RiskClass = 3
+	// Mutacion destructiva, de alto impacto o que concede capacidades.
+	RiskClass_RISK_CLASS_CRITICAL RiskClass = 4
+	// Fuera del agente. Exigida en OPERATION_KIND_EXCLUDED.
+	RiskClass_RISK_CLASS_EXCLUDED RiskClass = 5
+)
+
+// Enum value maps for RiskClass.
+var (
+	RiskClass_name = map[int32]string{
+		0: "RISK_CLASS_UNSPECIFIED",
+		1: "RISK_CLASS_READ_ONLY",
+		2: "RISK_CLASS_SIMULATABLE",
+		3: "RISK_CLASS_REVERSIBLE",
+		4: "RISK_CLASS_CRITICAL",
+		5: "RISK_CLASS_EXCLUDED",
+	}
+	RiskClass_value = map[string]int32{
+		"RISK_CLASS_UNSPECIFIED": 0,
+		"RISK_CLASS_READ_ONLY":   1,
+		"RISK_CLASS_SIMULATABLE": 2,
+		"RISK_CLASS_REVERSIBLE":  3,
+		"RISK_CLASS_CRITICAL":    4,
+		"RISK_CLASS_EXCLUDED":    5,
+	}
+)
+
+func (x RiskClass) Enum() *RiskClass {
+	p := new(RiskClass)
+	*p = x
+	return p
+}
+
+func (x RiskClass) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RiskClass) Descriptor() protoreflect.EnumDescriptor {
+	return file_n0x_catalog_v1_catalog_proto_enumTypes[3].Descriptor()
+}
+
+func (RiskClass) Type() protoreflect.EnumType {
+	return &file_n0x_catalog_v1_catalog_proto_enumTypes[3]
+}
+
+func (x RiskClass) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RiskClass.Descriptor instead.
+func (RiskClass) EnumDescriptor() ([]byte, []int) {
+	return file_n0x_catalog_v1_catalog_proto_rawDescGZIP(), []int{3}
+}
+
+// Como deriva el servidor el ambito (cuenta, tenant y objetivo) de una
+// peticion para compararlo con los PermissionScope del agente v2.
+// UNSPECIFIED se trata como NONE: no hay ambito demostrable y ninguna
+// concesion acotada aplica.
+type ScopeExtractor int32
+
+const (
+	ScopeExtractor_SCOPE_EXTRACTOR_UNSPECIFIED ScopeExtractor = 0
+	// La peticion lleva account_id y tenant_id de forma directa.
+	ScopeExtractor_SCOPE_EXTRACTOR_TENANT_DIRECT ScopeExtractor = 1
+	// El tenant y los objetivos salen del cuerpo de la politica (selectores).
+	ScopeExtractor_SCOPE_EXTRACTOR_POLICY_PAYLOAD ScopeExtractor = 2
+	// Recurso IAM con tenant propio (rol, binding, cuenta de servicio, clave).
+	ScopeExtractor_SCOPE_EXTRACTOR_IAM_TENANT_RESOURCE ScopeExtractor = 3
+	// El servidor resuelve el tenant propietario del objetivo por lookup.
+	ScopeExtractor_SCOPE_EXTRACTOR_LOOKUP_TENANT_OWNERSHIP ScopeExtractor = 4
+	// Sin ambito por tenant; solo concesiones sin selector pueden cubrirla.
+	ScopeExtractor_SCOPE_EXTRACTOR_NONE ScopeExtractor = 5
+)
+
+// Enum value maps for ScopeExtractor.
+var (
+	ScopeExtractor_name = map[int32]string{
+		0: "SCOPE_EXTRACTOR_UNSPECIFIED",
+		1: "SCOPE_EXTRACTOR_TENANT_DIRECT",
+		2: "SCOPE_EXTRACTOR_POLICY_PAYLOAD",
+		3: "SCOPE_EXTRACTOR_IAM_TENANT_RESOURCE",
+		4: "SCOPE_EXTRACTOR_LOOKUP_TENANT_OWNERSHIP",
+		5: "SCOPE_EXTRACTOR_NONE",
+	}
+	ScopeExtractor_value = map[string]int32{
+		"SCOPE_EXTRACTOR_UNSPECIFIED":             0,
+		"SCOPE_EXTRACTOR_TENANT_DIRECT":           1,
+		"SCOPE_EXTRACTOR_POLICY_PAYLOAD":          2,
+		"SCOPE_EXTRACTOR_IAM_TENANT_RESOURCE":     3,
+		"SCOPE_EXTRACTOR_LOOKUP_TENANT_OWNERSHIP": 4,
+		"SCOPE_EXTRACTOR_NONE":                    5,
+	}
+)
+
+func (x ScopeExtractor) Enum() *ScopeExtractor {
+	p := new(ScopeExtractor)
+	*p = x
+	return p
+}
+
+func (x ScopeExtractor) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ScopeExtractor) Descriptor() protoreflect.EnumDescriptor {
+	return file_n0x_catalog_v1_catalog_proto_enumTypes[4].Descriptor()
+}
+
+func (ScopeExtractor) Type() protoreflect.EnumType {
+	return &file_n0x_catalog_v1_catalog_proto_enumTypes[4]
+}
+
+func (x ScopeExtractor) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ScopeExtractor.Descriptor instead.
+func (ScopeExtractor) EnumDescriptor() ([]byte, []int) {
+	return file_n0x_catalog_v1_catalog_proto_rawDescGZIP(), []int{4}
+}
+
 type Operation struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Kind  OperationKind          `protobuf:"varint,1,opt,name=kind,proto3,enum=n0x.catalog.v1.OperationKind" json:"kind,omitempty"`
@@ -174,9 +386,35 @@ type Operation struct {
 	Summary string `protobuf:"bytes,3,opt,name=summary,proto3" json:"summary,omitempty"`
 	// Clasificacion fail-closed de capacidad de simulacion. Obligatorio (!= UNSPECIFIED)
 	// en operaciones GOVERNED y EFFECT; omitido en READ, PERSON_ONLY y EXCLUDED.
-	AutoClass     AutoClass `protobuf:"varint,4,opt,name=auto_class,json=autoClass,proto3,enum=n0x.catalog.v1.AutoClass" json:"auto_class,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	AutoClass AutoClass `protobuf:"varint,4,opt,name=auto_class,json=autoClass,proto3,enum=n0x.catalog.v1.AutoClass" json:"auto_class,omitempty"`
+	// --- Metadatos v2 (n0x.agent.v2). Aditivos: los consumidores v1 los ignoran.
+	// CI los exige en los servicios n0x.agent.v2 (AGENT_V2_SERVICES en
+	// scripts/check-catalog.mjs); en los demas servicios son opcionales durante el
+	// despliegue por fases y, si aparecen, se validan igual.
+	// Dominio de capacidad de la operacion; debe coincidir con el del servicio.
+	Domain CapabilityDomain `protobuf:"varint,5,opt,name=domain,proto3,enum=n0x.catalog.v1.CapabilityDomain" json:"domain,omitempty"`
+	// Clase de riesgo; UNSPECIFIED se trata como EXCLUDED (fail-closed).
+	RiskClass RiskClass `protobuf:"varint,6,opt,name=risk_class,json=riskClass,proto3,enum=n0x.catalog.v1.RiskClass" json:"risk_class,omitempty"`
+	// El servidor sabe producir el inverso exacto (ActionUndo) tras ejecutarla.
+	Reversible bool `protobuf:"varint,7,opt,name=reversible,proto3" json:"reversible,omitempty"`
+	// La peticion o la respuesta lleva material secreto en claro. Solo en
+	// PERSON_ONLY o EXCLUDED.
+	SecretBearing bool `protobuf:"varint,8,opt,name=secret_bearing,json=secretBearing,proto3" json:"secret_bearing,omitempty"`
+	// Invariante de seguridad que ninguna politica del agente levanta: kill
+	// switch, autoescalada de permisos, aprobaciones, bloqueos de proteccion y
+	// emision de secretos en claro. Solo en PERSON_ONLY.
+	HumanOnlyInvariant bool `protobuf:"varint,9,opt,name=human_only_invariant,json=humanOnlyInvariant,proto3" json:"human_only_invariant,omitempty"`
+	// Como deriva el servidor el ambito de la peticion.
+	ScopeExtractor ScopeExtractor `protobuf:"varint,10,opt,name=scope_extractor,json=scopeExtractor,proto3,enum=n0x.catalog.v1.ScopeExtractor" json:"scope_extractor,omitempty"`
+	// Ruta opcional del campo de la peticion que identifica el objetivo, por
+	// ejemplo "workload_id", "incarnation_id", "policy_id" o "rule.rule_id".
+	// CI comprueba que la ruta existe en el mensaje de peticion.
+	TargetIdField string `protobuf:"bytes,11,opt,name=target_id_field,json=targetIdField,proto3" json:"target_id_field,omitempty"`
+	// Valor por defecto de doble aprobacion (4-eyes) cuando la operacion acaba
+	// como Action pendiente; AgentPolicy o PermissionScope pueden endurecerlo.
+	DefaultRequireFourEyes bool `protobuf:"varint,12,opt,name=default_require_four_eyes,json=defaultRequireFourEyes,proto3" json:"default_require_four_eyes,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *Operation) Reset() {
@@ -237,6 +475,62 @@ func (x *Operation) GetAutoClass() AutoClass {
 	return AutoClass_AUTO_CLASS_UNSPECIFIED
 }
 
+func (x *Operation) GetDomain() CapabilityDomain {
+	if x != nil {
+		return x.Domain
+	}
+	return CapabilityDomain_CAPABILITY_DOMAIN_UNSPECIFIED
+}
+
+func (x *Operation) GetRiskClass() RiskClass {
+	if x != nil {
+		return x.RiskClass
+	}
+	return RiskClass_RISK_CLASS_UNSPECIFIED
+}
+
+func (x *Operation) GetReversible() bool {
+	if x != nil {
+		return x.Reversible
+	}
+	return false
+}
+
+func (x *Operation) GetSecretBearing() bool {
+	if x != nil {
+		return x.SecretBearing
+	}
+	return false
+}
+
+func (x *Operation) GetHumanOnlyInvariant() bool {
+	if x != nil {
+		return x.HumanOnlyInvariant
+	}
+	return false
+}
+
+func (x *Operation) GetScopeExtractor() ScopeExtractor {
+	if x != nil {
+		return x.ScopeExtractor
+	}
+	return ScopeExtractor_SCOPE_EXTRACTOR_UNSPECIFIED
+}
+
+func (x *Operation) GetTargetIdField() string {
+	if x != nil {
+		return x.TargetIdField
+	}
+	return ""
+}
+
+func (x *Operation) GetDefaultRequireFourEyes() bool {
+	if x != nil {
+		return x.DefaultRequireFourEyes
+	}
+	return false
+}
+
 var file_n0x_catalog_v1_catalog_proto_extTypes = []protoimpl.ExtensionInfo{
 	{
 		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
@@ -260,7 +554,7 @@ var File_n0x_catalog_v1_catalog_proto protoreflect.FileDescriptor
 
 const file_n0x_catalog_v1_catalog_proto_rawDesc = "" +
 	"\n" +
-	"\x1cn0x/catalog/v1/catalog.proto\x12\x0en0x.catalog.v1\x1a google/protobuf/descriptor.proto\"\xb2\x01\n" +
+	"\x1cn0x/catalog/v1/catalog.proto\x12\x0en0x.catalog.v1\x1a google/protobuf/descriptor.proto\"\xcb\x04\n" +
 	"\tOperation\x121\n" +
 	"\x04kind\x18\x01 \x01(\x0e2\x1d.n0x.catalog.v1.OperationKindR\x04kind\x12\x1e\n" +
 	"\n" +
@@ -268,7 +562,19 @@ const file_n0x_catalog_v1_catalog_proto_rawDesc = "" +
 	"permission\x12\x18\n" +
 	"\asummary\x18\x03 \x01(\tR\asummary\x128\n" +
 	"\n" +
-	"auto_class\x18\x04 \x01(\x0e2\x19.n0x.catalog.v1.AutoClassR\tautoClass*\xbd\x01\n" +
+	"auto_class\x18\x04 \x01(\x0e2\x19.n0x.catalog.v1.AutoClassR\tautoClass\x128\n" +
+	"\x06domain\x18\x05 \x01(\x0e2 .n0x.catalog.v1.CapabilityDomainR\x06domain\x128\n" +
+	"\n" +
+	"risk_class\x18\x06 \x01(\x0e2\x19.n0x.catalog.v1.RiskClassR\triskClass\x12\x1e\n" +
+	"\n" +
+	"reversible\x18\a \x01(\bR\n" +
+	"reversible\x12%\n" +
+	"\x0esecret_bearing\x18\b \x01(\bR\rsecretBearing\x120\n" +
+	"\x14human_only_invariant\x18\t \x01(\bR\x12humanOnlyInvariant\x12G\n" +
+	"\x0fscope_extractor\x18\n" +
+	" \x01(\x0e2\x1e.n0x.catalog.v1.ScopeExtractorR\x0escopeExtractor\x12&\n" +
+	"\x0ftarget_id_field\x18\v \x01(\tR\rtargetIdField\x129\n" +
+	"\x19default_require_four_eyes\x18\f \x01(\bR\x16defaultRequireFourEyes*\xbd\x01\n" +
 	"\rOperationKind\x12\x1e\n" +
 	"\x1aOPERATION_KIND_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13OPERATION_KIND_READ\x10\x01\x12\x1b\n" +
@@ -280,7 +586,30 @@ const file_n0x_catalog_v1_catalog_proto_rawDesc = "" +
 	"\x16AUTO_CLASS_UNSPECIFIED\x10\x00\x12*\n" +
 	"&AUTO_CLASS_SIMULATABLE_POLICY_MUTATION\x10\x01\x12)\n" +
 	"%AUTO_CLASS_REVERSIBLE_CONFIG_MUTATION\x10\x02\x12(\n" +
-	"$AUTO_CLASS_NON_SIMULATABLE_HIGH_RISK\x10\x03:Y\n" +
+	"$AUTO_CLASS_NON_SIMULATABLE_HIGH_RISK\x10\x03*\xb8\x02\n" +
+	"\x10CapabilityDomain\x12!\n" +
+	"\x1dCAPABILITY_DOMAIN_UNSPECIFIED\x10\x00\x12&\n" +
+	"\"CAPABILITY_DOMAIN_NETWORK_POLICIES\x10\x01\x12\x1f\n" +
+	"\x1bCAPABILITY_DOMAIN_WORKLOADS\x10\x02\x12\x1b\n" +
+	"\x17CAPABILITY_DOMAIN_NODES\x10\x03\x12'\n" +
+	"#CAPABILITY_DOMAIN_IDENTITIES_GROUPS\x10\x04\x12'\n" +
+	"#CAPABILITY_DOMAIN_ALERTS_DASHBOARDS\x10\x05\x12 \n" +
+	"\x1cCAPABILITY_DOMAIN_IAM_ACCESS\x10\x06\x12'\n" +
+	"#CAPABILITY_DOMAIN_AGENT_AUTOMATIONS\x10\a*\xaa\x01\n" +
+	"\tRiskClass\x12\x1a\n" +
+	"\x16RISK_CLASS_UNSPECIFIED\x10\x00\x12\x18\n" +
+	"\x14RISK_CLASS_READ_ONLY\x10\x01\x12\x1a\n" +
+	"\x16RISK_CLASS_SIMULATABLE\x10\x02\x12\x19\n" +
+	"\x15RISK_CLASS_REVERSIBLE\x10\x03\x12\x17\n" +
+	"\x13RISK_CLASS_CRITICAL\x10\x04\x12\x17\n" +
+	"\x13RISK_CLASS_EXCLUDED\x10\x05*\xe8\x01\n" +
+	"\x0eScopeExtractor\x12\x1f\n" +
+	"\x1bSCOPE_EXTRACTOR_UNSPECIFIED\x10\x00\x12!\n" +
+	"\x1dSCOPE_EXTRACTOR_TENANT_DIRECT\x10\x01\x12\"\n" +
+	"\x1eSCOPE_EXTRACTOR_POLICY_PAYLOAD\x10\x02\x12'\n" +
+	"#SCOPE_EXTRACTOR_IAM_TENANT_RESOURCE\x10\x03\x12+\n" +
+	"'SCOPE_EXTRACTOR_LOOKUP_TENANT_OWNERSHIP\x10\x04\x12\x18\n" +
+	"\x14SCOPE_EXTRACTOR_NONE\x10\x05:Y\n" +
 	"\toperation\x12\x1e.google.protobuf.MethodOptions\x18\x96\x8c\x03 \x01(\v2\x19.n0x.catalog.v1.OperationR\toperationB/Z-github.com/n-0x/x-api-go/catalog/v1;catalogv1b\x06proto3"
 
 var (
@@ -295,24 +624,30 @@ func file_n0x_catalog_v1_catalog_proto_rawDescGZIP() []byte {
 	return file_n0x_catalog_v1_catalog_proto_rawDescData
 }
 
-var file_n0x_catalog_v1_catalog_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_n0x_catalog_v1_catalog_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
 var file_n0x_catalog_v1_catalog_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_n0x_catalog_v1_catalog_proto_goTypes = []any{
 	(OperationKind)(0),                 // 0: n0x.catalog.v1.OperationKind
 	(AutoClass)(0),                     // 1: n0x.catalog.v1.AutoClass
-	(*Operation)(nil),                  // 2: n0x.catalog.v1.Operation
-	(*descriptorpb.MethodOptions)(nil), // 3: google.protobuf.MethodOptions
+	(CapabilityDomain)(0),              // 2: n0x.catalog.v1.CapabilityDomain
+	(RiskClass)(0),                     // 3: n0x.catalog.v1.RiskClass
+	(ScopeExtractor)(0),                // 4: n0x.catalog.v1.ScopeExtractor
+	(*Operation)(nil),                  // 5: n0x.catalog.v1.Operation
+	(*descriptorpb.MethodOptions)(nil), // 6: google.protobuf.MethodOptions
 }
 var file_n0x_catalog_v1_catalog_proto_depIdxs = []int32{
 	0, // 0: n0x.catalog.v1.Operation.kind:type_name -> n0x.catalog.v1.OperationKind
 	1, // 1: n0x.catalog.v1.Operation.auto_class:type_name -> n0x.catalog.v1.AutoClass
-	3, // 2: n0x.catalog.v1.operation:extendee -> google.protobuf.MethodOptions
-	2, // 3: n0x.catalog.v1.operation:type_name -> n0x.catalog.v1.Operation
-	4, // [4:4] is the sub-list for method output_type
-	4, // [4:4] is the sub-list for method input_type
-	3, // [3:4] is the sub-list for extension type_name
-	2, // [2:3] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	2, // 2: n0x.catalog.v1.Operation.domain:type_name -> n0x.catalog.v1.CapabilityDomain
+	3, // 3: n0x.catalog.v1.Operation.risk_class:type_name -> n0x.catalog.v1.RiskClass
+	4, // 4: n0x.catalog.v1.Operation.scope_extractor:type_name -> n0x.catalog.v1.ScopeExtractor
+	6, // 5: n0x.catalog.v1.operation:extendee -> google.protobuf.MethodOptions
+	5, // 6: n0x.catalog.v1.operation:type_name -> n0x.catalog.v1.Operation
+	7, // [7:7] is the sub-list for method output_type
+	7, // [7:7] is the sub-list for method input_type
+	6, // [6:7] is the sub-list for extension type_name
+	5, // [5:6] is the sub-list for extension extendee
+	0, // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_n0x_catalog_v1_catalog_proto_init() }
@@ -325,7 +660,7 @@ func file_n0x_catalog_v1_catalog_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_n0x_catalog_v1_catalog_proto_rawDesc), len(file_n0x_catalog_v1_catalog_proto_rawDesc)),
-			NumEnums:      2,
+			NumEnums:      5,
 			NumMessages:   1,
 			NumExtensions: 1,
 			NumServices:   0,
