@@ -1385,12 +1385,12 @@ const file_n0x_events_v1_events_proto_rawDesc = "" +
 	"\x1cNODE_OBSERVATION_UNSPECIFIED\x10\x00\x12\x1c\n" +
 	"\x18NODE_OBSERVATION_UNKNOWN\x10\x01\x12\x1c\n" +
 	"\x18NODE_OBSERVATION_OFFLINE\x10\x02\x12\x1c\n" +
-	"\x18NODE_OBSERVATION_CURRENT\x10\x032\xe1\x03\n" +
-	"\rEventsService\x12\xdb\x01\n" +
+	"\x18NODE_OBSERVATION_CURRENT\x10\x032\xfd\x03\n" +
+	"\rEventsService\x12\xe1\x01\n" +
 	"\n" +
-	"ListEvents\x12 .n0x.events.v1.ListEventsRequest\x1a!.n0x.events.v1.ListEventsResponse\"\x87\x01\xb2\xe1\x18\x82\x01\b\x01\x12\vevents.read\x1aqList tenant activity events, such as connections, denials, changes and alerts, filtered by type, actor or object.\x12\x8a\x01\n" +
-	"\bGetEvent\x12\x1e.n0x.events.v1.GetEventRequest\x1a\x1f.n0x.events.v1.GetEventResponse\"=\xb2\xe1\x189\b\x01\x12\vevents.read\x1a(Get one activity event with its details.\x12e\n" +
-	"\tSubscribe\x12\x1f.n0x.events.v1.SubscribeRequest\x1a .n0x.events.v1.SubscribeResponse\"\x13\xb2\xe1\x18\x0f\b\x05\x12\vevents.read0\x01B-Z+github.com/n-0x/x-api-go/events/v1;eventsv1b\x06proto3"
+	"ListEvents\x12 .n0x.events.v1.ListEventsRequest\x1a!.n0x.events.v1.ListEventsResponse\"\x8d\x01\xb2\xe1\x18\x88\x01\b\x01\x12\vevents.read\x1aqList tenant activity events, such as connections, denials, changes and alerts, filtered by type, actor or object.(\x050\x01P\x01\x12\x9a\x01\n" +
+	"\bGetEvent\x12\x1e.n0x.events.v1.GetEventRequest\x1a\x1f.n0x.events.v1.GetEventResponse\"M\xb2\xe1\x18I\b\x01\x12\vevents.read\x1a(Get one activity event with its details.(\x050\x01P\x01Z\bevent_id\x12k\n" +
+	"\tSubscribe\x12\x1f.n0x.events.v1.SubscribeRequest\x1a .n0x.events.v1.SubscribeResponse\"\x19\xb2\xe1\x18\x15\b\x05\x12\vevents.read(\x050\x05P\x010\x01B-Z+github.com/n-0x/x-api-go/events/v1;eventsv1b\x06proto3"
 
 var (
 	file_n0x_events_v1_events_proto_rawDescOnce sync.Once

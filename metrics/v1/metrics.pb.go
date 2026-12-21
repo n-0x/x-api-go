@@ -2464,20 +2464,20 @@ const file_n0x_metrics_v1_metrics_proto_rawDesc = "" +
 	"\x15EXPORT_STATUS_PENDING\x10\x01\x12\x17\n" +
 	"\x13EXPORT_STATUS_READY\x10\x02\x12\x18\n" +
 	"\x14EXPORT_STATUS_FAILED\x10\x03\x12\x19\n" +
-	"\x15EXPORT_STATUS_EXPIRED\x10\x042\xc4\x06\n" +
-	"\x0eMetricsService\x12\xf5\x01\n" +
-	"\tGetSeries\x12 .n0x.metrics.v1.GetSeriesRequest\x1a!.n0x.metrics.v1.GetSeriesResponse\"\xa2\x01\xb2\xe1\x18\x9d\x01\b\x01\x12\n" +
-	"nodes.read\x1a\x8c\x01Get time series metrics for a node, workload or tenant (1h-30d): CPU, memory, disk, bandwidth, throughput, traffic bytes, flows and latency.\x12s\n" +
-	"\x0eIssueReadGrant\x12%.n0x.metrics.v1.IssueReadGrantRequest\x1a&.n0x.metrics.v1.IssueReadGrantResponse\"\x12\xb2\xe1\x18\x0e\b\x04\x12\n" +
-	"nodes.read\x12s\n" +
-	"\x0eIssueLiveLease\x12%.n0x.metrics.v1.IssueLiveLeaseRequest\x1a&.n0x.metrics.v1.IssueLiveLeaseResponse\"\x12\xb2\xe1\x18\x0e\b\x04\x12\n" +
-	"nodes.read\x12x\n" +
-	"\x10WatchLiveMetrics\x12'.n0x.metrics.v1.WatchLiveMetricsRequest\x1a%.n0x.metrics.v1.WatchLiveMetricsFrame\"\x12\xb2\xe1\x18\x0e\b\x05\x12\n" +
-	"nodes.read0\x01\x12p\n" +
-	"\rRequestExport\x12$.n0x.metrics.v1.RequestExportRequest\x1a%.n0x.metrics.v1.RequestExportResponse\"\x12\xb2\xe1\x18\x0e\b\x04\x12\n" +
-	"nodes.read\x12d\n" +
-	"\tGetExport\x12 .n0x.metrics.v1.GetExportRequest\x1a!.n0x.metrics.v1.GetExportResponse\"\x12\xb2\xe1\x18\x0e\b\x04\x12\n" +
-	"nodes.readB/Z-github.com/n-0x/x-api-go/metrics/v1;metricsv1b\x06proto3"
+	"\x15EXPORT_STATUS_EXPIRED\x10\x042\x82\a\n" +
+	"\x0eMetricsService\x12\xfb\x01\n" +
+	"\tGetSeries\x12 .n0x.metrics.v1.GetSeriesRequest\x1a!.n0x.metrics.v1.GetSeriesResponse\"\xa8\x01\xb2\xe1\x18\xa3\x01\b\x01\x12\n" +
+	"nodes.read\x1a\x8c\x01Get time series metrics for a node, workload or tenant (1h-30d): CPU, memory, disk, bandwidth, throughput, traffic bytes, flows and latency.(\x050\x01P\x01\x12}\n" +
+	"\x0eIssueReadGrant\x12%.n0x.metrics.v1.IssueReadGrantRequest\x1a&.n0x.metrics.v1.IssueReadGrantResponse\"\x1c\xb2\xe1\x18\x18\b\x04\x12\n" +
+	"nodes.read(\x050\x04@\x01H\x01P\x01\x12}\n" +
+	"\x0eIssueLiveLease\x12%.n0x.metrics.v1.IssueLiveLeaseRequest\x1a&.n0x.metrics.v1.IssueLiveLeaseResponse\"\x1c\xb2\xe1\x18\x18\b\x04\x12\n" +
+	"nodes.read(\x050\x04@\x01H\x01P\x01\x12\x80\x01\n" +
+	"\x10WatchLiveMetrics\x12'.n0x.metrics.v1.WatchLiveMetricsRequest\x1a%.n0x.metrics.v1.WatchLiveMetricsFrame\"\x1a\xb2\xe1\x18\x16\b\x05\x12\n" +
+	"nodes.read(\x050\x05@\x01P\x010\x01\x12v\n" +
+	"\rRequestExport\x12$.n0x.metrics.v1.RequestExportRequest\x1a%.n0x.metrics.v1.RequestExportResponse\"\x18\xb2\xe1\x18\x14\b\x04\x12\n" +
+	"nodes.read(\x050\x04P\x01\x12y\n" +
+	"\tGetExport\x12 .n0x.metrics.v1.GetExportRequest\x1a!.n0x.metrics.v1.GetExportResponse\"'\xb2\xe1\x18#\b\x04\x12\n" +
+	"nodes.read(\x050\x04@\x01H\x01P\x01Z\texport_idB/Z-github.com/n-0x/x-api-go/metrics/v1;metricsv1b\x06proto3"
 
 var (
 	file_n0x_metrics_v1_metrics_proto_rawDescOnce sync.Once

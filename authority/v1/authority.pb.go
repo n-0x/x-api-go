@@ -6641,43 +6641,48 @@ const file_n0x_authority_v1_authority_proto_rawDesc = "" +
 	"\x12PolicyWorkflowMode\x12$\n" +
 	" POLICY_WORKFLOW_MODE_UNSPECIFIED\x10\x00\x12!\n" +
 	"\x1dPOLICY_WORKFLOW_MODE_FLEXIBLE\x10\x01\x12-\n" +
-	")POLICY_WORKFLOW_MODE_REQUIRE_DRAFT_REVIEW\x10\x022\xc4\x0e\n" +
-	"\x0fResourceService\x12k\n" +
-	"\x0eExecuteCommand\x12'.n0x.authority.v1.ExecuteCommandRequest\x1a(.n0x.authority.v1.ExecuteCommandResponse\"\x06\xb2\xe1\x18\x02\b\x05\x12\xc2\x01\n" +
-	"\bGetState\x12!.n0x.authority.v1.GetStateRequest\x1a\".n0x.authority.v1.GetStateResponse\"o\xb2\xe1\x18k\b\x01\x12\n" +
-	"state.read\x1a[Get the full state of a network: nodes with telemetry, recent operations and applied rules.\x12\x9d\x01\n" +
-	"\bGetScope\x12!.n0x.authority.v1.GetScopeRequest\x1a\".n0x.authority.v1.GetScopeResponse\"J\xb2\xe1\x18F\b\x01\x12\ftenants.read\x1a4Get the current configuration revision of a network.\x12\xb3\x01\n" +
-	"\tListNodes\x12\".n0x.authority.v1.ListNodesRequest\x1a#.n0x.authority.v1.ListNodesResponse\"]\xb2\xe1\x18Y\b\x01\x12\n" +
-	"nodes.read\x1aIList the nodes of a network with their phase and whether they are online.\x12\xcb\x01\n" +
-	"\fGetOperation\x12%.n0x.authority.v1.GetOperationRequest\x1a&.n0x.authority.v1.GetOperationResponse\"l\xb2\xe1\x18h\b\x01\x12\n" +
-	"state.read\x1aXGet the progress of a node operation, such as creation or retirement, by its request id.\x12\x9c\x01\n" +
-	"\rGetRetirement\x12&.n0x.authority.v1.GetRetirementRequest\x1a'.n0x.authority.v1.GetRetirementResponse\":\xb2\xe1\x186\b\x01\x12\n" +
-	"state.read\x1a&Get the progress of a node retirement.\x12\x8b\x01\n" +
-	"\x14CreateEnrollmentCode\x12-.n0x.authority.v1.CreateEnrollmentCodeRequest\x1a..n0x.authority.v1.CreateEnrollmentCodeResponse\"\x14\xb2\xe1\x18\x10\b\x04\x12\fnodes.enroll\x12\x9a\x01\n" +
-	"\vSetNodeTags\x12$.n0x.authority.v1.SetNodeTagsRequest\x1a%.n0x.authority.v1.SetNodeTagsResponse\">\xb2\xe1\x187\b\x03\x12\vnodes.write\x1a$Replace the tags assigned to a node. \x02\x88\x02\x01\x12\xa7\x01\n" +
-	"\fSetNodeRoute\x12%.n0x.authority.v1.SetNodeRouteRequest\x1a&.n0x.authority.v1.SetNodeRouteResponse\"H\xb2\xe1\x18D\b\x03\x12\vnodes.write\x1a1Enable or disable route advertisement for a node. \x03\x12\xa3\x01\n" +
+	")POLICY_WORKFLOW_MODE_REQUIRE_DRAFT_REVIEW\x10\x022\xa4\x10\n" +
+	"\x0fResourceService\x12\x81\x01\n" +
+	"\x0eExecuteCommand\x12'.n0x.authority.v1.ExecuteCommandRequest\x1a(.n0x.authority.v1.ExecuteCommandResponse\"\x1c\xb2\xe1\x18\x18\b\x05(\x030\x05P\x01Z\x0eincarnation_id\x12\xd5\x01\n" +
+	"\bGetState\x12!.n0x.authority.v1.GetStateRequest\x1a\".n0x.authority.v1.GetStateResponse\"\x81\x01\xb2\xe1\x18}\b\x01\x12\n" +
+	"state.read\x1a[Get the full state of a network: nodes with telemetry, recent operations and applied rules.(\x030\x01P\x01Z\n" +
+	"network_id\x12\xaf\x01\n" +
+	"\bGetScope\x12!.n0x.authority.v1.GetScopeRequest\x1a\".n0x.authority.v1.GetScopeResponse\"\\\xb2\xe1\x18X\b\x01\x12\ftenants.read\x1a4Get the current configuration revision of a network.(\x030\x01P\x01Z\n" +
+	"network_id\x12\xc5\x01\n" +
+	"\tListNodes\x12\".n0x.authority.v1.ListNodesRequest\x1a#.n0x.authority.v1.ListNodesResponse\"o\xb2\xe1\x18k\b\x01\x12\n" +
+	"nodes.read\x1aIList the nodes of a network with their phase and whether they are online.(\x030\x01P\x01Z\n" +
+	"network_id\x12\xdd\x01\n" +
+	"\fGetOperation\x12%.n0x.authority.v1.GetOperationRequest\x1a&.n0x.authority.v1.GetOperationResponse\"~\xb2\xe1\x18z\b\x01\x12\n" +
+	"state.read\x1aXGet the progress of a node operation, such as creation or retirement, by its request id.(\x030\x01P\x01Z\n" +
+	"request_id\x12\xb2\x01\n" +
+	"\rGetRetirement\x12&.n0x.authority.v1.GetRetirementRequest\x1a'.n0x.authority.v1.GetRetirementResponse\"P\xb2\xe1\x18L\b\x01\x12\n" +
+	"state.read\x1a&Get the progress of a node retirement.(\x030\x01P\x01Z\x0eincarnation_id\x12\xa5\x01\n" +
+	"\x14CreateEnrollmentCode\x12-.n0x.authority.v1.CreateEnrollmentCodeRequest\x1a..n0x.authority.v1.CreateEnrollmentCodeResponse\".\xb2\xe1\x18*\b\x04\x12\fnodes.enroll(\x030\x04@\x01H\x01P\x01Z\x0eincarnation_id\x12\xb2\x01\n" +
+	"\vSetNodeTags\x12$.n0x.authority.v1.SetNodeTagsRequest\x1a%.n0x.authority.v1.SetNodeTagsResponse\"V\xb2\xe1\x18O\b\x03\x12\vnodes.write\x1a$Replace the tags assigned to a node. \x02(\x030\x038\x01P\x01Z\x0eincarnation_id\x88\x02\x01\x12\xbf\x01\n" +
+	"\fSetNodeRoute\x12%.n0x.authority.v1.SetNodeRouteRequest\x1a&.n0x.authority.v1.SetNodeRouteResponse\"`\xb2\xe1\x18\\\b\x03\x12\vnodes.write\x1a1Enable or disable route advertisement for a node. \x03(\x030\x04P\x01Z\x0eincarnation_id`\x01\x12\xbb\x01\n" +
 	"\n" +
-	"RetireNode\x12#.n0x.authority.v1.RetireNodeRequest\x1a$.n0x.authority.v1.RetireNodeResponse\"J\xb2\xe1\x18F\b\x03\x12\vnodes.write\x1a3Retire a node and decommission it from the network. \x03\x12\xc0\x01\n" +
-	"\x12CreateExternalNode\x12+.n0x.authority.v1.CreateExternalNodeRequest\x1a,.n0x.authority.v1.CreateExternalNodeResponse\"O\xb2\xe1\x18K\b\x03\x12\vnodes.write\x1a8Register an external node in the network for enrollment. \x032\x97\x03\n" +
+	"RetireNode\x12#.n0x.authority.v1.RetireNodeRequest\x1a$.n0x.authority.v1.RetireNodeResponse\"b\xb2\xe1\x18^\b\x03\x12\vnodes.write\x1a3Retire a node and decommission it from the network. \x03(\x030\x04P\x01Z\x0eincarnation_id`\x01\x12\xc8\x01\n" +
+	"\x12CreateExternalNode\x12+.n0x.authority.v1.CreateExternalNodeRequest\x1a,.n0x.authority.v1.CreateExternalNodeResponse\"W\xb2\xe1\x18S\b\x03\x12\vnodes.write\x1a8Register an external node in the network for enrollment. \x03(\x030\x04P\x01`\x012\x97\x03\n" +
 	"\rTenantService\x12Z\n" +
 	"\vListTenants\x12$.n0x.authority.v1.ListTenantsRequest\x1a%.n0x.authority.v1.ListTenantsResponse\x12T\n" +
 	"\tGetTenant\x12\".n0x.authority.v1.GetTenantRequest\x1a#.n0x.authority.v1.GetTenantResponse\x12]\n" +
 	"\fCreateTenant\x12%.n0x.authority.v1.CreateTenantRequest\x1a&.n0x.authority.v1.CreateTenantResponse\x12u\n" +
-	"\x14UpdateTenantSettings\x12-.n0x.authority.v1.UpdateTenantSettingsRequest\x1a..n0x.authority.v1.UpdateTenantSettingsResponse2\xf3\r\n" +
+	"\x14UpdateTenantSettings\x12-.n0x.authority.v1.UpdateTenantSettingsRequest\x1a..n0x.authority.v1.UpdateTenantSettingsResponse2\xa4\x0f\n" +
 	"\n" +
-	"IamService\x12\xb2\x01\n" +
-	"\x0fListPermissions\x12(.n0x.authority.v1.ListPermissionsRequest\x1a).n0x.authority.v1.ListPermissionsResponse\"J\xb2\xe1\x18F\b\x01\x12\biam.read\x1a8List IAM permissions available in the account or tenant.\x12\x96\x01\n" +
-	"\tListRoles\x12\".n0x.authority.v1.ListRolesRequest\x1a#.n0x.authority.v1.ListRolesResponse\"@\xb2\xe1\x18<\b\x01\x12\biam.read\x1a.List IAM roles and their assigned permissions.\x12a\n" +
-	"\aPutRole\x12 .n0x.authority.v1.PutRoleRequest\x1a!.n0x.authority.v1.PutRoleResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tiam.write\x12\xbf\x01\n" +
-	"\x10ListRoleBindings\x12).n0x.authority.v1.ListRoleBindingsRequest\x1a*.n0x.authority.v1.ListRoleBindingsResponse\"T\xb2\xe1\x18P\b\x01\x12\biam.read\x1aBList IAM role bindings assigning roles to principals on resources.\x12v\n" +
-	"\x0ePutRoleBinding\x12'.n0x.authority.v1.PutRoleBindingRequest\x1a(.n0x.authority.v1.PutRoleBindingResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tiam.write\x12\x7f\n" +
-	"\x11DeleteRoleBinding\x12*.n0x.authority.v1.DeleteRoleBindingRequest\x1a+.n0x.authority.v1.DeleteRoleBindingResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tiam.write\x12\xc0\x01\n" +
-	"\x13ListServiceAccounts\x12,.n0x.authority.v1.ListServiceAccountsRequest\x1a-.n0x.authority.v1.ListServiceAccountsResponse\"L\xb2\xe1\x18H\b\x01\x12\biam.read\x1a:List IAM service accounts in the account with their state.\x12\x88\x01\n" +
-	"\x14CreateServiceAccount\x12-.n0x.authority.v1.CreateServiceAccountRequest\x1a..n0x.authority.v1.CreateServiceAccountResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tiam.write\x12\x8e\x01\n" +
-	"\x16SetServiceAccountState\x12/.n0x.authority.v1.SetServiceAccountStateRequest\x1a0.n0x.authority.v1.SetServiceAccountStateResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tiam.write\x12\xb5\x01\n" +
-	"\vListApiKeys\x12$.n0x.authority.v1.ListApiKeysRequest\x1a%.n0x.authority.v1.ListApiKeysResponse\"Y\xb2\xe1\x18U\b\x01\x12\biam.read\x1aGList IAM service account API keys with their resource scope and status.\x12p\n" +
-	"\fCreateApiKey\x12%.n0x.authority.v1.CreateApiKeyRequest\x1a&.n0x.authority.v1.CreateApiKeyResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tiam.write\x12p\n" +
-	"\fRevokeApiKey\x12%.n0x.authority.v1.RevokeApiKeyRequest\x1a&.n0x.authority.v1.RevokeApiKeyResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tiam.write2\xf6\x06\n" +
+	"IamService\x12\xb8\x01\n" +
+	"\x0fListPermissions\x12(.n0x.authority.v1.ListPermissionsRequest\x1a).n0x.authority.v1.ListPermissionsResponse\"P\xb2\xe1\x18L\b\x01\x12\biam.read\x1a8List IAM permissions available in the account or tenant.(\x060\x01P\x01\x12\x9c\x01\n" +
+	"\tListRoles\x12\".n0x.authority.v1.ListRolesRequest\x1a#.n0x.authority.v1.ListRolesResponse\"F\xb2\xe1\x18B\b\x01\x12\biam.read\x1a.List IAM roles and their assigned permissions.(\x060\x01P\x01\x12w\n" +
+	"\aPutRole\x12 .n0x.authority.v1.PutRoleRequest\x1a!.n0x.authority.v1.PutRoleResponse\"'\xb2\xe1\x18#\b\x04\x12\tiam.write(\x060\x04H\x01P\x05Z\frole.role_id\x12\xc5\x01\n" +
+	"\x10ListRoleBindings\x12).n0x.authority.v1.ListRoleBindingsRequest\x1a*.n0x.authority.v1.ListRoleBindingsResponse\"Z\xb2\xe1\x18V\b\x01\x12\biam.read\x1aBList IAM role bindings assigning roles to principals on resources.(\x060\x01P\x01\x12\x92\x01\n" +
+	"\x0ePutRoleBinding\x12'.n0x.authority.v1.PutRoleBindingRequest\x1a(.n0x.authority.v1.PutRoleBindingResponse\"-\xb2\xe1\x18)\b\x04\x12\tiam.write(\x060\x04H\x01P\x03Z\x12binding.binding_id\x12\x91\x01\n" +
+	"\x11DeleteRoleBinding\x12*.n0x.authority.v1.DeleteRoleBindingRequest\x1a+.n0x.authority.v1.DeleteRoleBindingResponse\"#\xb2\xe1\x18\x1f\b\x04\x12\tiam.write(\x060\x04P\x04Z\n" +
+	"binding_id\x12\xc6\x01\n" +
+	"\x13ListServiceAccounts\x12,.n0x.authority.v1.ListServiceAccountsRequest\x1a-.n0x.authority.v1.ListServiceAccountsResponse\"R\xb2\xe1\x18N\b\x01\x12\biam.read\x1a:List IAM service accounts in the account with their state.(\x060\x01P\x05\x12\x8e\x01\n" +
+	"\x14CreateServiceAccount\x12-.n0x.authority.v1.CreateServiceAccountRequest\x1a..n0x.authority.v1.CreateServiceAccountResponse\"\x17\xb2\xe1\x18\x13\b\x04\x12\tiam.write(\x060\x04P\x05\x12\xa8\x01\n" +
+	"\x16SetServiceAccountState\x12/.n0x.authority.v1.SetServiceAccountStateRequest\x1a0.n0x.authority.v1.SetServiceAccountStateResponse\"+\xb2\xe1\x18'\b\x04\x12\tiam.write(\x060\x04P\x05Z\x12service_account_id\x12\xbb\x01\n" +
+	"\vListApiKeys\x12$.n0x.authority.v1.ListApiKeysRequest\x1a%.n0x.authority.v1.ListApiKeysResponse\"_\xb2\xe1\x18[\b\x01\x12\biam.read\x1aGList IAM service account API keys with their resource scope and status.(\x060\x01P\x01\x12\x8e\x01\n" +
+	"\fCreateApiKey\x12%.n0x.authority.v1.CreateApiKeyRequest\x1a&.n0x.authority.v1.CreateApiKeyResponse\"/\xb2\xe1\x18+\b\x04\x12\tiam.write(\x060\x04@\x01H\x01P\x03Z\x12service_account_id\x12~\n" +
+	"\fRevokeApiKey\x12%.n0x.authority.v1.RevokeApiKeyRequest\x1a&.n0x.authority.v1.RevokeApiKeyResponse\"\x1f\xb2\xe1\x18\x1b\b\x04\x12\tiam.write(\x060\x04P\x04Z\x06key_id2\xf6\x06\n" +
 	"\fAdminService\x12c\n" +
 	"\x0eMigratePrimary\x12'.n0x.authority.v1.MigratePrimaryRequest\x1a(.n0x.authority.v1.MigratePrimaryResponse\x12r\n" +
 	"\x13ExecuteAdminCommand\x12,.n0x.authority.v1.ExecuteAdminCommandRequest\x1a-.n0x.authority.v1.ExecuteAdminCommandResponse\x12`\n" +

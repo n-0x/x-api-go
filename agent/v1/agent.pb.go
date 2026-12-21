@@ -13826,61 +13826,67 @@ const file_n0x_agent_v1_agent_proto_rawDesc = "" +
 	"\x12ListPersonalMemory\x12'.n0x.agent.v1.ListPersonalMemoryRequest\x1a(.n0x.agent.v1.ListPersonalMemoryResponse\x12d\n" +
 	"\x11PutPersonalMemory\x12&.n0x.agent.v1.PutPersonalMemoryRequest\x1a'.n0x.agent.v1.PutPersonalMemoryResponse\x12m\n" +
 	"\x14ExtendPersonalMemory\x12).n0x.agent.v1.ExtendPersonalMemoryRequest\x1a*.n0x.agent.v1.ExtendPersonalMemoryResponse\x12m\n" +
-	"\x14RevokePersonalMemory\x12).n0x.agent.v1.RevokePersonalMemoryRequest\x1a*.n0x.agent.v1.RevokePersonalMemoryResponse2\xf97\n" +
-	"\x13AgentControlService\x12\xda\x01\n" +
-	"\x0eGetAgentStatus\x12#.n0x.agent.v1.GetAgentStatusRequest\x1a$.n0x.agent.v1.GetAgentStatusResponse\"}\xb2\xe1\x18y\b\x01\x12\n" +
-	"agent.read\x1aiGet the tenant agent health, heartbeat, active directives, cursor lag and sentinel circuit-breaker state.\x12q\n" +
-	"\x0eConfigureAgent\x12#.n0x.agent.v1.ConfigureAgentRequest\x1a$.n0x.agent.v1.ConfigureAgentResponse\"\x14\xb2\xe1\x18\x10\b\x04\x12\fagent.manage\x12\xda\x01\n" +
-	"\x12ListActionProfiles\x12'.n0x.agent.v1.ListActionProfilesRequest\x1a(.n0x.agent.v1.ListActionProfilesResponse\"q\xb2\xe1\x18m\b\x01\x12\n" +
-	"agent.read\x1a]List built-in and custom team action profiles with their modes, simulation rules and budgets.\x12\xd7\x01\n" +
-	"\x10GetActionProfile\x12%.n0x.agent.v1.GetActionProfileRequest\x1a&.n0x.agent.v1.GetActionProfileResponse\"t\xb2\xe1\x18p\b\x01\x12\n" +
-	"agent.read\x1a`Get one team action profile with its mode, simulation requirement and deterministic constraints.\x12\xfa\x01\n" +
-	"\x1dResolveEffectiveActionProfile\x122.n0x.agent.v1.ResolveEffectiveActionProfileRequest\x1a3.n0x.agent.v1.ResolveEffectiveActionProfileResponse\"p\xb2\xe1\x18l\b\x01\x12\n" +
-	"agent.read\x1a\\Resolve the caller selectable action profiles and highest-permitted startup default profile.\x12\x80\x01\n" +
-	"\x13CreateActionProfile\x12(.n0x.agent.v1.CreateActionProfileRequest\x1a).n0x.agent.v1.CreateActionProfileResponse\"\x14\xb2\xe1\x18\x10\b\x04\x12\fagent.manage\x12\x80\x01\n" +
-	"\x13UpdateActionProfile\x12(.n0x.agent.v1.UpdateActionProfileRequest\x1a).n0x.agent.v1.UpdateActionProfileResponse\"\x14\xb2\xe1\x18\x10\b\x04\x12\fagent.manage\x12\x80\x01\n" +
-	"\x13DeleteActionProfile\x12(.n0x.agent.v1.DeleteActionProfileRequest\x1a).n0x.agent.v1.DeleteActionProfileResponse\"\x14\xb2\xe1\x18\x10\b\x04\x12\fagent.manage\x12\x80\x01\n" +
-	"\x14SetChatActionProfile\x12).n0x.agent.v1.SetChatActionProfileRequest\x1a*.n0x.agent.v1.SetChatActionProfileResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tagent.use\x12\xd1\x01\n" +
-	"\x0eListDirectives\x12#.n0x.agent.v1.ListDirectivesRequest\x1a$.n0x.agent.v1.ListDirectivesResponse\"t\xb2\xe1\x18p\b\x01\x12\n" +
-	"agent.read\x1a`List team standing agent directives with their goals, triggers, scope, action profile and state.\x12\xc8\x01\n" +
-	"\fGetDirective\x12!.n0x.agent.v1.GetDirectiveRequest\x1a\".n0x.agent.v1.GetDirectiveResponse\"q\xb2\xe1\x18m\b\x01\x12\n" +
-	"agent.read\x1a]Get one team standing agent directive with its goal, trigger, scope, checks and wake history.\x12\xdd\x01\n" +
-	"\x0fCreateDirective\x12$.n0x.agent.v1.CreateDirectiveRequest\x1a%.n0x.agent.v1.CreateDirectiveResponse\"}\xb2\xe1\x18y\b\x02\x12\fagent.manage\x1aeCreate a team standing agent directive in draft state with a goal, trigger, scope and action profile. \x02\x12\xd9\x01\n" +
-	"\x0fUpdateDirective\x12$.n0x.agent.v1.UpdateDirectiveRequest\x1a%.n0x.agent.v1.UpdateDirectiveResponse\"y\xb2\xe1\x18u\b\x02\x12\fagent.manage\x1aaUpdate a team standing agent directive goal, trigger, scope or action profile using a field mask. \x02\x12\xd9\x01\n" +
-	"\x10ArchiveDirective\x12%.n0x.agent.v1.ArchiveDirectiveRequest\x1a&.n0x.agent.v1.ArchiveDirectiveResponse\"v\xb2\xe1\x18r\b\x02\x12\fagent.manage\x1a^Archive a team standing agent directive so it stops waking up on schedules, signals or alerts. \x02\x12z\n" +
-	"\x11ActivateDirective\x12&.n0x.agent.v1.ActivateDirectiveRequest\x1a'.n0x.agent.v1.ActivateDirectiveResponse\"\x14\xb2\xe1\x18\x10\b\x04\x12\fagent.manage\x12w\n" +
-	"\x10TriggerDirective\x12%.n0x.agent.v1.TriggerDirectiveRequest\x1a&.n0x.agent.v1.TriggerDirectiveResponse\"\x14\xb2\xe1\x18\x10\b\x04\x12\fagent.manage\x12\xe0\x01\n" +
-	"\x0eListTeamMemory\x12#.n0x.agent.v1.ListTeamMemoryRequest\x1a$.n0x.agent.v1.ListTeamMemoryResponse\"\x82\x01\xb2\xe1\x18~\b\x01\x12\n" +
-	"agent.read\x1anList shared team agent memory entries such as ignore rules, expected behaviors, preferences and learned facts.\x12\xb0\x01\n" +
-	"\rPutTeamMemory\x12\".n0x.agent.v1.PutTeamMemoryRequest\x1a#.n0x.agent.v1.PutTeamMemoryResponse\"V\xb2\xe1\x18R\b\x03\x12\fagent.manage\x1a>Create or update a TTL-bounded shared team agent memory entry. \x02\x12\xdc\x01\n" +
-	"\x10ExtendTeamMemory\x12%.n0x.agent.v1.ExtendTeamMemoryRequest\x1a&.n0x.agent.v1.ExtendTeamMemoryResponse\"y\xb2\xe1\x18u\b\x03\x12\fagent.manage\x1aaExtend the expiration or review date of an existing shared team agent memory entry within bounds. \x02\x12\xe0\x01\n" +
-	"\x10RevokeTeamMemory\x12%.n0x.agent.v1.RevokeTeamMemoryRequest\x1a&.n0x.agent.v1.RevokeTeamMemoryResponse\"}\xb2\xe1\x18y\b\x03\x12\fagent.manage\x1aeRevoke a shared team agent memory entry so it no longer applies to future wake-ups or shared threads. \x02\x12\xd3\x01\n" +
-	"\x11ListSharedThreads\x12&.n0x.agent.v1.ListSharedThreadsRequest\x1a'.n0x.agent.v1.ListSharedThreadsResponse\"m\xb2\xe1\x18i\b\x01\x12\n" +
-	"agent.read\x1aYList shared tenant ops and incident threads created by operators or proactive directives.\x12\xcf\x01\n" +
-	"\x0fGetSharedThread\x12$.n0x.agent.v1.GetSharedThreadRequest\x1a%.n0x.agent.v1.GetSharedThreadResponse\"o\xb2\xe1\x18k\b\x01\x12\n" +
-	"agent.read\x1a[Get one shared tenant ops or incident thread with messages, author identities and evidence.\x12\xc5\x01\n" +
-	"\x11PostSharedMessage\x12&.n0x.agent.v1.PostSharedMessageRequest\x1a'.n0x.agent.v1.PostSharedMessageResponse\"_\xb2\xe1\x18[\b\x03\x12\tagent.use\x1aJPost a message or promoted item to a shared tenant ops or incident thread. \x02\x12\xc3\x01\n" +
-	"\x12SnoozeSharedThread\x12'.n0x.agent.v1.SnoozeSharedThreadRequest\x1a(.n0x.agent.v1.SnoozeSharedThreadResponse\"Z\xb2\xe1\x18V\b\x03\x12\tagent.use\x1aESnooze a shared tenant ops or incident thread until a specified time. \x02\x12\xc7\x01\n" +
-	"\x13DismissSharedThread\x12(.n0x.agent.v1.DismissSharedThreadRequest\x1a).n0x.agent.v1.DismissSharedThreadResponse\"[\xb2\xe1\x18W\b\x03\x12\tagent.use\x1aFDismiss a shared tenant ops or incident thread with a recorded reason. \x02\x12\xf5\x01\n" +
-	"\x13ListActionProposals\x12(.n0x.agent.v1.ListActionProposalsRequest\x1a).n0x.agent.v1.ListActionProposalsResponse\"\x88\x01\xb2\xe1\x18\x83\x01\b\x01\x12\n" +
-	"agent.read\x1asList pending and historical agent action proposals with simulations, sentinel decisions, receipts and verification.\x12\xe1\x01\n" +
-	"\x11GetActionProposal\x12&.n0x.agent.v1.GetActionProposalRequest\x1a'.n0x.agent.v1.GetActionProposalResponse\"{\xb2\xe1\x18w\b\x01\x12\n" +
-	"agent.read\x1agGet one agent action proposal with its validated request, simulation summary, receipt and verification.\x12\x83\x01\n" +
-	"\x15ApproveActionProposal\x12*.n0x.agent.v1.ApproveActionProposalRequest\x1a+.n0x.agent.v1.ApproveActionProposalResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tagent.use\x12\x8c\x01\n" +
-	"\x18ResimulateActionProposal\x12-.n0x.agent.v1.ResimulateActionProposalRequest\x1a..n0x.agent.v1.ResimulateActionProposalResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tagent.use\x12\xc6\x01\n" +
-	"\x15DismissActionProposal\x12*.n0x.agent.v1.DismissActionProposalRequest\x1a+.n0x.agent.v1.DismissActionProposalResponse\"T\xb2\xe1\x18P\b\x03\x12\tagent.use\x1a?Dismiss a pending agent action proposal with a recorded reason. \x02\x12\x83\x01\n" +
-	"\x15RevertActionExecution\x12*.n0x.agent.v1.RevertActionExecutionRequest\x1a+.n0x.agent.v1.RevertActionExecutionResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tagent.use\x12\xd4\x01\n" +
-	"\fListActivity\x12!.n0x.agent.v1.ListActivityRequest\x1a\".n0x.agent.v1.ListActivityResponse\"}\xb2\xe1\x18y\b\x01\x12\n" +
-	"agent.read\x1aiList transparent agent wake-up log entries and coverage gaps with verdicts, sentinel decisions and usage.\x12\xc9\x01\n" +
-	"\vGetActivity\x12 .n0x.agent.v1.GetActivityRequest\x1a!.n0x.agent.v1.GetActivityResponse\"u\xb2\xe1\x18q\b\x01\x12\n" +
-	"agent.read\x1aaGet one agent wake-up log entry with reads, coverage, observed resources, decisions and receipts.\x12}\n" +
-	"\x12WatchAgentActivity\x12'.n0x.agent.v1.WatchAgentActivityRequest\x1a(.n0x.agent.v1.WatchAgentActivityResponse\"\x12\xb2\xe1\x18\x0e\b\x05\x12\n" +
-	"agent.read0\x01\x12\xe1\x01\n" +
-	"\x18ListNotificationChannels\x12-.n0x.agent.v1.ListNotificationChannelsRequest\x1a..n0x.agent.v1.ListNotificationChannelsResponse\"f\xb2\xe1\x18b\b\x01\x12\n" +
-	"agent.read\x1aRList configured notification channels and urgency or quiet-hours routing policies.\x12\x89\x01\n" +
-	"\x16PutNotificationChannel\x12+.n0x.agent.v1.PutNotificationChannelRequest\x1a,.n0x.agent.v1.PutNotificationChannelResponse\"\x14\xb2\xe1\x18\x10\b\x04\x12\fagent.manage\x12\x92\x01\n" +
-	"\x19DeleteNotificationChannel\x12..n0x.agent.v1.DeleteNotificationChannelRequest\x1a/.n0x.agent.v1.DeleteNotificationChannelResponse\"\x14\xb2\xe1\x18\x10\b\x04\x12\fagent.manage\x12\xe6\x01\n" +
-	"\x17TestNotificationChannel\x12,.n0x.agent.v1.TestNotificationChannelRequest\x1a-.n0x.agent.v1.TestNotificationChannelResponse\"n\xb2\xe1\x18j\b\x03\x12\fagent.manage\x1aVSend a metadata-only test notification to a configured channel to verify connectivity. \x02B+Z)github.com/n-0x/x-api-go/agent/v1;agentv1b\x06proto3"
+	"\x14RevokePersonalMemory\x12).n0x.agent.v1.RevokePersonalMemoryRequest\x1a*.n0x.agent.v1.RevokePersonalMemoryResponse2\xb5<\n" +
+	"\x13AgentControlService\x12\xdf\x01\n" +
+	"\x0eGetAgentStatus\x12#.n0x.agent.v1.GetAgentStatusRequest\x1a$.n0x.agent.v1.GetAgentStatusResponse\"\x81\x01\xb2\xe1\x18}\b\x01\x12\n" +
+	"agent.read\x1aiGet the tenant agent health, heartbeat, active directives, cursor lag and sentinel circuit-breaker state.0\x01P\x01\x12w\n" +
+	"\x0eConfigureAgent\x12#.n0x.agent.v1.ConfigureAgentRequest\x1a$.n0x.agent.v1.ConfigureAgentResponse\"\x1a\xb2\xe1\x18\x16\b\x04\x12\fagent.manage0\x04H\x01P\x01\x12\xde\x01\n" +
+	"\x12ListActionProfiles\x12'.n0x.agent.v1.ListActionProfilesRequest\x1a(.n0x.agent.v1.ListActionProfilesResponse\"u\xb2\xe1\x18q\b\x01\x12\n" +
+	"agent.read\x1a]List built-in and custom team action profiles with their modes, simulation rules and budgets.0\x01P\x01\x12\xe9\x01\n" +
+	"\x10GetActionProfile\x12%.n0x.agent.v1.GetActionProfileRequest\x1a&.n0x.agent.v1.GetActionProfileResponse\"\x85\x01\xb2\xe1\x18\x80\x01\b\x01\x12\n" +
+	"agent.read\x1a`Get one team action profile with its mode, simulation requirement and deterministic constraints.0\x01P\x01Z\n" +
+	"profile_id\x12\x8d\x02\n" +
+	"\x1dResolveEffectiveActionProfile\x122.n0x.agent.v1.ResolveEffectiveActionProfileRequest\x1a3.n0x.agent.v1.ResolveEffectiveActionProfileResponse\"\x82\x01\xb2\xe1\x18~\b\x01\x12\n" +
+	"agent.read\x1a\\Resolve the caller selectable action profiles and highest-permitted startup default profile.0\x01P\x01Z\fdirective_id\x12\x86\x01\n" +
+	"\x13CreateActionProfile\x12(.n0x.agent.v1.CreateActionProfileRequest\x1a).n0x.agent.v1.CreateActionProfileResponse\"\x1a\xb2\xe1\x18\x16\b\x04\x12\fagent.manage0\x04H\x01P\x01\x12\x92\x01\n" +
+	"\x13UpdateActionProfile\x12(.n0x.agent.v1.UpdateActionProfileRequest\x1a).n0x.agent.v1.UpdateActionProfileResponse\"&\xb2\xe1\x18\"\b\x04\x12\fagent.manage0\x04H\x01P\x01Z\n" +
+	"profile_id\x12\x92\x01\n" +
+	"\x13DeleteActionProfile\x12(.n0x.agent.v1.DeleteActionProfileRequest\x1a).n0x.agent.v1.DeleteActionProfileResponse\"&\xb2\xe1\x18\"\b\x04\x12\fagent.manage0\x04H\x01P\x01Z\n" +
+	"profile_id\x12\x99\x01\n" +
+	"\x14SetChatActionProfile\x12).n0x.agent.v1.SetChatActionProfileRequest\x1a*.n0x.agent.v1.SetChatActionProfileResponse\"*\xb2\xe1\x18&\b\x04\x12\tagent.use0\x04H\x01P\x01Z\x11action_profile_id\x12\xd5\x01\n" +
+	"\x0eListDirectives\x12#.n0x.agent.v1.ListDirectivesRequest\x1a$.n0x.agent.v1.ListDirectivesResponse\"x\xb2\xe1\x18t\b\x01\x12\n" +
+	"agent.read\x1a`List team standing agent directives with their goals, triggers, scope, action profile and state.0\x01P\x01\x12\xdb\x01\n" +
+	"\fGetDirective\x12!.n0x.agent.v1.GetDirectiveRequest\x1a\".n0x.agent.v1.GetDirectiveResponse\"\x83\x01\xb2\xe1\x18\x7f\b\x01\x12\n" +
+	"agent.read\x1a]Get one team standing agent directive with its goal, trigger, scope, checks and wake history.0\x01P\x01Z\fdirective_id\x12\xe4\x01\n" +
+	"\x0fCreateDirective\x12$.n0x.agent.v1.CreateDirectiveRequest\x1a%.n0x.agent.v1.CreateDirectiveResponse\"\x83\x01\xb2\xe1\x18\x7f\b\x02\x12\fagent.manage\x1aeCreate a team standing agent directive in draft state with a goal, trigger, scope and action profile. \x020\x038\x01P\x01\x12\xef\x01\n" +
+	"\x0fUpdateDirective\x12$.n0x.agent.v1.UpdateDirectiveRequest\x1a%.n0x.agent.v1.UpdateDirectiveResponse\"\x8e\x01\xb2\xe1\x18\x89\x01\b\x02\x12\fagent.manage\x1aaUpdate a team standing agent directive goal, trigger, scope or action profile using a field mask. \x020\x038\x01P\x01Z\fdirective_id\x12\xed\x01\n" +
+	"\x10ArchiveDirective\x12%.n0x.agent.v1.ArchiveDirectiveRequest\x1a&.n0x.agent.v1.ArchiveDirectiveResponse\"\x89\x01\xb2\xe1\x18\x84\x01\b\x02\x12\fagent.manage\x1a^Archive a team standing agent directive so it stops waking up on schedules, signals or alerts. \x020\x03P\x01Z\fdirective_id\x12\x8e\x01\n" +
+	"\x11ActivateDirective\x12&.n0x.agent.v1.ActivateDirectiveRequest\x1a'.n0x.agent.v1.ActivateDirectiveResponse\"(\xb2\xe1\x18$\b\x04\x12\fagent.manage0\x04H\x01P\x01Z\fdirective_id\x12\x89\x01\n" +
+	"\x10TriggerDirective\x12%.n0x.agent.v1.TriggerDirectiveRequest\x1a&.n0x.agent.v1.TriggerDirectiveResponse\"&\xb2\xe1\x18\"\b\x04\x12\fagent.manage0\x04P\x01Z\fdirective_id\x12\xe5\x01\n" +
+	"\x0eListTeamMemory\x12#.n0x.agent.v1.ListTeamMemoryRequest\x1a$.n0x.agent.v1.ListTeamMemoryResponse\"\x87\x01\xb2\xe1\x18\x82\x01\b\x01\x12\n" +
+	"agent.read\x1anList shared team agent memory entries such as ignore rules, expected behaviors, preferences and learned facts.0\x01P\x01\x12\xc1\x01\n" +
+	"\rPutTeamMemory\x12\".n0x.agent.v1.PutTeamMemoryRequest\x1a#.n0x.agent.v1.PutTeamMemoryResponse\"g\xb2\xe1\x18c\b\x03\x12\fagent.manage\x1a>Create or update a TTL-bounded shared team agent memory entry. \x020\x038\x01P\x01Z\tmemory_id\x12\xef\x01\n" +
+	"\x10ExtendTeamMemory\x12%.n0x.agent.v1.ExtendTeamMemoryRequest\x1a&.n0x.agent.v1.ExtendTeamMemoryResponse\"\x8b\x01\xb2\xe1\x18\x86\x01\b\x03\x12\fagent.manage\x1aaExtend the expiration or review date of an existing shared team agent memory entry within bounds. \x020\x038\x01P\x01Z\tmemory_id\x12\xf1\x01\n" +
+	"\x10RevokeTeamMemory\x12%.n0x.agent.v1.RevokeTeamMemoryRequest\x1a&.n0x.agent.v1.RevokeTeamMemoryResponse\"\x8d\x01\xb2\xe1\x18\x88\x01\b\x03\x12\fagent.manage\x1aeRevoke a shared team agent memory entry so it no longer applies to future wake-ups or shared threads. \x020\x03P\x01Z\tmemory_id\x12\xd7\x01\n" +
+	"\x11ListSharedThreads\x12&.n0x.agent.v1.ListSharedThreadsRequest\x1a'.n0x.agent.v1.ListSharedThreadsResponse\"q\xb2\xe1\x18m\b\x01\x12\n" +
+	"agent.read\x1aYList shared tenant ops and incident threads created by operators or proactive directives.0\x01P\x01\x12\xe7\x01\n" +
+	"\x0fGetSharedThread\x12$.n0x.agent.v1.GetSharedThreadRequest\x1a%.n0x.agent.v1.GetSharedThreadResponse\"\x86\x01\xb2\xe1\x18\x81\x01\b\x01\x12\n" +
+	"agent.read\x1a[Get one shared tenant ops or incident thread with messages, author identities and evidence.0\x01P\x01Z\x10shared_thread_id\x12\xdb\x01\n" +
+	"\x11PostSharedMessage\x12&.n0x.agent.v1.PostSharedMessageRequest\x1a'.n0x.agent.v1.PostSharedMessageResponse\"u\xb2\xe1\x18q\b\x03\x12\tagent.use\x1aJPost a message or promoted item to a shared tenant ops or incident thread. \x020\x03P\x01Z\x10shared_thread_id\x12\xdb\x01\n" +
+	"\x12SnoozeSharedThread\x12'.n0x.agent.v1.SnoozeSharedThreadRequest\x1a(.n0x.agent.v1.SnoozeSharedThreadResponse\"r\xb2\xe1\x18n\b\x03\x12\tagent.use\x1aESnooze a shared tenant ops or incident thread until a specified time. \x020\x038\x01P\x01Z\x10shared_thread_id\x12\xdd\x01\n" +
+	"\x13DismissSharedThread\x12(.n0x.agent.v1.DismissSharedThreadRequest\x1a).n0x.agent.v1.DismissSharedThreadResponse\"q\xb2\xe1\x18m\b\x03\x12\tagent.use\x1aFDismiss a shared tenant ops or incident thread with a recorded reason. \x020\x03P\x01Z\x10shared_thread_id\x12\xf9\x01\n" +
+	"\x13ListActionProposals\x12(.n0x.agent.v1.ListActionProposalsRequest\x1a).n0x.agent.v1.ListActionProposalsResponse\"\x8c\x01\xb2\xe1\x18\x87\x01\b\x01\x12\n" +
+	"agent.read\x1asList pending and historical agent action proposals with simulations, sentinel decisions, receipts and verification.0\x01P\x01\x12\xf4\x01\n" +
+	"\x11GetActionProposal\x12&.n0x.agent.v1.GetActionProposalRequest\x1a'.n0x.agent.v1.GetActionProposalResponse\"\x8d\x01\xb2\xe1\x18\x88\x01\b\x01\x12\n" +
+	"agent.read\x1agGet one agent action proposal with its validated request, simulation summary, receipt and verification.0\x01P\x01Z\vproposal_id\x12\x98\x01\n" +
+	"\x15ApproveActionProposal\x12*.n0x.agent.v1.ApproveActionProposalRequest\x1a+.n0x.agent.v1.ApproveActionProposalResponse\"&\xb2\xe1\x18\"\b\x04\x12\tagent.use0\x04@\x01H\x01P\x01Z\vproposal_id\x12\x9d\x01\n" +
+	"\x18ResimulateActionProposal\x12-.n0x.agent.v1.ResimulateActionProposalRequest\x1a..n0x.agent.v1.ResimulateActionProposalResponse\"\"\xb2\xe1\x18\x1e\b\x04\x12\tagent.use0\x04P\x01Z\vproposal_id\x12\xd7\x01\n" +
+	"\x15DismissActionProposal\x12*.n0x.agent.v1.DismissActionProposalRequest\x1a+.n0x.agent.v1.DismissActionProposalResponse\"e\xb2\xe1\x18a\b\x03\x12\tagent.use\x1a?Dismiss a pending agent action proposal with a recorded reason. \x020\x03P\x01Z\vproposal_id\x12\x97\x01\n" +
+	"\x15RevertActionExecution\x12*.n0x.agent.v1.RevertActionExecutionRequest\x1a+.n0x.agent.v1.RevertActionExecutionResponse\"%\xb2\xe1\x18!\b\x04\x12\tagent.use0\x04@\x01H\x01P\x01Z\n" +
+	"receipt_id\x12\xd9\x01\n" +
+	"\fListActivity\x12!.n0x.agent.v1.ListActivityRequest\x1a\".n0x.agent.v1.ListActivityResponse\"\x81\x01\xb2\xe1\x18}\b\x01\x12\n" +
+	"agent.read\x1aiList transparent agent wake-up log entries and coverage gaps with verdicts, sentinel decisions and usage.0\x01P\x01\x12\xdc\x01\n" +
+	"\vGetActivity\x12 .n0x.agent.v1.GetActivityRequest\x1a!.n0x.agent.v1.GetActivityResponse\"\x87\x01\xb2\xe1\x18\x82\x01\b\x01\x12\n" +
+	"agent.read\x1aaGet one agent wake-up log entry with reads, coverage, observed resources, decisions and receipts.0\x01P\x01Z\vactivity_id\x12\x81\x01\n" +
+	"\x12WatchAgentActivity\x12'.n0x.agent.v1.WatchAgentActivityRequest\x1a(.n0x.agent.v1.WatchAgentActivityResponse\"\x16\xb2\xe1\x18\x12\b\x05\x12\n" +
+	"agent.read0\x05P\x010\x01\x12\xe5\x01\n" +
+	"\x18ListNotificationChannels\x12-.n0x.agent.v1.ListNotificationChannelsRequest\x1a..n0x.agent.v1.ListNotificationChannelsResponse\"j\xb2\xe1\x18f\b\x01\x12\n" +
+	"agent.read\x1aRList configured notification channels and urgency or quiet-hours routing policies.0\x01P\x01\x12\xa1\x01\n" +
+	"\x16PutNotificationChannel\x12+.n0x.agent.v1.PutNotificationChannelRequest\x1a,.n0x.agent.v1.PutNotificationChannelResponse\",\xb2\xe1\x18(\b\x04\x12\fagent.manage0\x04P\x01Z\x12channel.channel_id\x12\xa2\x01\n" +
+	"\x19DeleteNotificationChannel\x12..n0x.agent.v1.DeleteNotificationChannelRequest\x1a/.n0x.agent.v1.DeleteNotificationChannelResponse\"$\xb2\xe1\x18 \b\x04\x12\fagent.manage0\x04P\x01Z\n" +
+	"channel_id\x12\xf6\x01\n" +
+	"\x17TestNotificationChannel\x12,.n0x.agent.v1.TestNotificationChannelRequest\x1a-.n0x.agent.v1.TestNotificationChannelResponse\"~\xb2\xe1\x18z\b\x03\x12\fagent.manage\x1aVSend a metadata-only test notification to a configured channel to verify connectivity. \x020\x03P\x01Z\n" +
+	"channel_idB+Z)github.com/n-0x/x-api-go/agent/v1;agentv1b\x06proto3"
 
 var (
 	file_n0x_agent_v1_agent_proto_rawDescOnce sync.Once

@@ -8238,31 +8238,31 @@ const file_n0x_policy_v1_policy_proto_rawDesc = "" +
 	"\x1dPAIR_FLOW_VERDICT_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\x19PAIR_FLOW_VERDICT_ALLOWED\x10\x01\x12\x1c\n" +
 	"\x18PAIR_FLOW_VERDICT_DENIED\x10\x02\x12)\n" +
-	"%PAIR_FLOW_VERDICT_NO_BASELINE_TRAFFIC\x10\x032\xfc\x1e\n" +
-	"\x14NetworkPolicyService\x12\xce\x01\n" +
-	"\fListPolicies\x12\".n0x.policy.v1.ListPoliciesRequest\x1a#.n0x.policy.v1.ListPoliciesResponse\"u\xb2\xe1\x18q\b\x01\x12\rpolicies.read\x1a^List network and guardrail policies, optionally filtered by effect or including an open draft.\x12\xb4\x01\n" +
-	"\tGetPolicy\x12\x1f.n0x.policy.v1.GetPolicyRequest\x1a .n0x.policy.v1.GetPolicyResponse\"d\xb2\xe1\x18`\b\x01\x12\rpolicies.read\x1aMGet one network or guardrail policy with its rules, selectors and conditions.\x12\xcc\x01\n" +
-	"\fCreatePolicy\x12\".n0x.policy.v1.CreatePolicyRequest\x1a#.n0x.policy.v1.CreatePolicyResponse\"s\xb2\xe1\x18o\b\x02\x12\x0epolicies.write\x1aYCreate an allow network policy or deny guardrail governing traffic to nodes or workloads. \x01\x12\xc9\x01\n" +
-	"\fUpdatePolicy\x12\".n0x.policy.v1.UpdatePolicyRequest\x1a#.n0x.policy.v1.UpdatePolicyResponse\"p\xb2\xe1\x18l\b\x02\x12\x0epolicies.write\x1aVUpdate an existing network or guardrail policy, its selectors, services or conditions. \x01\x12\xb5\x01\n" +
-	"\fRemovePolicy\x12\".n0x.policy.v1.RemovePolicyRequest\x1a#.n0x.policy.v1.RemovePolicyResponse\"\\\xb2\xe1\x18X\b\x02\x12\x0epolicies.write\x1aBRemove a network or guardrail policy so its rules no longer apply. \x01\x12\xdc\x01\n" +
-	"\x10ApplyPolicyBatch\x12&.n0x.policy.v1.ApplyPolicyBatchRequest\x1a'.n0x.policy.v1.ApplyPolicyBatchResponse\"w\xb2\xe1\x18s\b\x02\x12\x0epolicies.write\x1a]Atomically upsert and remove multiple network or guardrail policies in one revision or draft. \x01\x12\x84\x01\n" +
-	"\x13SetPolicyProtection\x12).n0x.policy.v1.SetPolicyProtectionRequest\x1a*.n0x.policy.v1.SetPolicyProtectionResponse\"\x16\xb2\xe1\x18\x12\b\x04\x12\x0epolicies.write\x12\xd0\x01\n" +
-	"\rListRevisions\x12#.n0x.policy.v1.ListRevisionsRequest\x1a$.n0x.policy.v1.ListRevisionsResponse\"t\xb2\xe1\x18p\b\x01\x12\rpolicies.read\x1a]List configuration revisions, drafts and published changes with author and enforcement state.\x12\xc3\x01\n" +
-	"\vGetRevision\x12!.n0x.policy.v1.GetRevisionRequest\x1a\".n0x.policy.v1.GetRevisionResponse\"m\xb2\xe1\x18i\b\x01\x12\rpolicies.read\x1aVGet one revision with its changes, warnings and enforcement status per node and proxy.\x12\xa1\x01\n" +
-	"\vCreateDraft\x12!.n0x.policy.v1.CreateDraftRequest\x1a\".n0x.policy.v1.CreateDraftResponse\"K\xb2\xe1\x18G\b\x03\x12\x0epolicies.write\x1a1Create a candidate network policy draft revision. \x02\x12o\n" +
-	"\fPublishDraft\x12\".n0x.policy.v1.PublishDraftRequest\x1a#.n0x.policy.v1.PublishDraftResponse\"\x16\xb2\xe1\x18\x12\b\x04\x12\x0epolicies.write\x12\xa9\x01\n" +
-	"\fDiscardDraft\x12\".n0x.policy.v1.DiscardDraftRequest\x1a#.n0x.policy.v1.DiscardDraftResponse\"P\xb2\xe1\x18L\b\x02\x12\x0epolicies.write\x1a6Discard pending changes in the candidate policy draft. \x03\x12\x9a\x01\n" +
-	"\x06Revert\x12\x1c.n0x.policy.v1.RevertRequest\x1a\x1d.n0x.policy.v1.RevertResponse\"S\xb2\xe1\x18O\b\x02\x12\x0epolicies.write\x1a9Stage a candidate policy revert from an earlier revision. \x01\x12\xb4\x01\n" +
-	"\aCompare\x12\x1d.n0x.policy.v1.CompareRequest\x1a\x1e.n0x.policy.v1.CompareResponse\"j\xb2\xe1\x18f\b\x01\x12\rpolicies.read\x1aSCompare two revisions and list what policies, labels or tests changed between them.\x12\xcc\x01\n" +
-	"\x0eSimulatePolicy\x12$.n0x.policy.v1.SimulatePolicyRequest\x1a%.n0x.policy.v1.SimulatePolicyResponse\"m\xb2\xe1\x18i\b\x01\x12\rpolicies.read\x1aVSimulate one or more connectivity probes against compiled published or draft policies.\x12\xcf\x01\n" +
-	"\x15SynthesizePolicyDraft\x12+.n0x.policy.v1.SynthesizePolicyDraftRequest\x1a,.n0x.policy.v1.SynthesizePolicyDraftResponse\"[\xb2\xe1\x18W\b\x02\x12\x0epolicies.write\x1aASynthesize candidate policy draft rules from connectivity probes. \x02\x12\xc3\x01\n" +
-	"\x0fListPolicyTests\x12%.n0x.policy.v1.ListPolicyTestsRequest\x1a&.n0x.policy.v1.ListPolicyTestsResponse\"a\xb2\xe1\x18]\b\x01\x12\rpolicies.read\x1aJList persistent policy test assertions enforced before publishing changes.\x12\xcd\x01\n" +
-	"\x10CreatePolicyTest\x12&.n0x.policy.v1.CreatePolicyTestRequest\x1a'.n0x.policy.v1.CreatePolicyTestResponse\"h\xb2\xe1\x18d\b\x02\x12\x0epolicies.write\x1aNAdd a persistent allow or deny test assertion to the tenant policy test suite. \x02\x12{\n" +
-	"\x10UpdatePolicyTest\x12&.n0x.policy.v1.UpdatePolicyTestRequest\x1a'.n0x.policy.v1.UpdatePolicyTestResponse\"\x16\xb2\xe1\x18\x12\b\x04\x12\x0epolicies.write\x12{\n" +
-	"\x10RemovePolicyTest\x12&.n0x.policy.v1.RemovePolicyTestRequest\x1a'.n0x.policy.v1.RemovePolicyTestResponse\"\x16\xb2\xe1\x18\x12\b\x04\x12\x0epolicies.write\x12\xd0\x01\n" +
-	"\x14RunConnectivityProbe\x12*.n0x.policy.v1.RunConnectivityProbeRequest\x1a+.n0x.policy.v1.RunConnectivityProbeResponse\"_\xb2\xe1\x18[\b\x01\x12\n" +
-	"probe.read\x1aKRun an active bounded connectivity probe between two same-scope identities.\x12q\n" +
-	"\rWatchPairFlow\x12#.n0x.policy.v1.WatchPairFlowRequest\x1a$.n0x.policy.v1.WatchPairFlowResponse\"\x13\xb2\xe1\x18\x0f\b\x05\x12\vevents.read0\x01B-Z+github.com/n-0x/x-api-go/policy/v1;policyv1b\x06proto3"
+	"%PAIR_FLOW_VERDICT_NO_BASELINE_TRAFFIC\x10\x032\xef!\n" +
+	"\x14NetworkPolicyService\x12\xd4\x01\n" +
+	"\fListPolicies\x12\".n0x.policy.v1.ListPoliciesRequest\x1a#.n0x.policy.v1.ListPoliciesResponse\"{\xb2\xe1\x18w\b\x01\x12\rpolicies.read\x1a^List network and guardrail policies, optionally filtered by effect or including an open draft.(\x010\x01P\x01\x12\xc5\x01\n" +
+	"\tGetPolicy\x12\x1f.n0x.policy.v1.GetPolicyRequest\x1a .n0x.policy.v1.GetPolicyResponse\"u\xb2\xe1\x18q\b\x01\x12\rpolicies.read\x1aMGet one network or guardrail policy with its rules, selectors and conditions.(\x010\x01P\x01Z\tpolicy_id\x12\xe8\x01\n" +
+	"\fCreatePolicy\x12\".n0x.policy.v1.CreatePolicyRequest\x1a#.n0x.policy.v1.CreatePolicyResponse\"\x8e\x01\xb2\xe1\x18\x89\x01\b\x02\x12\x0epolicies.write\x1aYCreate an allow network policy or deny guardrail governing traffic to nodes or workloads. \x01(\x010\x028\x01P\x02Z\x10policy.policy_id\x12\xe5\x01\n" +
+	"\fUpdatePolicy\x12\".n0x.policy.v1.UpdatePolicyRequest\x1a#.n0x.policy.v1.UpdatePolicyResponse\"\x8b\x01\xb2\xe1\x18\x86\x01\b\x02\x12\x0epolicies.write\x1aVUpdate an existing network or guardrail policy, its selectors, services or conditions. \x01(\x010\x028\x01P\x02Z\x10policy.policy_id\x12\xc8\x01\n" +
+	"\fRemovePolicy\x12\".n0x.policy.v1.RemovePolicyRequest\x1a#.n0x.policy.v1.RemovePolicyResponse\"o\xb2\xe1\x18k\b\x02\x12\x0epolicies.write\x1aBRemove a network or guardrail policy so its rules no longer apply. \x01(\x010\x028\x01P\x01Z\tpolicy_id\x12\xe4\x01\n" +
+	"\x10ApplyPolicyBatch\x12&.n0x.policy.v1.ApplyPolicyBatchRequest\x1a'.n0x.policy.v1.ApplyPolicyBatchResponse\"\x7f\xb2\xe1\x18{\b\x02\x12\x0epolicies.write\x1a]Atomically upsert and remove multiple network or guardrail policies in one revision or draft. \x01(\x010\x028\x01P\x02\x12\x97\x01\n" +
+	"\x13SetPolicyProtection\x12).n0x.policy.v1.SetPolicyProtectionRequest\x1a*.n0x.policy.v1.SetPolicyProtectionResponse\")\xb2\xe1\x18%\b\x04\x12\x0epolicies.write(\x010\x04H\x01P\x01Z\tpolicy_id\x12\xd6\x01\n" +
+	"\rListRevisions\x12#.n0x.policy.v1.ListRevisionsRequest\x1a$.n0x.policy.v1.ListRevisionsResponse\"z\xb2\xe1\x18v\b\x01\x12\rpolicies.read\x1a]List configuration revisions, drafts and published changes with author and enforcement state.(\x010\x01P\x01\x12\xdc\x01\n" +
+	"\vGetRevision\x12!.n0x.policy.v1.GetRevisionRequest\x1a\".n0x.policy.v1.GetRevisionResponse\"\x85\x01\xb2\xe1\x18\x80\x01\b\x01\x12\rpolicies.read\x1aVGet one revision with its changes, warnings and enforcement status per node and proxy.(\x010\x01P\x01Z\x0frevision_number\x12\xa9\x01\n" +
+	"\vCreateDraft\x12!.n0x.policy.v1.CreateDraftRequest\x1a\".n0x.policy.v1.CreateDraftResponse\"S\xb2\xe1\x18O\b\x03\x12\x0epolicies.write\x1a1Create a candidate network policy draft revision. \x02(\x010\x038\x01P\x01\x12\x8c\x01\n" +
+	"\fPublishDraft\x12\".n0x.policy.v1.PublishDraftRequest\x1a#.n0x.policy.v1.PublishDraftResponse\"3\xb2\xe1\x18/\b\x04\x12\x0epolicies.write(\x010\x04P\x01Z\x15draft_revision_number\x12\xc8\x01\n" +
+	"\fDiscardDraft\x12\".n0x.policy.v1.DiscardDraftRequest\x1a#.n0x.policy.v1.DiscardDraftResponse\"o\xb2\xe1\x18k\b\x02\x12\x0epolicies.write\x1a6Discard pending changes in the candidate policy draft. \x03(\x010\x04P\x01Z\x15draft_revision_number`\x01\x12\xa2\x01\n" +
+	"\x06Revert\x12\x1c.n0x.policy.v1.RevertRequest\x1a\x1d.n0x.policy.v1.RevertResponse\"[\xb2\xe1\x18W\b\x02\x12\x0epolicies.write\x1a9Stage a candidate policy revert from an earlier revision. \x01(\x010\x028\x01P\x01\x12\xba\x01\n" +
+	"\aCompare\x12\x1d.n0x.policy.v1.CompareRequest\x1a\x1e.n0x.policy.v1.CompareResponse\"p\xb2\xe1\x18l\b\x01\x12\rpolicies.read\x1aSCompare two revisions and list what policies, labels or tests changed between them.(\x010\x01P\x01\x12\xd2\x01\n" +
+	"\x0eSimulatePolicy\x12$.n0x.policy.v1.SimulatePolicyRequest\x1a%.n0x.policy.v1.SimulatePolicyResponse\"s\xb2\xe1\x18o\b\x01\x12\rpolicies.read\x1aVSimulate one or more connectivity probes against compiled published or draft policies.(\x010\x01P\x01\x12\xd7\x01\n" +
+	"\x15SynthesizePolicyDraft\x12+.n0x.policy.v1.SynthesizePolicyDraftRequest\x1a,.n0x.policy.v1.SynthesizePolicyDraftResponse\"c\xb2\xe1\x18_\b\x02\x12\x0epolicies.write\x1aASynthesize candidate policy draft rules from connectivity probes. \x02(\x010\x038\x01P\x01\x12\xc9\x01\n" +
+	"\x0fListPolicyTests\x12%.n0x.policy.v1.ListPolicyTestsRequest\x1a&.n0x.policy.v1.ListPolicyTestsResponse\"g\xb2\xe1\x18c\b\x01\x12\rpolicies.read\x1aJList persistent policy test assertions enforced before publishing changes.(\x010\x01P\x01\x12\xe3\x01\n" +
+	"\x10CreatePolicyTest\x12&.n0x.policy.v1.CreatePolicyTestRequest\x1a'.n0x.policy.v1.CreatePolicyTestResponse\"~\xb2\xe1\x18z\b\x02\x12\x0epolicies.write\x1aNAdd a persistent allow or deny test assertion to the tenant policy test suite. \x02(\x010\x038\x01P\x01Z\ftest.test_id\x12\x8f\x01\n" +
+	"\x10UpdatePolicyTest\x12&.n0x.policy.v1.UpdatePolicyTestRequest\x1a'.n0x.policy.v1.UpdatePolicyTestResponse\"*\xb2\xe1\x18&\b\x04\x12\x0epolicies.write(\x010\x04P\x01Z\ftest.test_id\x12\x8a\x01\n" +
+	"\x10RemovePolicyTest\x12&.n0x.policy.v1.RemovePolicyTestRequest\x1a'.n0x.policy.v1.RemovePolicyTestResponse\"%\xb2\xe1\x18!\b\x04\x12\x0epolicies.write(\x010\x04P\x01Z\atest_id\x12\xea\x01\n" +
+	"\x14RunConnectivityProbe\x12*.n0x.policy.v1.RunConnectivityProbeRequest\x1a+.n0x.policy.v1.RunConnectivityProbeResponse\"y\xb2\xe1\x18u\b\x01\x12\n" +
+	"probe.read\x1aKRun an active bounded connectivity probe between two same-scope identities.(\x010\x01P\x01Z\x12target_identity_id\x12\x8b\x01\n" +
+	"\rWatchPairFlow\x12#.n0x.policy.v1.WatchPairFlowRequest\x1a$.n0x.policy.v1.WatchPairFlowResponse\"-\xb2\xe1\x18)\b\x05\x12\vevents.read(\x010\x05P\x01Z\x12target_identity_id0\x01B-Z+github.com/n-0x/x-api-go/policy/v1;policyv1b\x06proto3"
 
 var (
 	file_n0x_policy_v1_policy_proto_rawDescOnce sync.Once

@@ -911,17 +911,17 @@ const file_n0x_alerts_v1_alerts_proto_rawDesc = "" +
 	"\tpage_size\x18\x05 \x01(\x05R\bpageSize\"j\n" +
 	"\x12ListAlertsResponse\x12,\n" +
 	"\x06alerts\x18\x01 \x03(\v2\x14.n0x.alerts.v1.AlertR\x06alerts\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xca\a\n" +
-	"\fAlertService\x12\xd6\x01\n" +
-	"\tListRules\x12\x1f.n0x.alerts.v1.ListRulesRequest\x1a .n0x.alerts.v1.ListRulesResponse\"\x85\x01\xb2\xe1\x18\x80\x01\b\x01\x12\valerts.read\x1aoList alert rules: what they watch (offline, restarts, high CPU or memory), on which nodes, and whether enabled.\x12\xce\x01\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x87\b\n" +
+	"\fAlertService\x12\xdc\x01\n" +
+	"\tListRules\x12\x1f.n0x.alerts.v1.ListRulesRequest\x1a .n0x.alerts.v1.ListRulesResponse\"\x8b\x01\xb2\xe1\x18\x86\x01\b\x01\x12\valerts.read\x1aoList alert rules: what they watch (offline, restarts, high CPU or memory), on which nodes, and whether enabled.(\x050\x01P\x01\x12\xe1\x01\n" +
 	"\n" +
-	"CreateRule\x12 .n0x.alerts.v1.CreateRuleRequest\x1a!.n0x.alerts.v1.CreateRuleResponse\"{\xb2\xe1\x18w\b\x03\x12\falerts.write\x1acCreate an alert rule that fires when nodes go offline, restart or exceed a CPU or memory threshold. \x02\x12\xc3\x01\n" +
+	"CreateRule\x12 .n0x.alerts.v1.CreateRuleRequest\x1a!.n0x.alerts.v1.CreateRuleResponse\"\x8d\x01\xb2\xe1\x18\x88\x01\b\x03\x12\falerts.write\x1acCreate an alert rule that fires when nodes go offline, restart or exceed a CPU or memory threshold. \x02(\x050\x038\x01P\x01Z\arule.id\x12\xd5\x01\n" +
 	"\n" +
-	"UpdateRule\x12 .n0x.alerts.v1.UpdateRuleRequest\x1a!.n0x.alerts.v1.UpdateRuleResponse\"p\xb2\xe1\x18l\b\x03\x12\falerts.write\x1aXChange an alert rule, including its threshold, scope, severity or whether it is enabled. \x02\x12\xa5\x01\n" +
+	"UpdateRule\x12 .n0x.alerts.v1.UpdateRuleRequest\x1a!.n0x.alerts.v1.UpdateRuleResponse\"\x81\x01\xb2\xe1\x18}\b\x03\x12\falerts.write\x1aXChange an alert rule, including its threshold, scope, severity or whether it is enabled. \x02(\x050\x038\x01P\x01Z\arule.id\x12\xb1\x01\n" +
 	"\n" +
-	"DeleteRule\x12 .n0x.alerts.v1.DeleteRuleRequest\x1a!.n0x.alerts.v1.DeleteRuleResponse\"R\xb2\xe1\x18N\b\x03\x12\falerts.write\x1a:Delete an alert rule; it stops detecting from that moment. \x03\x12\xa1\x01\n" +
+	"DeleteRule\x12 .n0x.alerts.v1.DeleteRuleRequest\x1a!.n0x.alerts.v1.DeleteRuleResponse\"^\xb2\xe1\x18Z\b\x03\x12\falerts.write\x1a:Delete an alert rule; it stops detecting from that moment. \x03(\x050\x04P\x01Z\x02id`\x01\x12\xa7\x01\n" +
 	"\n" +
-	"ListAlerts\x12 .n0x.alerts.v1.ListAlertsRequest\x1a!.n0x.alerts.v1.ListAlertsResponse\"N\xb2\xe1\x18J\b\x01\x12\valerts.read\x1a9List firing and resolved alerts, optionally for one node.B-Z+github.com/n-0x/x-api-go/alerts/v1;alertsv1b\x06proto3"
+	"ListAlerts\x12 .n0x.alerts.v1.ListAlertsRequest\x1a!.n0x.alerts.v1.ListAlertsResponse\"T\xb2\xe1\x18P\b\x01\x12\valerts.read\x1a9List firing and resolved alerts, optionally for one node.(\x050\x01P\x01B-Z+github.com/n-0x/x-api-go/alerts/v1;alertsv1b\x06proto3"
 
 var (
 	file_n0x_alerts_v1_alerts_proto_rawDescOnce sync.Once

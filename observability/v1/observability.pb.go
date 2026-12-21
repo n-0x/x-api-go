@@ -2654,26 +2654,26 @@ const file_n0x_observability_v1_observability_proto_rawDesc = "" +
 	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12\x0e\n" +
 	"\x02id\x18\x03 \x01(\tR\x02id\x12)\n" +
 	"\x10expected_version\x18\x04 \x01(\tR\x0fexpectedVersion\"\x19\n" +
-	"\x17DeleteDashboardResponse2\xc6\x13\n" +
-	"\x14ObservabilityService\x12\x92\x02\n" +
-	"\x12GetNodeDiagnostics\x12/.n0x.observability.v1.GetNodeDiagnosticsRequest\x1a0.n0x.observability.v1.GetNodeDiagnosticsResponse\"\x98\x01\xb2\xe1\x18\x93\x01\b\x01\x12\n" +
-	"nodes.read\x1a\x82\x01Get live host and overlay diagnostics for a node, including CPU, memory, processes, sockets, mounts, topology peers and top ports.\x12\xfd\x01\n" +
-	"\rQueryNodeLogs\x12*.n0x.observability.v1.QueryNodeLogsRequest\x1a+.n0x.observability.v1.QueryNodeLogsResponse\"\x92\x01\xb2\xe1\x18\x8d\x01\b\x01\x12\n" +
-	"nodes.read\x1a}Query recent log and event log entries from a node, filtered by source, minimum severity level, time range, text or workload.\x12\x8d\x02\n" +
-	"\x12GetRetentionPolicy\x12/.n0x.observability.v1.GetRetentionPolicyRequest\x1a0.n0x.observability.v1.GetRetentionPolicyResponse\"\x93\x01\xb2\xe1\x18\x8e\x01\b\x01\x12\n" +
-	"nodes.read\x1a~Get the tenant observability retention policy, including central and local retention days, plan tier and configurable options.\x12\xfc\x01\n" +
+	"\x17DeleteDashboardResponse2\xbf\x14\n" +
+	"\x14ObservabilityService\x12\xa1\x02\n" +
+	"\x12GetNodeDiagnostics\x12/.n0x.observability.v1.GetNodeDiagnosticsRequest\x1a0.n0x.observability.v1.GetNodeDiagnosticsResponse\"\xa7\x01\xb2\xe1\x18\xa2\x01\b\x01\x12\n" +
+	"nodes.read\x1a\x82\x01Get live host and overlay diagnostics for a node, including CPU, memory, processes, sockets, mounts, topology peers and top ports.(\x050\x01P\x01Z\anode_id\x12\x8c\x02\n" +
+	"\rQueryNodeLogs\x12*.n0x.observability.v1.QueryNodeLogsRequest\x1a+.n0x.observability.v1.QueryNodeLogsResponse\"\xa1\x01\xb2\xe1\x18\x9c\x01\b\x01\x12\n" +
+	"nodes.read\x1a}Query recent log and event log entries from a node, filtered by source, minimum severity level, time range, text or workload.(\x050\x01P\x01Z\anode_id\x12\x93\x02\n" +
+	"\x12GetRetentionPolicy\x12/.n0x.observability.v1.GetRetentionPolicyRequest\x1a0.n0x.observability.v1.GetRetentionPolicyResponse\"\x99\x01\xb2\xe1\x18\x94\x01\b\x01\x12\n" +
+	"nodes.read\x1a~Get the tenant observability retention policy, including central and local retention days, plan tier and configurable options.(\x050\x01P\x01\x12\x82\x02\n" +
 	"\n" +
-	"QueryFlows\x12'.n0x.observability.v1.QueryFlowsRequest\x1a(.n0x.observability.v1.QueryFlowsResponse\"\x9a\x01\xb2\xe1\x18\x95\x01\b\x01\x12\n" +
-	"nodes.read\x1a\x84\x01Query L2-L7 traffic flows, bandwidth, throughput and top talkers across overlay and host interfaces by protocol, port, IP or action.\x12\xa3\x02\n" +
-	"\x10ExecuteDataQuery\x12-.n0x.observability.v1.ExecuteDataQueryRequest\x1a..n0x.observability.v1.ExecuteDataQueryResponse\"\xaf\x01\xb2\xe1\x18\xaa\x01\b\x01\x12\n" +
-	"nodes.read\x1a\x99\x01Run time series, chart, bandwidth, throughput, top talkers and table queries over flows, metrics, logs, event logs (needs events.read) and node topology.\x12\xf9\x01\n" +
-	"\x0eListDashboards\x12+.n0x.observability.v1.ListDashboardsRequest\x1a,.n0x.observability.v1.ListDashboardsResponse\"\x8b\x01\xb2\xe1\x18\x86\x01\b\x01\x12\n" +
-	"nodes.read\x1avList saved observability dashboards and chart panels for traffic, bandwidth, metrics, event logs, alerts and topology.\x12\xf0\x01\n" +
-	"\fGetDashboard\x12).n0x.observability.v1.GetDashboardRequest\x1a*.n0x.observability.v1.GetDashboardResponse\"\x88\x01\xb2\xe1\x18\x83\x01\b\x01\x12\n" +
-	"nodes.read\x1asGet one saved observability dashboard with its chart, time series, bandwidth, alert and topology panel definitions.\x12\xd8\x01\n" +
-	"\x0fCreateDashboard\x12,.n0x.observability.v1.CreateDashboardRequest\x1a-.n0x.observability.v1.CreateDashboardResponse\"h\xb2\xe1\x18d\b\x03\x12\vnodes.write\x1aQCreate a saved observability dashboard composed of declarative data query panels. \x02\x12\xdc\x01\n" +
-	"\x0fUpdateDashboard\x12,.n0x.observability.v1.UpdateDashboardRequest\x1a-.n0x.observability.v1.UpdateDashboardResponse\"l\xb2\xe1\x18h\b\x03\x12\vnodes.write\x1aUUpdate a saved observability dashboard title, description, variables or panel layout. \x02\x12\xba\x01\n" +
-	"\x0fDeleteDashboard\x12,.n0x.observability.v1.DeleteDashboardRequest\x1a-.n0x.observability.v1.DeleteDashboardResponse\"J\xb2\xe1\x18F\b\x03\x12\vnodes.write\x1a3Delete a saved observability dashboard permanently. \x03B;Z9github.com/n-0x/x-api-go/observability/v1;observabilityv1b\x06proto3"
+	"QueryFlows\x12'.n0x.observability.v1.QueryFlowsRequest\x1a(.n0x.observability.v1.QueryFlowsResponse\"\xa0\x01\xb2\xe1\x18\x9b\x01\b\x01\x12\n" +
+	"nodes.read\x1a\x84\x01Query L2-L7 traffic flows, bandwidth, throughput and top talkers across overlay and host interfaces by protocol, port, IP or action.(\x050\x01P\x01\x12\xa9\x02\n" +
+	"\x10ExecuteDataQuery\x12-.n0x.observability.v1.ExecuteDataQueryRequest\x1a..n0x.observability.v1.ExecuteDataQueryResponse\"\xb5\x01\xb2\xe1\x18\xb0\x01\b\x01\x12\n" +
+	"nodes.read\x1a\x99\x01Run time series, chart, bandwidth, throughput, top talkers and table queries over flows, metrics, logs, event logs (needs events.read) and node topology.(\x050\x01P\x01\x12\xff\x01\n" +
+	"\x0eListDashboards\x12+.n0x.observability.v1.ListDashboardsRequest\x1a,.n0x.observability.v1.ListDashboardsResponse\"\x91\x01\xb2\xe1\x18\x8c\x01\b\x01\x12\n" +
+	"nodes.read\x1avList saved observability dashboards and chart panels for traffic, bandwidth, metrics, event logs, alerts and topology.(\x050\x01P\x01\x12\xfa\x01\n" +
+	"\fGetDashboard\x12).n0x.observability.v1.GetDashboardRequest\x1a*.n0x.observability.v1.GetDashboardResponse\"\x92\x01\xb2\xe1\x18\x8d\x01\b\x01\x12\n" +
+	"nodes.read\x1asGet one saved observability dashboard with its chart, time series, bandwidth, alert and topology panel definitions.(\x050\x01P\x01Z\x02id\x12\xee\x01\n" +
+	"\x0fCreateDashboard\x12,.n0x.observability.v1.CreateDashboardRequest\x1a-.n0x.observability.v1.CreateDashboardResponse\"~\xb2\xe1\x18z\b\x03\x12\vnodes.write\x1aQCreate a saved observability dashboard composed of declarative data query panels. \x02(\x050\x038\x01P\x01Z\fdashboard.id\x12\xf3\x01\n" +
+	"\x0fUpdateDashboard\x12,.n0x.observability.v1.UpdateDashboardRequest\x1a-.n0x.observability.v1.UpdateDashboardResponse\"\x82\x01\xb2\xe1\x18~\b\x03\x12\vnodes.write\x1aUUpdate a saved observability dashboard title, description, variables or panel layout. \x02(\x050\x038\x01P\x01Z\fdashboard.id\x12\xc6\x01\n" +
+	"\x0fDeleteDashboard\x12,.n0x.observability.v1.DeleteDashboardRequest\x1a-.n0x.observability.v1.DeleteDashboardResponse\"V\xb2\xe1\x18R\b\x03\x12\vnodes.write\x1a3Delete a saved observability dashboard permanently. \x03(\x050\x04P\x01Z\x02id`\x01B;Z9github.com/n-0x/x-api-go/observability/v1;observabilityv1b\x06proto3"
 
 var (
 	file_n0x_observability_v1_observability_proto_rawDescOnce sync.Once

@@ -4374,31 +4374,31 @@ const file_n0x_identities_v1_identities_proto_rawDesc = "" +
 	"\x15IDENTITY_STATE_ACTIVE\x10\x01\x12\x1a\n" +
 	"\x16IDENTITY_STATE_EXPIRED\x10\x02\x12\x1e\n" +
 	"\x1aIDENTITY_STATE_QUARANTINED\x10\x03\x12\x1e\n" +
-	"\x1aIDENTITY_STATE_DEACTIVATED\x10\x042\xf2\x1d\n" +
-	"\x11IdentitiesService\x12\xe1\x01\n" +
-	"\x0eListIdentities\x12(.n0x.identities.v1.ListIdentitiesRequest\x1a).n0x.identities.v1.ListIdentitiesResponse\"z\xb2\xe1\x18v\b\x01\x12\biam.read\x1ahList the people, nodes, service accounts and groups of the tenant, optionally filtered by type or state.\x12\xd2\x01\n" +
-	"\vGetIdentity\x12%.n0x.identities.v1.GetIdentityRequest\x1a&.n0x.identities.v1.GetIdentityResponse\"t\xb2\xe1\x18p\b\x01\x12\biam.read\x1abGet the details of one identity: a person, node or service account, with its state and expiration.\x12\xa3\x01\n" +
-	"\fCreatePerson\x12&.n0x.identities.v1.CreatePersonRequest\x1a'.n0x.identities.v1.CreatePersonResponse\"B\xb2\xe1\x18>\b\x02\x12\tiam.write\x1a-Add a person to the tenant by name and login. \x03\x12\x8a\x01\n" +
-	"\x14CreateServiceAccount\x12..n0x.identities.v1.CreateServiceAccountRequest\x1a/.n0x.identities.v1.CreateServiceAccountResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tiam.write\x12\x8d\x01\n" +
-	"\x14CreateNodeEnrollment\x12..n0x.identities.v1.CreateNodeEnrollmentRequest\x1a/.n0x.identities.v1.CreateNodeEnrollmentResponse\"\x14\xb2\xe1\x18\x10\b\x04\x12\fnodes.enroll\x12\x88\x01\n" +
-	"\x17ExchangeBootstrapSecret\x121.n0x.identities.v1.ExchangeBootstrapSecretRequest\x1a2.n0x.identities.v1.ExchangeBootstrapSecretResponse\"\x06\xb2\xe1\x18\x02\b\x05\x12\x8b\x01\n" +
-	"\x18RenewIdentityCredentials\x122.n0x.identities.v1.RenewIdentityCredentialsRequest\x1a3.n0x.identities.v1.RenewIdentityCredentialsResponse\"\x06\xb2\xe1\x18\x02\b\x05\x12\x88\x01\n" +
-	"\x17RenewServiceAccountSVID\x121.n0x.identities.v1.RenewServiceAccountSVIDRequest\x1a2.n0x.identities.v1.RenewServiceAccountSVIDResponse\"\x06\xb2\xe1\x18\x02\b\x05\x12\x90\x01\n" +
-	"\x16ReissueBootstrapSecret\x120.n0x.identities.v1.ReissueBootstrapSecretRequest\x1a1.n0x.identities.v1.ReissueBootstrapSecretResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tiam.write\x12\xc9\x01\n" +
-	"\x0eUpdateIdentity\x12(.n0x.identities.v1.UpdateIdentityRequest\x1a).n0x.identities.v1.UpdateIdentityResponse\"b\xb2\xe1\x18^\b\x02\x12\tiam.write\x1aMChange the name, description, responsible owner or expiration of an identity. \x02\x12\xbf\x01\n" +
-	"\x11SetIdentityLabels\x12+.n0x.identities.v1.SetIdentityLabelsRequest\x1a,.n0x.identities.v1.SetIdentityLabelsResponse\"O\xb2\xe1\x18K\b\x02\x12\tiam.write\x1a:Replace the organizational labels of an identity or group. \x02\x12\xca\x01\n" +
-	"\x0fSetIdentityTags\x12).n0x.identities.v1.SetIdentityTagsRequest\x1a*.n0x.identities.v1.SetIdentityTagsResponse\"`\xb2\xe1\x18\\\b\x02\x12\x0epolicies.write\x1aFReplace the policy tags of an identity and reconcile network policies. \x02\x12\x8d\x01\n" +
-	"\x15SetIdentityProtection\x12/.n0x.identities.v1.SetIdentityProtectionRequest\x1a0.n0x.identities.v1.SetIdentityProtectionResponse\"\x11\xb2\xe1\x18\r\b\x04\x12\tiam.write\x12\xe6\x01\n" +
-	"\x12QuarantineIdentity\x12,.n0x.identities.v1.QuarantineIdentityRequest\x1a-.n0x.identities.v1.QuarantineIdentityResponse\"s\xb2\xe1\x18o\b\x03\x12\x15identities.quarantine\x1aRQuarantine an identity: cut all its access immediately until a person releases it. \x03\x12\xa5\x01\n" +
-	"\x19ReleaseIdentityQuarantine\x123.n0x.identities.v1.ReleaseIdentityQuarantineRequest\x1a4.n0x.identities.v1.ReleaseIdentityQuarantineResponse\"\x1d\xb2\xe1\x18\x19\b\x04\x12\x15identities.quarantine\x12\xdf\x01\n" +
-	"\x12DeactivateIdentity\x12,.n0x.identities.v1.DeactivateIdentityRequest\x1a-.n0x.identities.v1.DeactivateIdentityResponse\"l\xb2\xe1\x18h\b\x02\x12\tiam.write\x1aWDeactivate an identity permanently; it can no longer connect and this cannot be undone. \x03\x12\x99\x01\n" +
+	"\x1aIDENTITY_STATE_DEACTIVATED\x10\x042\xf6 \n" +
+	"\x11IdentitiesService\x12\xe8\x01\n" +
+	"\x0eListIdentities\x12(.n0x.identities.v1.ListIdentitiesRequest\x1a).n0x.identities.v1.ListIdentitiesResponse\"\x80\x01\xb2\xe1\x18|\b\x01\x12\biam.read\x1ahList the people, nodes, service accounts and groups of the tenant, optionally filtered by type or state.(\x040\x01P\x01\x12\xe7\x01\n" +
+	"\vGetIdentity\x12%.n0x.identities.v1.GetIdentityRequest\x1a&.n0x.identities.v1.GetIdentityResponse\"\x88\x01\xb2\xe1\x18\x83\x01\b\x01\x12\biam.read\x1abGet the details of one identity: a person, node or service account, with its state and expiration.(\x040\x01P\x01Z\videntity_id\x12\xab\x01\n" +
+	"\fCreatePerson\x12&.n0x.identities.v1.CreatePersonRequest\x1a'.n0x.identities.v1.CreatePersonResponse\"J\xb2\xe1\x18F\b\x02\x12\tiam.write\x1a-Add a person to the tenant by name and login. \x03(\x040\x04P\x01`\x01\x12\x94\x01\n" +
+	"\x14CreateServiceAccount\x12..n0x.identities.v1.CreateServiceAccountRequest\x1a/.n0x.identities.v1.CreateServiceAccountResponse\"\x1b\xb2\xe1\x18\x17\b\x04\x12\tiam.write(\x040\x04@\x01H\x01P\x01\x12\xa7\x01\n" +
+	"\x14CreateNodeEnrollment\x12..n0x.identities.v1.CreateNodeEnrollmentRequest\x1a/.n0x.identities.v1.CreateNodeEnrollmentResponse\".\xb2\xe1\x18*\b\x04\x12\fnodes.enroll(\x040\x04@\x01H\x01P\x01Z\x0eincarnation_id\x12\x9d\x01\n" +
+	"\x17ExchangeBootstrapSecret\x121.n0x.identities.v1.ExchangeBootstrapSecretRequest\x1a2.n0x.identities.v1.ExchangeBootstrapSecretResponse\"\x1b\xb2\xe1\x18\x17\b\x05(\x040\x05@\x01P\x01Z\videntity_id\x12\x9e\x01\n" +
+	"\x18RenewIdentityCredentials\x122.n0x.identities.v1.RenewIdentityCredentialsRequest\x1a3.n0x.identities.v1.RenewIdentityCredentialsResponse\"\x19\xb2\xe1\x18\x15\b\x05(\x040\x05P\x01Z\videntity_id\x12\x9b\x01\n" +
+	"\x17RenewServiceAccountSVID\x121.n0x.identities.v1.RenewServiceAccountSVIDRequest\x1a2.n0x.identities.v1.RenewServiceAccountSVIDResponse\"\x19\xb2\xe1\x18\x15\b\x05(\x040\x05P\x01Z\videntity_id\x12\xa7\x01\n" +
+	"\x16ReissueBootstrapSecret\x120.n0x.identities.v1.ReissueBootstrapSecretRequest\x1a1.n0x.identities.v1.ReissueBootstrapSecretResponse\"(\xb2\xe1\x18$\b\x04\x12\tiam.write(\x040\x04@\x01H\x01P\x01Z\videntity_id\x12\xde\x01\n" +
+	"\x0eUpdateIdentity\x12(.n0x.identities.v1.UpdateIdentityRequest\x1a).n0x.identities.v1.UpdateIdentityResponse\"w\xb2\xe1\x18s\b\x02\x12\tiam.write\x1aMChange the name, description, responsible owner or expiration of an identity. \x02(\x040\x038\x01P\x01Z\videntity_id\x12\xd4\x01\n" +
+	"\x11SetIdentityLabels\x12+.n0x.identities.v1.SetIdentityLabelsRequest\x1a,.n0x.identities.v1.SetIdentityLabelsResponse\"d\xb2\xe1\x18`\b\x02\x12\tiam.write\x1a:Replace the organizational labels of an identity or group. \x02(\x040\x038\x01P\x01Z\videntity_id\x12\xdf\x01\n" +
+	"\x0fSetIdentityTags\x12).n0x.identities.v1.SetIdentityTagsRequest\x1a*.n0x.identities.v1.SetIdentityTagsResponse\"u\xb2\xe1\x18q\b\x02\x12\x0epolicies.write\x1aFReplace the policy tags of an identity and reconcile network policies. \x02(\x040\x038\x01P\x01Z\videntity_id\x12\xa2\x01\n" +
+	"\x15SetIdentityProtection\x12/.n0x.identities.v1.SetIdentityProtectionRequest\x1a0.n0x.identities.v1.SetIdentityProtectionResponse\"&\xb2\xe1\x18\"\b\x04\x12\tiam.write(\x040\x04H\x01P\x01Z\videntity_id\x12\xfd\x01\n" +
+	"\x12QuarantineIdentity\x12,.n0x.identities.v1.QuarantineIdentityRequest\x1a-.n0x.identities.v1.QuarantineIdentityResponse\"\x89\x01\xb2\xe1\x18\x84\x01\b\x03\x12\x15identities.quarantine\x1aRQuarantine an identity: cut all its access immediately until a person releases it. \x03(\x040\x04P\x01Z\videntity_id`\x01\x12\xba\x01\n" +
+	"\x19ReleaseIdentityQuarantine\x123.n0x.identities.v1.ReleaseIdentityQuarantineRequest\x1a4.n0x.identities.v1.ReleaseIdentityQuarantineResponse\"2\xb2\xe1\x18.\b\x04\x12\x15identities.quarantine(\x040\x04H\x01P\x01Z\videntity_id\x12\xf5\x01\n" +
+	"\x12DeactivateIdentity\x12,.n0x.identities.v1.DeactivateIdentityRequest\x1a-.n0x.identities.v1.DeactivateIdentityResponse\"\x81\x01\xb2\xe1\x18}\b\x02\x12\tiam.write\x1aWDeactivate an identity permanently; it can no longer connect and this cannot be undone. \x03(\x040\x04P\x01Z\videntity_id`\x01\x12\x9f\x01\n" +
 	"\n" +
-	"ListGroups\x12$.n0x.identities.v1.ListGroupsRequest\x1a%.n0x.identities.v1.ListGroupsResponse\">\xb2\xe1\x18:\b\x01\x12\biam.read\x1a,List the groups of identities in the tenant.\x12\x84\x01\n" +
-	"\bGetGroup\x12\".n0x.identities.v1.GetGroupRequest\x1a#.n0x.identities.v1.GetGroupResponse\"/\xb2\xe1\x18+\b\x01\x12\biam.read\x1a\x1dGet a group with its members.\x12\xb3\x01\n" +
-	"\vCreateGroup\x12%.n0x.identities.v1.CreateGroupRequest\x1a&.n0x.identities.v1.CreateGroupResponse\"U\xb2\xe1\x18Q\b\x02\x12\tiam.write\x1a@Create a group of identities, optionally with its first members. \x02\x12\x99\x01\n" +
-	"\x0fAddGroupMembers\x12).n0x.identities.v1.AddGroupMembersRequest\x1a*.n0x.identities.v1.AddGroupMembersResponse\"/\xb2\xe1\x18+\b\x02\x12\tiam.write\x1a\x1aAdd identities to a group. \x02\x12\xa7\x01\n" +
-	"\x12RemoveGroupMembers\x12,.n0x.identities.v1.RemoveGroupMembersRequest\x1a-.n0x.identities.v1.RemoveGroupMembersResponse\"4\xb2\xe1\x180\b\x02\x12\tiam.write\x1a\x1fRemove identities from a group. \x02\x12\xac\x01\n" +
-	"\vDeleteGroup\x12%.n0x.identities.v1.DeleteGroupRequest\x1a&.n0x.identities.v1.DeleteGroupResponse\"N\xb2\xe1\x18J\b\x02\x12\tiam.write\x1a9Delete a group; its history and past membership are kept. \x03B5Z3github.com/n-0x/x-api-go/identities/v1;identitiesv1b\x06proto3"
+	"ListGroups\x12$.n0x.identities.v1.ListGroupsRequest\x1a%.n0x.identities.v1.ListGroupsResponse\"D\xb2\xe1\x18@\b\x01\x12\biam.read\x1a,List the groups of identities in the tenant.(\x040\x01P\x01\x12\x94\x01\n" +
+	"\bGetGroup\x12\".n0x.identities.v1.GetGroupRequest\x1a#.n0x.identities.v1.GetGroupResponse\"?\xb2\xe1\x18;\b\x01\x12\biam.read\x1a\x1dGet a group with its members.(\x040\x01P\x01Z\bgroup_id\x12\xbb\x01\n" +
+	"\vCreateGroup\x12%.n0x.identities.v1.CreateGroupRequest\x1a&.n0x.identities.v1.CreateGroupResponse\"]\xb2\xe1\x18Y\b\x02\x12\tiam.write\x1a@Create a group of identities, optionally with its first members. \x02(\x040\x038\x01P\x01\x12\xab\x01\n" +
+	"\x0fAddGroupMembers\x12).n0x.identities.v1.AddGroupMembersRequest\x1a*.n0x.identities.v1.AddGroupMembersResponse\"A\xb2\xe1\x18=\b\x02\x12\tiam.write\x1a\x1aAdd identities to a group. \x02(\x040\x038\x01P\x01Z\bgroup_id\x12\xb9\x01\n" +
+	"\x12RemoveGroupMembers\x12,.n0x.identities.v1.RemoveGroupMembersRequest\x1a-.n0x.identities.v1.RemoveGroupMembersResponse\"F\xb2\xe1\x18B\b\x02\x12\tiam.write\x1a\x1fRemove identities from a group. \x02(\x040\x038\x01P\x01Z\bgroup_id\x12\xbe\x01\n" +
+	"\vDeleteGroup\x12%.n0x.identities.v1.DeleteGroupRequest\x1a&.n0x.identities.v1.DeleteGroupResponse\"`\xb2\xe1\x18\\\b\x02\x12\tiam.write\x1a9Delete a group; its history and past membership are kept. \x03(\x040\x04P\x01Z\bgroup_id`\x01B5Z3github.com/n-0x/x-api-go/identities/v1;identitiesv1b\x06proto3"
 
 var (
 	file_n0x_identities_v1_identities_proto_rawDescOnce sync.Once
